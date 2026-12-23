@@ -648,6 +648,10 @@ msgstr "{cancel, plural, other {未开始的导入将在 # 天后取消。}}"
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {尚无渠道。} other {客户通过 # 个渠道联系它。}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "已发送的 {clickShare}"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {今天团队已关闭 # 个对话。}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} 条未读"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel}将被删除，此操作无法撤销。"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} 个地址退回"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {# 个列表订阅。}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, other {# 个列表}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, other {# 封邮件}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, other {将通知 # 人}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, other {# 人}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, other {# 人}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, other {# 位收件人}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, other {# 位订阅者}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, other {其 # 个订阅及同意记录将被删除。}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, other {为 # 人定时发送}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, other {立即发送给 # 人}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "每秒 {rate} 封邮件"
 msgid "{rate} mails a second · one every {every}"
 msgstr "每秒 {rate} 封邮件 · 每 {every} 一封"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 已就绪"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, other {一个工作区同时最多运行 # 个导入�
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} 选择，{shift} 加点击选择范围，{escape} 清除选择。批量更改一次最多应用于 100 个对话。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}，域名已验证"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "已发送 {sent} 封邮件"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, other {# 人}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · 选择其他文件"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} 人举报为垃圾邮件"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "将 Yuva 添加到你的文档"
 msgid "added"
 msgstr "已添加"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "任意所有者或管理员"
 msgid "Any public http or https address, without a user name or password."
 msgstr "任何公开的 http 或 https 地址，不含用户名或密码。"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "任何时间"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "连接之前"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "发送前"
 
@@ -6112,6 +6146,10 @@ msgstr "选择“将传入邮件的副本转发到”该地址,在收件箱中�
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "选择“生成应用专用密码”,命名为“Yuva”并创建。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "选择一个列表"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "选择区域"
@@ -6140,6 +6178,14 @@ msgstr "选择“编辑”，更改或移除规则，然后继续。"
 msgid "Choose how customers reach you."
 msgstr "选择客户联系你的方式。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "选择列表"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "选择发件人"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "选择与 {name} 的对话"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "选择谁来回答此产品的对话，或邀请新成员。"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "选择由谁发出"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "点击了"
 msgid "Clicked"
 msgstr "已点击"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "已点击"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "点击了群发"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "点击了链接"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "点击"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "在支持报告中比较"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "与{prior}相比"
 
@@ -6492,6 +6551,7 @@ msgstr "组件已删除"
 msgid "Components"
 msgstr "组件"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "联系人保留已有的值；它们会显示为普通属性，而不是
 msgid "contains"
 msgstr "包含"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "内容"
@@ -7025,6 +7086,10 @@ msgstr "无法保存密钥。请检查字段后重试。"
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "统计点击"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "统计"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "描述"
 msgid "Description (optional)"
 msgstr "描述(可选)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "描述(可选)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "设计"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "已选设计"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "完成"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "完成"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "已完成和已推迟的对话会离开你的收件箱；不会丢失任何内容。"
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "完成编辑"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "更早的会话线程"
 msgid "Economy"
 msgstr "经济"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "编辑可更改名称、机器人名称和头像；撤销也在这里。
 msgid "Edit component"
 msgstr "编辑组件"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "完成迁移?"
 msgid "Finish without checking"
 msgstr "不检查直接完成"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "前往团队步骤"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "目标"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "发出时间"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "已取消与创意的关联。"
 msgid "It was unlinked from the incident."
 msgstr "它已与该事件取消关联。"
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "已发送给 <0>{sent}</0> 人，<1>{replied}</1> 人回复，每条回复都是收件箱中的一个对话。"
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "已发送给 <0>{sent}</0> 人；<1>{clicked}</1> 人打开了链接，<2>{replied}</2> 人回复，每条回复都是收件箱中的一个对话。"
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "它将以你(<0>{email}</0>)的身份运行,仅限你在下面允许的访问范围。"
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "语言版本"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "上次在 App Store 找到的版本：{version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "持续 {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "稍后"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "在主机名及其证书都生效之前，链接和订阅源会继续使
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "链接将指向此服务器的链接域名,而不是你自己的域名。垃圾邮件过滤器会查看链接域名。"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "最多列出 100 种类型。"
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "最多列出 20 个来源。"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "已选列表"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "接下来的 {rest} 个对话"
 msgid "Next attempt"
 msgstr "下次尝试"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "下一个群发"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "下次检查：{next}。"
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "无主题"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "暂无主题"
@@ -15014,9 +15104,18 @@ msgstr "还没有人。有人给你写信后会显示在这里。"
 msgid "None"
 msgstr "无"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "无"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "无(仅限本地中继和测试服务器)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "未选择"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "不是机密:它随你的应用一起发布。原生应用不发送来�
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "不是有效的电子邮件地址"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "不添加"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "完全没有"
 msgid "Not checked yet"
 msgstr "尚未检查"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "未选择"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "尚未填完。发送前请填完或移除。"
@@ -15099,9 +15206,17 @@ msgstr "尚未确认"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "尚未连接。完成登录后此页面会更新。"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "不统计"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "未送达"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "未完成"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "无人负责时通知"
 msgid "now"
 msgstr "现在"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "拒收所有邮件"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "在统计的 {counted} 人中，有 {out} 人在邮件到期时被跳过。"
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "共 {recipients} 人；跳过 {skipped} 人"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "最早的在前"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "开"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "在你选择的日期和时间"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "选择日期和时间…"
 msgid "Pick a design first."
 msgstr "请先选择设计。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "选择一个设计或从空白开始"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "请选择能无错误渲染的设计。"
@@ -17466,6 +17594,10 @@ msgstr "请至少选择一个。"
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "最多可选择 {longest} 天。"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "选择设计"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "设计预览"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "预览文字"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "上一个群发"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "给对话打了差评"
 msgid "Rated the conversation good"
 msgstr "给对话打了好评"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "比率基于已发送的 {total} 封邮件；箭头显示相对上一次群发的变化。Yuva 统计点击和回复，不跟踪打开。"
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "每次群发的比率"
@@ -18482,6 +18614,11 @@ msgstr "重新连接 {address}"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "重新连接 {provider}"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "记录"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "已回复"
 msgid "Replied"
 msgstr "已回复"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "已回复"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "助手、机器人或同事撰写的回复会显示在这里，直到有
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "在运营者恢复之前，回复和群发会被拒绝。"
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "回复在收件箱中"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "选择器"
 msgid "semicolons"
 msgstr "分号"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "在 {when} 发送“{name}”?"
 msgid "Send ({sendKeys})"
 msgstr "发送({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "发送 {name}"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "发送心跳信号"
@@ -20401,6 +20552,7 @@ msgstr "发送新验证码"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "给我们发条消息；我们的回复会显示在这里。"
 msgid "Send without the design"
 msgstr "不使用设计发送"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "给自己发一封测试"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "不使用设计发送"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "发件人"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "发件人"
 
@@ -20611,6 +20772,10 @@ msgstr "发件人身份"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "发件人未就绪：{name}，{problem}。问题修复前无法开始发送。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "发件人就绪"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "发件人已保存"
@@ -20631,6 +20796,11 @@ msgstr "发件人"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "发送中"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "发送中"
 
@@ -20676,6 +20846,7 @@ msgstr "自 {since} 起发送失败"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "发送已经开始。请改为暂停或取消。"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "发送一再失败，Yuva 已放弃。"
 msgid "Sending on behalf of {name}"
 msgstr "正在代表{name}发送"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "“{name}”的发送速度"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "发送规则：<0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "立即开始发送"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "通过 {0} 发送"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "已发送"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "已发送"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "已发送"
 
@@ -21176,6 +21362,10 @@ msgstr "显示会话"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "显示订阅源、徽章和嵌入"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "在图表中显示"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "子域名"
 msgid "Subdomain not found"
 msgstr "未找到子域名"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "主题"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "主题（可选）"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "已写主题"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "订阅者"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "订阅者"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "订阅者"
 
@@ -22941,6 +23141,10 @@ msgstr "测试连接"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "测试邮件"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "已发送测试"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "发送确认邮件和欢迎邮件的邮件渠道。它需要一个 SMTP 
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "该邮箱域名尚未在此工作区中验证"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "邮件将发送给 {lists} 中的 <0>{audience}</0>。已发送的邮件无法撤回。"
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "这些元素使用产品的网页聊天,而该产品还没有。"
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "自你查看以来收件人数量发生了变化。请检查新的数量后再次确认。"
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "你查看期间收件人数量发生了变化,现在是 {recipients}。再次确认即可发送给他们。"
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "时间"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS(端口 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "收件人"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "收件人"
 
@@ -26070,6 +26285,11 @@ msgstr "收回了团队 {team} 对 {inbox} 的访问权限"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "跟踪"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "已退订"
 msgid "Unsubscribed"
 msgstr "已退订"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "已退订"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "通常是客户端密钥错误或已过期,或重定向 URL 不是应用
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "通常是客户端密钥或 OAuth 客户端中的重定向 URL 有误。请检查两者,然后重新登录。"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "UTM 标签"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "你会收到什么通知以及在哪里收到：设备上的推送、此
 msgid "What’s new"
 msgstr "新动态"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "时间"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "时间"
 
@@ -27884,6 +28119,10 @@ msgstr "发送时间"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "点击“创建渠道”时"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "在你发送时"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "撰写消息和草稿"
 msgid "Write notes"
 msgstr "撰写备注"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "写主题"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "撰写回答"
@@ -28388,6 +28631,10 @@ msgstr "请填写对方会收到的消息。"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "现在撰写回复；在宏的页面中添加对话随之发生的变化。"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "写下收件人会看到的主题"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "你没有草稿。你开始撰写的邮件会保存在这里。"
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "你还没有连接任何应用。"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "你还没有发送测试。建议在发送前先给自己发一封。"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva 不知道你在 App Store 上的版本。请先添加有效的 App Store 链接，或将此处留空。"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva 不跟踪打开；只统计点击和回复。"
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

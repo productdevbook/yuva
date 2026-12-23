@@ -648,6 +648,10 @@ msgstr "{cancel, plural, other {시작하지 않은 가져오기는 #일 후 취
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {아직 채널이 없습니다.} other {고객이 채널 #개로 문의할 수 있습니다.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "발송 수의 {clickShare}"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {오늘 팀이 대화 #개를 종료했습니다.}}"
@@ -1066,6 +1070,10 @@ msgstr "읽지 않음 {left}"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel}을(를) 삭제합니다. 이 작업은 되돌릴 수 없습니다."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · 주소 {bounced}개 반송"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {리스트 구독 #개.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, other {리스트 #개}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, other {메일 #통}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, other {#명에게 알림이 갑니다}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, other {#명}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, other {#명}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, other {수신자 #명}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, other {구독자 #명}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, other {구독 #건과 동의 기록이 삭제됩니다.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, other {#명에게 예약 발송}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, other {#명에게 지금 보내기}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "초당 메일 {rate}통"
 msgid "{rate} mails a second · one every {every}"
 msgstr "초당 메일 {rate}통 · {every}마다 1통"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 준비됨"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, other {워크스페이스에서 가져오기는 한 �
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select}로 선택, {shift}와 클릭으로 범위 선택, {escape}로 선택 해제. 일괄 변경은 한 번에 최대 100개 대화에 적용됩니다."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, 도메인 인증됨"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "이메일 {sent}통 발송됨"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, other {#명}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · 다른 파일 선택"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam}명이 스팸으로 신고"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "문서에 Yuva 추가"
 msgid "added"
 msgstr "추가됨"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "소유자 또는 관리자 누구나"
 msgid "Any public http or https address, without a user name or password."
 msgstr "사용자 이름이나 비밀번호가 없는 공개 http 또는 https 주소입니다."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "언제든지"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "연결하기 전에"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "보내기 전에"
 
@@ -6112,6 +6146,10 @@ msgstr "\"수신 메일의 사본을 다음 주소로 전달\"을 선택해 그 
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "\"앱 비밀번호 생성\"을 선택하고 이름을 \"Yuva\"로 지어 만드세요."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "목록을 선택하세요"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "리전 선택"
@@ -6140,6 +6178,14 @@ msgstr "‘편집’을 선택해 규칙을 바꾸거나 제거한 다음 재개
 msgid "Choose how customers reach you."
 msgstr "고객이 연락하는 방법을 선택하세요."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "목록 선택"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "보내는 사람 선택"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "{name}과의 대화 선택"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "이 제품의 대화에 답할 사람을 선택하거나 새로 초대하세요."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "누가 보내는지 선택하세요"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "클릭함"
 msgid "Clicked"
 msgstr "클릭함"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "클릭함"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "일괄 발송 클릭"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "링크를 클릭함"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "클릭"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "지원 보고서에서 비교"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "{prior} 대비"
 
@@ -6492,6 +6551,7 @@ msgstr "구성 요소를 삭제했습니다"
 msgid "Components"
 msgstr "구성 요소"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "연락처는 가진 값을 그대로 유지하며, 형식이 있는 필�
 msgid "contains"
 msgstr "포함"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "콘텐츠"
@@ -7025,6 +7086,10 @@ msgstr "키를 저장하지 못했습니다. 필드를 확인하고 다시 시�
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "클릭 집계"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "집계함"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "설명"
 msgid "Description (optional)"
 msgstr "설명(선택)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "설명(선택)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "디자인"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "디자인 선택됨"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "완료"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "완료"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "완료와 다시 알림 처리된 대화는 받은 편지함에서 사라지며, 잃는 것은 없습니다."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "편집 마치기"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "이전 스레드"
 msgid "Economy"
 msgstr "경제형"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "편집하면 이름, 봇 이름, 사진을 바꿀 수 있으며 폐기�
 msgid "Edit component"
 msgstr "구성 요소 편집"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "이전을 마칠까요?"
 msgid "Finish without checking"
 msgstr "확인 없이 마치기"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "팀 단계로 이동"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "목표"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "발송 예정"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "아이디어와의 연결이 해제되었습니다."
 msgid "It was unlinked from the incident."
 msgstr "인시던트에서 연결이 해제되었습니다."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "<0>{sent}</0>명에게 발송되었고 <1>{replied}</1>명이 답장했으며, 각 답장은 받은 편지함의 대화가 됩니다."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "<0>{sent}</0>명에게 발송되었고 <1>{clicked}</1>명이 링크를 열었으며 <2>{replied}</2>명이 답장했습니다. 각 답장은 받은 편지함의 대화가 됩니다."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "내 계정 <0>{email}</0>(으)로서, 아래에서 허용한 접근 범위 안에서만 동작합니다."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "언어 버전"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "App Store에서 마지막으로 찾은 버전: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "{span} 지속"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "나중에"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "호스트 이름과 인증서가 모두 활성화될 때까지 링크와
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "링크가 내 도메인이 아니라 이 서버의 링크 도메인을 가리킵니다. 스팸 필터는 링크 도메인을 봅니다."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "형식은 최대 100개까지 나열할 수 있습니다."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "오리진은 최대 20개까지 나열할 수 있습니다."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "목록 선택됨"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "다음 대화 {rest}개"
 msgid "Next attempt"
 msgstr "다음 시도"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "다음 일괄 발송"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "다음 확인: {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "제목 없음"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "아직 제목 없음"
@@ -15014,9 +15104,18 @@ msgstr "아직 아무도 없습니다. 메시지를 보내면 여기에 나타�
 msgid "None"
 msgstr "없음"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "없음"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "없음(로컬 릴레이와 테스트 서버 전용)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "선택 안 함"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "비밀이 아닙니다. 앱 안에 포함됩니다. 네이티브 앱은 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "올바르지 않은 이메일 주소"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "추가 안 함"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "전혀 아님"
 msgid "Not checked yet"
 msgstr "아직 확인하지 않음"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "선택 안 됨"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "아직 완성되지 않았습니다. 보내기 전에 완성하거나 제거하세요."
@@ -15099,9 +15206,17 @@ msgstr "아직 확인되지 않음"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "아직 연결되지 않았습니다. 로그인을 마치면 이 페이지가 업데이트됩니다."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "집계 안 함"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "전달되지 않음"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "완료 안 됨"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "담당자가 없을 때 알림"
 msgid "now"
 msgstr "지금"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "모든 메일 수신 거부"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "집계된 {counted}명 중 {out}명은 메일이 발송될 시점에 건너뛰었습니다."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "{recipients}명 중; {skipped}명 건너뜀"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "오래된 순"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "켬"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "선택한 날짜와 시간에"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "날짜와 시간 선택…"
 msgid "Pick a design first."
 msgstr "먼저 디자인을 선택하세요."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "디자인을 고르거나 빈 상태로 시작하세요"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "오류 없이 렌더링되는 디자인을 선택하세요."
@@ -17466,6 +17594,10 @@ msgstr "하나 이상 선택하세요."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "최대 {longest}일까지 선택할 수 있습니다."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "디자인 선택"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "디자인 미리 보기"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "미리 보기 텍스트"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "이전 일괄 발송"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "대화를 나쁨으로 평가했습니다"
 msgid "Rated the conversation good"
 msgstr "대화를 좋음으로 평가했습니다"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "비율은 발송된 이메일 {total}통 기준이며, 화살표는 이전 일괄 발송과의 변화를 나타냅니다. Yuva는 클릭과 답장을 집계하며 열람은 추적하지 않습니다."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "일괄 발송별 비율"
@@ -18482,6 +18614,11 @@ msgstr "{address} 다시 연결"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "{provider} 다시 연결"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "기록"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "답장함"
 msgid "Replied"
 msgstr "답장함"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "답장함"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "어시스턴트, 봇 또는 팀원이 작성한 답장은 누군가 보�
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "운영자가 복구할 때까지 답장과 일괄 발송이 거부됩니다."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "답장은 받은편지함에 있습니다"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "선택자"
 msgid "semicolons"
 msgstr "세미콜론"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "\"{name}\"을(를) {when}에 보낼까요?"
 msgid "Send ({sendKeys})"
 msgstr "보내기({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "{name} 보내기"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "비트 보내기"
@@ -20401,6 +20552,7 @@ msgstr "새 코드 보내기"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "메시지를 보내 주세요. 답장이 여기에 표시됩니다."
 msgid "Send without the design"
 msgstr "디자인 없이 보내기"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "자신에게 테스트를 보내세요"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "디자인 없이 보내기"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "발신자"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "발신자"
 
@@ -20611,6 +20772,10 @@ msgstr "발신자 정보"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "발신자가 준비되지 않음: {name}, {problem}. 해결될 때까지 발송을 시작할 수 없습니다."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "보내는 사람 준비됨"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "발신자를 저장했습니다"
@@ -20631,6 +20796,11 @@ msgstr "발신자"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "발송 중"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "발송 중"
 
@@ -20676,6 +20846,7 @@ msgstr "{since}부터 전송에 실패하고 있습니다"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "발송이 이미 시작되었습니다. 대신 일시 중지하거나 취소하세요."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "전송이 계속 실패하여 Yuva가 포기했습니다."
 msgid "Sending on behalf of {name}"
 msgstr "{name}님 대신 보내는 중"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "\"{name}\"의 발송 속도"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "발송 규칙: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "바로 발송을 시작합니다"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "{0}을(를) 통해 발송"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "보냄"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "보냄"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "보냄"
 
@@ -21176,6 +21362,10 @@ msgstr "대화 보기"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "피드, 배지, 삽입 표시"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "차트에 표시"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "서브도메인"
 msgid "Subdomain not found"
 msgstr "서브도메인을 찾을 수 없음"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "제목"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "제목 (선택)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "제목 작성됨"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "구독자"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "구독자"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "구독자"
 
@@ -22941,6 +23141,10 @@ msgstr "연결 테스트"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "테스트 메일"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "테스트 보냄"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "확인 메일과 환영 메일을 보내는 이메일 채널입니다. S
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "이메일 도메인이 이 워크스페이스에서 인증되지 않았습니다"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "이메일은 {lists}의 <0>{audience}</0>에게 갑니다. 보낸 이메일은 되돌릴 수 없습니다."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "이 요소는 제품의 웹 채팅을 사용하는데 아직 없습니다."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "확인한 뒤 수신자 수가 바뀌었습니다. 새 수를 확인하고 다시 승인하세요."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "확인하는 동안 수신자 수가 바뀌어 지금은 {recipients}명입니다. 이들에게 보내려면 다시 승인하세요."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "시간"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS(포트 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "받는 사람"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "받는 사람"
 
@@ -26070,6 +26285,11 @@ msgstr "{team} 팀의 {inbox} 접근 권한을 회수함"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "추적"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "구독 취소함"
 msgid "Unsubscribed"
 msgstr "구독 취소됨"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "구독 취소됨"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "대개 클라이언트 시크릿이 틀렸거나 만료되었거나, 리
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "대개 클라이언트 시크릿이나 OAuth 클라이언트의 리디렉션 URL이 틀린 경우입니다. 둘 다 확인한 다음 다시 로그인하세요."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "UTM 태그"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "알림을 받는 내용과 위치입니다: 기기의 푸시, 이 탭의
 msgid "What’s new"
 msgstr "새 소식"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "시각"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "시각"
 
@@ -27884,6 +28119,10 @@ msgstr "발송 시점"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "채널 만들기를 누를 때"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "보낼 때"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "메시지와 초안 쓰기"
 msgid "Write notes"
 msgstr "메모 쓰기"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "제목 쓰기"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "답변 작성"
@@ -28388,6 +28631,10 @@ msgstr "사람들이 받을 메시지를 작성하세요."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "지금 답장을 작성하세요. 대화에 일어나는 일은 매크로 페이지에서 추가하세요."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "받는 사람이 볼 제목을 쓰세요"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "임시 보관 메일이 없습니다. 작성을 시작한 메일이 여�
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "연결한 앱이 없습니다."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "아직 테스트를 보내지 않았습니다. 보내기 전에 자신에게 하나 보내 보세요."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva가 App Store에 있는 버전을 모릅니다. 먼저 작동하는 App Store 링크를 추가하거나 비워 두세요."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva는 열람을 추적하지 않고 클릭과 답장을 셉니다."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

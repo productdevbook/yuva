@@ -23,7 +23,7 @@ const { SavedList } = await import("@/features/broadcasts/SavedAudiences")
 
 const none: BroadcastAudience = { list_ids: ["ls_1"], conditions: [], rules: [], locales: [] }
 
-async function render(node: unknown) {
+async function render(node: unknown, route = "/broadcasts/bc_1") {
   const membership = { member_id: "mb_1", role: "owner", workspace: { id: ws, name: "Test" } }
   const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
   qc.setQueryData(["ws", ws, "inboxes"], [])
@@ -50,7 +50,7 @@ async function render(node: unknown) {
         )
       )
     )
-  const { error, html } = await renderComponent(view, { route: "/broadcasts/bc_1" })
+  const { error, html } = await renderComponent(view, { route })
   qc.clear()
   assert.equal(error, undefined)
   return html.replace(/<!-- -->/g, "")
@@ -81,7 +81,7 @@ const page = (audience: BroadcastAudience, more: Partial<Broadcast> = {}, onDone
     counts: {},
     ...more,
   } as Broadcast
-  return render(h(DraftPage, { b, readOnly: false, onDone }))
+  return render(h(DraftPage, { b, readOnly: false, onDone }), "/broadcasts/bc_1?edit=1")
 }
 
 const unfinished: [string, BroadcastAudience][] = [
@@ -92,7 +92,7 @@ const unfinished: [string, BroadcastAudience][] = [
 for (const [what, audience] of unfinished)
   test(`${what} keeps the draft from being reviewed or saved as an audience, and says why`, async () => {
     const html = await page(audience)
-    assert.deepEqual(buttons(html, "Review and send"), [true])
+    assert.deepEqual(buttons(html, "Send"), [true])
     assert.deepEqual(buttons(html, "Save this audience"), [true])
     assert.match(html, /A condition or rule is not complete/)
     assert.match(html, /data-incomplete="true"[\s\S]*Not complete yet/)
@@ -100,7 +100,7 @@ for (const [what, audience] of unfinished)
 
 test("a complete audience can be reviewed and saved", async () => {
   const html = await page({ ...none, conditions: [{ attribute: "plan", op: "eq", value: "pro" }] })
-  assert.deepEqual(buttons(html, "Review and send"), [false])
+  assert.deepEqual(buttons(html, "Send"), [false])
   assert.deepEqual(buttons(html, "Save this audience"), [false])
   assert.doesNotMatch(html, /not complete/i)
 })
@@ -141,7 +141,7 @@ test("a deleted tag is named by its rule and can be removed, and nothing is sent
   assert.match(html, /Rule 2: People tags[^<]*VIP club, Unknown/)
   assert.doesNotMatch(html, /Rule 1: /)
   assert.match(html, /data-gone-tag="true"[\s\S]*Remove deleted tags/)
-  assert.deepEqual(buttons(html, "Review and send"), [true])
+  assert.deepEqual(buttons(html, "Send"), [true])
   assert.deepEqual(buttons(html, "Save this audience"), [true])
   assert.doesNotMatch(html, /Draft saved/)
   const known = await page({ ...none, rules: [{ type: "tag", op: "has", tag_ids: ["tg_1"] }] })

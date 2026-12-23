@@ -648,6 +648,10 @@ msgstr "{cancel, plural, one {Імпорт, який ви не запустит�
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {Каналів поки немає.} one {Клієнти пишуть до нього через # канал.} few {Клієнти пишуть до нього через # канали.} many {Клієнти пишуть до нього через # каналів.} other {Клієнти пишуть до нього через # каналу.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "{clickShare} надісланих"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {Сьогодні команда закрила # розмову.} few {Сьогодні команда закрила # розмови.} many {Сьогодні команда закрила # розмов.} other {Сьогодні команда закрила # розмови.}}"
@@ -1066,6 +1070,10 @@ msgstr "Непрочитано: {left}"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} буде видалено. Цю дію не можна скасувати."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} адрес повернулися"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# підписка на список.} few {# підписки на списки.} many {# підписок на списки.} other {# підписки на списки.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# список} few {# списки} many {# списків} other {# списку}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# лист} few {# листи} many {# листів} other {# листа}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, one {Сповіщення отримає # особа} few {
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# людина} few {# людини} many {# людей} other {# людини}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, one {# людина} few {# людини} many {# лю�
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {# отримувач} few {# отримувачі} many {# отримувачів} other {# отримувача}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, one {# підписник} few {# підписники} many {# підписників} other {# підписника}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, one {Його # підписка і запис про згоду видаляються.} few {Його # підписки і записи про згоду видаляються.} many {Його # підписок і записи про згоду видаляються.} other {Його # підписки і записи про згоду видаляються.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, one {Запланувати для # людини} few {Запланувати для # людей} many {Запланувати для # людей} other {Запланувати для # людини}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, one {Надіслати зараз # людині} few {Надіслати зараз # людям} many {Надіслати зараз # людям} other {Надіслати зараз # людини}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} листів на секунду"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} листів на секунду · один кожні {every}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 готово"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, one {У робочому просторі одноча
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} вибирає, {shift} і клацання вибирають діапазон, {escape} знімає виділення. Масова зміна застосовується не більш ніж до 100 розмов одночасно."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, домен підтверджено"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "Надіслано листів: {sent}"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {# людина} few {# людини} many {# люд�
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · вибрати інший файл"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} позначили як спам"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "Додайте Yuva до своєї документації"
 msgid "added"
 msgstr "додано"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "Будь-який власник або адміністратор"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Будь-яка публічна адреса http або https без імені користувача й пароля."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "У будь-який час"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "Перед підключенням"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "Перед надсиланням"
 
@@ -6112,6 +6146,10 @@ msgstr "Виберіть «Переспрямовувати копію вхід�
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "Виберіть «Створити пароль застосунку», назвіть його «Yuva» і створіть."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "Виберіть список"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "Виберіть регіон"
@@ -6140,6 +6178,14 @@ msgstr "Виберіть «Змінити», змініть або прибер�
 msgid "Choose how customers reach you."
 msgstr "Оберіть, як клієнти зв’язуються з вами."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "Вибрати список"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "Вибрати відправника"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "Обрати розмову з {name}"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "Виберіть, хто відповідає на розмови цього продукту, або запросіть нових людей."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "Виберіть, від кого надійде лист"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "натиснув(-ла)"
 msgid "Clicked"
 msgstr "Клікнули"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "Клікнули"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "Клік у розсилці"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "був перехід за посиланням"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "Кліки"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "Порівняти у звіті підтримки"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "порівняно з {prior}"
 
@@ -6492,6 +6551,7 @@ msgstr "Компонент видалено"
 msgid "Components"
 msgstr "Компоненти"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "Контакти зберігають свої значення; вон�
 msgid "contains"
 msgstr "містить"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "Вміст"
@@ -7025,6 +7086,10 @@ msgstr "Не вдалося зберегти ключ. Перевірте пол
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "Рахувати кліки"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "Рахуються"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "Опис"
 msgid "Description (optional)"
 msgstr "Опис (необов'язково)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "Опис (необов'язково)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "Дизайн"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "Дизайн вибрано"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "готово"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "Готово"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Виконані та відкладені йдуть із вхідних; нічого не втрачається."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "Завершити редагування"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "Попередня гілка"
 msgid "Economy"
 msgstr "Економний"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "«Змінити» змінює ім’я, ім’я бота та зо�
 msgid "Edit component"
 msgstr "Змінити компонент"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "Завершити міграцію?"
 msgid "Finish without checking"
 msgstr "Завершити без перевірки"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "Перейти до кроку «Команда»"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Ціль"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "Вийде"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "Її відв’язано від ідеї."
 msgid "It was unlinked from the incident."
 msgstr "Її відв’язали від інциденту."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "Надійшло <0>{sent}</0> людям, відповіли <1>{replied}</1>; кожна відповідь — розмова у вхідних."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "Надійшло <0>{sent}</0> людям; посилання відкрили <1>{clicked}</1>, відповіли <2>{replied}</2>; кожна відповідь — розмова у вхідних."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "Він діятиме від вашого імені, <0>{email}</0>, лише з тим доступом, який ви дозволите нижче."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "Мовні версії"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "Остання версія, знайдена в App Store: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "тривав {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "Пізніше"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "Посилання й стрічки й далі використову�
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "Посилання вестимуть на домен посилань цього сервера, а не на ваш. Спам-фільтри дивляться на домени посилань."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "Вкажіть не більше 100 типів."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "Вкажіть щонайбільше 20 джерел."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "Список вибрано"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "Наступні розмови: {rest}"
 msgid "Next attempt"
 msgstr "Наступна спроба"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "Наступна розсилка"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Наступна перевірка: {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "Без теми"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Теми поки немає"
@@ -15014,9 +15104,18 @@ msgstr "Поки нікого. Люди з’являються, коли пиш
 msgid "None"
 msgstr "Немає"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "Немає"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "Немає (лише локальні ретранслятори й тестові сервери)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "Не вибрано"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "Не секрет: він постачається всередині в
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "Недійсна адреса електронної пошти"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "Не додаються"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "Зовсім ні"
 msgid "Not checked yet"
 msgstr "Ще не перевірено"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "Не вибрано"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "Ще не заповнено. Заповніть або приберіть перед надсиланням."
@@ -15099,9 +15206,17 @@ msgstr "Ще не підтверджено"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Ще не підключено. Ця сторінка оновиться, коли ви завершите вхід."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "Не рахуються"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Не доставлено"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "Не готово"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "Сповіщати, коли немає відповідального"
 msgid "now"
 msgstr "зараз"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "Заперечував проти всієї пошти"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Із {counted} врахованих людей {out} пропущено, коли настав термін їхнього листа."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "з {recipients} людей; {skipped} пропущено"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "Спочатку старі"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "Увімк."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "У вибраний вами день і час"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "Виберіть дату й час…"
 msgid "Pick a design first."
 msgstr "Спершу виберіть дизайн."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "Виберіть дизайн або почніть з чистого аркуша"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "Виберіть дизайн, що відображається без помилок."
@@ -17466,6 +17594,10 @@ msgstr "Виберіть хоча б один."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "Оберіть не більше {longest} днів."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "Вибрати дизайн"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "Попередній перегляд дизайну"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "Текст попереднього перегляду"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "Попередня розсилка"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "Оцінив(-ла) розмову погано"
 msgid "Rated the conversation good"
 msgstr "Оцінив(-ла) розмову добре"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "Частки рахуються від {total} надісланих листів; стрілки показують зміну порівняно з попередньою розсилкою. Yuva рахує кліки та відповіді; відкриття не відстежуються."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "Частки за розсилками"
@@ -18482,6 +18614,11 @@ msgstr "Підключити {address} знову"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "Підключити {provider} знову"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "Журнал"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "відповів(-ла)"
 msgid "Replied"
 msgstr "Відповіли"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "Відповіли"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "Відповіді, які пише асистент, бот чи кол
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "Відповіді та розсилки відхиляються, доки оператор не відновить його."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "відповіді у вхідних"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "Селектор"
 msgid "semicolons"
 msgstr "крапки з комою"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "Надіслати «{name}» {when}?"
 msgid "Send ({sendKeys})"
 msgstr "Надіслати ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "Надіслати «{name}»"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "Надіслати сигнал"
@@ -20401,6 +20552,7 @@ msgstr "Надіслати новий код"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "Напишіть нам; наша відповідь з’явиться
 msgid "Send without the design"
 msgstr "Надіслати без оформлення"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "Надішліть собі тест"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "Надіслати без оформлення"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "Відправник"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "Відправник"
 
@@ -20611,6 +20772,10 @@ msgstr "Ідентифікація відправника"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "Відправник не готовий: {name}, {problem}. Надсилання не може розпочатися, доки це не виправлено."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "Відправник готовий"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "Відправника збережено"
@@ -20631,6 +20796,11 @@ msgstr "Відправники"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "Надсилання"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "Надсилання"
 
@@ -20676,6 +20846,7 @@ msgstr "Надсилання не працює з {since}"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Надсилання вже почалося. Натомість призупиніть або скасуйте його."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "Надсилання раз у раз не вдавалося, і Yuva �
 msgid "Sending on behalf of {name}"
 msgstr "Надсилання від імені: {name}"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "Темп надсилання «{name}»"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "Правило надсилання: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "Надсилання почнеться одразу"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "надсилає через {0}"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "Надіслано"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "Надіслано"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "Надіслано"
 
@@ -21176,6 +21362,10 @@ msgstr "Показати розмови"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Показувати стрічку, значок і вбудовування"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "Показати на графіку"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "Піддомен"
 msgid "Subdomain not found"
 msgstr "Піддомен не знайдено"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "Тема"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Тема (необов’язково)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "Тему написано"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "Підписник"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "Підписники"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "Підписники"
 
@@ -22941,6 +23141,10 @@ msgstr "Перевірити з'єднання"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "Тестовий лист"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "Тест надіслано"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "Поштовий канал, що надсилає листи з під�
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "домен електронної пошти не підтверджено для цього робочого простору"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "Лист піде: <0>{audience}</0> зі списку {lists}. Надісланий лист не можна відкликати."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Елементи використовують вебчат продукту, а його ще немає."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "Кількість отримувачів змінилася відтоді, як ви дивилися. Перевірте нову кількість і підтвердьте знову."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "Кількість отримувачів змінилася, поки ви дивилися. Тепер їх {recipients}. Підтвердьте знову, щоб надіслати їм."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "Час"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (порт 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Кому"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "Кому"
 
@@ -26070,6 +26285,11 @@ msgstr "Відкликав(ла) у команди {team} доступ до {inb
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "Відстеження"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "відписаний(-на)"
 msgid "Unsubscribed"
 msgstr "Відписані"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "Відписані"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "Зазвичай неправильний або сплив секрет
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "Зазвичай неправильний секрет клієнта або URL переспрямування в клієнті OAuth. Перевірте обидва й увійдіть знову."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "UTM-мітки"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "Про що й де ви дізнаєтеся: push на пристро�
 msgid "What’s new"
 msgstr "Що нового"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "Коли"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "Коли"
 
@@ -27884,6 +28119,10 @@ msgstr "Коли надсилати"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "Коли ви натиснете «Створити канал»"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "Коли ви її надішлете"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "Писати повідомлення й чернетки"
 msgid "Write notes"
 msgstr "Писати нотатки"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "Написати тему"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "Написання відповіді"
@@ -28388,6 +28631,10 @@ msgstr "Напишіть повідомлення, яке отримають л�
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "Напишіть відповідь зараз; що відбувається з розмовою, додасте на сторінці макросу."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "Напишіть тему, яку побачать одержувачі"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "У вас немає чернеток. Листи, які ви поча�
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Ви не підключили жодного застосунку."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "Ви ще не надіслали тест. Радимо надіслати його собі перед надсиланням."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "DKIM Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva не знає вашої версії в App Store. Спочатку додайте робоче посилання на App Store або залиште поле порожнім."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva не відстежує відкриття; рахує кліки та відповіді."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

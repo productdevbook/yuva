@@ -73,7 +73,7 @@ export function useRuleText(inboxId: string, rules: BroadcastAudienceRule[]) {
   }
 }
 
-export type DetailKey = "lists" | "from" | "pace" | "hours" | "started" | "finished"
+export type DetailKey = "lists" | "from" | "pace" | "hours" | "started" | "finished" | "created" | "scheduled" | "test"
 
 export function useDetails(b: Broadcast) {
   const { t, i18n } = useLingui()
@@ -137,9 +137,9 @@ export function useDetails(b: Broadcast) {
     ],
     [t`Click counting`, b.click_tracking ? t`On` : t`Off`],
     [t`Campaign in links`, b.utm ? b.utm_campaign : t`Off`],
-    [t`Created by`, person(b.created_by)],
-    [t`Scheduled by`, person(b.scheduled_by) ?? (b.scheduled_by_api_key && t`An API key or assistant`)],
-    [t`Last test`, b.last_test_at && formatRelative(b.last_test_at, i18n.locale)],
+    [t`Created by`, person(b.created_by), "created"],
+    [t`Scheduled by`, person(b.scheduled_by) ?? (b.scheduled_by_api_key && t`An API key or assistant`), "scheduled"],
+    [t`Last test`, b.last_test_at && formatRelative(b.last_test_at, i18n.locale), "test"],
     [t`Started`, b.started_at && stamp(b.started_at), "started"],
     [t`Finished`, b.finished_at && stamp(b.finished_at), "finished"],
   ]

@@ -648,6 +648,10 @@ msgstr "{cancel, plural, one {ଆପଣ ଆରମ୍ଭ ନକରିଥିବା
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {ଏଥିରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଚ୍ୟାନେଲ୍ ନାହିଁ।} one {ଗ୍ରାହକମାନେ # ଚ୍ୟାନେଲ୍ ମାଧ୍ୟମରେ ଏଥିରେ ଲେଖନ୍ତି।} other {ଗ୍ରାହକମାନେ # ଚ୍ୟାନେଲ୍ ମାଧ୍ୟମରେ ଏଥିରେ ଲେଖନ୍ତି।}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "ପଠାଯାଇଥିବାରୁ {clickShare}"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {ଆଜି ଦଳ # ବାର୍ତ୍ତାଳାପ ବନ୍ଦ କଲା।} other {ଆଜି ଦଳ # ବାର୍ତ୍ତାଳାପ ବନ୍ଦ କଲା।}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} ଅପଠିତ"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} ଲିଭାଯିବ। ଏହାକୁ ପୂର୍ବ ସ୍ଥିତିକୁ ଫେରାଇହେବ ନାହିଁ।"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced}ଟି ଠିକଣା ଫେରିଲା"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# ତାଲିକା ସବ୍ସ୍କ୍ରିପସନ୍।} other {# ତାଲିକା ସବ୍ସ୍କ୍ରିପସନ୍।}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# ତାଲିକା} other {# ତାଲିକା}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# ମେଲ୍} other {# ମେଲ୍}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, one {# ଜଣଙ୍କୁ ଜଣାଯିବ} other {# ଜ�
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# ବ୍ୟକ୍ତି} other {# ଜଣ}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, one {# ବ୍ୟକ୍ତି} other {# ଜଣ}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {# ପ୍ରାପକ} other {# ପ୍ରାପକ}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, one {# ସବ୍ସ୍କ୍ରାଇବର୍} other {# ସବ୍ସ୍କ୍ରାଇବର୍}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, one {ଏହାର # ସବ୍ସ୍କ୍ରିପସନ୍ ଓ ସମ୍ମତି ରେକର୍ଡ ଡିଲିଟ୍ ହୁଏ।} other {ଏହାର # ସବ୍ସ୍କ୍ରିପସନ୍ ଓ ସମ୍ମତି ରେକର୍ଡ ଡିଲିଟ୍ ହୁଏ।}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, one {# ଜଣଙ୍କ ପାଇଁ ସମୟ ସ୍ଥିର କରନ୍ତୁ} other {# ଜଣଙ୍କ ପାଇଁ ସମୟ ସ୍ଥିର କରନ୍ତୁ}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, one {ବର୍ତ୍ତମାନ # ଜଣଙ୍କୁ ପଠାନ୍ତୁ} other {ବର୍ତ୍ତମାନ # ଜଣଙ୍କୁ ପଠାନ୍ତୁ}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "ସେକେଣ୍ଡକୁ {rate} ମେଲ୍"
 msgid "{rate} mails a second · one every {every}"
 msgstr "ସେକେଣ୍ଡକୁ {rate} ମେଲ୍ · ପ୍ରତି {every} ରେ ଗୋଟିଏ"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 ପ୍ରସ୍ତୁତ"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, one {ଗୋଟିଏ ୱାର୍କସ୍ପେସ୍
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} ବାଛେ, {shift} ଏବଂ କ୍ଲିକ୍ ଏକ ପରିସର ବାଛେ, {escape} ଚୟନ ସଫା କରେ। ଏକ ବଲ୍କ ପରିବର୍ତ୍ତନ ଥରକେ ସର୍ବାଧିକ 100 ବାର୍ତ୍ତାଳାପରେ ଲାଗୁ ହୁଏ।"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, ଡୋମେନ୍ ଯାଞ୍ଚ ହୋଇଛି"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "{sent} ଇମେଲ ପଠାଗଲା"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {# ଜଣ} other {# ଜଣ}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · ଅନ୍ୟ ଫାଇଲ୍ ବାଛନ୍ତୁ"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} ଜଣ ସ୍ପାମ୍ ବୋଲି ଜଣାଇଲେ"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "ଆପଣଙ୍କ ଡକ୍ୟୁମେଣ୍ଟେସନ୍‌ରେ Y
 msgid "added"
 msgstr "ଯୋଡ଼ାଗଲା"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "ଯେକୌଣସି ମାଲିକ କିମ୍ବା ଆଡ୍‌ମ
 msgid "Any public http or https address, without a user name or password."
 msgstr "ୟୁଜର୍ ନାମ କିମ୍ବା ପାସୱାର୍ଡ ବିନା ଯେକୌଣସି ସାର୍ବଜନୀନ http କିମ୍ବା https ଠିକଣା।"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "ଯେକୌଣସି ସମୟରେ"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "ସଂଯୋଗ କରିବା ପୂର୍ବରୁ"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "ପଠାଇବା ପୂର୍ବରୁ"
 
@@ -6112,6 +6146,10 @@ msgstr "“ଆସୁଥିବା ମେଲ୍ର କପି ଏହାକୁ ଫ�
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "“ଆପ୍ ପାସୱାର୍ଡ ଜେନେରେଟ୍ କରନ୍ତୁ” ବାଛି, ଏହାକୁ “Yuva” ନାମ ଦେଇ ତିଆରି କରନ୍ତୁ।"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "ଏକ ତାଲିକା ବାଛନ୍ତୁ"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "ଏକ ଅଞ୍ଚଳ ବାଛନ୍ତୁ"
@@ -6140,6 +6178,14 @@ msgstr "“ସମ୍ପାଦନ କରନ୍ତୁ” ବାଛନ୍ତୁ, �
 msgid "Choose how customers reach you."
 msgstr "ଗ୍ରାହକ ଆପଣଙ୍କ ପାଖରେ କିପରି ପହଞ୍ଚିବେ ବାଛନ୍ତୁ।"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "ତାଲିକା ବାଛନ୍ତୁ"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "ପ୍ରେରକ ବାଛନ୍ତୁ"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "{name} ସହ ବାର୍ତ୍ତାଳାପ ବାଛନ୍ତୁ"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "ଏହି ଉତ୍ପାଦର ବାର୍ତ୍ତାଳାପର ଉତ୍ତର କିଏ ଦେବେ ବାଛନ୍ତୁ, କିମ୍ବା ନୂଆ ଲୋକଙ୍କୁ ନିମନ୍ତ୍ରଣ କରନ୍ତୁ।"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "ଏହା କାହାଠାରୁ ଯିବ ବାଛନ୍ତୁ"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "କ୍ଲିକ୍ ହେଲା"
 msgid "Clicked"
 msgstr "କ୍ଲିକ୍ କଲେ"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "କ୍ଲିକ୍ କଲେ"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "ବ୍ରଡକାଷ୍ଟରେ କ୍ଲିକ୍ କଲେ"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "ଲିଙ୍କରେ କ୍ଲିକ୍ କଲେ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "କ୍ଲିକ୍"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "ସପୋର୍ଟ ରିପୋର୍ଟରେ ତୁଳନା କରନ୍ତୁ"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "{prior} ତୁଳନାରେ"
 
@@ -6492,6 +6551,7 @@ msgstr "ଉପାଦାନ ବିଲୋପ ହେଲା"
 msgid "Components"
 msgstr "ଉପାଦାନ"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "ଯୋଗାଯୋଗମାନେ ସେମାନଙ୍କ ମୂଲ୍�
 msgid "contains"
 msgstr "ଧାରଣ କରେ"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "ବିଷୟବସ୍ତୁ"
@@ -7025,6 +7086,10 @@ msgstr "କୀ ସେଭ୍ ହେଲା ନାହିଁ। ଫିଲ୍ଡ ଯ�
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "କ୍ଲିକ୍ ଗଣନ୍ତୁ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "ଗଣାଯାଏ"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "ବିବରଣୀ"
 msgid "Description (optional)"
 msgstr "ବର୍ଣ୍ଣନା (ଐଚ୍ଛିକ)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "ବର୍ଣ୍ଣନା (ଐଚ୍ଛିକ)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "ଡିଜାଇନ୍"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "ଡିଜାଇନ୍ ବଛାଗଲା"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "ହୋଇଗଲା"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "ସମ୍ପୂର୍ଣ୍ଣ"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "ସମ୍ପୂର୍ଣ୍ଣ ଏବଂ ସ୍ନୁଜ୍ ହୋଇଥିବା ଆପଣଙ୍କ ଇନବକ୍ସରୁ ଚାଲିଯାଏ; କିଛି ହଜେ ନାହିଁ।"
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "ସମ୍ପାଦନା ଶେଷ କରନ୍ତୁ"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "ପୂର୍ବ ଥ୍ରେଡ୍"
 msgid "Economy"
 msgstr "ସୁଲଭ"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "ସମ୍ପାଦନ ନାମ, ବଟ୍ ନାମ ଓ ଛବି ବ�
 msgid "Edit component"
 msgstr "ଉପାଦାନ ସମ୍ପାଦନ କରନ୍ତୁ"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "ମାଇଗ୍ରେସନ୍ ଶେଷ କରିବେ?"
 msgid "Finish without checking"
 msgstr "ଯାଞ୍ଚ ବିନା ଶେଷ କରନ୍ତୁ"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "ଦଳ ପର୍ଯ୍ୟାୟକୁ ଯାଆନ୍ତୁ"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "ଲକ୍ଷ୍ୟ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "ଯିବ"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "ଏହା ଧାରଣାରୁ ଅନଲିଙ୍କ୍ ହେଲା।
 msgid "It was unlinked from the incident."
 msgstr "ଏହାର ଲିଙ୍କ ଘଟଣାରୁ ହଟାଯାଇଥିଲା।"
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "ଏହା <0>{sent}</0> ଜଣଙ୍କ ପାଖକୁ ଗଲା ଏବଂ <1>{replied}</1> ଜଣ ଉତ୍ତର ଦେଲେ, ପ୍ରତ୍ୟେକ ଉତ୍ତର ଇନବକ୍ସରେ ଏକ ବାର୍ତ୍ତାଳାପ।"
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "ଏହା <0>{sent}</0> ଜଣଙ୍କ ପାଖକୁ ଗଲା; <1>{clicked}</1> ଜଣ ଲିଙ୍କ୍ ଖୋଲିଲେ ଏବଂ <2>{replied}</2> ଜଣ ଉତ୍ତର ଦେଲେ, ପ୍ରତ୍ୟେକ ଉତ୍ତର ଇନବକ୍ସରେ ଏକ ବାର୍ତ୍ତାଳାପ।"
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "ଏହା ଆପଣଙ୍କ ପରି, <0>{email}</0>, କେବଳ ତଳେ ଆପଣ ଦେଇଥିବା ପ୍ରବେଶ ସହ କାମ କରିବ।"
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "ଭାଷା ସଂସ୍କରଣ"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "App Store ରେ ଶେଷଥର ମିଳିଥିବା ସଂସ୍�
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "{span} ଚାଲିଲା"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "ପରେ"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "ହୋଷ୍ଟନାମ ଓ ତାହାର ସାର୍ଟିଫିକ
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "ଲିଙ୍କ୍ ଆପଣଙ୍କ ନିଜର ବଦଳରେ ଏହି ସର୍ଭରର ଲିଙ୍କ୍ ଡୋମେନକୁ ସୂଚାଇବ। ସ୍ପାମ୍ ଫିଲ୍ଟର୍ ଲିଙ୍କ୍ ଡୋମେନ୍ ଦେଖେ।"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "ସର୍ବାଧିକ 100 ପ୍ରକାର ଲେଖନ୍ତୁ।
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "ସର୍ବାଧିକ 20 ଓରିଜିନ୍ ତାଲିକାଭୁକ୍ତ କରନ୍ତୁ।"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "ତାଲିକା ବଛାଗଲା"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "ପରବର୍ତ୍ତୀ {rest} ବାର୍ତ୍ତାଳାପ"
 msgid "Next attempt"
 msgstr "ପରବର୍ତ୍ତୀ ଚେଷ୍ଟା"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "ପରବର୍ତ୍ତୀ ବ୍ରଡକାଷ୍ଟ"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "ପରବର୍ତ୍ତୀ ଯାଞ୍ଚ {next}।"
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "ବିଷୟ ନାହିଁ"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ ବିଷୟ ନାହିଁ"
@@ -15014,9 +15104,18 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ କେହି ନାହାଁନ୍ତି�
 msgid "None"
 msgstr "କିଛି ନାହିଁ"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "କିଛି ନାହିଁ"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "କିଛି ନାହିଁ (କେବଳ ଲୋକାଲ୍ ରିଲେ ଓ ଟେଷ୍ଟ ସର୍ଭର)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "କିଛି ବଛାଯାଇନି"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "ସିକ୍ରେଟ୍ ନୁହେଁ: ଏହା ଆପଣଙ୍କ �
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "ବୈଧ ଇମେଲ୍ ଠିକଣା ନୁହେଁ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "ଯୋଡ଼ାଯାଏ ନାହିଁ"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "ଆଦୌ ନୁହେଁ"
 msgid "Not checked yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ ଯାଞ୍ଚ ହୋଇନାହିଁ"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "ବଛାଯାଇନି"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ ସମ୍ପୂର୍ଣ୍ଣ ନୁହେଁ। ପଠାଇବା ପୂର୍ବରୁ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ କିମ୍ବା କାଢ଼ନ୍ତୁ।"
@@ -15099,9 +15206,17 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ ନିଶ୍ଚିତ ହୋଇନାହ�
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ ସଂଯୁକ୍ତ ହୋଇନାହିଁ। ଆପଣ ସାଇନ୍ ଇନ୍ ଶେଷ କଲେ ଏହି ପୃଷ୍ଠା ଅପଡେଟ୍ ହୁଏ।"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "ଗଣାଯାଏ ନାହିଁ"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "ଡେଲିଭର୍ ହୋଇନାହିଁ"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "ହୋଇନି"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "ଦାୟିତ୍ୱପ୍ରାପ୍ତ ବ୍ୟକ୍ତି ନଥ�
 msgid "now"
 msgstr "ଏବେ"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "ସମସ୍ତ ମେଲ୍ ପ୍ରତି ଆପତ୍ତି କଲ�
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "ଗଣାଯାଇଥିବା {counted} ଜଣଙ୍କ ମଧ୍ୟରୁ {out} ଜଣଙ୍କୁ ସେମାନଙ୍କ ମେଲ୍ ଦେୟ ହେବା ବେଳେ ଛାଡ଼ି ଦିଆଗଲା।"
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "{recipients} ଜଣଙ୍କ ମଧ୍ୟରୁ; {skipped} ବାଦ୍"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "ପୁରୁଣା ପ୍ରଥମେ"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "ଚାଲୁ"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "ଆପଣ ବାଛିଥିବା ଦିନ ଓ ସମୟରେ"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "ଏକ ତାରିଖ ଓ ସମୟ ବାଛନ୍ତୁ…"
 msgid "Pick a design first."
 msgstr "ପ୍ରଥମେ ଏକ ଡିଜାଇନ୍ ବାଛନ୍ତୁ।"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "ଏକ ଡିଜାଇନ୍ ବାଛନ୍ତୁ କିମ୍ବା ଖାଲିରୁ ଆରମ୍ଭ କରନ୍ତୁ"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "ତ୍ରୁଟି ବିନା ରେଣ୍ଡର୍ ହେଉଥିବା ଡିଜାଇନ୍ ବାଛନ୍ତୁ।"
@@ -17466,6 +17594,10 @@ msgstr "ଅତିକମ୍ରେ ଗୋଟିଏ ବାଛନ୍ତୁ।"
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "ସର୍ବାଧିକ {longest} ଦିନ ବାଛନ୍ତୁ।"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "ଡିଜାଇନ୍ ବାଛନ୍ତୁ"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "ଡିଜାଇନ୍ର ପ୍ରିଭ୍ୟୁ"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "ପ୍ରିଭ୍ୟୁ ଟେକ୍ସଟ୍"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "ପୂର୍ବ ବ୍ରଡକାଷ୍ଟ"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "ବାର୍ତ୍ତାଳାପକୁ ଖରାପ ରେଟିଂ ଦ
 msgid "Rated the conversation good"
 msgstr "ବାର୍ତ୍ତାଳାପକୁ ଭଲ ରେଟିଂ ଦେଲେ"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "ହାର ପଠାଯାଇଥିବା {total} ଇ-ମେଲ୍‌ର; ତୀର ପୂର୍ବ ବ୍ରଡକାଷ୍ଟରୁ ପରିବର୍ତ୍ତନ ଦେଖାଏ। Yuva କ୍ଲିକ୍ ଓ ଉତ୍ତର ଗଣେ; ଖୋଲିବା ଟ୍ରାକ୍ କରେ ନାହିଁ।"
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "ପ୍ରତ୍ୟେକ ବ୍ରଡକାଷ୍ଟର ହାର"
@@ -18482,6 +18614,11 @@ msgstr "{address} ପୁଣି ସଂଯୋଗ କରନ୍ତୁ"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "{provider} ପୁଣି ସଂଯୋଗ କରନ୍ତୁ"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "ରେକର୍ଡ"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "ଉତ୍ତର ଦେଲେ"
 msgid "Replied"
 msgstr "ଉତ୍ତର ଦେଲେ"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "ଉତ୍ତର ଦେଲେ"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "ସହାୟକ, ବଟ୍ କିମ୍ବା ସହକର୍ମୀଙ�
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "ଅପରେଟର ପୁନଃସ୍ଥାପିତ ନକରିବା ଯାଏ ଉତ୍ତର ଓ ବ୍ରଡକାଷ୍ଟ ପ୍ରତ୍ୟାଖ୍ୟାନ ହୁଏ।"
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "ଉତ୍ତରଗୁଡ଼ିକ ଇନବକ୍ସରେ ଅଛି"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "ସିଲେକ୍ଟର୍"
 msgid "semicolons"
 msgstr "ସେମିକୋଲନ୍"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "“{name}” {when} ରେ ପଠାଇବେ?"
 msgid "Send ({sendKeys})"
 msgstr "ପଠାନ୍ତୁ ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "{name} ପଠାନ୍ତୁ"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "ସଙ୍କେତ ପଠାନ୍ତୁ"
@@ -20401,6 +20552,7 @@ msgstr "ନୂଆ କୋଡ୍ ପଠାନ୍ତୁ"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "ଆମକୁ ଏକ ବାର୍ତ୍ତା ପଠାନ୍ତୁ; ଆ�
 msgid "Send without the design"
 msgstr "ଡିଜାଇନ୍ ବିନା ପଠାନ୍ତୁ"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "ନିଜକୁ ଏକ ଟେଷ୍ଟ ପଠାନ୍ତୁ"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "ଡିଜାଇନ୍ ବିନା ପଠାନ୍ତୁ"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "ପ୍ରେରକ"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "ପ୍ରେରକ"
 
@@ -20611,6 +20772,10 @@ msgstr "ପ୍ରେରକ ପରିଚୟ"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "ପ୍ରେରକ ପ୍ରସ୍ତୁତ ନୁହେଁ: {name}, {problem}। ଏହା ଠିକ୍ ନହେବା ଯାଏ ପଠାଇବା ଆରମ୍ଭ ହୋଇପାରିବ ନାହିଁ।"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "ପ୍ରେରକ ପ୍ରସ୍ତୁତ"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "ପ୍ରେରକ ସେଭ୍ ହେଲା"
@@ -20631,6 +20796,11 @@ msgstr "ପ୍ରେରକ"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "ପଠାଉଛି"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "ପଠାଉଛି"
 
@@ -20676,6 +20846,7 @@ msgstr "{since} ଠାରୁ ପଠାଇବା ବିଫଳ ହେଉଛି"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "ପଠାଇବା ପୂର୍ବରୁ ଆରମ୍ଭ ହୋଇଯାଇଛି। ବଦଳରେ ଅଟକାନ୍ତୁ କିମ୍ବା ବାତିଲ କରନ୍ତୁ।"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "ପଠାଇବା ବାରମ୍ବାର ବିଫଳ ହେବାର
 msgid "Sending on behalf of {name}"
 msgstr "{name}ଙ୍କ ତରଫରୁ ପଠାଯାଉଛି"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "“{name}” ର ପଠାଇବା ଗତି"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "ପଠାଇବା ନିୟମ: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "ପଠାଇବା ତୁରନ୍ତ ଆରମ୍ଭ ହୁଏ"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "{0} ଦ୍ୱାରା ପଠାଏ"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "ପଠାଗଲା"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "ପଠାଗଲା"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "ପଠାଗଲା"
 
@@ -21176,6 +21362,10 @@ msgstr "କଥାବାର୍ତ୍ତା ଦେଖାନ୍ତୁ"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "ଫିଡ୍, ବ୍ୟାଜ୍ ଏବଂ ଏମ୍ବେଡ୍ ଦେଖାନ୍ତୁ"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "ଚାର୍ଟରେ ଦେଖାନ୍ତୁ"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "ସବଡୋମେନ୍"
 msgid "Subdomain not found"
 msgstr "ସବଡୋମେନ୍ ମିଳିଲା ନାହିଁ"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "ବିଷୟ"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "ବିଷୟ (ଇଚ୍ଛାଧୀନ)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "ବିଷୟ ଲେଖାଗଲା"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "ସବ୍ସ୍କ୍ରାଇବର୍"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "ସବ୍ସ୍କ୍ରାଇବର୍"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "ସବ୍ସ୍କ୍ରାଇବର୍"
 
@@ -22941,6 +23141,10 @@ msgstr "ସଂଯୋଗ ଟେଷ୍ଟ କରନ୍ତୁ"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "ଟେଷ୍ଟ ମେଲ୍"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "ଟେଷ୍ଟ ପଠାଗଲା"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "ନିଶ୍ଚିତକରଣ ଓ ସ୍ୱାଗତ ମେଲ୍ ପ�
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "ଇମେଲ୍ ଡୋମେନ୍ ଏହି ୱାର୍କସ୍ପେସ୍ ପାଇଁ ଯାଞ୍ଚ ହୋଇନାହିଁ"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "ଇମେଲ୍ {lists}ର <0>{audience}</0>ଙ୍କୁ ଯିବ। ପଠାଯାଇଥିବା ଇମେଲ୍ ଫେରାଇ ହେବ ନାହିଁ।"
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "ଏଲିମେଣ୍ଟ ଉତ୍ପାଦର ୱେବ୍ ଚାଟ୍ ବ୍ୟବହାର କରେ, ଏବଂ ଏଥିରେ ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ।"
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "ଆପଣ ଦେଖିବା ପରଠାରୁ ପ୍ରାପକଙ୍କ ସଂଖ୍ୟା ବଦଳିଲା। ନୂଆ ଗଣନା ଯାଞ୍ଚ କରି ପୁଣି ନିଶ୍ଚିତ କରନ୍ତୁ।"
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "ଆପଣ ଦେଖୁଥିବା ବେଳେ ପ୍ରାପକଙ୍କ ସଂଖ୍ୟା ବଦଳିଲା। ଏବେ ଏହା {recipients}। ସେମାନଙ୍କୁ ପଠାଇବାକୁ ପୁଣି ନିଶ୍ଚିତ କରନ୍ତୁ।"
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "ସମୟ"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (ପୋର୍ଟ 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "To"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "To"
 
@@ -26070,6 +26285,11 @@ msgstr "ଦଳ {team} ର {inbox} ଆକ୍ସେସ୍ ଫେରାଇ ନେ�
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "ଟ୍ରାକିଂ"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "ଅନସବ୍ସ୍କ୍ରାଇବ୍ କଲେ"
 msgid "Unsubscribed"
 msgstr "ଅନସବ୍ସ୍କ୍ରାଇବ୍ କଲେ"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "ଅନସବ୍ସ୍କ୍ରାଇବ୍ କଲେ"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "ସାଧାରଣତଃ କ୍ଲାଏଣ୍ଟ ସିକ୍ରେଟ�
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "ସାଧାରଣତଃ କ୍ଲାଏଣ୍ଟ ସିକ୍ରେଟ୍, କିମ୍ବା OAuth କ୍ଲାଏଣ୍ଟରେ ଥିବା ରିଡାଇରେକ୍ଟ URL, ଭୁଲ୍। ଦୁହେଁ ଯାଞ୍ଚ କରି ପୁଣି ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "UTM ଟ୍ୟାଗ୍"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "ଆପଣ କ'ଣ ବିଷୟରେ ଜାଣନ୍ତି, ଏବଂ �
 msgid "What’s new"
 msgstr "ନୂଆ କ'ଣ"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "କେବେ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "କେବେ"
 
@@ -27884,6 +28119,10 @@ msgstr "କେବେ ପଠାଇବେ"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "ଆପଣ ଚ୍ୟାନେଲ୍ ତିଆରି କରନ୍ତୁ ଦବାଇଲେ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "ଆପଣ ପଠାଇଲେ"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "ସଂଦେଶ ଓ ଡ୍ରାଫ୍ଟ ଲେଖନ୍ତୁ"
 msgid "Write notes"
 msgstr "ନୋଟ୍ ଲେଖନ୍ତୁ"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "ବିଷୟ ଲେଖନ୍ତୁ"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "ଉତ୍ତର ଲେଖିବା"
@@ -28388,6 +28631,10 @@ msgstr "ଲୋକେ ପାଇବାକୁ ଥିବା ବାର୍ତ୍ତା
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "ଏବେ ଉତ୍ତର ଲେଖନ୍ତୁ; ବାର୍ତ୍ତାଳାପକୁ କ'ଣ ହୁଏ ତାହା ମାକ୍ରୋର ପୃଷ୍ଠାରେ ଯୋଡ଼ନ୍ତୁ।"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "ପ୍ରାପକମାନେ ଦେଖିବା ବିଷୟ ଲେଖନ୍ତୁ"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "ଆପଣଙ୍କ ପାଖରେ ଡ୍ରାଫ୍ଟ ନାହିଁ
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "ଆପଣ କୌଣସି ଆପ୍ ସଂଯୁକ୍ତ କରିନାହାନ୍ତି।"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "ଆପଣ ଏପର୍ଯ୍ୟନ୍ତ ଟେଷ୍ଟ ପଠାଇନାହାଁନ୍ତି। ପଠାଇବା ପୂର୍ବରୁ ନିଜକୁ ଗୋଟିଏ ପଠାଇବାକୁ ପରାମର୍ଶ।"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva App Store ରେ ଥିବା ଆପଣଙ୍କ ସଂସ୍କରଣ ଜାଣେ ନାହିଁ। ପ୍ରଥମେ କାମ କରୁଥିବା App Store ଲିଙ୍କ୍ ଯୋଡ଼ନ୍ତୁ, କିମ୍ବା ଏହାକୁ ଖାଲି ରଖନ୍ତୁ।"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva ଖୋଲିବା ଟ୍ରାକ୍ କରେ ନାହିଁ; ଏହା କ୍ଲିକ୍ ଓ ଉତ୍ତର ଗଣେ।"
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

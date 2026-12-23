@@ -53,7 +53,9 @@ function Rest({ report }: { report: BroadcastReport }) {
   const skipped = Object.values(c.skipped).reduce((n, v) => n + (v ?? 0), 0)
   const failed = num(c.failed)
   const left = num(skipped)
+  const spam = num(c.complained)
   const parts = [
+    c.complained > 0 && t`${spam} reported it as spam`,
     c.failed > 0 && t`${failed} refused by the mail server`,
     skipped > 0 && t`${left} skipped`,
     c.auto_replied > 0 &&
@@ -92,70 +94,87 @@ function Results({
   const percent = usePercent()
   const c = report?.counts
   const rate = (m: Metric, counts = c) => (counts?.sent ? (counts[m] ?? 0) / counts.sent : 0)
-  const people = (n: number) => plural(n, { one: "# person", other: "# people" })
-  const mails = (n: number) => plural(n, { one: "# mail", other: "# mails" })
-  const figures: { key: Metric; label: string; unit: (n: number) => string; goodDown?: boolean }[] = [
-    { key: "sent", label: t({ message: "Sent", context: "broadcast state" }), unit: people },
-    ...(b.click_tracking ? [{ key: "clicked" as Metric, label: t`Clicked`, unit: people }] : []),
-    { key: "replied", label: t`Replied`, unit: people },
-    { key: "unsubscribed", label: t`Unsubscribed`, unit: people, goodDown: true },
-    { key: "bounced", label: t`Bounced`, unit: mails, goodDown: true },
-    { key: "complained", label: t`Reported as spam`, unit: people, goodDown: true },
+  const skippedCount = c ? Object.values(c.skipped).reduce((n, v) => n + (v ?? 0), 0) : 0
+  const recipients = num(Math.max(b.counts.recipients, c?.sent ?? 0))
+  const skipped = num(skippedCount)
+  const clickShare = percent(rate("clicked"))
+  const leftShare = percent(rate("unsubscribed"))
+  const bounced = num(c?.bounced ?? 0)
+  const figures: { key: Metric; label: string; note: React.ReactNode; goodDown?: boolean }[] = [
+    {
+      key: "sent",
+      label: t({ message: "Sent", context: "broadcast figure" }),
+      note: (
+        <Trans>
+          of {recipients} people; {skipped} skipped
+        </Trans>
+      ),
+    },
+    ...(b.click_tracking
+      ? [
+          {
+            key: "clicked" as Metric,
+            label: t({ message: "Clicked", context: "broadcast figure" }),
+            note: <Trans>{clickShare} of those sent</Trans>,
+          },
+        ]
+      : []),
+    {
+      key: "replied",
+      label: t({ message: "Replied", context: "broadcast figure" }),
+      note: <Trans>replies are in the inbox</Trans>,
+    },
+    {
+      key: "unsubscribed",
+      label: t({ message: "Unsubscribed", context: "broadcast figure" }),
+      note: (
+        <Trans>
+          {leftShare} · {bounced} addresses bounced
+        </Trans>
+      ),
+      goodDown: true,
+    },
   ]
-  const prior = previous?.name
-  const total = num(c?.sent ?? 0)
   return (
     <Box
-      title={<Trans>Results</Trans>}
-      note={prior && <Trans>compared with {prior}</Trans>}
+      label={t`Results`}
       foot={
         <p>
-          <Trans>
-            Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks
-            and replies; it does not track opens.
-          </Trans>
+          <Trans>Yuva does not track opens; it counts clicks and replies.</Trans>
         </p>
       }
     >
-      <ul className="grid grid-cols-2 divide-x divide-y sm:grid-cols-3 xl:grid-cols-6 xl:divide-y-0">
+      <ul
+        className={cn(
+          "grid grid-cols-2 [&>li]:border-s [&>li:nth-child(odd)]:border-s-0 max-sm:[&>li:nth-child(n+3)]:border-t",
+          figures.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3",
+          "sm:[&>li]:border-s sm:[&>li:first-child]:border-s-0"
+        )}
+      >
         {figures.map((f) => {
           const count = c?.[f.key] ?? 0
           const diff = previous && f.key !== "sent" ? rate(f.key) - rate(f.key, previous.counts) : 0
-          const more = previous && f.key === "sent" ? count - previous.counts.sent : 0
           return (
-            <li key={f.key}>
+            <li key={f.key} className="min-w-0">
               <button
                 type="button"
                 aria-pressed={picked === f.key}
                 onClick={() => onPick(f.key)}
                 className={cn(
-                  "flex h-full w-full flex-col gap-1 p-4 text-start text-sm outline-none hover:bg-muted/50 focus-visible:bg-muted",
-                  picked === f.key && "shadow-[inset_0_-2px_0_var(--chart-1)]"
+                  "relative flex h-full w-full flex-col gap-0.5 p-4 text-start outline-none hover:bg-muted/50 focus-visible:bg-muted",
+                  picked === f.key && "shadow-[inset_0_-2px_0_var(--brand)]"
                 )}
               >
-                <span className="text-muted-foreground">{f.label}</span>
+                <span className="text-[13px] text-ink-quiet">{f.label}</span>
                 {loading ? (
-                  <Skeleton className="h-7 w-16" />
+                  <Skeleton className="h-8 w-16" />
                 ) : (
-                  <span className="text-xl font-medium tabular-nums">
-                    {f.key === "sent" ? num(count) : percent(rate(f.key))}
+                  <span className="flex items-baseline gap-2">
+                    <span className="text-2xl leading-8 font-semibold tracking-tight tabular-nums">{num(count)}</span>
+                    {previous && f.key !== "sent" && <Points value={diff} goodDown={f.goodDown} />}
                   </span>
                 )}
-                <span className="flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
-                  {f.key === "sent" ? (
-                    more !== 0 && (
-                      <span className={more > 0 ? "text-good" : "text-late"}>
-                        {more > 0 ? "+" : "−"}
-                        {num(Math.abs(more))}
-                      </span>
-                    )
-                  ) : (
-                    <>
-                      <Points value={diff} goodDown={f.goodDown} />
-                      <span>· {f.unit(count)}</span>
-                    </>
-                  )}
-                </span>
+                <span className="text-[13px] text-ink-quiet">{f.note}</span>
               </button>
             </li>
           )
@@ -185,26 +204,8 @@ export function Report({ b }: { b: Broadcast }) {
   const name = names[picked]
   if (report.error && !report.data) return <ErrorAlert error={report.error} onRetry={() => void report.refetch()} />
   const data = report.data
-  const sent = num(data?.counts.sent ?? 0)
-  const clicked = num(data?.counts.clicked ?? 0)
-  const replied = num(data?.counts.replied ?? 0)
   return (
     <>
-      {data && data.counts.sent > 0 && (
-        <p className="text-base">
-          {b.click_tracking ? (
-            <Trans>
-              It went to <strong>{sent}</strong> people; <strong>{clicked}</strong> opened a link and{" "}
-              <strong>{replied}</strong> replied, each reply a conversation in the inbox.
-            </Trans>
-          ) : (
-            <Trans>
-              It went to <strong>{sent}</strong> people and <strong>{replied}</strong> replied, each reply a
-              conversation in the inbox.
-            </Trans>
-          )}
-        </p>
-      )}
       {tags.length > 0 && (
         <div className="w-52">
           <PickSelect
@@ -223,7 +224,21 @@ export function Report({ b }: { b: Broadcast }) {
         picked={picked}
         onPick={setPicked}
       />
-      <Box title={<Trans>Over time</Trans>}>
+      <Box
+        title={<Trans>Over time</Trans>}
+        actions={
+          <div className="w-44">
+            <PickSelect
+              label={t`Show in the chart`}
+              value={picked}
+              options={(Object.keys(names) as Metric[])
+                .filter((m) => m !== "clicked" || b.click_tracking)
+                .map((m): [Metric, string] => [m, names[m]])}
+              onChange={(v) => setPicked(v as Metric)}
+            />
+          </div>
+        }
+      >
         <div className="p-4">
           <ChartBlock
             title={name}

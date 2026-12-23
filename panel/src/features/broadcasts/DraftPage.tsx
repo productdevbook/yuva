@@ -4,6 +4,7 @@ import { Suspense, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { Page } from "@/components/Page"
+import { useAddress } from "@/hooks/use-address"
 import { PanelDialog } from "@/components/PanelDialog"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -17,7 +18,12 @@ import { useBroadcastTrail } from "@/features/broadcasts/BackToList"
 import { BeforeYouSend, Part, TestBox } from "@/features/broadcasts/DraftParts"
 import { Box } from "@/features/broadcasts/Box"
 import { useAudienceCount, useReview } from "@/features/broadcasts/broadcastQueries"
+import { BroadcastFacts } from "@/features/broadcasts/BroadcastFacts"
+import { BroadcastLine } from "@/features/broadcasts/BroadcastLine"
+import { BroadcastNav, useNeighbours } from "@/features/broadcasts/BroadcastNav"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
+import { ContentCard } from "@/features/broadcasts/ContentCard"
+import { ReadyCard } from "@/features/broadcasts/ReadyCard"
 import { ContentFields } from "@/features/broadcasts/ContentFields"
 import { GoneTagNotice, IncompleteNotice } from "@/features/broadcasts/Incomplete"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
@@ -91,13 +97,25 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const [askDelete, deletion] = useDeletion(b)
   const duplicate = useDuplication(b, auto.flush)
   const trail = useBroadcastTrail(b)
+  const once = !triggered && !onDone
+  const people = d.audience.list_ids.length > 0 ? count.data?.recipients : undefined
+  const neighbours = useNeighbours(b)
+  const address = useAddress()
+  const edit_ = once && !readOnly && address.params.get("edit") === "1"
+  const setEdit = (on: boolean) => address.open({ edit: on ? "1" : "" })
+  const reveal = (focus: () => void) => {
+    setEdit(true)
+    setTimeout(focus, 150)
+  }
+  const editing: PageAction[] =
+    once && !readOnly ? [{ id: "broadcast-edit", label: t`Edit`, keys: "e", run: () => setEdit(true) }] : []
   const start = (what: "test" | "review" | "answer") => {
-    if (incomplete && what !== "test") return showIncomplete()
-    if (goneTags.length > 0 && what === "review") return showGoneTag()
+    if (incomplete && what !== "test") return once ? reveal(showIncomplete) : showIncomplete()
+    if (goneTags.length > 0 && what === "review") return once ? reveal(showGoneTag) : showGoneTag()
     void auto.flush()
     setOpen(what)
   }
-  const fix = (spot: Spot) => (spot === "test" ? start("test") : show(spot))
+  const fix = (spot: Spot) => (spot === "test" ? start("test") : once ? reveal(() => show(spot)) : show(spot))
   const design: PageAction[] =
     d.design_id && !readOnly
       ? [
@@ -113,7 +131,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
     readOnly || !draft ? [] : [{ id: "broadcast-test", label: t`Send a test`, keys: "t", run: () => start("test") }]
   const remove: PageAction[] =
     readOnly || !draft ? [] : [{ id: "broadcast-delete", label: t`Delete draft`, run: askDelete, destructive: true }]
-  const reviewName = triggered ? t`Review and start` : t`Review and send`
+  const reviewName = triggered ? t`Review and start` : once ? t`Send` : t`Review and send`
   const signoffActions: PageAction[] = [
     ...(answering
       ? [{ id: "broadcast-signoff-answer", label: t`Review the sign-off`, keys: "v", run: () => start("answer") }]
@@ -129,12 +147,209 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
         ? [{ id: "broadcast-review", label: reviewName, keys: "s", run: () => start("review") }]
         : []),
       ...mine,
+      ...editing,
+      ...(once ? neighbours.actions : []),
       ...signoffActions,
       ...design,
       ...duplicate,
       ...remove,
     ],
   })
+  const fields = (
+    <>
+      {triggered && (
+        <Part title={<Trans>Trigger</Trans>}>
+          <FieldGroup id="broadcast-trigger">
+            <TriggerEvent
+              trigger={d.trigger}
+              inboxId={b.inbox_id}
+              disabled={locked("event")}
+              onChange={edit.setTrigger}
+            />
+            <DelayField value={d.delay} disabled={locked("delay")} onChange={edit.setDelay} />
+          </FieldGroup>
+        </Part>
+      )}
+      <Part
+        title={triggered ? <Trans>Who gets it</Trans> : <Trans>Recipients</Trans>}
+        text={
+          !triggered && (
+            <Trans>
+              It goes to the subscribers of the lists you pick. Someone on more than one list gets one e-mail.
+            </Trans>
+          )
+        }
+      >
+        <FieldGroup id="broadcast-audience">
+          {triggered && (
+            <BasisChoice value={d.basis} disabled={locked("basis")} inboxName={inboxName} onChange={edit.setBasis} />
+          )}
+          <AudienceFields
+            inboxId={b.inbox_id}
+            value={d.audience}
+            disabled={locked("audience")}
+            listsLocked={locked("lists")}
+            hideLists={triggered && d.basis === "service"}
+            onChange={edit.setAudience}
+          />
+          {triggered ? (
+            <p className="text-sm text-muted-foreground">
+              <Trans>
+                Each person is checked once, when their mail is due: someone who left, bounced or no longer matches gets
+                nothing.
+              </Trans>
+            </p>
+          ) : (
+            <AudienceSummary
+              count={d.audience.list_ids.length > 0 ? count.data : undefined}
+              loading={count.isPending && d.audience.list_ids.length > 0}
+              stale={auto.saving || count.isFetching}
+              error={count.error}
+              listNames={edit.listNames}
+            />
+          )}
+        </FieldGroup>
+      </Part>
+      <SenderPart edit={edit} />
+      <Part title={<Trans>Content</Trans>}>
+        <FieldGroup id="broadcast-content">
+          <Field>
+            <FieldLabel htmlFor="broadcast-name">
+              <Trans>Name</Trans>
+            </FieldLabel>
+            <Input
+              id="broadcast-name"
+              dir="auto"
+              value={d.name}
+              maxLength={200}
+              disabled={locked("name")}
+              onChange={(e) => {
+                const name = e.target.value
+                set({ name }, name.trim() ? { name: name.trim() } : {})
+              }}
+            />
+            <FieldDescription>
+              <Trans>Only your team sees this name.</Trans>
+            </FieldDescription>
+          </Field>
+          <ContentFields edit={edit} doc={doc} version={version} onVersion={setTab} />
+        </FieldGroup>
+      </Part>
+      <Part title={<Trans>Options</Trans>}>
+        <FieldGroup id="broadcast-options">
+          <OptionFields edit={edit} review={review.data} />
+        </FieldGroup>
+      </Part>
+    </>
+  )
+  const dialogs = (
+    <>
+      {open === "test" && (
+        <PanelDialog title={<Trans>Send a test</Trans>} onClose={() => setOpen(null)}>
+          <TestForm b={b} onClose={() => setOpen(null)} />
+        </PanelDialog>
+      )}
+      {open === "review" && (
+        <Suspense fallback={null}>
+          <ReviewDialog
+            b={b}
+            review={review}
+            saving={auto.saving}
+            saveError={auto.error}
+            from={addressOf(channel)}
+            onFix={fix}
+            onClose={() => setOpen(null)}
+          />
+        </Suspense>
+      )}
+      {open === "answer" && signoff && (
+        <Suspense fallback={null}>
+          <AnswerDialog b={b} signoff={signoff} review={review} onClose={() => setOpen(null)} />
+        </Suspense>
+      )}
+      {deletion}
+    </>
+  )
+  if (once)
+    return (
+      <Page
+        title={d.name || t`Broadcast`}
+        crumbs={{ trail, name: d.name || t`Broadcast`, badges: <BroadcastState b={b} /> }}
+        sub={
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <BroadcastLine b={b} people={people} />
+            {!readOnly && <SaveLine edit={edit} />}
+          </span>
+        }
+        aside={<BroadcastFacts b={b} people={people} />}
+        actions={
+          <>
+            <BroadcastNav prev={neighbours.prev} next={neighbours.next} />
+            {!readOnly && draft && (
+              <Button title={`${t`Send`} (s)`} disabled={blocked} onClick={() => start("review")}>
+                <SendIcon data-icon="inline-start" />
+                <Trans>Send</Trans>
+              </Button>
+            )}
+            {(editing.length > 0 || mine.length > 0 || design.length > 0 || duplicate.length > 0) && (
+              <ActionMenu keys groups={[[...editing, ...mine, ...design, ...duplicate], remove]} />
+            )}
+          </>
+        }
+      >
+        {incomplete && <IncompleteNotice onFix={() => reveal(showIncomplete)} />}
+        {goneTags.length > 0 && (
+          <GoneTagNotice
+            inboxId={b.inbox_id}
+            rules={d.audience.rules}
+            gone={goneTags}
+            onFix={() => reveal(showGoneTag)}
+          />
+        )}
+        <StatusNotice />
+        {signoff && pending && (
+          <SignoffBox b={b} signoff={signoff} canWithdraw={!readOnly} onAnswer={() => start("answer")} />
+        )}
+        {edit_ ? (
+          <>
+            {fields}
+            <div className="flex justify-end">
+              <Button variant="outline" onClick={() => setEdit(false)}>
+                <Trans>Done editing</Trans>
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            {draft && (
+              <ReadyCard
+                b={b}
+                review={review.data}
+                channelId={d.channel_id}
+                listIds={d.audience.list_ids}
+                subject={d.subject}
+                designId={d.design_id}
+                people={people}
+                editable={!readOnly}
+                onFix={fix}
+              />
+            )}
+            <ContentCard
+              inboxId={b.inbox_id}
+              channelId={d.channel_id}
+              designId={d.design_id}
+              subject={own?.subject || d.subject}
+              preheader={own?.preheader || (version && doc?.translations?.[version]?.preheader) || d.preheader || ""}
+              locale={version ?? undefined}
+              canEditDesign={!readOnly}
+              onEdit={readOnly ? undefined : () => setEdit(true)}
+            />
+            <Activity b={b} />
+          </>
+        )}
+        {dialogs}
+      </Page>
+    )
   return (
     <Page
       title={d.name || (triggered ? t`Triggered e-mail` : t`Broadcast`)}
@@ -206,94 +421,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className="flex min-w-0 flex-col gap-4">
           {draft && !readOnly && review.data && <BeforeYouSend b={b} review={review.data} onFix={fix} />}
-          {triggered && (
-            <Part title={<Trans>Trigger</Trans>}>
-              <FieldGroup id="broadcast-trigger">
-                <TriggerEvent
-                  trigger={d.trigger}
-                  inboxId={b.inbox_id}
-                  disabled={locked("event")}
-                  onChange={edit.setTrigger}
-                />
-                <DelayField value={d.delay} disabled={locked("delay")} onChange={edit.setDelay} />
-              </FieldGroup>
-            </Part>
-          )}
-          <Part
-            title={triggered ? <Trans>Who gets it</Trans> : <Trans>Recipients</Trans>}
-            text={
-              !triggered && (
-                <Trans>
-                  It goes to the subscribers of the lists you pick. Someone on more than one list gets one e-mail.
-                </Trans>
-              )
-            }
-          >
-            <FieldGroup id="broadcast-audience">
-              {triggered && (
-                <BasisChoice
-                  value={d.basis}
-                  disabled={locked("basis")}
-                  inboxName={inboxName}
-                  onChange={edit.setBasis}
-                />
-              )}
-              <AudienceFields
-                inboxId={b.inbox_id}
-                value={d.audience}
-                disabled={locked("audience")}
-                listsLocked={locked("lists")}
-                hideLists={triggered && d.basis === "service"}
-                onChange={edit.setAudience}
-              />
-              {triggered ? (
-                <p className="text-sm text-muted-foreground">
-                  <Trans>
-                    Each person is checked once, when their mail is due: someone who left, bounced or no longer matches
-                    gets nothing.
-                  </Trans>
-                </p>
-              ) : (
-                <AudienceSummary
-                  count={d.audience.list_ids.length > 0 ? count.data : undefined}
-                  loading={count.isPending && d.audience.list_ids.length > 0}
-                  stale={auto.saving || count.isFetching}
-                  error={count.error}
-                  listNames={edit.listNames}
-                />
-              )}
-            </FieldGroup>
-          </Part>
-          <SenderPart edit={edit} />
-          <Part title={<Trans>Content</Trans>}>
-            <FieldGroup id="broadcast-content">
-              <Field>
-                <FieldLabel htmlFor="broadcast-name">
-                  <Trans>Name</Trans>
-                </FieldLabel>
-                <Input
-                  id="broadcast-name"
-                  dir="auto"
-                  value={d.name}
-                  maxLength={200}
-                  disabled={locked("name")}
-                  onChange={(e) => {
-                    const name = e.target.value
-                    set({ name }, name.trim() ? { name: name.trim() } : {})
-                  }}
-                />
-                <FieldDescription>
-                  <Trans>Only your team sees this name.</Trans>
-                </FieldDescription>
-              </Field>
-              <ContentFields edit={edit} doc={doc} version={version} onVersion={setTab} />
-            </FieldGroup>
-          </Part>
-          <Part title={<Trans>Options</Trans>}>
-            <FieldGroup id="broadcast-options">
-              <OptionFields edit={edit} review={review.data} />
-            </FieldGroup>
-          </Part>
+          {fields}
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           {signoff && pending && (
@@ -324,30 +452,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
           <Activity b={b} />
         </div>
       </div>
-      {open === "test" && (
-        <PanelDialog title={<Trans>Send a test</Trans>} onClose={() => setOpen(null)}>
-          <TestForm b={b} onClose={() => setOpen(null)} />
-        </PanelDialog>
-      )}
-      {open === "review" && (
-        <Suspense fallback={null}>
-          <ReviewDialog
-            b={b}
-            review={review}
-            saving={auto.saving}
-            saveError={auto.error}
-            from={addressOf(channel)}
-            onFix={fix}
-            onClose={() => setOpen(null)}
-          />
-        </Suspense>
-      )}
-      {open === "answer" && signoff && (
-        <Suspense fallback={null}>
-          <AnswerDialog b={b} signoff={signoff} review={review} onClose={() => setOpen(null)} />
-        </Suspense>
-      )}
-      {deletion}
+      {dialogs}
     </Page>
   )
 }

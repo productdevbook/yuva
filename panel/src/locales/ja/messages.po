@@ -648,6 +648,10 @@ msgstr "{cancel, plural, other {開始しないインポートは # 日後にキ
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {まだチャンネルがありません。} other {お客様は # 件のチャンネルから連絡できます。}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "送信数の {clickShare}"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {本日、チームは # 件の会話をクローズしました。}}"
@@ -1066,6 +1070,10 @@ msgstr "未読 {left} 件"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} を削除します。この操作は元に戻せません。"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} 件のアドレスが不達"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {# 件のリスト購読。}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, other {# 件のリスト}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, other {# 通のメール}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, other {# 人に通知されます}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, other {# 人}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, other {# 人}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, other {# 件の宛先}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, other {# 人の登録者}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, other {# 件の登録と同意記録を削除します。}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, other {# 人に予約送信}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, other {# 人に今すぐ送信}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "1 秒あたり {rate} 通"
 msgid "{rate} mails a second · one every {every}"
 msgstr "1 秒あたり {rate} 通 · {every} ごとに 1 通"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 完了"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, other {ワークスペースで同時に実行でき�
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} で選択、{shift} とクリックで範囲選択、{escape} で選択を解除します。一括変更は一度に最大 100 件の会話に適用されます。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}、ドメイン確認済み"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "{sent} 通のメールを送信"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, other {# 人}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · 別のファイルを選択"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} 人が迷惑メールとして報告"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "ドキュメントに Yuva を追加"
 msgid "added"
 msgstr "追加しました"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "オーナーまたは管理者のだれでも"
 msgid "Any public http or https address, without a user name or password."
 msgstr "ユーザー名とパスワードを含まない、公開された http または https のアドレス。"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "いつでも"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "接続する前に"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "送信前に"
 
@@ -6112,6 +6146,10 @@ msgstr "「受信メールのコピーを次のアドレスに転送する」を
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "「アプリパスワードを生成」を選び、名前を「Yuva」にして作成します。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "リストを選んでください"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "リージョンを選択"
@@ -6140,6 +6178,14 @@ msgstr "「編集」を選び、ルールを変更または削除してから再
 msgid "Choose how customers reach you."
 msgstr "顧客があなたに連絡する方法を選びます。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "リストを選ぶ"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "送信者を選ぶ"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "{name} との会話を選択"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "この製品の会話に回答する人を選ぶか、新しい人を招待してください。"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "送信者を選んでください"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "クリック"
 msgid "Clicked"
 msgstr "クリック済み"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "クリック済み"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "一斉配信をクリック"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "リンクをクリックした"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "クリック"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "サポートレポートで比較"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "{prior} と比較"
 
@@ -6492,6 +6551,7 @@ msgstr "コンポーネントを削除しました"
 msgid "Components"
 msgstr "コンポーネント"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "連絡先は持っている値を保持します。型付きフィール
 msgid "contains"
 msgstr "を含む"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "コンテンツ"
@@ -7025,6 +7086,10 @@ msgstr "キーを保存できませんでした。フィールドを確認して
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "クリックを集計"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "計測する"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "説明"
 msgid "Description (optional)"
 msgstr "説明(任意)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "説明(任意)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "デザイン"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "デザイン選択済み"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "完了"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "完了"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "完了とスヌーズの会話は受信トレイから消えますが、失われることはありません。"
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "編集を終える"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "以前のスレッド"
 msgid "Economy"
 msgstr "エコノミー"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "編集では、名前、ボット名、画像を変更できます。失
 msgid "Edit component"
 msgstr "コンポーネントを編集"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "移行を完了しますか?"
 msgid "Finish without checking"
 msgstr "確認せずに完了"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "チームのステップへ移動"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "ゴール"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "送信予定"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "アイデアとのリンクを解除しました。"
 msgid "It was unlinked from the incident."
 msgstr "インシデントからリンク解除されていました。"
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "<0>{sent}</0> 人に送信され、<1>{replied}</1> 人が返信しました。返信はそれぞれ受信トレイの会話になります。"
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "<0>{sent}</0> 人に送信され、<1>{clicked}</1> 人がリンクを開き、<2>{replied}</2> 人が返信しました。返信はそれぞれ受信トレイの会話になります。"
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "あなた(<0>{email}</0>)として、下で許可したアクセスの範囲のみで動作します。"
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "言語バージョン"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "App Store で最後に見つかったバージョン: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "{span}続いた"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "あとで"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "ホスト名とその証明書の両方が有効になるまで、リン
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "リンクは、お客様自身のドメインではなく、このサーバーのリンクドメインを指します。スパムフィルターはリンクドメインを見ています。"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "形式は最大 100 件まで指定できます。"
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "オリジンは最大 20 件まで指定できます。"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "リスト選択済み"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "次の {rest} 件の会話"
 msgid "Next attempt"
 msgstr "次回の試行"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "次の一斉配信"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "次回の確認: {next}。"
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "件名なし"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "件名はまだありません"
@@ -15014,9 +15104,18 @@ msgstr "まだ誰もいません。連絡があると表示されます。"
 msgid "None"
 msgstr "なし"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "なし"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "なし(ローカルリレーとテストサーバー専用)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "未選択"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "秘密ではありません。アプリに同梱されます。ネイテ
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "無効なメールアドレス"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "追加しない"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "まったくない"
 msgid "Not checked yet"
 msgstr "まだ確認されていません"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "未選択"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "まだ未完成です。送信する前に完成させるか削除してください。"
@@ -15099,9 +15206,17 @@ msgstr "未確認"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "まだ接続されていません。サインインを完了すると、このページが更新されます。"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "計測しない"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "未配信"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "未完了"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "担当者がいないときに通知"
 msgid "now"
 msgstr "今"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "すべてのメールを拒否"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "集計した {counted} 人のうち、メールの期限時に {out} 人がスキップされました。"
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "{recipients} 人中、{skipped} 人をスキップ"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "古い順"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "オン"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "選んだ日時に"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "日時を選択…"
 msgid "Pick a design first."
 msgstr "先にデザインを選択してください。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "デザインを選ぶか白紙から始めてください"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "エラーなくレンダリングされるデザインを選択してください。"
@@ -17466,6 +17594,10 @@ msgstr "1 つ以上選択してください。"
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "最大 {longest} 日まで選択できます。"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "デザインを選ぶ"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "デザインのプレビュー"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "プレビューテキスト"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "前の一斉配信"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "会話を低評価にしました"
 msgid "Rated the conversation good"
 msgstr "会話を高評価にしました"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "率は送信した {total} 通のメールに対するものです。矢印は前回の一斉配信からの変化を示します。Yuva はクリックと返信を集計しますが、開封は追跡しません。"
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "一斉配信ごとの率"
@@ -18482,6 +18614,11 @@ msgstr "{address} を再接続"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "{provider} を再接続"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "記録"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "返信済み"
 msgid "Replied"
 msgstr "返信済み"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "返信済み"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "アシスタント、ボット、チームメイトが書いた返信は
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "運用者が再開するまで、返信と一斉配信は拒否されます。"
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "返信は受信箱にあります"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "セレクター"
 msgid "semicolons"
 msgstr "セミコロン"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "「{name}」を {when} に送信しますか?"
 msgid "Send ({sendKeys})"
 msgstr "送信({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "{name} を送信"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "ビートを送信"
@@ -20401,6 +20552,7 @@ msgstr "新しいコードを送信"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "メッセージをお送りください。返信はここに表示され
 msgid "Send without the design"
 msgstr "デザインなしで送信"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "自分宛てにテストを送ってください"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "デザインなしで送信"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "送信者"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "送信者"
 
@@ -20611,6 +20772,10 @@ msgstr "送信者情報"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "送信者の準備ができていません：{name}、{problem}。修正されるまで送信を開始できません。"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "送信者の準備完了"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "送信者を保存しました"
@@ -20631,6 +20796,11 @@ msgstr "送信者"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "送信中"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "送信中"
 
@@ -20676,6 +20846,7 @@ msgstr "{since} から送信に失敗しています"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "送信はすでに開始されています。代わりに一時停止またはキャンセルしてください。"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "送信が失敗し続けたため、Yuva は中止しました。"
 msgid "Sending on behalf of {name}"
 msgstr "{name}の代理で送信"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "「{name}」の送信ペース"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "送信ルール：<0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "すぐに送信を始めます"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "{0} 経由で送信"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "送信済み"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "送信済み"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "送信済み"
 
@@ -21176,6 +21362,10 @@ msgstr "会話を表示"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "フィード、バッジ、埋め込みを表示"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "グラフに表示"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "サブドメイン"
 msgid "Subdomain not found"
 msgstr "サブドメインが見つかりません"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "件名"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "件名（任意）"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "件名入力済み"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "購読者"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "登録者"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "登録者"
 
@@ -22941,6 +23141,10 @@ msgstr "接続をテスト"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "テストメール"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "テスト送信済み"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "確認メールとウェルカムメールを送信するメールチャ
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "メールのドメインがこのワークスペースで確認されていません"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "メールは {lists} の <0>{audience}</0> に届きます。送信したメールは取り消せません。"
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "要素は製品の Web チャットを使用しますが、まだありません。"
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "確認した後で宛先の件数が変わりました。新しい件数を確認して、もう一度承認してください。"
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "確認中に宛先の件数が変わり、現在 {recipients} 件です。この宛先に送信するには、もう一度承認してください。"
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "時刻"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS(ポート 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "宛先"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "宛先"
 
@@ -26070,6 +26285,11 @@ msgstr "チーム「{team}」の {inbox} へのアクセスを取り消し"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "計測"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "購読解除"
 msgid "Unsubscribed"
 msgstr "配信停止済み"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "配信停止済み"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "多くの場合、クライアントシークレットが間違ってい
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "多くの場合、クライアントシークレットか、OAuth クライアントのリダイレクト URL が間違っています。両方を確認してから、もう一度サインインしてください。"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "UTM タグ"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "通知の内容と受け取る場所：端末へのプッシュ、この
 msgid "What’s new"
 msgstr "新着情報"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "日時"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "日時"
 
@@ -27884,6 +28119,10 @@ msgstr "送信するタイミング"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "「チャンネルを作成」を押したとき"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "送信したとき"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "メッセージとドラフトを書く"
 msgid "Write notes"
 msgstr "メモを書く"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "件名を書く"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "回答の作成"
@@ -28388,6 +28631,10 @@ msgstr "相手に届くメッセージを書いてください。"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "返信を今すぐ書いてください。会話に起きることはマクロのページで追加します。"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "受信者に表示される件名を書いてください"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "下書きはありません。書き始めたメールはここに保存
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "連携アプリはありません。"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "まだテストを送っていません。送信前に自分宛てにテストを送ることをおすすめします。"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva は App Store のバージョンを把握していません。先に有効な App Store のリンクを追加するか、ここを空欄にしてください。"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva は開封を計測しません。クリックと返信を数えます。"
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

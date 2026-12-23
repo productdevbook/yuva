@@ -648,6 +648,10 @@ msgstr "{cancel, plural, one {En import som du inte startar avbryts efter # dag.
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {Den har inga kanaler ännu.} one {Kunder skriver till den via # kanal.} other {Kunder skriver till den via # kanaler.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "{clickShare} av de skickade"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {I dag stängde teamet # konversation.} other {I dag stängde teamet # konversationer.}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} olästa"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} raderas. Det går inte att ångra."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} adresser studsade"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# listprenumeration.} other {# listprenumerationer.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# lista} other {# listor}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# e-postmeddelande} other {# e-postmeddelanden}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, one {# person får en avisering} other {# personer får en a
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# person} other {# personer}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, one {# person} other {# personer}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {# mottagare} other {# mottagare}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, one {# prenumerant} other {# prenumeranter}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, one {Dess # prenumeration och dess samtyckesbevis raderas.} other {Dess # prenumerationer och deras samtyckesbevis raderas.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, one {Schemalägg för # person} other {Schemalägg för # personer}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, one {Skicka nu till # person} other {Skicka nu till # personer}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} mejl per sekund"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} mejl per sekund · ett var {every}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 klara"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, one {# import körs åt gången i en arbetsyta.} other
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} markerar, {shift} och ett klick markerar ett intervall, {escape} rensar markeringen. En massändring gäller högst 100 konversationer åt gången."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, domän verifierad"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "{sent} e-postmeddelanden skickade"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {# person} other {# personer}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · välj en annan fil"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} anmälde det som skräppost"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "Lägg till Yuva i din dokumentation"
 msgid "added"
 msgstr "tillagd"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "Valfri ägare eller administratör"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Valfri offentlig http- eller https-adress, utan användarnamn eller lösenord."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "När som helst"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "Innan du ansluter"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "Innan du skickar"
 
@@ -6112,6 +6146,10 @@ msgstr "Välj ”Vidarebefordra en kopia av inkommande e-post till” adressen, 
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "Välj ”Skapa applösenord”, döp det till ”Yuva” och skapa det."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "Välj en lista"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "Välj en region"
@@ -6140,6 +6178,14 @@ msgstr "Välj ”Redigera”, ändra eller ta bort regeln och återuppta sedan."
 msgid "Choose how customers reach you."
 msgstr "Välj hur kunder når dig."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "Välj lista"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "Välj avsändare"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "Välj konversationen med {name}"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "Välj vem som svarar på den här produktens konversationer, eller bjud in nya personer."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "Välj vem det kommer från"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "klickade"
 msgid "Clicked"
 msgstr "Klickade"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "Klickade"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "Klickade i ett utskick"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "klickade på en länk"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "Klick"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "Jämför i supportrapporten"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "jämfört med {prior}"
 
@@ -6492,6 +6551,7 @@ msgstr "Komponenten raderades"
 msgid "Components"
 msgstr "Komponenter"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "Kontakter behåller sina värden; de visas som vanliga egenskaper i stä
 msgid "contains"
 msgstr "innehåller"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "Innehåll"
@@ -7025,6 +7086,10 @@ msgstr "Det gick inte att spara nyckeln. Kontrollera fälten och försök igen."
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "Räkna klick"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "Räknas"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "Beskrivning"
 msgid "Description (optional)"
 msgstr "Beskrivning (valfritt)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "Beskrivning (valfritt)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "Design"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "Design vald"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "klart"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "Klart"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Klara och snoozade lämnar din brevlåda; inget går förlorat."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "Klar med redigeringen"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "Tidigare tråd"
 msgid "Economy"
 msgstr "Ekonomi"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "Redigera ändrar namn, botnamn och bild; återkallning finns också där
 msgid "Edit component"
 msgstr "Redigera komponent"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "Slutföra migreringen?"
 msgid "Finish without checking"
 msgstr "Slutför utan att kontrollera"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "Gå till teamsteget"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Mål"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "Går ut"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "Länken till idén togs bort."
 msgid "It was unlinked from the incident."
 msgstr "Länken till incidenten togs bort."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "Det gick till <0>{sent}</0> personer och <1>{replied}</1> svarade, varje svar en konversation i brevlådan."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "Det gick till <0>{sent}</0> personer; <1>{clicked}</1> öppnade en länk och <2>{replied}</2> svarade, varje svar en konversation i brevlådan."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "Den agerar som du, <0>{email}</0>, bara med den åtkomst du tillåter nedan."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "Språkversioner"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "Senast hittade version i App Store: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "varade {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "Senare"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "Länkar och flöden använder fortfarande adressen på den här servern 
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "Länkar pekar på den här serverns länkdomän i stället för din egen. Spamfilter tittar på länkdomäner."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "Ange högst 100 typer."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "Lista högst 20 origins."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "Lista vald"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "Nästa {rest} konversationer"
 msgid "Next attempt"
 msgstr "Nästa försök"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "Nästa utskick"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Nästa kontroll {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "Ingen ämnesrad"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Ingen ämnesrad ännu"
@@ -15014,9 +15104,18 @@ msgstr "Ingen ännu. Personer visas när de skriver till dig."
 msgid "None"
 msgstr "Inga"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "Inga"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "Ingen (bara lokala relän och testservrar)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "Ingen vald"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "Inte en hemlighet: den levereras i din app. Inbyggda appar skickar ingen
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "Inte en giltig e-postadress"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "Läggs inte till"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "Inte alls"
 msgid "Not checked yet"
 msgstr "Inte kontrollerad ännu"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "Inte vald"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "Inte ifyllt ännu. Fyll i eller ta bort det innan du skickar."
@@ -15099,9 +15206,17 @@ msgstr "Inte bekräftad ännu"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Inte ansluten ännu. Den här sidan uppdateras när du har loggat in klart."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "Räknas inte"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Inte levererad"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "Inte klart"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "Meddela när ingen är ansvarig"
 msgid "now"
 msgstr "nu"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "Invände mot all e-post"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Av {counted} räknade personer hoppades {out} över när deras e-post skulle skickas."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "av {recipients} personer; {skipped} hoppades över"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "Äldst först"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "På"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "En dag och tid du väljer"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "Välj datum och tid…"
 msgid "Pick a design first."
 msgstr "Välj en design först."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "Välj en design eller börja tomt"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "Välj en design som renderas utan fel."
@@ -17466,6 +17594,10 @@ msgstr "Välj minst en."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "Välj högst {longest} dagar."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "Välj design"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "Förhandsvisning av designen"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "Förhandsvisningstext"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "Föregående utskick"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "Gav konversationen dåligt betyg"
 msgid "Rated the conversation good"
 msgstr "Gav konversationen bra betyg"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "Andelar avser de {total} skickade e-postmeddelandena; pilar visar förändringen från utskicket innan. Yuva räknar klick och svar; det spårar inte öppningar."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "Andelar per utskick"
@@ -18482,6 +18614,11 @@ msgstr "Anslut {address} igen"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "Anslut {provider} igen"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "Logg"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "svarade"
 msgid "Replied"
 msgstr "Svarade"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "Svarade"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "Svar som en assistent, en bot eller en kollega skriver visas här tills 
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "Svar och utskick nekas tills operatören återinsätter den."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "svaren finns i inkorgen"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "Selektor"
 msgid "semicolons"
 msgstr "semikolon"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "Skicka ”{name}” den {when}?"
 msgid "Send ({sendKeys})"
 msgstr "Skicka ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "Skicka {name}"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "Skicka en signal"
@@ -20401,6 +20552,7 @@ msgstr "Skicka en ny kod"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "Skicka ett meddelande till oss; vårt svar visas här."
 msgid "Send without the design"
 msgstr "Skicka utan designen"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "Skicka ett test till dig själv"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "Skicka utan designen"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "Avsändare"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "Avsändare"
 
@@ -20611,6 +20772,10 @@ msgstr "Avsändaridentitet"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "Avsändaren är inte klar: {name}, {problem}. Sändningen kan inte starta förrän det är åtgärdat."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "Avsändare klar"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "Avsändare sparad"
@@ -20631,6 +20796,11 @@ msgstr "Avsändare"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "Skickar"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "Skickar"
 
@@ -20676,6 +20846,7 @@ msgstr "Sändningen har misslyckats sedan {since}"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Utskicket har redan börjat. Pausa eller avbryt det i stället."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "Skickandet misslyckades gång på gång, så Yuva gav upp."
 msgid "Sending on behalf of {name}"
 msgstr "Skickar på uppdrag av {name}"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "Sändtakt för ”{name}”"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "Sändningsregel: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "Utskicket börjar direkt"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "skickar via {0}"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "Skickat"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "Skickat"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "Skickat"
 
@@ -21176,6 +21362,10 @@ msgstr "Visa konversationer"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Visa flöde, märke och inbäddning"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "Visa i diagrammet"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "Underdomän"
 msgid "Subdomain not found"
 msgstr "Underdomänen hittades inte"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "Ämne"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Ämne (valfritt)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "Ämne skrivet"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "Prenumerant"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "Prenumeranter"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "Prenumeranter"
 
@@ -22941,6 +23141,10 @@ msgstr "Testa anslutningen"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "Testmejl"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "Test skickat"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "E-postkanalen som skickar bekräftelse- och välkomstmejlen. Den behöve
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "e-postdomänen är inte verifierad för den här arbetsytan"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "E-postmeddelandet går till <0>{audience}</0> på {lists}. Skickad e-post kan inte tas tillbaka."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Elementen använder produktens webbchatt, och den har ingen ännu."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "Antalet mottagare ändrades sedan du tittade. Kontrollera det nya antalet och bekräfta igen."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "Antalet mottagare ändrades medan du tittade. Det är nu {recipients}. Bekräfta igen för att skicka till dem."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "Tid"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Till"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "Till"
 
@@ -26070,6 +26285,11 @@ msgstr "Tog bort teamet {team}s åtkomst till {inbox}"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "Spårning"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "avprenumererad"
 msgid "Unsubscribed"
 msgstr "Avregistrerad"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "Avregistrerad"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "Vanligtvis är klienthemligheten fel eller har gått ut, eller så är o
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "Vanligtvis är klienthemligheten, eller omdirigerings-URL:en i OAuth-klienten, fel. Kontrollera båda och logga sedan in igen."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "UTM-taggar"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "Vad du får höra om och var: push på dina enheter, aviseringar i den h
 msgid "What’s new"
 msgstr "Nyheter"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "När"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "När"
 
@@ -27884,6 +28119,10 @@ msgstr "När det ska skickas"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "När du trycker på Skapa kanal"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "När du skickar det"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "Skriva meddelanden och utkast"
 msgid "Write notes"
 msgstr "Skriva anteckningar"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "Skriv ämne"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "Skriva svaret"
@@ -28388,6 +28631,10 @@ msgstr "Skriv meddelandet som folk får."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "Skriv svaret nu; lägg till vad som händer med konversationen på makrots sida."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "Skriv ämnet som mottagarna ser"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "Du har inga utkast. Mejl du börjar skriva sparas här."
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Du har inte anslutit några appar."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "Du har inte skickat något test än. Vi föreslår att du skickar ett till dig själv innan du skickar."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva känner inte till din version i App Store. Lägg först till en fungerande App Store-länk eller lämna detta tomt."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva spårar inte öppningar; det räknar klick och svar."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

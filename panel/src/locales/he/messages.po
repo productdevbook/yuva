@@ -648,6 +648,10 @@ msgstr "{cancel, plural, one {ייבוא שלא תתחיל יבוטל לאחר �
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {עדיין אין לו ערוצים.} one {לקוחות כותבים אליו דרך ערוץ #.} other {לקוחות כותבים אליו דרך # ערוצים.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "{clickShare} מהנשלחים"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {היום הצוות סגר שיחה #.} other {היום הצוות סגר # שיחות.}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} שלא נקראו"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} יימחק. לא ניתן לבטל פעולה זו."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} כתובות חזרו"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {מנוי # לרשימה.} other {# מנויים לרשימות.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {רשימה #} other {# רשימות}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {הודעה #} other {# הודעות}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, one {אדם # יקבל התראה} two {# אנשים יקב�
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {אדם #} two {# אנשים} other {# אנשים}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, one {אדם #} two {# אנשים} other {# אנשים}}
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {נמען #} other {# נמענים}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, one {מנוי אחד} other {# מנויים}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, one {המנוי שלו ורשומת ההסכמה נמחקים.} two {שני המנויים שלו ורשומות ההסכמה נמחקים.} other {# המנויים שלו ורשומות ההסכמה נמחקים.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, one {תזמון לאדם אחד} other {תזמון ל-# אנשים}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, one {שליחה עכשיו לאדם אחד} other {שליחה עכשיו ל-# אנשים}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} הודעות בשנייה"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} הודעות בשנייה · אחת כל {every}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 מוכנים"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, one {ייבוא # רץ בכל פעם בסביבת עב
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} לבחירה, {shift} וקליק לבחירת טווח, {escape} לניקוי הבחירה. שינוי המוני חל על 100 שיחות לכל היותר בבת אחת."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, הדומיין אומת"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "{sent} הודעות אימייל נשלחו"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {אדם #} other {# אנשים}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · בחר קובץ אחר"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} דיווחו כספאם"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "הוספת Yuva לתיעוד"
 msgid "added"
 msgstr "נוסף"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "כל בעלים או מנהל"
 msgid "Any public http or https address, without a user name or password."
 msgstr "כל כתובת http או https ציבורית, ללא שם משתמש וסיסמה."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "בכל שעה"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "לפני שמתחברים"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "לפני השליחה"
 
@@ -6112,6 +6146,10 @@ msgstr "בחר „Forward a copy of incoming mail to” עם הכתובת, הש�
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "בחר „Generate app password”, קרא לה „Yuva” וצור אותה."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "בחרו רשימה"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "בחר אזור"
@@ -6140,6 +6178,14 @@ msgstr "יש לבחור ב„עריכה”, לשנות או להסיר את הכ
 msgid "Choose how customers reach you."
 msgstr "בחרו איך הלקוחות פונים אליכם."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "בחירת רשימה"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "בחירת שולח"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "בחירת השיחה עם {name}"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "בחרו מי עונה על השיחות של המוצר הזה, או הזמינו אנשים חדשים."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "בחרו ממי זה נשלח"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "לחץ"
 msgid "Clicked"
 msgstr "לחצו"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "לחצו"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "לחיצה בשליחה המונית"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "לחצו על קישור"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "קליקים"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "השוואה בדוח התמיכה"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "לעומת {prior}"
 
@@ -6492,6 +6551,7 @@ msgstr "הרכיב נמחק"
 msgid "Components"
 msgstr "רכיבים"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "אנשי הקשר שומרים על הערכים שיש להם; הם י�
 msgid "contains"
 msgstr "מכיל"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "תוכן"
@@ -7025,6 +7086,10 @@ msgstr "לא ניתן היה לשמור את המפתח. בדקו את השדו�
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "ספירת לחיצות"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "נספרים"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "תיאור"
 msgid "Description (optional)"
 msgstr "תיאור (אופציונלי)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "תיאור (אופציונלי)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "עיצוב"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "העיצוב נבחר"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "בוצע"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "הושלם"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "שיחות שהושלמו ושהושהו עוזבות את תיבת הדואר; שום דבר לא הולך לאיבוד."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "סיום עריכה"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "שרשור קודם"
 msgid "Economy"
 msgstr "חסכוני"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "עריכה משנה את השם, שם הבוט והתמונה; גם הב
 msgid "Edit component"
 msgstr "עריכת רכיב"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "לסיים את ההעברה?"
 msgid "Finish without checking"
 msgstr "סיום בלי בדיקה"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "מעבר לשלב הצוות"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "יעד"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "יוצא"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "הקישור לרעיון הוסר."
 msgid "It was unlinked from the incident."
 msgstr "היא נותקה מהאירוע."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "הוא נשלח ל-<0>{sent}</0> אנשים ו-<1>{replied}</1> השיבו, וכל תשובה היא שיחה בתיבת הדואר."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "הוא נשלח ל-<0>{sent}</0> אנשים; <1>{clicked}</1> פתחו קישור ו-<2>{replied}</2> השיבו, וכל תשובה היא שיחה בתיבת הדואר."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "הוא יפעל בשמך, <0>{email}</0>, רק עם הגישה שתאשר למטה."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "גרסאות שפה"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "הגרסה האחרונה שנמצאה ב-App Store: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "נמשך {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "מאוחר יותר"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "קישורים והזנות ימשיכו להשתמש בכתובת בש�
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "הקישורים יצביעו על דומיין הקישורים של השרת הזה במקום על שלך. מסנני ספאם בודקים דומייני קישורים."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "ציינו עד 100 סוגים."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "רשום לכל היותר 20 מקורות."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "הרשימה נבחרה"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "{rest} השיחות הבאות"
 msgid "Next attempt"
 msgstr "הניסיון הבא"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "השליחה ההמונית הבאה"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "הבדיקה הבאה {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "ללא נושא"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "עדיין אין נושא"
@@ -15014,9 +15104,18 @@ msgstr "עדיין אף אחד. אנשים מופיעים כשהם כותבים 
 msgid "None"
 msgstr "ללא"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "ללא"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "ללא (רק ממסרים מקומיים ושרתי בדיקה)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "לא נבחרה"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "לא סוד: הוא נשלח בתוך האפליקציה שלך. אפל�
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "כתובת אימייל לא תקינה"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "לא נוספים"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "בכלל לא"
 msgid "Not checked yet"
 msgstr "עדיין לא נבדק"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "לא נבחר"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "עדיין לא שלם. השלימו או הסירו לפני השליחה."
@@ -15099,9 +15206,17 @@ msgstr "עדיין לא אושר"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "עדיין לא מחובר. הדף הזה מתעדכן כשתסיים להיכנס."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "לא נספרים"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "לא נמסר"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "לא בוצע"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "הודעה כשאין אחראי"
 msgid "now"
 msgstr "עכשיו"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "התנגד לכל הדואר"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "מתוך {counted} אנשים שנספרו, {out} דולגו כשהדואר שלהם הגיע מועדו."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "מתוך {recipients} אנשים; {skipped} דולגו"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "הישן ביותר קודם"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "מופעל"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "ביום ובשעה שתבחרו"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "בחרו תאריך ושעה…"
 msgid "Pick a design first."
 msgstr "בחר קודם עיצוב."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "בחרו עיצוב או התחילו ריק"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "בחר עיצוב שמוצג בלי שגיאות."
@@ -17466,6 +17594,10 @@ msgstr "בחר לפחות אחד."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "בחרו עד {longest} ימים."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "בחירת עיצוב"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "תצוגה מקדימה של העיצוב"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "טקסט תצוגה מקדימה"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "השליחה ההמונית הקודמת"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "דירג את השיחה כרעה"
 msgid "Rated the conversation good"
 msgstr "דירג את השיחה כטובה"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "השיעורים הם מתוך {total} הודעות הדוא״ל שנשלחו; חיצים מראים את השינוי לעומת השליחה ההמונית הקודמת. Yuva סופרת קליקים ותשובות; היא לא עוקבת אחר פתיחות."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "שיעורים לכל שליחה המונית"
@@ -18482,6 +18614,11 @@ msgstr "חיבור מחדש של {address}"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "חיבור מחדש של {provider}"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "רישום"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "ענה"
 msgid "Replied"
 msgstr "נענה"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "נענה"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "תשובות שעוזר, בוט או עמית כותבים מופיעו�
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "תשובות ושליחות המוניות נדחות עד שהמפעיל יחזיר אותו לפעולה."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "התשובות בתיבת הדואר"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "בורר"
 msgid "semicolons"
 msgstr "נקודה-פסיק"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "לשלוח את „{name}” ב-{when}?"
 msgid "Send ({sendKeys})"
 msgstr "שליחה ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "שליחת {name}"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "שליחת אות"
@@ -20401,6 +20552,7 @@ msgstr "שליחת קוד חדש"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "שלחו לנו הודעה; התשובה שלנו תופיע כאן."
 msgid "Send without the design"
 msgstr "שליחה בלי העיצוב"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "שלחו לעצמכם בדיקה"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "שליחה בלי העיצוב"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "שולח"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "שולח"
 
@@ -20611,6 +20772,10 @@ msgstr "זהות שולח"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "השולח לא מוכן: {name}, {problem}. אי אפשר להתחיל לשלוח עד שזה יתוקן."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "השולח מוכן"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "השולח נשמר"
@@ -20631,6 +20796,11 @@ msgstr "שולחים"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "שולח"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "שולח"
 
@@ -20676,6 +20846,7 @@ msgstr "השליחה נכשלת מאז {since}"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "השליחה כבר התחילה. השהה או בטל אותה במקום זאת."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "השליחה המשיכה להיכשל, ולכן Yuva ויתרה."
 msgid "Sending on behalf of {name}"
 msgstr "שולח מטעם {name}"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "קצב השליחה של „{name}”"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "כלל שליחה: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "השליחה מתחילה מיד"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "שולח דרך {0}"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "נשלח"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "נשלח"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "נשלח"
 
@@ -21176,6 +21362,10 @@ msgstr "הצגת השיחות"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "הצגת פיד, תג והטמעה"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "הצגה בתרשים"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "תת-דומיין"
 msgid "Subdomain not found"
 msgstr "תת-הדומיין לא נמצא"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "נושא"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "נושא (אופציונלי)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "הנושא נכתב"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "מנוי"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "מנויים"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "מנויים"
 
@@ -22941,6 +23141,10 @@ msgstr "בדיקת חיבור"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "אימייל בדיקה"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "הבדיקה נשלחה"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "ערוץ האימייל ששולח את אימיילי האישור וה
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "דומיין האימייל לא מאומת עבור סביבת עבודה זו"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "המייל נשלח אל <0>{audience}</0> ברשימה {lists}. אי אפשר לבטל מייל שנשלח."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "האלמנטים משתמשים בצ׳אט האתר של המוצר, ועדיין אין לו אחד."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "מספר הנמענים השתנה מאז שהסתכלת. בדוק את המספר החדש ואשר שוב."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "מספר הנמענים השתנה בזמן שהסתכלת. עכשיו הוא {recipients}. אשר שוב כדי לשלוח אליהם."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "שעה"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (פורט 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "אל"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "אל"
 
@@ -26070,6 +26285,11 @@ msgstr "שלל/ה מהצוות {team} את הגישה אל {inbox}"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "מעקב"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "בוטל מנוי"
 msgid "Unsubscribed"
 msgstr "הסיר את עצמו"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "הסיר את עצמו"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "בדרך כלל סוד הלקוח שגוי או שפג תוקפו, או 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "בדרך כלל סוד הלקוח, או כתובת ההפניה בלקוח ה-OAuth, שגויים. בדוק את שניהם ואז היכנס שוב."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "תגי UTM"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "על מה אתם שומעים ואיפה: דחיפה למכשירים, �
 msgid "What’s new"
 msgstr "מה חדש"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "מתי"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "מתי"
 
@@ -27884,6 +28119,10 @@ msgstr "מתי לשלוח"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "כשלוחצים על יצירת ערוץ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "כשתשלחו"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "כתיבת הודעות וטיוטות"
 msgid "Write notes"
 msgstr "כתיבת הערות"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "כתיבת נושא"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "כתיבת התשובה"
@@ -28388,6 +28631,10 @@ msgstr "יש לכתוב את ההודעה שאנשים יקבלו."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "כתבו את התשובה עכשיו; הוסיפו מה קורה לשיחה בעמוד של המאקרו."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "כתבו את הנושא שהנמענים יראו"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "אין לכם טיוטות. הודעות שהתחלתם לכתוב נש�
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "לא חיברתם אפליקציות."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "עוד לא שלחתם בדיקה. מומלץ לשלוח לעצמכם אחת לפני השליחה."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "DKIM של Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva לא יודע מה הגרסה שלכם ב-App Store. הוסיפו קודם קישור תקין ל-App Store, או השאירו ריק."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva לא עוקבת אחרי פתיחות; היא סופרת קליקים ותשובות."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

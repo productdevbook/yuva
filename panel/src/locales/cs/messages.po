@@ -648,6 +648,10 @@ msgstr "{cancel, plural, one {Import, který nespustíte, se po # dni zruší.} 
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {Zatím nemá žádné kanály.} one {Zákazníci mu píší přes # kanál.} few {Zákazníci mu píší přes # kanály.} many {Zákazníci mu píší přes # kanálu.} other {Zákazníci mu píší přes # kanálů.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "{clickShare} odeslaných"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {Dnes tým uzavřel # konverzaci.} few {Dnes tým uzavřel # konverzace.} many {Dnes tým uzavřel # konverzace.} other {Dnes tým uzavřel # konverzací.}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} nepřečtených"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} bude smazáno. Tuto akci nelze vrátit zpět."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} adres se vrátilo"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# odběr seznamu.} few {# odběry seznamů.} many {# odběru seznamů.} other {# odběrů seznamů.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# seznam} few {# seznamy} many {# seznamu} other {# seznamů}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# e-mail} few {# e-maily} many {# e-mailu} other {# e-mailů}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, one {Upozorněn bude # člověk} few {Upozorněni budou # li
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# osoba} few {# osoby} many {# osoby} other {# osob}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, one {# osoba} few {# osoby} many {# osoby} other {# oso
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {# příjemce} few {# příjemci} many {# příjemce} other {# příjemců}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, one {# odběratel} few {# odběratelé} many {# odběratele} other {# odběratelů}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, one {Její # odběr a záznam souhlasu se smažou.} few {Její # odběry a záznamy souhlasu se smažou.} many {Jejích # odběru a záznamů souhlasu se smaže.} other {Jejích # odběrů a záznamů souhlasu se smaže.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, one {Naplánovat pro # osobu} few {Naplánovat pro # osoby} many {Naplánovat pro # osoby} other {Naplánovat pro # osob}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, one {Odeslat nyní # osobě} few {Odeslat nyní # osobám} many {Odeslat nyní # osobám} other {Odeslat nyní # osobám}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} zpráv za sekundu"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} zpráv za sekundu · jedna každých {every}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 hotovo"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, one {V pracovním prostoru běží současně # import
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} vybírá, {shift} a kliknutí vyberou rozsah, {escape} zruší výběr. Hromadná změna se použije nejvýše na 100 konverzací najednou."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, doména ověřena"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "Odeslané e-maily: {sent}"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {# osoba} few {# osoby} many {# osoby} other {# osob}
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · vyberte jiný soubor"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} nahlásilo jako spam"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "Přidejte Yuva do své dokumentace"
 msgid "added"
 msgstr "přidáno"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "Kterýkoli vlastník nebo správce"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Libovolná veřejná adresa http nebo https bez uživatelského jména a hesla."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "Kdykoli"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "Než se připojíte"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "Před odesláním"
 
@@ -6112,6 +6146,10 @@ msgstr "Zvolte „Přeposílat kopii příchozí pošty na“ tuto adresu, ponec
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "Zvolte „Vygenerovat heslo aplikace“, pojmenujte ho „Yuva“ a vytvořte ho."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "Vyberte seznam"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "Vyberte oblast"
@@ -6140,6 +6178,14 @@ msgstr "Zvolte „Upravit“, změňte nebo odeberte pravidlo a pak pokračujte 
 msgid "Choose how customers reach you."
 msgstr "Vyberte, jak se k vám zákazníci dostanou."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "Vybrat seznam"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "Vybrat odesílatele"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "Vybrat konverzaci s uživatelem {name}"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "Vyberte, kdo odpovídá na konverzace tohoto produktu, nebo pozvěte nové lidi."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "Vyberte, od koho přijde"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "kliknul(a)"
 msgid "Clicked"
 msgstr "Kliknuto"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "Kliknuto"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "Kliknutí v hromadné zprávě"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "klikl(a) na odkaz"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "Kliknutí"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "Porovnat v přehledu podpory"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "oproti {prior}"
 
@@ -6492,6 +6551,7 @@ msgstr "Komponenta smazána"
 msgid "Components"
 msgstr "Komponenty"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "Kontakty si ponechají své hodnoty; zobrazí se jako běžné atributy 
 msgid "contains"
 msgstr "obsahuje"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "Obsah"
@@ -7025,6 +7086,10 @@ msgstr "Klíč se nepodařilo uložit. Zkontrolujte pole a zkuste to znovu."
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "Počítat kliknutí"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "Počítají se"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "Popis"
 msgid "Description (optional)"
 msgstr "Popis (volitelné)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "Popis (volitelné)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "Návrh"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "Návrh vybrán"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "hotovo"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "Hotovo"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Hotové a odložené konverzace opouštějí vaši schránku; nic se neztratí."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "Dokončit úpravy"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "Starší vlákno"
 msgid "Economy"
 msgstr "Úsporný"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "Úprava mění název, název bota a obrázek; je tam i zrušení."
 msgid "Edit component"
 msgstr "Upravit komponentu"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "Dokončit migraci?"
 msgid "Finish without checking"
 msgstr "Dokončit bez kontroly"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "Přejít na krok týmu"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Cíl"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "Odejde"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "Byl odpojen od nápadu."
 msgid "It was unlinked from the incident."
 msgstr "Byla odpojena od incidentu."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "Odešlo <0>{sent}</0> lidem a <1>{replied}</1> odpovědělo; každá odpověď je konverzace ve schránce."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "Odešlo <0>{sent}</0> lidem; <1>{clicked}</1> otevřelo odkaz a <2>{replied}</2> odpovědělo, každá odpověď je konverzace ve schránce."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "Bude jednat jako vy, <0>{email}</0>, jen s přístupem, který níže povolíte."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "Jazykové verze"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "Poslední verze nalezená v App Storu: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "trvalo {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "Později"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "Odkazy a kanály dál používají adresu na tomto serveru, dokud nejsou
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "Odkazy budou mířit na doménu odkazů tohoto serveru místo vaší vlastní. Spamové filtry sledují domény odkazů."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "Uveďte nejvýše 100 typů."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "Uveďte nejvýše 20 originů."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "Seznam vybrán"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "Dalších {rest} konverzací"
 msgid "Next attempt"
 msgstr "Další pokus"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "Další hromadná zpráva"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Další kontrola {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "Bez předmětu"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Zatím bez předmětu"
@@ -15014,9 +15104,18 @@ msgstr "Zatím nikdo. Lidé se objeví, jakmile vám napíšou."
 msgid "None"
 msgstr "Žádné"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "Žádné"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "Žádné (jen místní relé a testovací servery)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "Žádný nevybrán"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "Není to tajemství: dodává se uvnitř vaší aplikace. Nativní aplik
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "Neplatná e-mailová adresa"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "Nepřidávají se"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "Vůbec ne"
 msgid "Not checked yet"
 msgstr "Zatím nezkontrolováno"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "Nevybráno"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "Zatím není úplné. Před odesláním to dokončete nebo odeberte."
@@ -15099,9 +15206,17 @@ msgstr "Zatím nepotvrzeno"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Zatím nepřipojeno. Tato stránka se aktualizuje, až dokončíte přihlášení."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "Nepočítají se"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Nedoručeno"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "Nehotovo"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "Upozornit, když není nikdo přiřazen"
 msgid "now"
 msgstr "nyní"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "Vznesl(a) námitku proti veškeré poště"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Z {counted} započtených osob bylo {out} přeskočeno, když byla jejich pošta na řadě."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "z {recipients} lidí; {skipped} přeskočeno"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "Nejstarší první"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "Zap."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "Ve dni a čase, který zvolíte"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "Vyberte datum a čas…"
 msgid "Pick a design first."
 msgstr "Nejprve vyberte návrh."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "Vyberte návrh nebo začněte načisto"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "Vyberte návrh, který se vykreslí bez chyb."
@@ -17466,6 +17594,10 @@ msgstr "Vyberte alespoň jedno."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "Vyberte nejvýše {longest} dní."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "Vybrat návrh"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "Náhled návrhu"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "Text náhledu"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "Předchozí hromadná zpráva"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "Ohodnotil(a) konverzaci jako špatnou"
 msgid "Rated the conversation good"
 msgstr "Ohodnotil(a) konverzaci jako dobrou"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "Míry se počítají z {total} odeslaných e-mailů; šipky ukazují změnu oproti předchozí hromadné zprávě. Yuva počítá kliknutí a odpovědi; neměří otevření."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "Míry podle hromadné zprávy"
@@ -18482,6 +18614,11 @@ msgstr "Připojit {address} znovu"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "Připojit {provider} znovu"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "Záznam"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "odpověděl(a)"
 msgid "Replied"
 msgstr "Odpověděl(a)"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "Odpověděl(a)"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "Odpovědi, které napíše asistent, bot nebo kolega, se zobrazují tady
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "Odpovědi a hromadné zprávy jsou odmítány, dokud je operátor neobnoví."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "odpovědi jsou ve schránce"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "Selektor"
 msgid "semicolons"
 msgstr "středníky"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "Odeslat „{name}“ {when}?"
 msgid "Send ({sendKeys})"
 msgstr "Odeslat ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "Odeslat {name}"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "Poslat signál"
@@ -20401,6 +20552,7 @@ msgstr "Poslat nový kód"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "Napište nám; naše odpověď se zobrazí zde."
 msgid "Send without the design"
 msgstr "Odeslat bez návrhu"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "Pošlete si test"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "Odeslat bez návrhu"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "Odesílatel"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "Odesílatel"
 
@@ -20611,6 +20772,10 @@ msgstr "Identita odesílatele"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "Odesílatel není připraven: {name}, {problem}. Odesílání nelze zahájit, dokud se to neopraví."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "Odesílatel připraven"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "Odesílatel uložen"
@@ -20631,6 +20796,11 @@ msgstr "Odesílatelé"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "Odesílá"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "Odesílá"
 
@@ -20676,6 +20846,7 @@ msgstr "Odesílání selhává od {since}"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Odesílání už začalo. Místo toho ho pozastavte nebo zrušte."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "Odesílání se stále nedařilo, a tak to Yuva vzdala."
 msgid "Sending on behalf of {name}"
 msgstr "Odesíláte jménem: {name}"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "Tempo odesílání „{name}“"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "Pravidlo odesílání: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "Odesílání začne hned"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "odesílá přes {0}"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "Odesláno"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "Odesláno"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "Odesláno"
 
@@ -21176,6 +21362,10 @@ msgstr "Zobrazit konverzace"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Zobrazit kanál, odznak a vložení"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "Zobrazit v grafu"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "Subdoména"
 msgid "Subdomain not found"
 msgstr "Subdoména nenalezena"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "Předmět"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Předmět (volitelný)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "Předmět napsán"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "Odběratel"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "Odběratelé"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "Odběratelé"
 
@@ -22941,6 +23141,10 @@ msgstr "Otestovat připojení"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "Testovací zpráva"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "Test odeslán"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "E-mailový kanál, který odesílá potvrzovací a uvítací zprávy. Po
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "doména e-mailu není pro tento pracovní prostor ověřena"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "E-mail půjde na <0>{audience}</0> v {lists}. Odeslaný e-mail nelze vzít zpět."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Prvky používají webový chat produktu a ten zatím žádný nemá."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "Počet příjemců se od vašeho pohledu změnil. Zkontrolujte nový počet a potvrďte znovu."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "Počet příjemců se změnil, když jste se dívali. Nyní je {recipients}. Potvrďte znovu, aby se jim odeslalo."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "Čas"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Komu"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "Komu"
 
@@ -26070,6 +26285,11 @@ msgstr "Odebral(a) týmu {team} přístup k {inbox}"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "Sledování"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "odhlášen(a) z odběru"
 msgid "Unsubscribed"
 msgstr "Odhlášeno"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "Odhlášeno"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "Obvykle je tajný klíč klienta špatný nebo vypršel, nebo přesměro
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "Obvykle je špatný tajný klíč klienta nebo přesměrovací URL v klientovi OAuth. Zkontrolujte obojí a pak se přihlaste znovu."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "Značky UTM"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "O čem se dozvíte a kde: push na vašich zařízeních, upozornění na
 msgid "What’s new"
 msgstr "Novinky"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "Kdy"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "Kdy"
 
@@ -27884,6 +28119,10 @@ msgstr "Kdy odeslat"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "Když stisknete Vytvořit kanál"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "Až ji odešlete"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "Psát zprávy a koncepty"
 msgid "Write notes"
 msgstr "Psát poznámky"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "Napsat předmět"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "Napsání odpovědi"
@@ -28388,6 +28631,10 @@ msgstr "Napište zprávu, kterou lidé dostanou."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "Napište odpověď hned; co se s konverzací stane, přidáte na stránce makra."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "Napište předmět, který příjemci uvidí"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "Nemáte žádné koncepty. E-maily, které začnete psát, se uchovají 
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Nemáte připojené žádné aplikace."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "Zatím jste neposlali test. Doporučujeme si před odesláním jeden poslat."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva nezná vaši verzi v App Storu. Nejprve přidejte funkční odkaz na App Store, nebo nechte pole prázdné."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva nesleduje otevření; počítá kliknutí a odpovědi."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

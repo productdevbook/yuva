@@ -648,6 +648,10 @@ msgstr "{cancel, plural, one {جو امپورٹ آپ شروع نہیں کرتے 
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {اس کا ابھی کوئی چینل نہیں۔} one {صارفین # چینل کے ذریعے اسے لکھتے ہیں۔} other {صارفین # چینلز کے ذریعے اسے لکھتے ہیں۔}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "بھیجے گئے میں سے {clickShare}"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {آج ٹیم نے # گفتگو بند کی۔} other {آج ٹیم نے # گفتگوئیں بند کیں۔}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} غیر پڑھی"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} حذف ہو جائے گا۔ اسے واپس نہیں کیا جا سکتا۔"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} پتے واپس آئے"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# فہرست کی رکنیت۔} other {# فہرستوں کی رکنیتیں۔}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# فہرست} other {# فہرستیں}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# میل} other {# میلز}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, one {# شخص کو مطلع کیا جائے گا} other {# �
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# شخص} other {# لوگ}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, one {# شخص} other {# لوگ}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {# وصول کنندہ} other {# وصول کنندگان}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, one {# سبسکرائبر} other {# سبسکرائبرز}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, one {اس کی # سبسکرپشن اور رضامندی کا ریکارڈ حذف ہو جاتے ہیں۔} other {اس کی # سبسکرپشنز اور رضامندی کے ریکارڈ حذف ہو جاتے ہیں۔}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, one {# شخص کے لیے شیڈول کریں} other {# لوگوں کے لیے شیڈول کریں}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, one {ابھی # شخص کو بھیجیں} other {ابھی # لوگوں کو بھیجیں}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} میل فی سیکنڈ"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} میل فی سیکنڈ · ہر {every} میں ایک"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 تیار"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, one {ایک ورک اسپیس میں ایک وقت م�
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} منتخب کرتا ہے، {shift} اور کلک سے رینج منتخب ہوتی ہے، {escape} انتخاب صاف کرتا ہے۔ ایک بار میں اجتماعی تبدیلی زیادہ سے زیادہ 100 گفتگوؤں پر لاگو ہوتی ہے۔"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}، ڈومین کی تصدیق ہو گئی"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "{sent} ای میلز بھیجی گئیں"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {# فرد} other {# افراد}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · کوئی اور فائل چنیں"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} نے اسپام کی اطلاع دی"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "اپنی دستاویزات میں Yuva شامل کریں"
 msgid "added"
 msgstr "شامل کیا گیا"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "کوئی بھی اونر یا ایڈمن"
 msgid "Any public http or https address, without a user name or password."
 msgstr "کوئی بھی عوامی http یا https ایڈریس، بغیر صارف نام یا پاس ورڈ کے۔"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "کسی بھی وقت"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "جوڑنے سے پہلے"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "بھیجنے سے پہلے"
 
@@ -6112,6 +6146,10 @@ msgstr "«Forward a copy of incoming mail to» پتے کے ساتھ چنیں، G
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "«Generate app password» چنیں، اس کا نام «Yuva» رکھیں اور بنائیں۔"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "ایک فہرست منتخب کریں"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "علاقہ چنیں"
@@ -6140,6 +6178,14 @@ msgstr "”ترمیم کریں“ منتخب کریں، اصول تبدیل کر
 msgid "Choose how customers reach you."
 msgstr "منتخب کریں کہ صارفین آپ تک کیسے پہنچیں۔"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "فہرست منتخب کریں"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "بھیجنے والا منتخب کریں"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "{name} کے ساتھ گفتگو منتخب کریں"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "منتخب کریں کہ اس پروڈکٹ کی گفتگوؤں کا جواب کون دیتا ہے، یا نئے لوگوں کو مدعو کریں۔"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "منتخب کریں کہ یہ کس کی طرف سے جائے"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "کلک کیا"
 msgid "Clicked"
 msgstr "کلک کیا"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "کلک کیا"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "براڈکاسٹ میں کلک کیا"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "لنک پر کلک کیا"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "کلکس"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "سپورٹ رپورٹ میں موازنہ کریں"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "{prior} کے مقابلے میں"
 
@@ -6492,6 +6551,7 @@ msgstr "جزو حذف ہو گیا"
 msgid "Components"
 msgstr "اجزا"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "رابطے اپنی موجود قدریں رکھتے ہیں؛ وہ قس�
 msgid "contains"
 msgstr "پر مشتمل ہے"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "مواد"
@@ -7025,6 +7086,10 @@ msgstr "کی محفوظ نہیں ہو سکی۔ فیلڈز جانچیں اور د
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "کلکس گنیں"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "گنے جاتے ہیں"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "وضاحت"
 msgid "Description (optional)"
 msgstr "تفصیل (اختیاری)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "تفصیل (اختیاری)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "ڈیزائن"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "ڈیزائن منتخب ہو گیا"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "ہو گیا"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "مکمل"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "مکمل اور اسنوز شدہ گفتگوئیں ان باکس سے ہٹ جاتی ہیں؛ کچھ ضائع نہیں ہوتا۔"
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "ترمیم ختم کریں"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "پرانا تھریڈ"
 msgid "Economy"
 msgstr "کفایتی"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "ترمیم نام، بوٹ کا نام اور تصویر تبدیل کر
 msgid "Edit component"
 msgstr "جزو میں ترمیم کریں"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "منتقلی مکمل کریں؟"
 msgid "Finish without checking"
 msgstr "جانچ کے بغیر مکمل کریں"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "ٹیم کے مرحلے پر جائیں"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "ہدف"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "جائے گا"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "اسے آئیڈیا سے الگ کر دیا گیا۔"
 msgid "It was unlinked from the incident."
 msgstr "اسے واقعے سے الگ کر دیا گیا تھا۔"
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "یہ <0>{sent}</0> افراد کو گیا اور <1>{replied}</1> نے جواب دیا، ہر جواب ان باکس میں ایک گفتگو ہے۔"
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "یہ <0>{sent}</0> افراد کو گیا؛ <1>{clicked}</1> نے لنک کھولا اور <2>{replied}</2> نے جواب دیا، ہر جواب ان باکس میں ایک گفتگو ہے۔"
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "یہ آپ کی طرح، <0>{email}</0>، صرف اس رسائی کے ساتھ کام کرے گا جو آپ نیچے دیں۔"
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "زبان کے ورژنز"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "App Store میں ملنے والا آخری ورژن: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "{span} جاری رہا"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "بعد میں"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "جب تک ہوسٹ نیم اور اس کا سرٹیفکیٹ دونوں �
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "لنکس آپ کے اپنے کے بجائے اس سرور کے لنک ڈومین کی طرف جائیں گے۔ اسپام فلٹرز لنک ڈومینز دیکھتے ہیں۔"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "زیادہ سے زیادہ 100 اقسام درج کریں۔"
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "زیادہ سے زیادہ 20 اوریجنز درج کریں۔"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "فہرست منتخب ہو گئی"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "اگلی {rest} گفتگوئیں"
 msgid "Next attempt"
 msgstr "اگلی کوشش"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "اگلا براڈکاسٹ"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "اگلی جانچ {next}۔"
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "کوئی موضوع نہیں"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "ابھی کوئی موضوع نہیں"
@@ -15014,9 +15104,18 @@ msgstr "ابھی کوئی نہیں۔ لوگ آپ کو لکھتے ہی یہاں �
 msgid "None"
 msgstr "کوئی نہیں"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "کوئی نہیں"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "کوئی نہیں (صرف مقامی ریلے اور ٹیسٹ سرورز)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "کوئی منتخب نہیں"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "راز نہیں: یہ آپ کی ایپ کے اندر جاتی ہے۔ ن�
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "درست ای میل پتہ نہیں"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "شامل نہیں کیے جاتے"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "بالکل نہیں"
 msgid "Not checked yet"
 msgstr "ابھی جانچا نہیں گیا"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "منتخب نہیں"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "ابھی مکمل نہیں۔ بھیجنے سے پہلے اسے مکمل کریں یا ہٹائیں۔"
@@ -15099,9 +15206,17 @@ msgstr "ابھی تصدیق نہیں ہوئی"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "ابھی منسلک نہیں۔ جب آپ سائن ان مکمل کریں گے تو یہ صفحہ اپ ڈیٹ ہو جائے گا۔"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "نہیں گنے جاتے"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "ڈیلیور نہیں ہوئی"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "نہیں ہوا"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "ذمہ دار نہ ہونے پر اطلاع دیں"
 msgid "now"
 msgstr "ابھی"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "تمام میل پر اعتراض کیا"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "شمار کیے گئے {counted} افراد میں سے {out} کو اس وقت چھوڑ دیا گیا جب ان کی میل کا وقت آیا۔"
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "{recipients} لوگوں میں سے؛ {skipped} چھوڑے گئے"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "پرانی پہلے"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "آن"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "آپ کے منتخب کردہ دن اور وقت پر"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "تاریخ اور وقت منتخب کریں…"
 msgid "Pick a design first."
 msgstr "پہلے ڈیزائن چنیں۔"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "ایک ڈیزائن منتخب کریں یا خالی سے شروع کریں"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "ایسا ڈیزائن چنیں جو بغیر خرابی کے رینڈر ہو۔"
@@ -17466,6 +17594,10 @@ msgstr "کم از کم ایک چنیں۔"
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "زیادہ سے زیادہ {longest} دن چنیں۔"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "ڈیزائن منتخب کریں"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "ڈیزائن کا پیش منظر"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "پیش منظر کا متن"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "پچھلا براڈکاسٹ"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "گفتگو کو خراب ریٹ کیا"
 msgid "Rated the conversation good"
 msgstr "گفتگو کو اچھا ریٹ کیا"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "شرحیں بھیجی گئی {total} ای میلز کی ہیں؛ تیر پچھلے براڈکاسٹ سے تبدیلی دکھاتے ہیں۔ Yuva کلکس اور جوابات شمار کرتا ہے؛ کھولنے کو ٹریک نہیں کرتا۔"
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "فی براڈکاسٹ شرحیں"
@@ -18482,6 +18614,11 @@ msgstr "{address} دوبارہ جوڑیں"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "{provider} دوبارہ جوڑیں"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "ریکارڈ"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "جواب دیا"
 msgid "Replied"
 msgstr "جواب دیا گیا"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "جواب دیا گیا"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "اسسٹنٹ، بوٹ یا ساتھی کے لکھے ہوئے جوابا�
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "جب تک آپریٹر اسے بحال نہ کرے جوابات اور براڈکاسٹس مسترد ہوتے ہیں۔"
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "جوابات ان باکس میں ہیں"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "سلیکٹر"
 msgid "semicolons"
 msgstr "سیمی کولن"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "«{name}» کو {when} بھیجیں؟"
 msgid "Send ({sendKeys})"
 msgstr "بھیجیں ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "{name} بھیجیں"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "سگنل بھیجیں"
@@ -20401,6 +20552,7 @@ msgstr "نیا کوڈ بھیجیں"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "ہمیں پیغام بھیجیں؛ ہمارا جواب یہاں نظر �
 msgid "Send without the design"
 msgstr "ڈیزائن کے بغیر بھیجیں"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "خود کو ایک ٹیسٹ بھیجیں"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "ڈیزائن کے بغیر بھیجیں"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "بھیجنے والا"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "بھیجنے والا"
 
@@ -20611,6 +20772,10 @@ msgstr "بھیجنے والے کی شناخت"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "بھیجنے والا تیار نہیں: {name}، {problem}۔ جب تک یہ ٹھیک نہ ہو بھیجنا شروع نہیں ہو سکتا۔"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "بھیجنے والا تیار"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "بھیجنے والا محفوظ ہو گیا"
@@ -20631,6 +20796,11 @@ msgstr "بھیجنے والے"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "بھیجا جا رہا ہے"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "بھیجا جا رہا ہے"
 
@@ -20676,6 +20846,7 @@ msgstr "{since} سے بھیجنا ناکام ہو رہا ہے"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "بھیجنا شروع ہو چکا ہے۔ اس کی جگہ اسے روکیں یا منسوخ کریں۔"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "بھیجنا بار بار ناکام ہوتا رہا، اس لیے Yuva
 msgid "Sending on behalf of {name}"
 msgstr "{name} کی طرف سے بھیجا جا رہا ہے"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "«{name}» کی بھیجنے کی رفتار"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "بھیجنے کا اصول: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "بھیجنا فوراً شروع ہوتا ہے"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "{0} کے ذریعے بھیجتا ہے"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "بھیجا گیا"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "بھیجا گیا"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "بھیجا گیا"
 
@@ -21176,6 +21362,10 @@ msgstr "گفتگوئیں دکھائیں"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "فیڈ، بیج اور ایمبیڈ دکھائیں"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "چارٹ میں دکھائیں"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "سب ڈومین"
 msgid "Subdomain not found"
 msgstr "سب ڈومین نہیں ملا"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "موضوع"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "موضوع (اختیاری)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "موضوع لکھا گیا"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "سبسکرائبر"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "سبسکرائبرز"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "سبسکرائبرز"
 
@@ -22941,6 +23141,10 @@ msgstr "کنکشن ٹیسٹ کریں"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "ٹیسٹ میل"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "ٹیسٹ بھیجا گیا"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "وہ ای میل چینل جو تصدیقی اور خوش آمدیدی �
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "ای میل ڈومین اس ورک اسپیس کے لیے تصدیق شدہ نہیں"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "ای میل {lists} کے <0>{audience}</0> کو جائے گی۔ بھیجی گئی ای میل واپس نہیں لی جا سکتی۔"
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "عناصر پروڈکٹ کی ویب چیٹ استعمال کرتے ہیں، اور اس کے پاس ابھی کوئی نہیں۔"
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "آپ کے دیکھنے کے بعد وصول کنندگان کی تعداد بدل گئی۔ نئی تعداد چیک کریں اور دوبارہ تصدیق کریں۔"
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "آپ کے دیکھتے دیکھتے وصول کنندگان کی تعداد بدل گئی۔ اب یہ {recipients} ہے۔ انہیں بھیجنے کے لیے دوبارہ تصدیق کریں۔"
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "وقت"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (پورٹ 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "کو"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "کو"
 
@@ -26070,6 +26285,11 @@ msgstr "ٹیم {team} کی {inbox} تک رسائی ختم کی"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "ٹریکنگ"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "سبسکرپشن ختم کی"
 msgid "Unsubscribed"
 msgstr "ان سبسکرائب"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "ان سبسکرائب"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "عموماً کلائنٹ سیکرٹ غلط یا ختم شدہ ہوتا 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "عموماً کلائنٹ سیکرٹ، یا OAuth کلائنٹ میں ری ڈائریکٹ URL، غلط ہوتا ہے۔ دونوں چیک کریں، پھر دوبارہ سائن ان کریں۔"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "UTM ٹیگز"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "آپ کو کس بارے میں اور کہاں سنایا جاتا ہے:
 msgid "What’s new"
 msgstr "نیا کیا ہے"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "کب"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "کب"
 
@@ -27884,6 +28119,10 @@ msgstr "کب بھیجیں"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "جب آپ چینل بنائیں دبائیں"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "جب آپ بھیجیں"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "پیغامات اور مسودے لکھیں"
 msgid "Write notes"
 msgstr "نوٹس لکھیں"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "موضوع لکھیں"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "جواب لکھنا"
@@ -28388,6 +28631,10 @@ msgstr "وہ پیغام لکھیں جو لوگوں کو ملے گا۔"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "جواب ابھی لکھیں؛ گفتگو کے ساتھ کیا ہوتا ہے وہ میکرو کے صفحے پر شامل کریں۔"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "وہ موضوع لکھیں جو وصول کنندگان دیکھیں گے"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "آپ کے پاس کوئی ڈرافٹ نہیں ہے۔ آپ جو میل ل
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "آپ نے کوئی ایپ منسلک نہیں کی۔"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "آپ نے ابھی تک ٹیسٹ نہیں بھیجا۔ بھیجنے سے پہلے خود کو ایک بھیجنے کا مشورہ ہے۔"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva کو App Store میں آپ کا ورژن معلوم نہیں۔ پہلے App Store کا درست لنک شامل کریں، یا اسے خالی چھوڑ دیں۔"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva کھولنے کو ٹریک نہیں کرتا؛ یہ کلکس اور جوابات گنتا ہے۔"
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

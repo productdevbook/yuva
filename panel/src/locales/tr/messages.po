@@ -648,6 +648,10 @@ msgstr "{cancel, plural, other {Başlatmadığınız bir içe aktarma # gün son
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {Henüz kanalı yok.} one {Müşteriler buraya # kanaldan yazıyor.} other {Müşteriler buraya # kanaldan yazıyor.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "gönderilenlerin {clickShare} kadarı"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {Ekip bugün # konuşma kapattı.} other {Ekip bugün # konuşma kapattı.}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} okunmamış"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} silinir. Bu işlem geri alınamaz."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} adres geri döndü"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# liste aboneliği.} other {# liste aboneliği.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# liste} other {# liste}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# e-posta} other {# e-posta}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, other {# kişiye bildirim gidecek}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# kişi} other {# kişi}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, one {# kişi} other {# kişi}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {# alıcı} other {# alıcı}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, one {# abone} other {# abone}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, one {# aboneliği ve izin kaydı silinir.} other {# aboneliği ve izin kayıtları silinir.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, one {# kişi için zamanla} other {# kişi için zamanla}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, one {# kişiye şimdi gönder} other {# kişiye şimdi gönder}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "saniyede {rate} e-posta"
 msgid "{rate} mails a second · one every {every}"
 msgstr "Saniyede {rate} posta · {every} arayla bir"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 hazır"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, other {Bir çalışma alanında aynı anda # içe akta
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} seçer, {shift} ile tıklama bir aralık seçer, {escape} seçimi temizler. Toplu bir değişiklik bir seferde en fazla 100 konuşmaya uygulanır."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, alan adı doğrulandı"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "{sent} e-posta gönderildi"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {# kişi} other {# kişi}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · başka bir dosya seçin"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} kişi spam olarak bildirdi"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "Yuva'yı dokümantasyonunuza ekleyin"
 msgid "added"
 msgstr "ekledi"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "Herhangi bir sahip veya yönetici"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Kullanıcı adı ya da parola içermeyen, herkese açık herhangi bir http veya https adresi."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "Her saat"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "Bağlanmadan önce"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "Göndermeden önce"
 
@@ -6112,6 +6146,10 @@ msgstr "“Gelen postaların bir kopyasını şuraya yönlendir” seçeneğiyle
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "“Uygulama şifresi oluştur”u seçin, adını “Yuva” koyup oluşturun."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "Bir liste seçin"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "Bölge seçin"
@@ -6140,6 +6178,14 @@ msgstr "“Düzenle” düğmesine basın, kuralı değiştirin ya da kaldırın
 msgid "Choose how customers reach you."
 msgstr "Müşterilerinizin size nereden yazacağını seçin."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "Liste seç"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "Gönderen seç"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "{name} ile olan konuşmayı seç"
@@ -6159,6 +6205,10 @@ msgstr "E-postayı neyin başlattığını ve ardından ne kadar sonra gideceği
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "Bu ürünün konuşmalarını kimin yanıtlayacağını seçin ya da yeni kişileri davet edin."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "Kimden gideceğini seçin"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "tıkladı"
 msgid "Clicked"
 msgstr "Tıkladı"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "Tıklayan"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "Bültende tıklama"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "bir bağlantıya tıkladı"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "Tıklama"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "Destek raporunda karşılaştır"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "{prior} ile karşılaştırıldığında"
 
@@ -6492,6 +6551,7 @@ msgstr "Bileşen silindi"
 msgid "Components"
 msgstr "Bileşenler"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "Kişiler sahip oldukları değerleri korur; artık türlü alan olarak d
 msgid "contains"
 msgstr "içerir"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "İçerik"
@@ -7025,6 +7086,10 @@ msgstr "Anahtar kaydedilemedi. Alanları kontrol edip yeniden deneyin."
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "Tıklamaları say"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "Sayılır"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "Açıklama"
 msgid "Description (optional)"
 msgstr "Açıklama (isteğe bağlı)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "Açıklama (isteğe bağlı)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "Tasarım"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "Tasarım seçildi"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "yapıldı"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "Tamamlandı"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Bitti ve ertelenenler gelen kutunuzdan çıkar; hiçbir şey kaybolmaz."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "Düzenlemeyi bitir"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "Önceki yazışma"
 msgid "Economy"
 msgstr "Ekonomik"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "Düzenle ile ad, bot adı ve görsel değiştirilir; iptal etme de orada
 msgid "Edit component"
 msgstr "Bileşeni düzenle"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "Taşıma bitirilsin mi?"
 msgid "Finish without checking"
 msgstr "Kontrol etmeden bitir"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "Ekip adımına git"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Hedef"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "Gidecek"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "Fikirle bağlantısı kaldırılmıştı."
 msgid "It was unlinked from the incident."
 msgstr "Olayla bağlantısı kaldırılmıştı."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "<0>{sent}</0> kişiye gitti ve <1>{replied}</1> kişi yanıt verdi; her yanıt gelen kutusunda bir konuşma oldu."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "<0>{sent}</0> kişiye gitti; <1>{clicked}</1> kişi bir bağlantı açtı ve <2>{replied}</2> kişi yanıt verdi; her yanıt gelen kutusunda bir konuşma oldu."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "Sizin adınıza, <0>{email}</0> olarak, yalnızca aşağıda izin verdiğiniz kadarıyla çalışacak."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "Dil sürümleri"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "App Store'da bulunan son sürüm: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "{span} sürdü"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "Sonra"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "Ana makine adı ve sertifikası birlikte etkin olana kadar bağlantılar
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "Bağlantılar sizin alan adınız yerine bu sunucunun bağlantı alan adına gider. Spam filtreleri bağlantı alan adlarına bakar."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "En fazla 100 tür listeleyin."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "En fazla 20 kaynak yazın."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "Liste seçildi"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "Sonraki {rest} konuşma"
 msgid "Next attempt"
 msgstr "Sonraki deneme"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "Sonraki bülten"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Sonraki kontrol: {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "Konu yok"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Henüz konu yok"
@@ -15014,9 +15104,18 @@ msgstr "Henüz kimse yok. Size yazanlar burada görünür."
 msgid "None"
 msgstr "Yok"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "Yok"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "Yok (yalnızca yerel aktarıcılar ve test sunucuları)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "Seçilmedi"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "Gizli değildir: uygulamanızın içinde dağıtılır. Yerel uygulamala
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "Geçerli bir e-posta adresi değil"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "Eklenmiyor"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "Hiç"
 msgid "Not checked yet"
 msgstr "Henüz kontrol edilmedi"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "Seçilmedi"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "Henüz tamamlanmadı. Göndermeden önce tamamlayın ya da kaldırın."
@@ -15099,9 +15206,17 @@ msgstr "Henüz onaylamadı"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Henüz bağlı değil. Oturum açmayı bitirdiğinizde bu sayfa güncellenir."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "Sayılmaz"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Teslim edilemedi"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "Yapılmadı"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "Atanmamışken bildir"
 msgid "now"
 msgstr "şimdi"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "Tüm e-postalara itiraz etti"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Sayılan {counted} kişiden {out} kişi, e-postasının gönderilme zamanı geldiğinde atlandı."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "{recipients} kişiden; {skipped} atlandı"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "Önce en eski"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "Açık"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "Seçtiğiniz gün ve saatte"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "Tarih ve saat seçin…"
 msgid "Pick a design first."
 msgstr "Önce bir tasarım seçin."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "Bir tasarım seçin ya da boş başlayın"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "Hatasız oluşturulan bir tasarım seçin."
@@ -17466,6 +17594,10 @@ msgstr "En az birini seçin."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "En fazla {longest} gün seçin."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "Tasarım seç"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "Tasarımın önizlemesi"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "Önizleme metni"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "Önceki bülten"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "Konuşmayı kötü olarak değerlendirdi"
 msgid "Rated the conversation good"
 msgstr "Konuşmayı iyi olarak değerlendirdi"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "Oranlar gönderilen {total} e-postaya göredir; oklar bir önceki bültene göre değişimi gösterir. Yuva tıklamaları ve yanıtları sayar; açılmaları izlemez."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "Bülten başına oranlar"
@@ -18482,6 +18614,11 @@ msgstr "{address} adresini yeniden bağlayın"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "{provider} hesabını yeniden bağlayın"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "Kayıt"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "yanıtladı"
 msgid "Replied"
 msgstr "Yanıtladı"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "Yanıtlayan"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "Bir asistanın, botun veya bir ekip arkadaşının hazırladığı yanı
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "Operatör yeniden etkinleştirene kadar yanıtlar ve bültenler reddedilir."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "yanıtlar gelen kutusunda"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "Seçici"
 msgid "semicolons"
 msgstr "noktalı virgül"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "“{name}” {when} tarihinde gönderilsin mi?"
 msgid "Send ({sendKeys})"
 msgstr "Gönder ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "{name} gönderilsin"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "Sinyal gönder"
@@ -20401,6 +20552,7 @@ msgstr "Yeni kod gönder"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "Bize bir mesaj gönderin; yanıtımız burada görünür."
 msgid "Send without the design"
 msgstr "Tasarımsız gönder"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "Kendinize bir deneme gönderin"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "Tasarımsız gönder"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "Gönderen"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "Gönderen"
 
@@ -20611,6 +20772,10 @@ msgstr "Gönderen kimliği"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "Gönderen hazır değil: {name}, {problem}. Bu düzeltilene kadar gönderim başlayamaz."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "Gönderen hazır"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "Gönderen kaydedildi"
@@ -20633,6 +20798,11 @@ msgstr "Gönderenler"
 #: src/lib/enums.ts
 msgid "Sending"
 msgstr "Gönderme"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sending"
+msgstr "Gönderim"
 
 #: src/features/settings/products/SenderTab.tsx
 msgctxt "SES tenant status"
@@ -20676,6 +20846,7 @@ msgstr "{since} tarihinden beri gönderim başarısız"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Gönderim çoktan başladı. Bunun yerine duraklatın ya da iptal edin."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "Gönderim hep başarısız oldu, bu yüzden Yuva vazgeçti."
 msgid "Sending on behalf of {name}"
 msgstr "{name} adına gönderiliyor"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "“{name}” için gönderim hızı"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "Gönderen kural: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "Gönderim hemen başlar"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20770,6 +20946,16 @@ msgstr "{0} üzerinden gönderir"
 #: src/features/status/RecentNotices.tsx
 msgid "Sent"
 msgstr "Gönderildi"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "Gönderildi"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Sent"
+msgstr "Gönderilen"
 
 #: src/features/broadcasts/Enrolled.tsx
 #: src/features/broadcasts/LastSent.tsx
@@ -21176,6 +21362,10 @@ msgstr "Konuşmaları göster"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Akışı, rozeti ve yerleştirmeyi göster"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "Grafikte göster"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "Alt alan adı"
 msgid "Subdomain not found"
 msgstr "Alt alan adı bulunamadı"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "Konu"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Konu (isteğe bağlı)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "Konu yazıldı"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22524,6 +22719,11 @@ msgstr "Abone"
 #: src/features/status/StatusPage.tsx
 msgid "Subscribers"
 msgstr "Aboneler"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Subscribers"
+msgstr "Abone"
 
 #: src/features/broadcasts/lists/import/Outcome.tsx
 msgid "Subscribers added"
@@ -22941,6 +23141,10 @@ msgstr "Bağlantıyı dene"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "Deneme e-postası"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "Deneme gönderildi"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "Onay ve hoş geldin e-postalarını gönderen e-posta kanalı. SMTP hesa
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "e-posta alan adı bu çalışma alanı için doğrulanmamış"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "{lists} listesindeki <0>{audience}</0> bu e-postayı alacak. Gönderilen e-posta geri alınamaz."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Öğeler ürünün web sohbetini kullanır ve ürünün henüz web sohbeti yok."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "Siz bakarken alıcı sayısı değişti. Yeni sayıyı kontrol edip yeniden onaylayın."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "Siz bakarken alıcı sayısı değişti; şimdi {recipients}. Onlara göndermek için yeniden onaylayın."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "Zaman"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Kime"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "Kime"
 
@@ -26070,6 +26285,11 @@ msgstr "{team} ekibinin {inbox} erişimini kaldırdı"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Takip aracı"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "İzleme"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "abonelikten çıktı"
 msgid "Unsubscribed"
 msgstr "Ayrıldı"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "Ayrılan"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "Genellikle client secret yanlıştır ya da süresi dolmuştur veya yön
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "Genellikle istemci gizli anahtarı ya da OAuth istemcisindeki yönlendirme URL'si yanlıştır. İkisini de kontrol edip yeniden oturum açın."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "UTM etiketleri"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "Nelerden ve nerede haberdar olacağınız: cihazlarınızda anlık bildi
 msgid "What’s new"
 msgstr "Yenilikler"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "Ne zaman"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "Ne zaman"
 
@@ -27884,6 +28119,10 @@ msgstr "Ne zaman gönderilsin"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "Kanalı oluştur'a bastığınızda"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "Siz gönderdiğinizde"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "Mesaj ve taslak yazma"
 msgid "Write notes"
 msgstr "Not yazma"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "Konu yaz"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "Yanıtı yazma"
@@ -28388,6 +28631,10 @@ msgstr "İnsanların alacağı mesajı yazın."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "Yanıtı şimdi yazın; konuşmaya ne olacağını makronun sayfasında ekleyin."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "Alıcıların göreceği konuyu yazın"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "Taslağınız yok. Yazmaya başladığınız postalar burada tutulur."
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Hiç uygulama bağlamadınız."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "Henüz deneme göndermediniz. Göndermeden önce kendinize bir deneme yollamanızı öneririz."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva, App Store'daki sürümünüzü bilmiyor. Önce çalışan bir App Store bağlantısı ekleyin ya da burayı boş bırakın."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva açılmaları izlemez; tıklama ve yanıt sayar."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

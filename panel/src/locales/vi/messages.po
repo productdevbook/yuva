@@ -648,6 +648,10 @@ msgstr "{cancel, plural, other {Lượt nhập bạn không bắt đầu sẽ b�
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {Chưa có kênh nào.} other {Khách hàng nhắn qua # kênh.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "{clickShare} số đã gửi"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {Hôm nay nhóm đã đóng # cuộc trò chuyện.}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} chưa đọc"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} sẽ bị xóa. Không thể hoàn tác."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} địa chỉ bị trả lại"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {# lượt đăng ký danh sách.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, other {# danh sách}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, other {# thư}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, other {# người sẽ được thông báo}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, other {# người}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, other {# người}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, other {# người nhận}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, other {# người đăng ký}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, other {# đăng ký và bản ghi đồng ý của nó sẽ bị xóa.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, other {Hẹn giờ cho # người}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, other {Gửi ngay cho # người}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} thư mỗi giây"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} thư mỗi giây · cứ {every} một thư"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 sẵn sàng"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, other {Một không gian làm việc chạy # lượt 
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} để chọn, {shift} và nhấp để chọn một dải, {escape} để bỏ chọn. Một thay đổi hàng loạt áp dụng cho tối đa 100 cuộc trò chuyện mỗi lần."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, tên miền đã xác minh"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "Đã gửi {sent} e-mail"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, other {# người}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · chọn tệp khác"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} người báo là thư rác"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "Thêm Yuva vào tài liệu của bạn"
 msgid "added"
 msgstr "đã thêm"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "Bất kỳ chủ sở hữu hoặc quản trị viên nào"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Bất kỳ địa chỉ http hoặc https công khai nào, không có tên người dùng hoặc mật khẩu."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "Bất cứ lúc nào"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "Trước khi bạn kết nối"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "Trước khi gửi"
 
@@ -6112,6 +6146,10 @@ msgstr "Chọn “Chuyển tiếp một bản sao thư đến” địa chỉ đ
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "Chọn “Tạo mật khẩu ứng dụng”, đặt tên “Yuva” và tạo."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "Chọn một danh sách"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "Chọn khu vực"
@@ -6140,6 +6178,14 @@ msgstr "Chọn “Sửa”, đổi hoặc gỡ quy tắc, rồi tiếp tục."
 msgid "Choose how customers reach you."
 msgstr "Chọn cách khách hàng liên hệ với bạn."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "Chọn danh sách"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "Chọn người gửi"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "Chọn cuộc trò chuyện với {name}"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "Chọn người trả lời các cuộc trò chuyện của sản phẩm này, hoặc mời người mới."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "Chọn thư được gửi từ ai"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "đã nhấp"
 msgid "Clicked"
 msgstr "Đã nhấp"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "Đã nhấp"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "Nhấp trong thư hàng loạt"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "đã nhấp vào liên kết"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "Lượt nhấp"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "So sánh trong báo cáo hỗ trợ"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "so với {prior}"
 
@@ -6492,6 +6551,7 @@ msgstr "Đã xóa thành phần"
 msgid "Components"
 msgstr "Thành phần"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "Liên hệ giữ nguyên các giá trị đang có; chúng hiển thị 
 msgid "contains"
 msgstr "chứa"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "Nội dung"
@@ -7025,6 +7086,10 @@ msgstr "Không thể lưu khóa. Kiểm tra các trường rồi thử lại."
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "Đếm lượt nhấp"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "Có đếm"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "Mô tả"
 msgid "Description (optional)"
 msgstr "Mô tả (không bắt buộc)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "Mô tả (không bắt buộc)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "Thiết kế"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "Đã chọn thiết kế"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "xong"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "Xong"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Mục đã xong và tạm hoãn rời khỏi hộp thư của bạn; không mất gì cả."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "Xong chỉnh sửa"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "Chuỗi trước đó"
 msgid "Economy"
 msgstr "Tiết kiệm"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "Sửa để đổi tên, tên bot và ảnh; thu hồi cũng ở đây."
 msgid "Edit component"
 msgstr "Sửa thành phần"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "Hoàn tất việc di chuyển?"
 msgid "Finish without checking"
 msgstr "Hoàn tất mà không kiểm tra"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "Đến bước nhóm"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Mục tiêu"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "Gửi đi"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "Nó đã được hủy liên kết khỏi ý tưởng."
 msgid "It was unlinked from the incident."
 msgstr "Nó đã được hủy liên kết khỏi sự cố."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "Đã gửi đến <0>{sent}</0> người và <1>{replied}</1> người đã trả lời, mỗi câu trả lời là một cuộc trò chuyện trong hộp thư."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "Đã gửi đến <0>{sent}</0> người; <1>{clicked}</1> người mở liên kết và <2>{replied}</2> người trả lời, mỗi câu trả lời là một cuộc trò chuyện trong hộp thư."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "Nó sẽ hành động với danh nghĩa bạn, <0>{email}</0>, chỉ với quyền truy cập bạn cho phép bên dưới."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "Phiên bản ngôn ngữ"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "Phiên bản tìm thấy gần nhất trên App Store: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "kéo dài {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "Để sau"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "Liên kết và nguồn cấp tiếp tục dùng địa chỉ trên máy
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "Các liên kết sẽ trỏ tới tên miền liên kết của máy chủ này thay vì của bạn. Bộ lọc thư rác xem xét tên miền liên kết."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "Liệt kê tối đa 100 loại."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "Liệt kê tối đa 20 origin."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "Đã chọn danh sách"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "{rest} cuộc trò chuyện tiếp theo"
 msgid "Next attempt"
 msgstr "Lần thử tiếp theo"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "Thư hàng loạt tiếp theo"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Lần kiểm tra tiếp theo {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "Không có chủ đề"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Chưa có chủ đề"
@@ -15014,9 +15104,18 @@ msgstr "Chưa có ai. Mọi người sẽ xuất hiện khi họ viết cho bạ
 msgid "None"
 msgstr "Không có"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "Không có"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "Không có (chỉ relay cục bộ và máy chủ thử nghiệm)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "Chưa chọn"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "Không phải bí mật: nó nằm trong ứng dụng của bạn. Ứng
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "Địa chỉ email không hợp lệ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "Không thêm"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "Hoàn toàn không"
 msgid "Not checked yet"
 msgstr "Chưa kiểm tra"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "Chưa chọn"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "Chưa hoàn tất. Hãy hoàn tất hoặc gỡ bỏ trước khi gửi."
@@ -15099,9 +15206,17 @@ msgstr "Chưa xác nhận"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Chưa kết nối. Trang này cập nhật khi bạn đăng nhập xong."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "Không đếm"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Chưa gửi được"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "Chưa xong"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "Thông báo khi chưa có người phụ trách"
 msgid "now"
 msgstr "bây giờ"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "Đã phản đối mọi thư"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Trong {counted} người được tính, {out} người bị bỏ qua khi đến hạn gửi thư."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "trên {recipients} người; bỏ qua {skipped}"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "Cũ nhất trước"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "Bật"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "Vào ngày và giờ bạn chọn"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "Chọn ngày và giờ…"
 msgid "Pick a design first."
 msgstr "Hãy chọn một thiết kế trước."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "Chọn một thiết kế hoặc bắt đầu trống"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "Hãy chọn một thiết kế hiển thị không lỗi."
@@ -17466,6 +17594,10 @@ msgstr "Hãy chọn ít nhất một."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "Chọn tối đa {longest} ngày."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "Chọn thiết kế"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "Xem trước thiết kế"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "Văn bản xem trước"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "Thư hàng loạt trước"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "Đã đánh giá cuộc trò chuyện là tệ"
 msgid "Rated the conversation good"
 msgstr "Đã đánh giá cuộc trò chuyện là tốt"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "Tỷ lệ tính trên {total} e-mail đã gửi; mũi tên cho thấy thay đổi so với thư hàng loạt trước. Yuva đếm lượt nhấp và câu trả lời; không theo dõi lượt mở."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "Tỷ lệ theo từng thư hàng loạt"
@@ -18482,6 +18614,11 @@ msgstr "Kết nối lại {address}"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "Kết nối lại {provider}"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "Nhật ký"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "đã trả lời"
 msgid "Replied"
 msgstr "Đã trả lời"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "Đã trả lời"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "Các phản hồi do trợ lý, bot hoặc đồng nghiệp soạn xuấ
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "Câu trả lời và thư hàng loạt bị từ chối cho đến khi người vận hành khôi phục."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "thư trả lời nằm trong hộp thư"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "Bộ chọn"
 msgid "semicolons"
 msgstr "dấu chấm phẩy"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "Gửi “{name}” vào {when}?"
 msgid "Send ({sendKeys})"
 msgstr "Gửi ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "Gửi {name}"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "Gửi tín hiệu"
@@ -20401,6 +20552,7 @@ msgstr "Gửi mã mới"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "Hãy gửi tin nhắn cho chúng tôi; câu trả lời của chúng tô
 msgid "Send without the design"
 msgstr "Gửi không kèm thiết kế"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "Gửi thử cho chính bạn"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "Gửi không kèm thiết kế"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "Người gửi"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "Người gửi"
 
@@ -20611,6 +20772,10 @@ msgstr "Danh tính người gửi"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "Người gửi chưa sẵn sàng: {name}, {problem}. Không thể bắt đầu gửi cho đến khi sửa xong."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "Người gửi sẵn sàng"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "Đã lưu người gửi"
@@ -20631,6 +20796,11 @@ msgstr "Người gửi"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "Đang gửi"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "Đang gửi"
 
@@ -20676,6 +20846,7 @@ msgstr "Gửi không thành công từ {since}"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Việc gửi đã bắt đầu. Hãy tạm dừng hoặc hủy thay vào đó."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "Việc gửi liên tục thất bại nên Yuva đã bỏ cuộc."
 msgid "Sending on behalf of {name}"
 msgstr "Đang gửi thay mặt {name}"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "Tốc độ gửi của “{name}”"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "Quy tắc gửi: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "Việc gửi bắt đầu ngay"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "gửi qua {0}"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "Đã gửi"
 
@@ -21176,6 +21362,10 @@ msgstr "Xem hội thoại"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Hiện nguồn cấp, huy hiệu và mã nhúng"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "Hiện trên biểu đồ"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "Tên miền phụ"
 msgid "Subdomain not found"
 msgstr "Không tìm thấy tên miền phụ"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "Chủ đề"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Chủ đề (không bắt buộc)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "Đã viết tiêu đề"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "Người đăng ký"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "Người đăng ký"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "Người đăng ký"
 
@@ -22941,6 +23141,10 @@ msgstr "Kiểm tra kết nối"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "Thư thử"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "Đã gửi thử"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "Kênh email gửi thư xác nhận và chào mừng. Nó cần một tà
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "tên miền email chưa được xác minh cho không gian làm việc này"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "Email gửi tới <0>{audience}</0> trong {lists}. Email đã gửi không thể thu hồi."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Các phần tử dùng chat web của sản phẩm, mà sản phẩm chưa có."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "Số người nhận đã thay đổi kể từ khi bạn xem. Hãy kiểm tra số mới và xác nhận lại."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "Số người nhận đã thay đổi trong lúc bạn xem. Giờ là {recipients}. Hãy xác nhận lại để gửi cho họ."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "Thời gian"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (cổng 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Đến"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "Đến"
 
@@ -26070,6 +26285,11 @@ msgstr "Đã thu hồi quyền truy cập {inbox} của nhóm {team}"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "Theo dõi"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "đã hủy đăng ký"
 msgid "Unsubscribed"
 msgstr "Đã hủy đăng ký"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "Đã hủy đăng ký"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "Thường là client secret sai hoặc hết hạn, hoặc URL chuyển 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "Thường là client secret, hoặc URL chuyển hướng trong ứng dụng khách OAuth, bị sai. Hãy kiểm tra cả hai, rồi đăng nhập lại."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "Thẻ UTM"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "Bạn được báo về điều gì, và ở đâu: thông báo đẩy 
 msgid "What’s new"
 msgstr "Có gì mới"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "Khi nào"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "Khi nào"
 
@@ -27884,6 +28119,10 @@ msgstr "Khi nào gửi"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "Khi bạn nhấn Tạo kênh"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "Khi bạn gửi"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "Viết tin nhắn và bản nháp"
 msgid "Write notes"
 msgstr "Viết ghi chú"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "Viết tiêu đề"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "Viết câu trả lời"
@@ -28388,6 +28631,10 @@ msgstr "Viết tin nhắn mà mọi người sẽ nhận."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "Hãy viết câu trả lời ngay; thêm điều xảy ra với cuộc trò chuyện ở trang của macro."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "Viết tiêu đề người nhận sẽ thấy"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "Bạn không có thư nháp. Thư bạn bắt đầu viết được lư
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Bạn chưa kết nối ứng dụng nào."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "Bạn chưa gửi thử. Chúng tôi khuyên bạn gửi thử cho chính mình trước khi gửi."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva không biết phiên bản của bạn trên App Store. Trước tiên hãy thêm một liên kết App Store hoạt động, hoặc để trống ô này."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva không theo dõi lượt mở; chỉ đếm lượt nhấp và trả lời."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

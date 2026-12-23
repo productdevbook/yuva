@@ -648,6 +648,10 @@ msgstr "{cancel, plural, one {Μια εισαγωγή που δεν θα ξεκ�
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {Δεν έχει κανάλια ακόμη.} one {Οι πελάτες του γράφουν μέσω # καναλιού.} other {Οι πελάτες του γράφουν μέσω # καναλιών.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "{clickShare} των απεσταλμένων"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {Σήμερα η ομάδα έκλεισε # συνομιλία.} other {Σήμερα η ομάδα έκλεισε # συνομιλίες.}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} μη αναγνωσμένα"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "Το {leftLabel} διαγράφεται. Αυτό δεν μπορεί να αναιρεθεί."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} διευθύνσεις επέστρεψαν"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# συνδρομή σε λίστα.} other {# συνδρομές σε λίστες.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# λίστα} other {# λίστες}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {# μήνυμα} other {# μηνύματα}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, one {# άτομο θα ειδοποιηθεί} other {# άτ
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# άτομο} other {# άτομα}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, one {# άτομο} other {# άτομα}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {# παραλήπτης} other {# παραλήπτες}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, one {# συνδρομητής} other {# συνδρομητές}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, one {Η # συνδρομή του και η καταγραφή συναίνεσης διαγράφονται.} other {Οι # συνδρομές του και οι καταγραφές συναίνεσης διαγράφονται.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, one {Προγραμματισμός για # άτομο} other {Προγραμματισμός για # άτομα}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, one {Αποστολή τώρα σε # άτομο} other {Αποστολή τώρα σε # άτομα}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} μηνύματα το δευτερόλεπτο"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} μηνύματα το δευτερόλεπτο · ένα κάθε {every}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 έτοιμα"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, one {# εισαγωγή εκτελείται κάθε 
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "Το {select} επιλέγει, το {shift} και ένα κλικ επιλέγουν εύρος, το {escape} καθαρίζει την επιλογή. Μια μαζική αλλαγή ισχύει το πολύ για 100 συνομιλίες τη φορά."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, ο τομέας επαληθεύτηκε"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "{sent} e-mail στάλθηκαν"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {# άτομο} other {# άτομα}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · επιλέξτε άλλο αρχείο"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} το ανέφεραν ως ανεπιθύμητο"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "Προσθέστε το Yuva στην τεκμηρίωσή σας"
 msgid "added"
 msgstr "προστέθηκε"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "Οποιοσδήποτε ιδιοκτήτης ή διαχειριστή�
 msgid "Any public http or https address, without a user name or password."
 msgstr "Οποιαδήποτε δημόσια διεύθυνση http ή https, χωρίς όνομα χρήστη ή κωδικό."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "Οποιαδήποτε ώρα"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "Πριν συνδέσετε"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "Πριν στείλετε"
 
@@ -6112,6 +6146,10 @@ msgstr "Επιλέξτε «Προώθηση αντιγράφου των εισε
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "Επιλέξτε «Δημιουργία κωδικού εφαρμογής», ονομάστε τον «Yuva» και δημιουργήστε τον."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "Επιλέξτε λίστα"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "Επιλέξτε περιοχή"
@@ -6140,6 +6178,14 @@ msgstr "Επιλέξτε «Επεξεργασία», αλλάξτε ή αφαι�
 msgid "Choose how customers reach you."
 msgstr "Επιλέξτε πώς σάς φτάνουν οι πελάτες."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "Επιλογή λίστας"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "Επιλογή αποστολέα"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "Επιλογή της συνομιλίας με τον/την {name}"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "Επιλέξτε ποιος απαντά στις συνομιλίες αυτού του προϊόντος ή προσκαλέστε νέα άτομα."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "Επιλέξτε από ποιον έρχεται"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "έκανε κλικ"
 msgid "Clicked"
 msgstr "Έκαναν κλικ"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "Έκαναν κλικ"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "Κλικ σε μαζική αποστολή"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "έκανε κλικ σε σύνδεσμο"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "Κλικ"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "Σύγκριση στην αναφορά υποστήριξης"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "σε σύγκριση με {prior}"
 
@@ -6492,6 +6551,7 @@ msgstr "Το στοιχείο διαγράφηκε"
 msgid "Components"
 msgstr "Στοιχεία"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "Οι επαφές κρατούν τις τιμές που έχουν· �
 msgid "contains"
 msgstr "περιέχει"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "Περιεχόμενο"
@@ -7025,6 +7086,10 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση του κλειδι
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "Καταμέτρηση κλικ"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "Μετρώνται"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "Περιγραφή"
 msgid "Description (optional)"
 msgstr "Περιγραφή (προαιρετικά)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "Περιγραφή (προαιρετικά)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "Σχέδιο"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "Επιλέχθηκε σχέδιο"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "έγινε"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "Ολοκληρώθηκε"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Οι ολοκληρωμένες και οι σε αναβολή συνομιλίες φεύγουν από τα εισερχόμενά σας· τίποτα δεν χάνεται."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "Τέλος επεξεργασίας"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "Προηγούμενο νήμα"
 msgid "Economy"
 msgstr "Οικονομικό"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "Η επεξεργασία αλλάζει το όνομα, το όνομ�
 msgid "Edit component"
 msgstr "Επεξεργασία στοιχείου"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "Ολοκλήρωση της μεταφοράς;"
 msgid "Finish without checking"
 msgstr "Ολοκλήρωση χωρίς έλεγχο"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "Μετάβαση στο βήμα της ομάδας"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Στόχος"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "Φεύγει"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "Αποσυνδέθηκε από την ιδέα."
 msgid "It was unlinked from the incident."
 msgstr "Είχε αποσυνδεθεί από το περιστατικό."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "Στάλθηκε σε <0>{sent}</0> άτομα και <1>{replied}</1> απάντησαν, κάθε απάντηση είναι μια συνομιλία στα εισερχόμενα."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "Στάλθηκε σε <0>{sent}</0> άτομα· <1>{clicked}</1> άνοιξαν έναν σύνδεσμο και <2>{replied}</2> απάντησαν, κάθε απάντηση είναι μια συνομιλία στα εισερχόμενα."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "Θα ενεργεί ως εσείς, <0>{email}</0>, μόνο με την πρόσβαση που επιτρέπετε παρακάτω."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "Γλωσσικές εκδόσεις"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "Τελευταία έκδοση που βρέθηκε στο App Store: 
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "διήρκεσε {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "Αργότερα"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "Οι σύνδεσμοι και οι ροές συνεχίζουν να �
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "Οι σύνδεσμοι θα δείχνουν στον τομέα συνδέσμων αυτού του διακομιστή αντί για τον δικό σας. Τα φίλτρα spam εξετάζουν τους τομείς συνδέσμων."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "Αναφέρετε το πολύ 100 τύπους."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "Δώστε το πολύ 20 προελεύσεις."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "Επιλέχθηκε λίστα"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "Επόμενες {rest} συνομιλίες"
 msgid "Next attempt"
 msgstr "Επόμενη προσπάθεια"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "Επόμενη μαζική αποστολή"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Επόμενος έλεγχος {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "Χωρίς θέμα"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Χωρίς θέμα ακόμη"
@@ -15014,9 +15104,18 @@ msgstr "Κανείς ακόμη. Τα άτομα εμφανίζονται ότα
 msgid "None"
 msgstr "Κανένα"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "Κανένα"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "Κανένα (μόνο τοπικοί αναμεταδότες και δοκιμαστικοί διακομιστές)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "Καμία επιλογή"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "Δεν είναι μυστικό: ενσωματώνεται στην ε
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "Μη έγκυρη διεύθυνση e-mail"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "Δεν προστίθενται"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "Καθόλου"
 msgid "Not checked yet"
 msgstr "Δεν έχει ελεγχθεί ακόμη"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "Δεν επιλέχθηκε"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "Δεν είναι ακόμη πλήρες. Συμπληρώστε το ή αφαιρέστε το πριν από την αποστολή."
@@ -15099,9 +15206,17 @@ msgstr "Δεν έχει επιβεβαιωθεί ακόμη"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Δεν έχει συνδεθεί ακόμη. Αυτή η σελίδα ενημερώνεται όταν ολοκληρώσετε τη σύνδεση."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "Δεν μετρώνται"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Δεν παραδόθηκε"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "Εκκρεμεί"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "Ειδοποίηση όταν δεν υπάρχει υπεύθυνος"
 msgid "now"
 msgstr "τώρα"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "Αντιτάχθηκε σε κάθε αλληλογραφία"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Από τα {counted} άτομα που μετρήθηκαν, {out} παραλείφθηκαν όταν έληγε η αλληλογραφία τους."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "από {recipients} άτομα· {skipped} παραλείφθηκαν"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "Πρώτα τα παλαιότερα"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "Ενεργό"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "Τη μέρα και την ώρα που θα επιλέξετε"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "Επιλέξτε ημερομηνία και ώρα…"
 msgid "Pick a design first."
 msgstr "Επιλέξτε πρώτα σχέδιο."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "Επιλέξτε σχέδιο ή ξεκινήστε κενό"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "Επιλέξτε σχέδιο που αποδίδεται χωρίς σφάλματα."
@@ -17466,6 +17594,10 @@ msgstr "Επιλέξτε τουλάχιστον ένα."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "Επιλέξτε το πολύ {longest} ημέρες."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "Επιλογή σχεδίου"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "Προεπισκόπηση του σχεδίου"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "Κείμενο προεπισκόπησης"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "Προηγούμενη μαζική αποστολή"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "Αξιολόγησε τη συνομιλία αρνητικά"
 msgid "Rated the conversation good"
 msgstr "Αξιολόγησε τη συνομιλία θετικά"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "Τα ποσοστά αφορούν τα {total} e-mail που στάλθηκαν· τα βέλη δείχνουν την αλλαγή σε σχέση με την προηγούμενη μαζική αποστολή. Το Yuva μετρά κλικ και απαντήσεις· δεν παρακολουθεί ανοίγματα."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "Ποσοστά ανά μαζική αποστολή"
@@ -18482,6 +18614,11 @@ msgstr "Επανασύνδεση του {address}"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "Επανασύνδεση του {provider}"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "Ιστορικό"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "απάντησε"
 msgid "Replied"
 msgstr "Απάντησαν"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "Απάντησαν"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "Οι απαντήσεις που γράφει ένας βοηθός, έ�
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "Οι απαντήσεις και οι μαζικές αποστολές απορρίπτονται μέχρι να το επαναφέρει ο διαχειριστής συστήματος."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "οι απαντήσεις είναι στα εισερχόμενα"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "Επιλογέας"
 msgid "semicolons"
 msgstr "ερωτηματικά"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "Αποστολή του «{name}» στις {when};"
 msgid "Send ({sendKeys})"
 msgstr "Αποστολή ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "Αποστολή {name}"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "Αποστολή σήματος"
@@ -20401,6 +20552,7 @@ msgstr "Αποστολή νέου κωδικού"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "Στείλτε μας μήνυμα· η απάντησή μας εμφα
 msgid "Send without the design"
 msgstr "Αποστολή χωρίς το σχέδιο"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "Στείλτε στον εαυτό σας μια δοκιμή"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "Αποστολή χωρίς το σχέδιο"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "Αποστολέας"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "Αποστολέας"
 
@@ -20611,6 +20772,10 @@ msgstr "Ταυτότητα αποστολέα"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "Ο αποστολέας δεν είναι έτοιμος: {name}, {problem}. Η αποστολή δεν μπορεί να ξεκινήσει μέχρι να διορθωθεί."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "Ο αποστολέας είναι έτοιμος"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "Ο αποστολέας αποθηκεύτηκε"
@@ -20631,6 +20796,11 @@ msgstr "Αποστολείς"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "Αποστολή"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "Αποστολή"
 
@@ -20676,6 +20846,7 @@ msgstr "Η αποστολή αποτυγχάνει από {since}"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Η αποστολή έχει ήδη ξεκινήσει. Κάντε αντί γι' αυτό παύση ή ακύρωση."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "Η αποστολή συνέχιζε να αποτυγχάνει, οπό
 msgid "Sending on behalf of {name}"
 msgstr "Αποστολή εκ μέρους του {name}"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "Ρυθμός αποστολής του «{name}»"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "Κανόνας αποστολής: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "Η αποστολή ξεκινά αμέσως"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "στέλνει μέσω {0}"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "Στάλθηκε"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "Στάλθηκε"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "Στάλθηκε"
 
@@ -21176,6 +21362,10 @@ msgstr "Εμφάνιση συνομιλιών"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Εμφάνιση ροής, σήματος και ενσωμάτωσης"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "Εμφάνιση στο γράφημα"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "Υποτομέας"
 msgid "Subdomain not found"
 msgstr "Ο υποτομέας δεν βρέθηκε"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "Θέμα"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Θέμα (προαιρετικό)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "Το θέμα γράφτηκε"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "Συνδρομητής"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "Συνδρομητές"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "Συνδρομητές"
 
@@ -22941,6 +23141,10 @@ msgstr "Δοκιμή σύνδεσης"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "Δοκιμαστικό e-mail"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "Η δοκιμή στάλθηκε"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "Το κανάλι e-mail που στέλνει τα e-mail επιβεβ�
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "το domain του email δεν έχει επαληθευτεί για αυτόν τον χώρο εργασίας"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "Το email πηγαίνει σε <0>{audience}</0> της λίστας {lists}. Ένα απεσταλμένο email δεν ανακαλείται."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Τα στοιχεία χρησιμοποιούν τη διαδικτυακή συνομιλία του προϊόντος, και αυτό δεν έχει ακόμη."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "Ο αριθμός των παραληπτών άλλαξε από τότε που κοιτάξατε. Ελέγξτε τον νέο αριθμό και επιβεβαιώστε ξανά."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "Ο αριθμός των παραληπτών άλλαξε ενώ κοιτάζατε. Τώρα είναι {recipients}. Επιβεβαιώστε ξανά για να σταλεί σε αυτούς."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "Ώρα"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (θύρα 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Προς"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "Προς"
 
@@ -26070,6 +26285,11 @@ msgstr "Αφαίρεσε την πρόσβαση της ομάδας {team} στ
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "Παρακολούθηση"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "διέγραψε την εγγραφή"
 msgid "Unsubscribed"
 msgstr "Διαγράφηκαν από τη λίστα"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "Διαγράφηκαν από τη λίστα"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "Συνήθως το μυστικό πελάτη είναι λάθος ή
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "Συνήθως το μυστικό πελάτη ή η διεύθυνση ανακατεύθυνσης στον πελάτη OAuth είναι λάθος. Ελέγξτε και τα δύο και συνδεθείτε ξανά."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "Ετικέτες UTM"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "Για τι ενημερώνεστε και πού: push στις συσ
 msgid "What’s new"
 msgstr "Τι νέο υπάρχει"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "Πότε"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "Πότε"
 
@@ -27884,6 +28119,10 @@ msgstr "Πότε να σταλεί"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "Όταν πατήσετε Δημιουργία καναλιού"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "Όταν το στείλετε"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "Εγγραφή μηνυμάτων και πρόχειρων"
 msgid "Write notes"
 msgstr "Εγγραφή σημειώσεων"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "Γράψτε θέμα"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "Σύνταξη της απάντησης"
@@ -28388,6 +28631,10 @@ msgstr "Γράψτε το μήνυμα που θα λαμβάνουν οι άλ�
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "Γράψτε την απάντηση τώρα· προσθέστε τι συμβαίνει στη συνομιλία στη σελίδα της μακροεντολής."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "Γράψτε το θέμα που θα δουν οι παραλήπτες"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "Δεν έχετε πρόχειρα. Τα μηνύματα που αρχ�
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Δεν έχετε συνδέσει εφαρμογές."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "Δεν έχετε στείλει ακόμη δοκιμή. Προτείνουμε να στείλετε μία στον εαυτό σας πριν από την αποστολή."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "DKIM του Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Το Yuva δεν γνωρίζει την έκδοσή σας στο App Store. Προσθέστε πρώτα έναν σύνδεσμο App Store που λειτουργεί ή αφήστε το κενό."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Το Yuva δεν παρακολουθεί ανοίγματα· μετρά κλικ και απαντήσεις."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

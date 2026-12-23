@@ -10,6 +10,8 @@ import { Activity } from "@/features/broadcasts/Activity"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
 import { isActive, useBroadcastAction, type BroadcastAction } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastLine } from "@/features/broadcasts/BroadcastLine"
+import { BroadcastNav, useNeighbours } from "@/features/broadcasts/BroadcastNav"
+import { ContentCard } from "@/features/broadcasts/ContentCard"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { Details } from "@/features/broadcasts/Details"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
@@ -49,6 +51,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
   const duplicate = useDuplication(b)
   const action = useBroadcastAction(b.id)
   const trail = useBroadcastTrail(b)
+  const neighbours = useNeighbours(b)
   const inboxZone = useInboxes().data?.find((i) => i.id === b.inbox_id)?.timezone
   const rate = useInboxChannels(b.inbox_id).data?.find((c) => c.id === b.channel_id)?.email?.broadcast_rate
   const scheduled = b.state === "scheduled"
@@ -118,6 +121,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
     actions: [
       ...(main ? [main] : []),
       ...rest.flat(),
+      ...neighbours.actions,
       ...(scheduled
         ? []
         : tabs.map(([v, label]) => ({ id: `broadcast-tab-${v}`, label, keys: tabKeys[v], run: () => open(v) }))),
@@ -133,9 +137,10 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
         tab !== "report" &&
         tabs.length > 1 && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />
       }
-      aside={<BroadcastAside b={b} all={!scheduled} />}
+      aside={<BroadcastAside b={b} />}
       actions={
         <>
+          <BroadcastNav prev={neighbours.prev} next={neighbours.next} />
           {main && (
             <Button
               variant={paused ? "default" : "outline"}
@@ -154,8 +159,18 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
       <ActionProblem b={b} error={action.error} />
       <SendingBanner b={b} />
       {tab === "report" && <Report b={b} />}
+      {tab !== "recipients" && (
+        <ContentCard
+          inboxId={b.inbox_id}
+          channelId={b.channel_id}
+          designId={b.design_id}
+          subject={b.subject}
+          preheader={b.preheader ?? ""}
+          canEditDesign={canManage}
+        />
+      )}
       {tab === "recipients" && <Recipients b={b} />}
-      {tab === "broadcast" && <Details b={b} without={ASIDE_KEYS} />}
+      {tab === "broadcast" && <Details b={b} without={[...ASIDE_KEYS, "created", "scheduled", "test"]} />}
       <Activity b={b} />
       <Suspense fallback={null}>
         {dialog === "pace" && <PaceDialog b={b} rate={rate} onClose={() => setDialog(null)} />}

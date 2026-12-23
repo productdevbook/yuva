@@ -648,6 +648,10 @@ msgstr "{cancel, plural, other {Impor yang tidak Anda mulai dibatalkan setelah #
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {Belum ada kanal.} other {Pelanggan menulis kepadanya melalui # kanal.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "{clickShare} dari yang terkirim"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {Hari ini tim menutup # percakapan.}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} belum dibaca"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "{leftLabel} dihapus. Tindakan ini tidak dapat dibatalkan."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} alamat terpental"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {# langganan daftar.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, other {# daftar}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, other {# e-mail}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, other {# orang akan diberi tahu}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, other {# orang}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, other {# orang}}"
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, other {# penerima}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, other {# pelanggan}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, other {# langganan dan catatan persetujuannya dihapus.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, other {Jadwalkan untuk # orang}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, other {Kirim sekarang ke # orang}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} email per detik"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} email per detik · satu setiap {every}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 siap"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, other {# impor berjalan sekaligus di satu ruang kerja.
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} untuk memilih, {shift} dan klik untuk memilih rentang, {escape} untuk menghapus pilihan. Perubahan massal berlaku paling banyak untuk 100 percakapan sekaligus."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}, domain terverifikasi"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "{sent} e-mail terkirim"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, other {# orang}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · pilih file lain"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "{spam} melaporkannya sebagai spam"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "Tambahkan Yuva ke dokumentasi Anda"
 msgid "added"
 msgstr "ditambahkan"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "Pemilik atau admin mana pun"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Alamat http atau https publik apa pun, tanpa nama pengguna atau kata sandi."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "Kapan saja"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "Sebelum Anda menghubungkan"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "Sebelum mengirim"
 
@@ -6112,6 +6146,10 @@ msgstr "Pilih “Teruskan salinan email masuk ke” alamat itu, simpan salinan G
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "Pilih “Buat kata sandi aplikasi”, beri nama “Yuva”, lalu buat."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "Pilih daftar"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "Pilih wilayah"
@@ -6140,6 +6178,14 @@ msgstr "Pilih “Edit”, ubah atau hilangkan aturannya, lalu lanjutkan."
 msgid "Choose how customers reach you."
 msgstr "Pilih cara pelanggan menghubungi Anda."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "Pilih daftar"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "Pilih pengirim"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "Pilih percakapan dengan {name}"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "Pilih siapa yang menjawab percakapan produk ini, atau undang orang baru."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "Pilih dari siapa email ini"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "diklik"
 msgid "Clicked"
 msgstr "Mengeklik"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "Mengeklik"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "Mengeklik siaran"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "mengeklik tautan"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "Klik"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "Bandingkan di laporan dukungan"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "dibandingkan {prior}"
 
@@ -6492,6 +6551,7 @@ msgstr "Komponen dihapus"
 msgid "Components"
 msgstr "Komponen"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "Kontak mempertahankan nilai yang dimilikinya; nilai itu tampil sebagai a
 msgid "contains"
 msgstr "berisi"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "Konten"
@@ -7025,6 +7086,10 @@ msgstr "Tidak dapat menyimpan kunci. Periksa kolom lalu coba lagi."
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "Hitung klik"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "Dihitung"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "Deskripsi"
 msgid "Description (optional)"
 msgstr "Deskripsi (opsional)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "Deskripsi (opsional)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "Desain"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "Desain dipilih"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "selesai"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "Selesai"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Yang selesai dan ditunda keluar dari kotak masuk Anda; tidak ada yang hilang."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "Selesai mengedit"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "Utas sebelumnya"
 msgid "Economy"
 msgstr "Ekonomis"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "Ubah mengganti nama, nama bot, dan gambar; mencabut juga ada di sana."
 msgid "Edit component"
 msgstr "Edit komponen"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "Selesaikan migrasi?"
 msgid "Finish without checking"
 msgstr "Selesaikan tanpa memeriksa"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "Buka langkah tim"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "Sasaran"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "Dikirim"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "Tautan ke ide itu dilepas."
 msgid "It was unlinked from the incident."
 msgstr "Sudah diputus dari insiden."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "Dikirim ke <0>{sent}</0> orang dan <1>{replied}</1> membalas, setiap balasan menjadi percakapan di kotak masuk."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "Dikirim ke <0>{sent}</0> orang; <1>{clicked}</1> membuka tautan dan <2>{replied}</2> membalas, setiap balasan menjadi percakapan di kotak masuk."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "Ia akan bertindak sebagai Anda, <0>{email}</0>, hanya dengan akses yang Anda izinkan di bawah."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "Versi bahasa"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "Versi terakhir yang ditemukan di App Store: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "berlangsung {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "Nanti"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "Tautan dan feed tetap memakai alamat di server ini sampai nama host dan 
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "Tautan akan mengarah ke domain tautan server ini, bukan milik Anda. Filter spam memperhatikan domain tautan."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "Cantumkan paling banyak 100 jenis."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "Cantumkan paling banyak 20 origin."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "Daftar dipilih"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "{rest} percakapan berikutnya"
 msgid "Next attempt"
 msgstr "Percobaan berikutnya"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "Siaran berikutnya"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Pemeriksaan berikutnya {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "Tanpa subjek"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Belum ada subjek"
@@ -15014,9 +15104,18 @@ msgstr "Belum ada siapa pun. Orang muncul saat mereka menulis kepada Anda."
 msgid "None"
 msgstr "Tidak ada"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "Tidak ada"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "Tidak ada (hanya relay lokal dan server uji)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "Belum dipilih"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "Bukan rahasia: ia dikirim di dalam aplikasi Anda. Aplikasi native tidak 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "Alamat email tidak valid"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "Tidak ditambahkan"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "Sama sekali tidak"
 msgid "Not checked yet"
 msgstr "Belum diperiksa"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "Belum dipilih"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "Belum lengkap. Lengkapi atau hapus sebelum mengirim."
@@ -15099,9 +15206,17 @@ msgstr "Belum dikonfirmasi"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "Belum terhubung. Halaman ini diperbarui saat Anda selesai masuk."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "Tidak dihitung"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "Tidak terkirim"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "Belum selesai"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "Beri tahu saat belum ada penanggung jawab"
 msgid "now"
 msgstr "sekarang"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "Keberatan terhadap semua email"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Dari {counted} orang yang dihitung, {out} dilewati saat e-mail mereka jatuh tempo."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "dari {recipients} orang; {skipped} dilewati"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "Terlama dulu"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "Aktif"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "Pada hari dan jam yang Anda pilih"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "Pilih tanggal dan waktu…"
 msgid "Pick a design first."
 msgstr "Pilih desain dulu."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "Pilih desain atau mulai kosong"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "Pilih desain yang dirender tanpa kesalahan."
@@ -17466,6 +17594,10 @@ msgstr "Pilih setidaknya satu."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "Pilih paling banyak {longest} hari."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "Pilih desain"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "Pratinjau desain"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "Teks pratinjau"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "Siaran sebelumnya"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "Menilai percakapan buruk"
 msgid "Rated the conversation good"
 msgstr "Menilai percakapan baik"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "Tingkat dihitung dari {total} e-mail terkirim; panah menunjukkan perubahan dari siaran massal sebelumnya. Yuva menghitung klik dan balasan; tidak melacak pembukaan."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "Tingkat per siaran massal"
@@ -18482,6 +18614,11 @@ msgstr "Hubungkan ulang {address}"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "Hubungkan ulang {provider}"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "Catatan"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "membalas"
 msgid "Replied"
 msgstr "Membalas"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "Membalas"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "Balasan yang ditulis asisten, bot, atau rekan muncul di sini sampai sese
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "Balasan dan siaran massal ditolak sampai operator memulihkannya."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "balasan ada di kotak masuk"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "Selektor"
 msgid "semicolons"
 msgstr "titik koma"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "Kirim “{name}” pada {when}?"
 msgid "Send ({sendKeys})"
 msgstr "Kirim ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "Kirim {name}"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "Kirim sinyal"
@@ -20401,6 +20552,7 @@ msgstr "Kirim kode baru"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "Kirimi kami pesan; balasan kami muncul di sini."
 msgid "Send without the design"
 msgstr "Kirim tanpa desain"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "Kirim uji ke diri sendiri"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "Kirim tanpa desain"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "Pengirim"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "Pengirim"
 
@@ -20611,6 +20772,10 @@ msgstr "Identitas pengirim"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "Pengirim belum siap: {name}, {problem}. Pengiriman tidak dapat dimulai sampai diperbaiki."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "Pengirim siap"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "Pengirim disimpan"
@@ -20631,6 +20796,11 @@ msgstr "Pengirim"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "Mengirim"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "Mengirim"
 
@@ -20676,6 +20846,7 @@ msgstr "Pengiriman gagal sejak {since}"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Pengiriman sudah dimulai. Jeda atau batalkan saja."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "Pengiriman terus gagal, jadi Yuva menyerah."
 msgid "Sending on behalf of {name}"
 msgstr "Mengirim atas nama {name}"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "Laju pengiriman “{name}”"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "Aturan pengiriman: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "Pengiriman langsung dimulai"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "mengirim lewat {0}"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "Terkirim"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "Terkirim"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "Terkirim"
 
@@ -21176,6 +21362,10 @@ msgstr "Tampilkan percakapan"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Tampilkan feed, lencana, dan sematan"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "Tampilkan di grafik"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "Subdomain"
 msgid "Subdomain not found"
 msgstr "Subdomain tidak ditemukan"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "Subjek"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Subjek (opsional)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "Subjek ditulis"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "Pelanggan"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "Pelanggan"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "Pelanggan"
 
@@ -22941,6 +23141,10 @@ msgstr "Uji koneksi"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "Email uji"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "Uji terkirim"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "Saluran email yang mengirim email konfirmasi dan sambutan. Ia butuh akun
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "domain email belum diverifikasi untuk ruang kerja ini"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "Email dikirim ke <0>{audience}</0> di {lists}. Email yang terkirim tidak bisa ditarik."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Elemen ini memakai obrolan web produk, dan produk ini belum punya."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "Jumlah penerima berubah sejak Anda melihat. Periksa jumlah baru dan konfirmasi lagi."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "Jumlah penerima berubah saat Anda melihat. Sekarang {recipients}. Konfirmasi lagi untuk mengirim ke mereka."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "Waktu"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Kepada"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "Kepada"
 
@@ -26070,6 +26285,11 @@ msgstr "Mencabut akses tim {team} ke {inbox}"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "Pelacakan"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "berhenti berlangganan"
 msgid "Unsubscribed"
 msgstr "Berhenti berlangganan"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "Berhenti berlangganan"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "Biasanya rahasia klien salah atau kedaluwarsa, atau URL pengalihan bukan
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "Biasanya rahasia klien, atau URL pengalihan di klien OAuth, salah. Periksa keduanya, lalu masuk lagi."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "Tag UTM"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "Apa yang Anda dengar, dan di mana: push di perangkat Anda, peringatan di
 msgid "What’s new"
 msgstr "Yang baru"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "Kapan"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "Kapan"
 
@@ -27884,6 +28119,10 @@ msgstr "Kapan dikirim"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "Saat Anda menekan Buat kanal"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "Saat Anda mengirimnya"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "Tulis pesan dan draf"
 msgid "Write notes"
 msgstr "Tulis catatan"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "Tulis subjek"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "Menulis jawaban"
@@ -28388,6 +28631,10 @@ msgstr "Tulis pesan yang akan diterima orang."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "Tulis balasannya sekarang; tambahkan apa yang terjadi pada percakapan di halaman makro."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "Tulis subjek yang akan dilihat penerima"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "Anda tidak punya draf. Email yang mulai Anda tulis disimpan di sini."
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Anda belum menghubungkan aplikasi apa pun."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "Anda belum mengirim uji. Sebaiknya kirim satu ke diri sendiri sebelum mengirim."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "DKIM Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva tidak mengetahui versi Anda di App Store. Tambahkan dulu tautan App Store yang berfungsi, atau kosongkan kolom ini."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "Yuva tidak melacak pembukaan; Yuva menghitung klik dan balasan."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."

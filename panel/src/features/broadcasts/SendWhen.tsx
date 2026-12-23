@@ -72,10 +72,12 @@ export function SendWhen({
   b,
   send,
   update,
+  bare,
 }: {
   b: Broadcast
   send: SendAt
   update: ReturnType<typeof useUpdateBroadcast>
+  bare?: boolean
 }) {
   const { t } = useLingui()
   const inboxZone = useInboxes().data?.find((i) => i.id === b.inbox_id)?.timezone
@@ -83,15 +85,17 @@ export function SendWhen({
   const bad = !send.valid || undefined
   return (
     <FieldGroup>
-      <Choices
-        label={t`When`}
-        value={send.mode}
-        options={[
-          ["now", b.kind === "triggered" ? t`Start now` : t`Send now`],
-          ["later", t`Schedule`],
-        ]}
-        onChange={send.setMode}
-      />
+      {!bare && (
+        <Choices
+          label={t`When`}
+          value={send.mode}
+          options={[
+            ["now", b.kind === "triggered" ? t`Start now` : t`Send now`],
+            ["later", t`Schedule`],
+          ]}
+          onChange={send.setMode}
+        />
+      )}
       {send.mode === "later" && (
         <>
           <div className="grid grid-cols-2 gap-4">

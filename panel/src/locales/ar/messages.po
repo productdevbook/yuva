@@ -648,6 +648,10 @@ msgstr "{cancel, plural, zero {يُلغى الاستيراد الذي لا تب�
 msgid "{channels, plural, =0 {It has no channels yet.} one {Customers write to it through # channel.} other {Customers write to it through # channels.}}"
 msgstr "{channels, plural, =0 {ليس لديه قنوات بعد.} one {يكتب إليه العملاء عبر قناة واحدة.} two {يكتب إليه العملاء عبر قناتين.} few {يكتب إليه العملاء عبر # قنوات.} many {يكتب إليه العملاء عبر # قناة.} other {يكتب إليه العملاء عبر # قناة.}}"
 
+#: src/features/broadcasts/Report.tsx
+msgid "{clickShare} of those sent"
+msgstr "{clickShare} من المُرسَل إليهم"
+
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {أغلق الفريق اليوم محادثة واحدة.} two {أغلق الفريق اليوم محادثتين.} few {أغلق الفريق اليوم # محادثات.} many {أغلق الفريق اليوم # محادثة.} other {أغلق الفريق اليوم # محادثة.}}"
@@ -1066,6 +1070,10 @@ msgstr "{left} غير مقروءة"
 msgid "{leftLabel} is deleted. This cannot be undone."
 msgstr "سيُحذف {leftLabel}. لا يمكن التراجع عن هذا."
 
+#: src/features/broadcasts/Report.tsx
+msgid "{leftShare} · {bounced} addresses bounced"
+msgstr "{leftShare} · {bounced} عناوين مرتدة"
+
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {اشتراك واحد في قائمة.} two {اشتراكان في قائمتين.} few {# اشتراكات في قوائم.} many {# اشتراكًا في قوائم.} other {# اشتراك في قوائم.}}"
@@ -1127,7 +1135,6 @@ msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {قائمة واحدة} two {قائمتان} few {# قوائم} many {# قائمة} other {# قائمة}}"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
 msgstr "{n, plural, one {رسالة بريد واحدة} two {رسالتا بريد} few {# رسائل بريد} many {# رسالة بريد} other {# رسالة بريد}}"
 
@@ -1149,7 +1156,6 @@ msgstr "{n, plural, zero {لن يُبلَّغ أحد} one {سيُبلَّغ شخ
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, zero {# شخص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
 
@@ -1540,9 +1546,22 @@ msgstr "{people, plural, zero {# شخص} one {شخص واحد} two {شخصان} 
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {مستلم واحد} two {مستلمان} few {# مستلمين} many {# مستلمًا} other {# مستلم}}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{people, plural, zero {لا مشتركين} one {مشترك واحد} two {مشتركان} few {# مشتركين} many {# مشتركًا} other {# مشترك}}"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "{people, plural, one {Its # subscription and its consent record are deleted.} other {Its # subscriptions and their consent records are deleted.}}"
 msgstr "{people, plural, zero {يُحذف اشتراكه وسجل موافقته.} one {يُحذف اشتراكه الواحد وسجل موافقته.} two {يُحذف اشتراكاه وسجلا موافقتهما.} few {تُحذف اشتراكاته الـ # وسجلات موافقتها.} many {تُحذف اشتراكاته الـ # وسجلات موافقتها.} other {تُحذف اشتراكاته الـ # وسجلات موافقتها.}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Schedule for # person} other {Schedule for # people}}"
+msgstr "{people, plural, zero {جدولة لـ # شخص} one {جدولة لشخص واحد} two {جدولة لشخصين} few {جدولة لـ # أشخاص} many {جدولة لـ # شخصًا} other {جدولة لـ # شخص}}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "{people, plural, one {Send to # person now} other {Send to # people now}}"
+msgstr "{people, plural, zero {إرسال الآن إلى # شخص} one {إرسال الآن إلى شخص واحد} two {إرسال الآن إلى شخصين} few {إرسال الآن إلى # أشخاص} many {إرسال الآن إلى # شخصًا} other {إرسال الآن إلى # شخص}}"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "{percent}% · {sent} of {size}"
@@ -1675,6 +1694,10 @@ msgstr "{rate} رسالة في الثانية"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} رسالة في الثانية · رسالة كل {every}"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{ready} / 5 ready"
+msgstr "{ready} / 5 جاهزة"
+
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1740,6 +1763,10 @@ msgstr "{running, plural, zero {لا يعمل أي استيراد في وقت و
 msgid "{select} selects, {shift} and a click select a range, {escape} clears the selection. A bulk change applies to at most 100 conversations at once."
 msgstr "{select} للتحديد، و{shift} مع النقر لتحديد نطاق، و{escape} لمسح التحديد. يُطبَّق التغيير الجماعي على 100 محادثة كحد أقصى في المرة الواحدة."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "{sender}, domain verified"
+msgstr "{sender}، تم التحقق من النطاق"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "{sent} e-mails sent"
 msgstr "أُرسل {sent} بريد إلكتروني"
@@ -1768,6 +1795,10 @@ msgstr "{size, plural, one {شخص واحد} two {شخصان} few {# أشخاص}
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · اختر ملفًا آخر"
+
+#: src/features/broadcasts/Report.tsx
+msgid "{spam} reported it as spam"
+msgstr "أبلغ {spam} عنها كرسائل مزعجة"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -3393,6 +3424,7 @@ msgstr "أضف Yuva إلى وثائقك"
 msgid "added"
 msgstr "أُضيف"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
@@ -4387,6 +4419,7 @@ msgstr "أي مالك أو مشرف"
 msgid "Any public http or https address, without a user name or password."
 msgstr "أي عنوان http أو https عام، بلا اسم مستخدم أو كلمة مرور."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "في أي وقت"
@@ -5191,6 +5224,7 @@ msgid "Before you connect"
 msgstr "قبل أن تتصل"
 
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 msgid "Before you send"
 msgstr "قبل الإرسال"
 
@@ -6112,6 +6146,10 @@ msgstr "اختر «إعادة توجيه نسخة من الرسائل الوار
 msgid "Choose “Generate app password”, name it “Yuva” and create it."
 msgstr "اختر «إنشاء كلمة مرور تطبيق» وسمّها «Yuva» ثم أنشئها."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose a list"
+msgstr "اختر قائمة"
+
 #: src/features/setup/ChannelFields.tsx
 msgid "Choose a region"
 msgstr "اختر منطقة"
@@ -6140,6 +6178,14 @@ msgstr "اختر «تعديل»، وغيّر القاعدة أو أزلها، ث
 msgid "Choose how customers reach you."
 msgstr "اختر كيف يصل إليك العملاء."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose list"
+msgstr "اختيار القائمة"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose sender"
+msgstr "اختيار المرسل"
+
 #: src/features/docs/FromConversation.tsx
 msgid "Choose the conversation with {name}"
 msgstr "اختر المحادثة مع {name}"
@@ -6159,6 +6205,10 @@ msgstr "Choose what starts the e-mail and how long after it the mail goes out."
 #: src/features/setup/TeamStep.tsx
 msgid "Choose who answers this product's conversations, or invite new people."
 msgstr "اختر من يجيب على محادثات هذا المنتج، أو ادعُ أشخاصًا جددًا."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Choose who it comes from"
+msgstr "اختر من يُرسلها"
 
 #: src/features/setup/SetupFrame.tsx
 msgid "Choose who replies to this product's conversations, or invite new people."
@@ -6231,6 +6281,11 @@ msgstr "نقر"
 msgid "Clicked"
 msgstr "نقر"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Clicked"
+msgstr "نقر"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -6244,6 +6299,11 @@ msgstr "نقر في رسالة جماعية"
 #: src/features/broadcasts/audience.ts
 msgid "clicked a link"
 msgstr "نقر على رابط"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Clicks"
+msgstr "النقرات"
 
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
@@ -6452,7 +6512,6 @@ msgid "Compare in the support report"
 msgstr "المقارنة في تقرير الدعم"
 
 #: src/features/broadcasts/LastSent.tsx
-#: src/features/broadcasts/Report.tsx
 msgid "compared with {prior}"
 msgstr "مقارنةً بـ {prior}"
 
@@ -6492,6 +6551,7 @@ msgstr "حُذف المكوّن"
 msgid "Components"
 msgstr "المكوّنات"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -6741,6 +6801,7 @@ msgstr "تحتفظ جهات الاتصال بالقيم التي لديها؛ و
 msgid "contains"
 msgstr "يحتوي على"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Content"
 msgstr "المحتوى"
@@ -7025,6 +7086,10 @@ msgstr "تعذّر حفظ المفتاح. تحقق من الحقول وحاول 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
 msgstr "عدّ النقرات"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Counted"
+msgstr "تُحتسب"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Counted in the business hours and time zone of the conversation's inbox. Leave a target empty to not track it."
@@ -7995,6 +8060,7 @@ msgstr "الوصف"
 msgid "Description (optional)"
 msgstr "الوصف (اختياري)"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -8002,6 +8068,10 @@ msgstr "الوصف (اختياري)"
 #: src/features/compose/MailSide.tsx
 msgid "Design"
 msgstr "التصميم"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Design chosen"
+msgstr "تم اختيار التصميم"
 
 #: src/features/conversation/messages/Extras.tsx
 msgid "Design: {title}"
@@ -8234,6 +8304,7 @@ msgstr "تم"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -8267,6 +8338,10 @@ msgstr "تم"
 #: src/features/notifications/FeedNav.tsx
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "المنتهية والمؤجلة تغادر صندوق الوارد؛ ولا يضيع شيء."
+
+#: src/features/broadcasts/DraftPage.tsx
+msgid "Done editing"
+msgstr "إنهاء التعديل"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
@@ -8693,6 +8768,8 @@ msgstr "سلسلة أقدم"
 msgid "Economy"
 msgstr "اقتصادي"
 
+#: src/features/broadcasts/ContentCard.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -8741,6 +8818,7 @@ msgstr "يغيّر التعديل الاسم واسم البوت والصورة�
 msgid "Edit component"
 msgstr "تعديل المكوّن"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/DraftPage.tsx
 msgid "Edit design"
@@ -9545,6 +9623,7 @@ msgstr "إنهاء النقل؟"
 msgid "Finish without checking"
 msgstr "إنهاء دون فحص"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
@@ -10144,6 +10223,10 @@ msgstr "الانتقال إلى خطوة الفريق"
 #: src/features/broadcasts/ReportGoal.tsx
 msgid "Goal"
 msgstr "الهدف"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Goes out"
+msgstr "تُرسل"
 
 #: src/features/notifications/feedText.ts
 msgid "goes out {when}"
@@ -11580,14 +11663,6 @@ msgstr "أُلغي ربطها بالفكرة."
 msgid "It was unlinked from the incident."
 msgstr "أُلغي ارتباطها بالحادث."
 
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people and <1>{replied}</1> replied, each reply a conversation in the inbox."
-msgstr "أُرسل إلى <0>{sent}</0> شخص وردّ <1>{replied}</1>، وكل رد محادثة في صندوق الوارد."
-
-#: src/features/broadcasts/Report.tsx
-msgid "It went to <0>{sent}</0> people; <1>{clicked}</1> opened a link and <2>{replied}</2> replied, each reply a conversation in the inbox."
-msgstr "أُرسل إلى <0>{sent}</0> شخص؛ فتح <1>{clicked}</1> رابطًا وردّ <2>{replied}</2>، وكل رد محادثة في صندوق الوارد."
-
 #: src/features/oauth/Consent.tsx
 msgid "It will act as you, <0>{email}</0>, with only the access you allow below."
 msgstr "سيعمل باسمك، <0>{email}</0>، بالصلاحيات التي تمنحها أدناه فقط."
@@ -11939,6 +12014,7 @@ msgid "Language versions"
 msgstr "نسخ اللغات"
 
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
@@ -12143,6 +12219,10 @@ msgstr "آخر إصدار عُثر عليه في App Store: {version}"
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "استمر {span}"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Later"
+msgstr "لاحقًا"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -12454,6 +12534,7 @@ msgstr "تستمر الروابط والخلاصات في استخدام الع�
 msgid "Links will point at this server’s link domain instead of your own. Spam filters look at link domains."
 msgstr "ستشير الروابط إلى نطاق الروابط الخاص بهذا الخادم بدلًا من نطاقك. تنظر مرشحات البريد المزعج إلى نطاقات الروابط."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -12477,6 +12558,10 @@ msgstr "اذكر 100 نوع كحد أقصى."
 #: src/features/settings/products/ChatFields.tsx
 msgid "List at most 20 origins."
 msgstr "اذكر 20 أصلًا كحد أقصى."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "List chosen"
+msgstr "تم اختيار القائمة"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
@@ -14149,6 +14234,10 @@ msgstr "المحادثات الـ {rest} التالية"
 msgid "Next attempt"
 msgstr "المحاولة التالية"
 
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Next broadcast"
+msgstr "الرسالة الجماعية التالية"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "الفحص التالي {next}."
@@ -14792,6 +14881,7 @@ msgid "No subject"
 msgstr "بلا موضوع"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "لا موضوع بعد"
@@ -15014,9 +15104,18 @@ msgstr "لا أحد بعد. يظهر الأشخاص عندما يكتبون إل
 msgid "None"
 msgstr "بلا"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "condition"
+msgid "None"
+msgstr "بلا"
+
 #: src/features/settings/products/SmtpFields.tsx
 msgid "None (local relays and test servers only)"
 msgstr "بلا (مرحّلات محلية وخوادم اختبار فقط)"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "None chosen"
+msgstr "لم يُختر شيء"
 
 #: src/features/overview/ProductList.tsx
 msgid "None waiting"
@@ -15050,6 +15149,10 @@ msgstr "ليس سرًا: فهو مضمَّن في تطبيقك. لا ترسل ا
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Not a valid e-mail address"
 msgstr "عنوان بريد إلكتروني غير صالح"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not added"
+msgstr "لا تُضاف"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Not aligned"
@@ -15087,6 +15190,10 @@ msgstr "إطلاقًا"
 msgid "Not checked yet"
 msgstr "لم يُفحص بعد"
 
+#: src/features/broadcasts/ContentCard.tsx
+msgid "Not chosen"
+msgstr "لم يُختر"
+
 #: src/features/broadcasts/Incomplete.tsx
 msgid "Not complete yet. Complete or remove it before you send."
 msgstr "غير مكتمل بعد. أكمله أو أزله قبل الإرسال."
@@ -15099,9 +15206,17 @@ msgstr "لم يُؤكَّد بعد"
 msgid "Not connected yet. This page updates when you finish signing in."
 msgstr "غير متصل بعد. تتحدث هذه الصفحة عند انتهائك من تسجيل الدخول."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "Not counted"
+msgstr "لا تُحتسب"
+
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Not delivered"
 msgstr "لم يُسلَّم"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Not done"
+msgstr "لم يتم"
 
 #: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/docs/DocPage.tsx
@@ -15616,6 +15731,7 @@ msgstr "الإشعار عند عدم وجود مسؤول"
 msgid "now"
 msgstr "الآن"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
@@ -15649,6 +15765,10 @@ msgstr "اعترض على كل البريد"
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "من بين {counted} شخص محتسب، تم تخطي {out} عند استحقاق بريدهم."
+
+#: src/features/broadcasts/Report.tsx
+msgid "of {recipients} people; {skipped} skipped"
+msgstr "من {recipients} شخص؛ تم تخطي {skipped}"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
@@ -15763,6 +15883,10 @@ msgstr "الأقدم أولًا"
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
 msgstr "مفعّل"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "On a day and at a time you pick"
+msgstr "في اليوم والوقت اللذين تختارهما"
 
 #: src/app/ShortcutSheet.tsx
 msgid "On a Mac, use Command instead of Ctrl"
@@ -17338,6 +17462,10 @@ msgstr "اختر تاريخًا ووقتًا…"
 msgid "Pick a design first."
 msgstr "اختر تصميمًا أولًا."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick a design or start blank"
+msgstr "اختر تصميمًا أو ابدأ من الصفر"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Pick a design that renders without errors."
 msgstr "اختر تصميمًا يُعرض بلا أخطاء."
@@ -17466,6 +17594,10 @@ msgstr "اختر واحدًا على الأقل."
 #: src/components/DatesDialog.tsx
 msgid "Pick at most {longest} days."
 msgstr "اختر {longest} يومًا كحد أقصى."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Pick design"
+msgstr "اختيار التصميم"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Pick one channel for now; add the others later from the product's channels."
@@ -17733,6 +17865,10 @@ msgstr "معاينة التصميم"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Preview text"
 msgstr "نص المعاينة"
+
+#: src/features/broadcasts/BroadcastNav.tsx
+msgid "Previous broadcast"
+msgstr "الرسالة الجماعية السابقة"
 
 #: src/features/conversation/header/TopBar.tsx
 msgid "Previous conversation"
@@ -18152,10 +18288,6 @@ msgstr "قيّم المحادثة بأنها سيئة"
 msgid "Rated the conversation good"
 msgstr "قيّم المحادثة بأنها جيدة"
 
-#: src/features/broadcasts/Report.tsx
-msgid "Rates are of the {total} e-mails sent; arrows show the change from the broadcast before. Yuva counts clicks and replies; it does not track opens."
-msgstr "النسب من {total} رسالة بريد مرسلة؛ وتُظهر الأسهم التغيّر عن الرسالة الجماعية السابقة. تحتسب Yuva النقرات والردود؛ ولا تتتبع فتح الرسائل."
-
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "Rates per broadcast"
 msgstr "النسب لكل رسالة جماعية"
@@ -18482,6 +18614,11 @@ msgstr "إعادة ربط {address}"
 #: src/features/migrations/TokenStep.tsx
 msgid "Reconnect {provider}"
 msgstr "إعادة ربط {provider}"
+
+#: src/features/broadcasts/BroadcastAside.tsx
+msgctxt "broadcast facts"
+msgid "Record"
+msgstr "السجل"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Record found"
@@ -18965,6 +19102,11 @@ msgstr "ردّ"
 msgid "Replied"
 msgstr "تم الرد"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Replied"
+msgstr "تم الرد"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgctxt "column of people"
@@ -18988,6 +19130,10 @@ msgstr "تظهر هنا الردود التي يكتبها مساعد أو رو�
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Replies and broadcasts are refused until the operator reinstates it."
 msgstr "تُرفض الردود والرسائل الجماعية حتى يعيد المشغّل تفعيله."
+
+#: src/features/broadcasts/Report.tsx
+msgid "replies are in the inbox"
+msgstr "الردود في صندوق الوارد"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Replies assistants, bots and you prepared; each waits here until someone sends or deletes it. None goes out by itself."
@@ -20361,6 +20507,7 @@ msgstr "المحدِّد"
 msgid "semicolons"
 msgstr "فواصل منقوطة"
 
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/SendButtons.tsx
 #: src/features/conversation/ForwardDialog.tsx
@@ -20385,6 +20532,10 @@ msgstr "إرسال «{name}» في {when}؟"
 msgid "Send ({sendKeys})"
 msgstr "إرسال ({sendKeys})"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Send {name}"
+msgstr "إرسال {name}"
+
 #: src/features/status/MonitorToken.tsx
 msgid "Send a beat"
 msgstr "إرسال إشارة"
@@ -20401,6 +20552,7 @@ msgstr "إرسال رمز جديد"
 
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/DraftParts.tsx
+#: src/features/broadcasts/ReadyCard.tsx
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Send a test"
@@ -20577,6 +20729,10 @@ msgstr "أرسل لنا رسالة؛ يظهر ردنا هنا."
 msgid "Send without the design"
 msgstr "إرسال بدون التصميم"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Send yourself a test"
+msgstr "أرسل اختبارًا إلى نفسك"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
@@ -20584,6 +20740,11 @@ msgstr "إرسال بدون التصميم"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/rules/text.ts
+msgid "Sender"
+msgstr "المرسِل"
+
+#: src/features/broadcasts/ContentCard.tsx
+msgctxt "broadcast content"
 msgid "Sender"
 msgstr "المرسِل"
 
@@ -20611,6 +20772,10 @@ msgstr "هوية المرسل"
 msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
 msgstr "المرسل غير جاهز: {name}، {problem}. لا يمكن بدء الإرسال حتى يُصلَح."
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Sender ready"
+msgstr "المرسل جاهز"
+
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Sender saved"
 msgstr "تم حفظ المرسل"
@@ -20631,6 +20796,11 @@ msgstr "المرسلون"
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/lib/enums.ts
+msgid "Sending"
+msgstr "جارٍ الإرسال"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Sending"
 msgstr "جارٍ الإرسال"
 
@@ -20676,6 +20846,7 @@ msgstr "الإرسال يفشل منذ {since}"
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "بدأ الإرسال بالفعل. أوقفه مؤقتًا أو ألغِه بدلًا من ذلك."
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -20699,6 +20870,7 @@ msgstr "استمر الإرسال في الفشل، فاستسلم Yuva."
 msgid "Sending on behalf of {name}"
 msgstr "الإرسال نيابةً عن {name}"
 
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
@@ -20713,6 +20885,10 @@ msgstr "وتيرة إرسال «{name}»"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Sending rule: <0>{0}</0>"
 msgstr "قاعدة الإرسال: <0>{0}</0>"
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "Sending starts at once"
+msgstr "يبدأ الإرسال فورًا"
 
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Sending stopped and cannot go on, for example because its channel was removed."
@@ -20768,6 +20944,16 @@ msgstr "يرسل عبر {0}"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/status/Notices.tsx
 #: src/features/status/RecentNotices.tsx
+msgid "Sent"
+msgstr "أُرسل"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Sent"
+msgstr "أُرسل"
+
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
 msgid "Sent"
 msgstr "أُرسل"
 
@@ -21176,6 +21362,10 @@ msgstr "عرض المحادثات"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "إظهار الخلاصة والشارة والتضمين"
+
+#: src/features/broadcasts/Report.tsx
+msgid "Show in the chart"
+msgstr "عرض في الرسم البياني"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -22470,6 +22660,7 @@ msgstr "النطاق الفرعي"
 msgid "Subdomain not found"
 msgstr "لم يُعثر على النطاق الفرعي"
 
+#: src/features/broadcasts/ContentCard.tsx
 #: src/features/broadcasts/ContentFields.tsx
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -22487,6 +22678,10 @@ msgstr "الموضوع"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "الموضوع (اختياري)"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Subject written"
+msgstr "تمت كتابة الموضوع"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/lib/enums.ts
@@ -22522,6 +22717,11 @@ msgstr "مشترك"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/status/StatusPage.tsx
+msgid "Subscribers"
+msgstr "المشتركون"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "Subscribers"
 msgstr "المشتركون"
 
@@ -22941,6 +23141,10 @@ msgstr "اختبار الاتصال"
 #: src/features/broadcasts/reviewText.ts
 msgid "Test mail"
 msgstr "رسالة اختبار"
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Test sent"
+msgstr "تم إرسال الاختبار"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Test sent. It should arrive in a few seconds."
@@ -23558,6 +23762,10 @@ msgstr "قناة البريد الإلكتروني التي ترسل رسائل 
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "نطاق البريد الإلكتروني غير موثّق لمساحة العمل هذه"
 
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "The e-mail goes to <0>{audience}</0> on {lists}. Sent e-mail cannot be taken back."
+msgstr "يذهب البريد إلى <0>{audience}</0> في {lists}. لا يمكن استرجاع البريد المُرسل."
+
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "تستخدم العناصر دردشة الويب الخاصة بالمنتج، وليس لديه واحدة بعد."
@@ -24103,6 +24311,7 @@ msgid "The number of recipients changed since you looked. Check the new count an
 msgstr "تغيّر عدد المستلمين منذ اطّلعت. تحقق من العدد الجديد وأكّد مجددًا."
 
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/broadcasts/ReviewDialog.tsx
 msgid "The number of recipients changed while you looked. It is {recipients} now. Confirm again to send to them."
 msgstr "تغيّر عدد المستلمين أثناء اطّلاعك. هو {recipients} الآن. أكّد مجددًا للإرسال إليهم."
 
@@ -25889,6 +26098,7 @@ msgid "Time"
 msgstr "الوقت"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/contact/PersonDevice.tsx
@@ -25931,6 +26141,11 @@ msgstr "TLS (المنفذ 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "إلى"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "To"
 msgstr "إلى"
 
@@ -26070,6 +26285,11 @@ msgstr "سحب وصول الفريق {team} إلى {inbox}"
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
 msgstr "Tracker"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
+msgid "Tracking"
+msgstr "التتبع"
 
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
@@ -26564,6 +26784,11 @@ msgstr "ألغى الاشتراك"
 msgid "Unsubscribed"
 msgstr "ألغى الاشتراك"
 
+#: src/features/broadcasts/Report.tsx
+msgctxt "broadcast figure"
+msgid "Unsubscribed"
+msgstr "ألغى الاشتراك"
+
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgctxt "column of people"
@@ -27001,6 +27226,10 @@ msgstr "عادةً يكون سر العميل خاطئًا أو منتهي ال�
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret, or the redirect URL in the OAuth client, is wrong. Check both, then sign in again."
 msgstr "عادةً يكون سر العميل، أو عنوان إعادة التوجيه في عميل OAuth، خاطئًا. تحقق منهما ثم سجّل الدخول مجددًا."
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "UTM tags"
+msgstr "وسوم UTM"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Valid {from} to {to}"
@@ -27707,10 +27936,16 @@ msgstr "بما تُخطَر وأين: إشعارات فورية على أجهز�
 msgid "What’s new"
 msgstr "الجديد"
 
+#: src/features/broadcasts/ReviewDialog.tsx
 #: src/features/broadcasts/SendWhen.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
+msgid "When"
+msgstr "متى"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgctxt "broadcast facts"
 msgid "When"
 msgstr "متى"
 
@@ -27884,6 +28119,10 @@ msgstr "متى يُرسل"
 #: src/features/setup/SetupPreview.tsx
 msgid "When you press Create channel"
 msgstr "عندما تضغط «إنشاء قناة»"
+
+#: src/features/broadcasts/BroadcastFacts.tsx
+msgid "When you send it"
+msgstr "عندما ترسلها"
 
 #: src/features/settings/products/ReplyFields.tsx
 msgid "When your provider sends from another address. Replies still come to the support address."
@@ -28365,6 +28604,10 @@ msgstr "كتابة الرسائل والمسودات"
 msgid "Write notes"
 msgstr "كتابة الملاحظات"
 
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write subject"
+msgstr "كتابة الموضوع"
+
 #: src/features/settings/ai/text.ts
 msgid "Write the answer"
 msgstr "كتابة الإجابة"
@@ -28388,6 +28631,10 @@ msgstr "اكتب الرسالة التي ستصل إلى الناس."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Write the reply now; add what happens to the conversation on the macro's page."
 msgstr "اكتب الرد الآن؛ وأضف ما يحدث للمحادثة في صفحة الماكرو."
+
+#: src/features/broadcasts/ReadyCard.tsx
+msgid "Write the subject recipients will see"
+msgstr "اكتب الموضوع الذي سيراه المستلمون"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Write What's new entries and translations"
@@ -28655,6 +28902,10 @@ msgstr "ليست لديك مسودات. الرسائل التي تبدأ بكت�
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "لم تربط أي تطبيقات."
+
+#: src/features/broadcasts/ReviewDialog.tsx
+msgid "You have not sent a test yet. We suggest sending yourself one before you send."
+msgstr "لم ترسل اختبارًا بعد. نقترح أن ترسل واحدًا إلى نفسك قبل الإرسال."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "You have not tested this agent."
@@ -29115,6 +29366,10 @@ msgstr "DKIM الخاص بـ Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "لا يعرف Yuva إصدارك في App Store. أضف أولًا رابط App Store صالحًا، أو اترك هذا الحقل فارغًا."
+
+#: src/features/broadcasts/Report.tsx
+msgid "Yuva does not track opens; it counts clicks and replies."
+msgstr "لا يتتبع Yuva مرات الفتح؛ بل يحسب النقرات والردود."
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Yuva has three roles; every member has one. Owners and admins change roles."
