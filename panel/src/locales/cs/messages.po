@@ -227,10 +227,8 @@ msgstr "{0, plural, one {# seznam} few {# seznamy} many {# seznamu} other {# sez
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# e-mail} few {# e-maily} many {# e-mailu} other {# e-mailů}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}, odeslal(a) {by}"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "{average} za 1 000 konverzací, změřeno na zdejších odpovědích ({answers})"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# agent není v žádném týmu a nevidí žádnou schránku.} few {# agenti nejsou v žádném týmu a nevidí žádnou schránku.} many {# agenta není v žádném týmu a nevidí žádnou schránku.} other {# agentů není v žádném týmu a nevidí žádnou schránku.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# schránka není v žádném týmu} few {# schránky nejsou v žádném týmu} many {# schránky není v žádném týmu} other {# schránek není v žádném týmu}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "Koncové body pro všechny produkty dostávají i to, co se děje v {nam
 msgid "Ends"
 msgstr "Konec"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "Končí {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "končí {until}"
@@ -9136,10 +9121,6 @@ msgstr "Každých {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "Každá adresa tohoto kontaktu je nedoručitelná."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "každý agent je alespoň v jednom týmu."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "Každý pokus selhává od {failingSince}; pokud se to neopraví, Yuva koncový bod po 24 hodinách vypne."
@@ -9180,10 +9161,6 @@ msgstr "Každá importovaná konverzace je uzavřena."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "Každá schránka"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "Každá schránka je otevřená alespoň jednomu týmu"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "Posledních 7 dní"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Naposledy aktivní"
 
@@ -14752,10 +14728,6 @@ msgstr "Pro {domain} nebyl nalezen žádný poštovní server. Vyberte níže sv
 msgid "No matches"
 msgstr "Žádné shody"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "Žádný člen neodpovídá."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Zatím žádné zprávy"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "nyní"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "Teď"
@@ -20222,10 +20193,6 @@ msgstr "Hledat podle"
 msgid "Search by company name or domain"
 msgstr "Hledat podle názvu firmy nebo domény"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "Hledat podle jména nebo e-mailu"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "Hledat podle jména nebo e-mailové adresy"
@@ -20303,10 +20270,6 @@ msgstr "Hledat v této konverzaci"
 msgid "Search incidents"
 msgstr "Hledat incidenty"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "Hledat pozvánky"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "Hledat klíče"
@@ -20365,10 +20328,6 @@ msgstr "Hledat odběratele"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "Hledat štítky"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "Hledat týmy"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

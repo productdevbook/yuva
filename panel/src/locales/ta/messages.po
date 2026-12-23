@@ -227,10 +227,8 @@ msgstr "{0, plural, one {# பட்டியல்} other {# பட்டிய
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# அஞ்சல்} other {# அஞ்சல்கள்}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}, {by} அனுப்பியது"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "1,000 உரையாடல்களுக்கு {average}, இங்குள்ள {answers} பதில்களில் அளவிடப்பட்டது"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# முகவர் எந்தக் குழுவிலும் இல்லை, எந்த இன்பாக்ஸையும் காணமாட்டார்.} other {# முகவர்கள் எந்தக் குழுவிலும் இல்லை, எந்த இன்பாக்ஸையும் காணமாட்டார்கள்.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# இன்பாக்ஸ் எந்தக் குழுவிலும் இல்லை} other {# இன்பாக்ஸ்கள் எந்தக் குழுவிலும் இல்லை}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "அனைத்துத் தயாரிப்புகளின் �
 msgid "Ends"
 msgstr "முடிவு"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "முடிவு {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "முடிவு {until}"
@@ -9136,10 +9121,6 @@ msgstr "ஒவ்வொரு {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "இந்தத் தொடர்பின் ஒவ்வொரு முகவரிக்கும் அனுப்ப முடியாது."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "ஒவ்வொரு முகவரும் குறைந்தது ஒரு குழுவில் உள்ளார்."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "{failingSince} முதல் ஒவ்வொரு முயற்சியும் தோல்வியடைந்துள்ளது; சரிசெய்யாவிட்டால் 24 மணி நேரத்துக்குப் பிறகு Yuva இறுதிப்புள்ளியை அணைக்கும்."
@@ -9180,10 +9161,6 @@ msgstr "இறக்குமதி செய்யப்பட்ட ஒவ்�
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "ஒவ்வோர் இன்பாக்ஸும்"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "ஒவ்வொரு இன்பாக்ஸும் குறைந்தது ஒரு குழுவுக்குத் திறந்துள்ளது"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "கடந்த 7 நாட்கள்"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "கடைசியாகச் செயல்பட்டது"
 
@@ -14752,10 +14728,6 @@ msgstr "{domain}-க்கு அஞ்சல் சேவையகம் கி
 msgid "No matches"
 msgstr "பொருத்தங்கள் இல்லை"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "எந்த உறுப்பினரும் பொருந்தவில்லை."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "இன்னும் செய்திகள் இல்லை"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "இப்போது"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "இப்போது"
@@ -20222,10 +20193,6 @@ msgstr "இதன்படி தேடு"
 msgid "Search by company name or domain"
 msgstr "நிறுவனப் பெயர் அல்லது களம் மூலம் தேடு"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "பெயர் அல்லது மின்னஞ்சல் மூலம் தேடு"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "பெயர் அல்லது மின்னஞ்சல் முகவரியால் தேடு"
@@ -20303,10 +20270,6 @@ msgstr "இந்த உரையாடலில் தேடு"
 msgid "Search incidents"
 msgstr "சம்பவங்களைத் தேடு"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "அழைப்புகளைத் தேடு"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "விசைகளைத் தேடு"
@@ -20365,10 +20328,6 @@ msgstr "சந்தாதாரர்களைத் தேடு"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "குறிச்சொற்களைத் தேடு"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "குழுக்களைத் தேடு"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

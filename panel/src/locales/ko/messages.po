@@ -227,10 +227,8 @@ msgstr "{0, plural, other {리스트 #개}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {메일 #통}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}, 보낸 사람 {by}"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "대화 1,000건당 {average}, 이곳의 답변 {answers}건으로 측정"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, other {상담원 #명이 어떤 팀에도 속해 있지 않아 받은 편지함이 보이지 않습니다.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, other {받은 편지함 #개가 어떤 팀에도 속해 있지 않습니다}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "모든 제품용 엔드포인트도 {name}에서 일어나는 일을 받
 msgid "Ends"
 msgstr "종료"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "{ends} 종료"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "{until}에 종료"
@@ -9136,10 +9121,6 @@ msgstr "{span}마다"
 msgid "Every address of this contact is undeliverable."
 msgstr "이 연락처의 모든 주소로 전달할 수 없습니다."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "모든 상담원이 최소 한 팀에 속해 있습니다."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "{failingSince}부터 모든 시도가 실패했습니다. 해결되지 않으면 Yuva가 24시간 후 엔드포인트를 끕니다."
@@ -9180,10 +9161,6 @@ msgstr "가져온 모든 대화가 종료되었습니다."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "모든 받은 편지함"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "모든 받은 편지함이 최소 한 팀에 공개되어 있습니다"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "최근 7일"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "마지막 활동"
 
@@ -14752,10 +14728,6 @@ msgstr "{domain}의 메일 서버를 찾지 못했습니다. 아래에서 제공
 msgid "No matches"
 msgstr "일치하는 항목 없음"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "일치하는 멤버가 없습니다."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "지금"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "지금"
@@ -20222,10 +20193,6 @@ msgstr "검색 기준"
 msgid "Search by company name or domain"
 msgstr "회사 이름이나 도메인으로 검색"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "이름이나 이메일로 검색"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "이름 또는 이메일 주소로 검색"
@@ -20303,10 +20270,6 @@ msgstr "이 대화에서 검색"
 msgid "Search incidents"
 msgstr "인시던트 검색"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "초대 검색"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "키 검색"
@@ -20365,10 +20328,6 @@ msgstr "구독자 검색"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "태그 검색"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "팀 검색"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

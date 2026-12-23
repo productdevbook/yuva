@@ -227,10 +227,8 @@ msgstr "{0, plural, one {# జాబితా} other {# జాబితాలు
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# మెయిల్} other {# మెయిల్‌లు}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}, {by} పంపినది"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "1,000 సంభాషణలకు {average}, ఇక్కడి {answers} సమాధానాల ఆధారంగా కొలిచినది"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# ఏజెంట్ ఏ బృందంలోనూ లేరు, ఏ ఇన్‌బాక్స్‌నూ చూడలేరు.} other {# ఏజెంట్‌లు ఏ బృందంలోనూ లేరు, ఏ ఇన్‌బాక్స్‌నూ చూడలేరు.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# ఇన్‌బాక్స్ ఏ బృందంలోనూ లేదు} other {# ఇన్‌బాక్స్‌లు ఏ బృందంలోనూ లేవు}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "అన్ని ఉత్పత్తుల ఎండ్‌పాయి�
 msgid "Ends"
 msgstr "ముగింపు"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "{ends} ముగుస్తుంది"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "{until} ముగుస్తుంది"
@@ -9136,10 +9121,6 @@ msgstr "ప్రతి {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "ఈ కాంటాక్ట్ యొక్క ప్రతి చిరునామాకు డెలివరీ సాధ్యం కాదు."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "ప్రతి ఏజెంట్ కనీసం ఒక బృందంలో ఉన్నారు."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "{failingSince} నుండి ప్రతి ప్రయత్నం విఫలమైంది; సరిచేయకపోతే 24 గంటల తర్వాత Yuva ఎండ్‌పాయింట్‌ను ఆఫ్ చేస్తుంది."
@@ -9180,10 +9161,6 @@ msgstr "దిగుమతి చేసిన ప్రతి సంభాషణ
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "ప్రతి ఇన్‌బాక్స్"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "ప్రతి ఇన్‌బాక్స్ కనీసం ఒక బృందానికి తెరిచి ఉంది"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "గత 7 రోజులు"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "చివరిసారి క్రియాశీలంగా"
 
@@ -14752,10 +14728,6 @@ msgstr "{domain} కు మెయిల్ సర్వర్ కనుగొన
 msgid "No matches"
 msgstr "సరిపోలికలు లేవు"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "ఏ సభ్యుడూ సరిపోలలేదు."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "ఇంకా సందేశాలు లేవు"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "ఇప్పుడు"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "ఇప్పుడు"
@@ -20222,10 +20193,6 @@ msgstr "దీని ద్వారా వెతకండి"
 msgid "Search by company name or domain"
 msgstr "కంపెనీ పేరు లేదా డొమైన్ ద్వారా శోధించండి"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "పేరు లేదా ఇ-మెయిల్ ద్వారా శోధించండి"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "పేరు లేదా ఇ-మెయిల్ చిరునామాతో వెతకండి"
@@ -20303,10 +20270,6 @@ msgstr "ఈ సంభాషణలో శోధించండి"
 msgid "Search incidents"
 msgstr "ఘటనలను వెతకండి"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "ఆహ్వానాలను శోధించండి"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "కీలను శోధించండి"
@@ -20365,10 +20328,6 @@ msgstr "సబ్‌స్క్రైబర్‌లను శోధించ�
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "ట్యాగ్‌లను వెతకండి"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "బృందాలను శోధించండి"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

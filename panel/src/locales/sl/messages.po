@@ -227,10 +227,8 @@ msgstr "{0, plural, one {# seznam} two {# seznama} few {# seznami} other {# sezn
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# sporočilo} two {# sporočili} few {# sporočila} other {# sporočil}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}, poslal(a) {by}"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "{average} za 1.000 pogovorov, izmerjeno na tukajšnjih odgovorih ({answers})"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# agent ni v nobeni ekipi in ne vidi nobenega nabiralnika.} two {# agenta nista v nobeni ekipi in ne vidita nobenega nabiralnika.} few {# agenti niso v nobeni ekipi in ne vidijo nobenega nabiralnika.} other {# agentov ni v nobeni ekipi in ne vidi nobenega nabiralnika.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# nabiralnik ni v nobeni ekipi} two {# nabiralnika nista v nobeni ekipi} few {# nabiralniki niso v nobeni ekipi} other {# nabiralnikov ni v nobeni ekipi}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "Končne točke za vse izdelke prejemajo tudi dogajanje v {name}."
 msgid "Ends"
 msgstr "Konec"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "Konča se {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "konča se {until}"
@@ -9136,10 +9121,6 @@ msgstr "Vsakih {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "Noben naslov tega stika ni dostavljiv."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "vsak agent je v vsaj eni ekipi."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "Vsi poskusi ne uspejo od {failingSince}; če ni popravljeno, Yuva izklopi končno točko po 24 urah."
@@ -9180,10 +9161,6 @@ msgstr "Vsak uvožen pogovor je zaprt."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "Vsak nabiralnik"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "Vsak nabiralnik je odprt vsaj eni ekipi"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "Zadnjih 7 dni"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Zadnja dejavnost"
 
@@ -14752,10 +14728,6 @@ msgstr "Za {domain} ni bil najden noben poštni strežnik. Spodaj izberite svoje
 msgid "No matches"
 msgstr "Ni zadetkov"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "Noben član ne ustreza."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Še ni sporočil"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "zdaj"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "Zdaj"
@@ -20222,10 +20193,6 @@ msgstr "Išči po"
 msgid "Search by company name or domain"
 msgstr "Iskanje po imenu podjetja ali domeni"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "Iskanje po imenu ali e-naslovu"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "Išči po imenu ali e-poštnem naslovu"
@@ -20303,10 +20270,6 @@ msgstr "Išči v tem pogovoru"
 msgid "Search incidents"
 msgstr "Išči incidente"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "Iskanje povabil"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "Iskanje ključev"
@@ -20365,10 +20328,6 @@ msgstr "Išči naročnike"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "Išči oznake"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "Iskanje ekip"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

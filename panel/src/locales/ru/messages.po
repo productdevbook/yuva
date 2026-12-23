@@ -227,10 +227,8 @@ msgstr "{0, plural, one {# список} few {# списка} many {# списк
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# письмо} few {# письма} many {# писем} other {# письма}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}, отправил(а) {by}"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "{average} за 1000 диалогов, измерено по здешним ответам ({answers})"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# агент не состоит ни в одной команде и не видит ни одних входящих.} few {# агента не состоят ни в одной команде и не видят ни одних входящих.} many {# агентов не состоят ни в одной команде и не видят ни одних входящих.} other {# агента не состоят ни в одной команде и не видят ни одних входящих.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# ящик не входит ни в одну команду} few {# ящика не входят ни в одну команду} many {# ящиков не входят ни в одну команду} other {# ящика не входят ни в одну команду}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "Конечные точки для всех продуктов тоже 
 msgid "Ends"
 msgstr "Конец"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "Заканчивается {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "заканчивается {until}"
@@ -9136,10 +9121,6 @@ msgstr "Каждые {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "Ни один адрес этого контакта не доставляет почту."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "каждый агент входит хотя бы в одну команду."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "Все попытки завершились ошибкой с {failingSince}; если не исправить, Yuva отключит конечную точку через 24 часа."
@@ -9180,10 +9161,6 @@ msgstr "Каждый импортированный диалог закрыт."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "Каждый ящик"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "Каждые входящие открыты хотя бы одной команде"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "Последние 7 дней"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Последняя активность"
 
@@ -14752,10 +14728,6 @@ msgstr "Для {domain} не найден почтовый сервер. Выб�
 msgid "No matches"
 msgstr "Нет совпадений"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "Нет подходящих участников."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Сообщений пока нет"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "сейчас"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "Сейчас"
@@ -20222,10 +20193,6 @@ msgstr "Искать по"
 msgid "Search by company name or domain"
 msgstr "Поиск по названию компании или домену"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "Поиск по имени или e-mail"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "Поиск по имени или адресу e-mail"
@@ -20303,10 +20270,6 @@ msgstr "Поиск в этом диалоге"
 msgid "Search incidents"
 msgstr "Искать инциденты"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "Поиск приглашений"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "Поиск ключей"
@@ -20365,10 +20328,6 @@ msgstr "Поиск подписчиков"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "Поиск тегов"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "Поиск команд"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

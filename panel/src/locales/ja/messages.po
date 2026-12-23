@@ -227,10 +227,8 @@ msgstr "{0, plural, other {# 件のリスト}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# 通のメール}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}、送信者: {by}"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "会話 1,000 件あたり {average}（この受信トレイの回答 {answers} 件の実測）"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, other {チームに所属せず、受信トレイが見えないエージェントが # 人います。}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, other {チームに属していない受信トレイが # 件あります}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "全製品向けのエンドポイントは、{name} で起きたこと�
 msgid "Ends"
 msgstr "終了"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "{ends} に終了"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "{until} に終了"
@@ -9136,10 +9121,6 @@ msgstr "{span}ごと"
 msgid "Every address of this contact is undeliverable."
 msgstr "この連絡先のすべてのアドレスに配信できません。"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "すべてのエージェントが少なくとも 1 つのチームに所属しています。"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "{failingSince} からすべての試行が失敗しています。修正されない場合、24 時間後に Yuva がエンドポイントをオフにします。"
@@ -9180,10 +9161,6 @@ msgstr "インポートしたすべての会話が完了済みです。"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "すべての受信トレイ"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "すべての受信トレイが少なくとも 1 つのチームに公開されています"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "過去 7 日間"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "最終アクティブ"
 
@@ -14752,10 +14728,6 @@ msgstr "{domain} のメールサーバーが見つかりませんでした。下
 msgid "No matches"
 msgstr "一致なし"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "一致するメンバーはいません。"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "メッセージはまだありません"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "今"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "今"
@@ -20222,10 +20193,6 @@ msgstr "検索条件"
 msgid "Search by company name or domain"
 msgstr "会社名またはドメインで検索"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "名前またはメールで検索"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "名前またはメールアドレスで検索"
@@ -20303,10 +20270,6 @@ msgstr "この会話内を検索"
 msgid "Search incidents"
 msgstr "インシデントを検索"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "招待を検索"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "キーを検索"
@@ -20365,10 +20328,6 @@ msgstr "登録者を検索"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "タグを検索"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "チームを検索"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

@@ -227,10 +227,8 @@ msgstr "{0, plural, one {# Liste} other {# Listen}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# Mail} other {# Mails}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}, gesendet von {by}"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "{average} für 1.000 Unterhaltungen, gemessen an {answers} Antworten hier"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# Agent ist in keinem Team und sieht kein Postfach.} other {# Agenten sind in keinem Team und sehen kein Postfach.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# Postfach ist in keinem Team} other {# Postfächer sind in keinem Team}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "Endpunkte für alle Produkte empfangen auch, was in {name} passiert."
 msgid "Ends"
 msgstr "Ende"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "Endet {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "endet {until}"
@@ -9136,10 +9121,6 @@ msgstr "Alle {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "Jede Adresse dieses Kontakts ist nicht zustellbar."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "jeder Agent ist in mindestens einem Team."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "Jeder Versuch ist seit {failingSince} fehlgeschlagen; wird das nicht behoben, schaltet Yuva den Endpunkt nach 24 Stunden ab."
@@ -9180,10 +9161,6 @@ msgstr "Jede importierte Unterhaltung ist geschlossen."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "Jedes Postfach"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "Jedes Postfach ist für mindestens ein Team offen"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "Letzte 7 Tage"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Zuletzt aktiv"
 
@@ -14752,10 +14728,6 @@ msgstr "Für {domain} wurde kein Mailserver gefunden. Wählen Sie unten Ihren An
 msgid "No matches"
 msgstr "Keine Treffer"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "Kein Mitglied passt."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Noch keine Nachrichten"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "jetzt"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "Jetzt"
@@ -20222,10 +20193,6 @@ msgstr "Suchen nach"
 msgid "Search by company name or domain"
 msgstr "Nach Unternehmensname oder Domain suchen"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "Nach Name oder E-Mail suchen"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "Nach Name oder E-Mail-Adresse suchen"
@@ -20303,10 +20270,6 @@ msgstr "In dieser Unterhaltung suchen"
 msgid "Search incidents"
 msgstr "Vorfälle suchen"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "Einladungen durchsuchen"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "Schlüssel durchsuchen"
@@ -20365,10 +20328,6 @@ msgstr "Abonnenten suchen"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "Tags suchen"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "Teams durchsuchen"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

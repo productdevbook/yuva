@@ -227,10 +227,8 @@ msgstr "{0, plural, other {# 個列表}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# 封郵件}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author},傳送者 {by}"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "每 1,000 個對話 {average}，依此處 {answers} 則回答實測"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, other {# 位客服不在任何團隊中，看不到任何收件箱。}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, other {# 個收件箱不在任何團隊中}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "適用於所有產品的端點也會收到{name}中發生的事件。"
 msgid "Ends"
 msgstr "結束"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "{ends}結束"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "{until}結束"
@@ -9136,10 +9121,6 @@ msgstr "每 {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "此聯絡人的所有位址均無法送達。"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "每位客服都至少在一個團隊中。"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "自 {failingSince} 起每次嘗試都失敗；如果未修復，Yuva 會在 24 小時後停用該端點。"
@@ -9180,10 +9161,6 @@ msgstr "匯入的每個對話都已關閉。"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "所有收件匣"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "每個收件箱至少對一個團隊開放"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "最近 7 天"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "最近活躍"
 
@@ -14752,10 +14728,6 @@ msgstr "沒有找到 {domain} 的郵件伺服器。請在下面選擇你的供�
 msgid "No matches"
 msgstr "無匹配項"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "沒有匹配的成員。"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "還沒有訊息"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "現在"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "現在"
@@ -20222,10 +20193,6 @@ msgstr "搜尋依據"
 msgid "Search by company name or domain"
 msgstr "按公司名稱或網域搜尋"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "按姓名或信箱搜尋"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "按姓名或電子郵件地址搜尋"
@@ -20303,10 +20270,6 @@ msgstr "在此對話中搜尋"
 msgid "Search incidents"
 msgstr "搜尋事件"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "搜尋邀請"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "搜尋金鑰"
@@ -20365,10 +20328,6 @@ msgstr "搜尋訂閱者"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "搜尋標記"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "搜尋團隊"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

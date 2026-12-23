@@ -227,10 +227,8 @@ msgstr "{0, plural, one {# सूची} other {# सूचियाँ}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# ईमेल} other {# ईमेल}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author}, {by} द्वारा भेजा गया"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "1,000 बातचीत के लिए {average}, यहाँ के {answers} जवाबों से मापा गया"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# एजेंट किसी टीम में नहीं है और उसे कोई इनबॉक्स नहीं दिखता।} other {# एजेंट किसी टीम में नहीं हैं और उन्हें कोई इनबॉक्स नहीं दिखता।}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# इनबॉक्स किसी टीम में नहीं है} other {# इनबॉक्स किसी टीम में नहीं हैं}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "सभी उत्पादों के एंडपॉइंट क�
 msgid "Ends"
 msgstr "समाप्ति"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "{ends} को खत्म होता है"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "{until} को खत्म होता है"
@@ -9136,10 +9121,6 @@ msgstr "हर {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "इस कॉन्टैक्ट का हर पता डिलीवर नहीं हो सकता।"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "हर एजेंट कम से कम एक टीम में है।"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "{failingSince} से हर कोशिश विफल रही है; ठीक न होने पर Yuva 24 घंटे बाद एंडपॉइंट बंद कर देता है।"
@@ -9180,10 +9161,6 @@ msgstr "हर इम्पोर्ट की गई बातचीत बं�
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "हर इनबॉक्स"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "हर इनबॉक्स कम से कम एक टीम के लिए खुला है"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "पिछले 7 दिन"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "आख़िरी सक्रिय"
 
@@ -14752,10 +14728,6 @@ msgstr "{domain} के लिए कोई मेल सर्वर नही�
 msgid "No matches"
 msgstr "कोई मेल नहीं खाता"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "कोई सदस्य मेल नहीं खाता।"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "अभी कोई संदेश नहीं"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "अभी"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "अभी"
@@ -20222,10 +20193,6 @@ msgstr "इसके अनुसार खोजें"
 msgid "Search by company name or domain"
 msgstr "कंपनी के नाम या डोमेन से खोजें"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "नाम या ईमेल से खोजें"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "नाम या ईमेल पते से खोजें"
@@ -20303,10 +20270,6 @@ msgstr "इस बातचीत में खोजें"
 msgid "Search incidents"
 msgstr "घटनाएँ खोजें"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "आमंत्रण खोजें"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "कुंजियाँ खोजें"
@@ -20365,10 +20328,6 @@ msgstr "सब्सक्राइबर खोजें"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "टैग खोजें"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "टीम खोजें"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"

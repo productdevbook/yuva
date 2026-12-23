@@ -227,10 +227,8 @@ msgstr "{0, plural, other {# รายชื่อ}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# อีเมล}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -615,14 +613,6 @@ msgstr "{author} ส่งโดย {by}"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "{average} ต่อ 1,000 การสนทนา วัดจาก {answers} คำตอบที่นี่"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, other {เอเจนต์ # คนไม่ได้อยู่ในทีมใดและไม่เห็นกล่องข้อความ}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, other {กล่องข้อความ # กล่องไม่อยู่ในทีมใด}}"
 
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
@@ -3718,7 +3708,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -9007,10 +8996,6 @@ msgstr "เอนด์พอยต์ของทุกผลิตภัณฑ
 msgid "Ends"
 msgstr "สิ้นสุด"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "สิ้นสุด {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "สิ้นสุด {until}"
@@ -9136,10 +9121,6 @@ msgstr "ทุก {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "ที่อยู่ทุกรายการของผู้ติดต่อนี้ส่งไม่ถึง"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "เอเจนต์ทุกคนอยู่ในอย่างน้อยหนึ่งทีม"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "ทุกความพยายามล้มเหลวตั้งแต่ {failingSince} หากไม่แก้ไข Yuva จะปิดเอนด์พอยต์หลังจาก 24 ชั่วโมง"
@@ -9180,10 +9161,6 @@ msgstr "ทุกการสนทนาที่นำเข้าถูกป
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "ทุกกล่องข้อความ"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "ทุกกล่องข้อความเปิดให้อย่างน้อยหนึ่งทีม"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -12130,7 +12107,6 @@ msgid "Last 7 days"
 msgstr "7 วันที่ผ่านมา"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "ใช้งานล่าสุด"
 
@@ -14752,10 +14728,6 @@ msgstr "ไม่พบเซิร์ฟเวอร์อีเมลสำห
 msgid "No matches"
 msgstr "ไม่พบรายการที่ตรงกัน"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "ไม่มีสมาชิกที่ตรงกัน"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "ยังไม่มีข้อความ"
@@ -15796,7 +15768,6 @@ msgid "now"
 msgstr "ตอนนี้"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "ตอนนี้"
@@ -20222,10 +20193,6 @@ msgstr "ค้นหาด้วย"
 msgid "Search by company name or domain"
 msgstr "ค้นหาตามชื่อบริษัทหรือโดเมน"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "ค้นหาตามชื่อหรืออีเมล"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "ค้นหาด้วยชื่อหรือที่อยู่อีเมล"
@@ -20303,10 +20270,6 @@ msgstr "ค้นหาในการสนทนานี้"
 msgid "Search incidents"
 msgstr "ค้นหาเหตุการณ์"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "ค้นหาคำเชิญ"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "ค้นหาคีย์"
@@ -20365,10 +20328,6 @@ msgstr "ค้นหาผู้สมัครรับ"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "ค้นหาแท็ก"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "ค้นหาทีม"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
