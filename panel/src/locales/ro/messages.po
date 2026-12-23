@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# conversație este deschisă.} few {# conversații 
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# conversație} few {# conversații} other {# de conversații}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# discuție așteaptă un răspuns} few {# discuții așteaptă un răspuns} other {# de discuții așteaptă un răspuns}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# verificare trecută} few {# verificări trecute}
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Codurile de conectare vin la această adresă; aveți și # cheie de acces.} few {Codurile de conectare vin la această adresă; aveți și # chei de acces.} other {Codurile de conectare vin la această adresă; aveți și # de chei de acces.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# postare așteaptă aprobarea} few {# postări așteaptă aprobarea} other {# de postări așteaptă aprobarea}}"
@@ -9158,6 +9156,10 @@ msgstr "Fiecare conversație din coș pe care o puteți șterge ({n}) este ștea
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Toate conversațiile din {since} sunt în Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Fiecare conversație importată este închisă."
@@ -13609,22 +13611,6 @@ msgstr "Mai multe setări"
 msgid "More ways to send"
 msgstr "Mai multe moduri de trimitere"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Cele mai active"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Cele mai puțin plăcute"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Cele mai utile"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Cele mai plăcute"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Deschide Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Feedback deschis"
 
@@ -16666,10 +16651,6 @@ msgstr "Deschide răspunsul"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Deschide setările"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Deschide cele fără răspuns"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Adresă poștală"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Postat de tine și marcat ca răspuns acceptat."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Postările care așteaptă aprobarea apar cititorilor după ce le aprobi."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Pagina de preferințe"
@@ -18323,7 +18300,6 @@ msgstr "Rate pe mesaj în masă"
 msgid "Rating"
 msgstr "Evaluare"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Evaluări"
@@ -21385,6 +21361,7 @@ msgstr "Arată textul mesajului în notificare"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Site nepermis"
 msgid "Sites"
 msgstr "Site-uri"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Site-uri care au încărcat fereastra de chat în ultimele 90 de zile, cele mai noi primele. Se actualizează live."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "sortează"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Sortează"
 
@@ -24334,12 +24314,6 @@ msgstr "Vechea căsuță încetează să primească e-mail pentru acel domeniu."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "cea mai veche {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Cea mai veche așteaptă din {0}: „{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Vizite pe site-urile tale cu utm_campaign={campaign} de când a început trimiterea, numărate de Analiză fără cookieuri."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Voturi"
 
@@ -27550,8 +27523,6 @@ msgstr "Aștepți o invitație? Deschide linkul din e-mail; nu trebuie să creez
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

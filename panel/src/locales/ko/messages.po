@@ -1485,7 +1485,6 @@ msgstr "{open, plural, other {대화 #개가 열려 있습니다.}}"
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, other {대화 #개}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, other {답장을 기다리는 토론 #개}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, other {검사 #개 통과}}"
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, other {로그인 코드는 이 주소로 옵니다. 패스키도 #개 있습니다.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, other {승인을 기다리는 게시물 #개}}"
@@ -9158,6 +9156,10 @@ msgstr "삭제할 수 있는 휴지통의 모든 대화({n}개)가 메시지와 
 msgid "Every conversation since {since} is in Yuva."
 msgstr "{since} 이후의 모든 대화가 Yuva에 있습니다."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "가져온 모든 대화가 종료되었습니다."
@@ -13609,22 +13611,6 @@ msgstr "추가 설정"
 msgid "More ways to send"
 msgstr "다른 보내기 방법"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "가장 활발한 순"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "비추천이 많은 순"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "가장 도움이 된 순"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "추천이 많은 순"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "엔터프라이즈 애플리케이션 열기"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "열린 의견"
 
@@ -16666,10 +16651,6 @@ msgstr "답글 열기"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "설정 열기"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "답변되지 않은 항목 열기"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "우편 주소"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "내가 게시했으며 채택된 답변으로 표시되었습니다."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "승인 대기 중인 게시물은 승인하면 독자에게 표시됩니다."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "수신 설정 페이지"
@@ -18323,7 +18300,6 @@ msgstr "일괄 발송별 비율"
 msgid "Rating"
 msgstr "평가"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "평가"
@@ -21385,6 +21361,7 @@ msgstr "알림에 메시지 내용 표시"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "허용되지 않은 사이트"
 msgid "Sites"
 msgstr "사이트"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "최근 90일 안에 채팅 창을 불러온 사이트이며 최신순입니다. 실시간으로 갱신됩니다."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "정렬"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "정렬"
 
@@ -24334,12 +24314,6 @@ msgstr "예전 메일함은 그 도메인의 메일을 더 이상 받지 않습�
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "가장 오래된 것 {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "가장 오래된 항목은 {0}부터 기다리고 있습니다: “{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "발송 시작 이후 utm_campaign={campaign}이 붙은 내 사이트 방문으로, 분석이 쿠키 없이 집계합니다."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "투표"
 
@@ -27550,8 +27523,6 @@ msgstr "초대를 기다리고 있나요? 이메일의 링크를 여세요. 워�
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

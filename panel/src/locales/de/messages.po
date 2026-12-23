@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# Unterhaltung ist offen.} other {# Unterhaltungen s
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# Unterhaltung} other {# Unterhaltungen}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# Diskussion wartet auf eine Antwort} other {# Diskussionen warten auf eine Antwort}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# Prüfung bestanden} other {# Prüfungen bestande
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Anmeldecodes kommen an diese Adresse; Sie haben außerdem # Passkey.} other {Anmeldecodes kommen an diese Adresse; Sie haben außerdem # Passkeys.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# Beitrag wartet auf Freigabe} other {# Beiträge warten auf Freigabe}}"
@@ -9158,6 +9156,10 @@ msgstr "Jede Unterhaltung im Papierkorb, die Sie löschen dürfen ({n}), wird so
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Jede Unterhaltung seit {since} ist in Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Jede Diskussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Jede importierte Unterhaltung ist geschlossen."
@@ -13609,22 +13611,6 @@ msgstr "Weitere Einstellungen"
 msgid "More ways to send"
 msgstr "Weitere Versandoptionen"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Am aktivsten"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Am meisten abgelehnt"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Am hilfreichsten"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Am beliebtesten"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Unternehmensanwendungen öffnen"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Offenes Feedback"
 
@@ -16666,10 +16651,6 @@ msgstr "Die Antwort öffnen"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Einstellungen öffnen"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Unbeantwortete öffnen"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Postanschrift"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Von Ihnen gepostet und als akzeptierte Antwort markiert."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Beiträge, die auf Freigabe warten, erscheinen für Leser, sobald Sie sie freigeben."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Einstellungsseite"
@@ -18323,7 +18300,6 @@ msgstr "Raten pro Broadcast"
 msgid "Rating"
 msgstr "Bewertung"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Bewertungen"
@@ -21385,6 +21361,7 @@ msgstr "Nachrichtentext in der Mitteilung anzeigen"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Website nicht erlaubt"
 msgid "Sites"
 msgstr "Websites"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Websites und Bewertungen"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Websites, die das Chatfenster in den letzten 90 Tagen geladen haben, die neuesten zuerst. Aktualisiert sich live."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "sortieren"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Sortieren"
 
@@ -24334,12 +24314,6 @@ msgstr "Das alte Postfach empfängt keine Mail mehr für diese Domain."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "die älteste {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Der älteste wartet seit {0}: „{1}“."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Besuche Ihrer Websites mit utm_campaign={campaign} seit Beginn des Sendens, von Analytics ohne Cookies gezählt."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Stimmen"
 
@@ -27550,8 +27523,6 @@ msgstr "Warten Sie auf eine Einladung? Öffnen Sie den Link in der E-Mail; Sie m
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

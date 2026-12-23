@@ -1485,7 +1485,6 @@ msgstr "{open, plural, other {# perbualan terbuka.}}"
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, other {# perbualan}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, other {# perbincangan menunggu balasan}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, other {# semakan lulus}}"
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, other {Kod log masuk dihantar ke alamat ini; anda juga mempunyai # passkey.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, other {# siaran menunggu kelulusan}}"
@@ -9158,6 +9156,10 @@ msgstr "Setiap perbualan dalam Sampah yang anda boleh padam ({n}) dipadam serta-
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Setiap perbualan sejak {since} ada dalam Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Setiap perbualan diimport ditutup."
@@ -13609,22 +13611,6 @@ msgstr "Lagi tetapan"
 msgid "More ways to send"
 msgstr "Cara lain untuk menghantar"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Paling aktif"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Paling tidak disukai"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Paling membantu"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Paling disukai"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Buka Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Maklum balas terbuka"
 
@@ -16666,10 +16651,6 @@ msgstr "Buka balasan"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Buka tetapan"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Buka yang belum dijawab"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Alamat surat-menyurat"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Disiarkan oleh anda dan ditanda sebagai jawapan yang diterima."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Siaran yang menunggu kelulusan muncul kepada pembaca setelah anda meluluskannya."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Halaman keutamaan"
@@ -18323,7 +18300,6 @@ msgstr "Kadar bagi setiap siaran"
 msgid "Rating"
 msgstr "Penilaian"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Penilaian"
@@ -21385,6 +21361,7 @@ msgstr "Tunjukkan teks mesej dalam pemberitahuan"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Tapak tidak dibenarkan"
 msgid "Sites"
 msgstr "Tapak"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Tapak yang memuatkan tetingkap sembang dalam 90 hari lepas, yang terbaharu dahulu. Dikemas kini secara langsung."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "isih"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Isih"
 
@@ -24334,12 +24314,6 @@ msgstr "Peti mel lama berhenti menerima mel untuk domain itu."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "yang paling lama {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Yang terlama menunggu sejak {0}: “{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Lawatan ke tapak anda dengan utm_campaign={campaign} sejak penghantaran bermula, dikira Analitik tanpa kuki."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Undian"
 
@@ -27550,8 +27523,6 @@ msgstr "Menunggu jemputan? Buka pautan dalam e-mel; anda tidak perlu mencipta ru
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

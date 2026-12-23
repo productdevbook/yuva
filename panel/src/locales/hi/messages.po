@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# बातचीत खुली है।} other {
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# बातचीत} other {# बातचीत}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# चर्चा जवाब की प्रतीक्षा में है} other {# चर्चाएँ जवाब की प्रतीक्षा में हैं}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# जाँच पास हुई} other {# ज�
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {साइन-इन कोड इस पते पर आते हैं; आपके पास # पासकी भी है।} other {साइन-इन कोड इस पते पर आते हैं; आपके पास # पासकी भी हैं।}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# पोस्ट मंज़ूरी का इंतज़ार कर रही है} other {# पोस्ट मंज़ूरी का इंतज़ार कर रही हैं}}"
@@ -9158,6 +9156,10 @@ msgstr "ट्रैश की हर वह बातचीत जिसे आ
 msgid "Every conversation since {since} is in Yuva."
 msgstr "{since} से हर बातचीत Yuva में है।"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "हर इम्पोर्ट की गई बातचीत बंद है।"
@@ -13609,22 +13611,6 @@ msgstr "और सेटिंग"
 msgid "More ways to send"
 msgstr "भेजने के और तरीके"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "सबसे सक्रिय"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "सबसे ज़्यादा नापसंद"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "सबसे उपयोगी"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "सबसे ज़्यादा पसंद"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Enterprise applications खोलें"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "खुला फ़ीडबैक"
 
@@ -16666,10 +16651,6 @@ msgstr "जवाब खोलें"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "सेटिंग खोलें"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "बिना जवाब वाली बातचीत खोलें"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "डाक का पता"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "आपने पोस्ट किया और स्वीकृत उत्तर के रूप में चिह्नित किया।"
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "मंज़ूरी का इंतज़ार कर रही पोस्ट आपके मंज़ूर करने के बाद पाठकों को दिखती हैं।"
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "प्रेफ़रेंस पेज"
@@ -18323,7 +18300,6 @@ msgstr "हर ब्रॉडकास्ट की दरें"
 msgid "Rating"
 msgstr "रेटिंग"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "रेटिंग"
@@ -21385,6 +21361,7 @@ msgstr "सूचना में संदेश का पाठ दिखा�
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "साइट की अनुमति नहीं"
 msgid "Sites"
 msgstr "साइटें"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "पिछले 90 दिनों में चैट विंडो लोड करने वाली साइटें, सबसे नई पहले। लाइव अपडेट होती है।"
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "क्रम"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "क्रमबद्ध करें"
 
@@ -24334,12 +24314,6 @@ msgstr "पुराना मेलबॉक्स उस डोमेन क�
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "सबसे पुरानी {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "सबसे पुरानी {0} से इंतज़ार में है: “{1}”।"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "भेजना शुरू होने के बाद से utm_campaign={campaign} वाले आपकी साइटों के विज़िट, एनालिटिक्स द्वारा बिना कुकी के गिने गए।"
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "वोट"
 
@@ -27550,8 +27523,6 @@ msgstr "आमंत्रण का इंतज़ार है? ईमेल 
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

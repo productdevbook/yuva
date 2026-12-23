@@ -1,11 +1,12 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { MessageSquarePlusIcon, MessagesSquareIcon, PlusIcon } from "lucide-react"
+import { LinkIcon, MessagesSquareIcon } from "lucide-react"
 import { useRef, useState } from "react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ListFrame, ListSearch, ListTabs, ListTools } from "@/components/List"
 import { Page } from "@/components/Page"
-import { UnderlineNav } from "@/components/UnderlineNav"
+import { PageTabs } from "@/components/PageTabs"
+import { PanelDialog } from "@/components/PanelDialog"
 import { ScopeChip } from "@/components/ScopeChip"
 import { Button } from "@/components/ui/button"
 import { useDiscussions } from "@/features/discussions/queries"
@@ -14,10 +15,11 @@ import { Discussions } from "@/features/docs/Discussions"
 import { DocsBottom } from "@/features/docs/DocsBottom"
 import { DocsTop } from "@/features/docs/DocsTop"
 import { FromConversation } from "@/features/docs/FromConversation"
-import { Pages } from "@/features/docs/Pages"
+import { Pages, PagesTotals } from "@/features/docs/Pages"
 import { useDocsSites, useDocsSummary } from "@/features/docs/queries"
 import { Queue } from "@/features/docs/Queue"
 import { useDocsScope } from "@/features/docs/useDocsScope"
+import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { ANY, FilterChips, ListFilter, type FilterField } from "@/features/public/ListFilter"
 import { useGo } from "@/features/public/useGo"
 import { useAddress } from "@/hooks/use-address"
@@ -39,11 +41,11 @@ const FILTERS: Record<View, DiscussionFilters> = {
 }
 
 export function DocsPage() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { params, set } = useAddress()
   const { at } = useGo()
   const { sites, ...scope } = useDocsScope()
-  const [dialog, setDialog] = useState<"from" | "connect">()
+  const [dialog, setDialog] = useState<"from" | "connect" | "sites">()
   const input = useRef<HTMLInputElement>(null)
   const onPages = params.get("tab") === "pages"
   const place = { inbox_id: scope.inboxId || undefined, site: scope.site || undefined }
@@ -52,14 +54,15 @@ export function DocsPage() {
   const nothing = connected.data?.length === 0 && any.data?.pages[0]?.items.length === 0
   const waiting = useDocsSummary(scope).data?.totals.pending_posts ?? 0
   const views: [View, string][] = [
+    ["unanswered", t`Unanswered`],
     ["all", t`All`],
     ["mine", t`Assigned to me`],
-    ["unanswered", t`Unanswered`],
     ["pending", t`Waiting for approval`],
     ["locked", t`Locked`],
     ["hidden", t`Hidden`],
   ]
-  const view = views.find(([v]) => v === params.get("view"))?.[0] ?? "all"
+  const view = views.find(([v]) => v === params.get("view"))?.[0] ?? "unanswered"
+  const pick = (v: View) => set({ view: v === "unanswered" ? "" : v })
   const sorts: [DiscussionTeamSort, string][] = [
     ["activity", t`Recent activity`],
     ["new", t`Newest`],
@@ -70,6 +73,7 @@ export function DocsPage() {
   const actions: PageAction[] = [
     { id: "docs-from", label: t`Start from a conversation`, keys: "c", run: () => setDialog("from") },
     { id: "docs-connect", label: t`Connect a site`, keys: "i", run: () => setDialog("connect") },
+    { id: "docs-sites", label: t`Sites and ratings`, run: () => setDialog("sites") },
   ]
   usePageActions({
     title: t`Docs`,
@@ -90,9 +94,25 @@ export function DocsPage() {
   }
   const counts = connected.data ?? []
   const unanswered = counts.reduce((n, s) => n + s.unanswered_threads, 0)
+  const pageCount = counts.reduce((n, s) => n + s.pages, 0)
   const q = params.get("q") ?? ""
   const needle = useDebounced(q.trim(), 300)
   const fields: FilterField[] = [
+    {
+      key: "view",
+      label: t`Show`,
+      value: view === "unanswered" || view === "all" ? ANY : view,
+      options: [
+        [ANY, t`Every discussion`],
+        ...views
+          .filter(([v]) => v !== "unanswered" && v !== "all")
+          .map(([v, name]): [string, string] => [
+            v,
+            v === "pending" && waiting ? `${name} (${i18n.number(waiting)})` : name,
+          ]),
+      ],
+      onChange: (v: string) => pick(v === ANY ? "unanswered" : (v as View)),
+    },
     ...(sites.length > 1
       ? [
           {
@@ -123,19 +143,19 @@ export function DocsPage() {
     <>
       <ListTabs
         label={t`Show`}
-        current={view}
-        tabs={views.map(([v, name]) => ({
+        current={view === "unanswered" ? view : "all"}
+        tabs={views.slice(0, 2).map(([v, name]) => ({
           key: v,
           label: name,
-          count: v === "unanswered" ? unanswered : v === "pending" ? waiting : undefined,
-          onPick: () => set({ view: v === "all" ? "" : v }),
+          count: v === "unanswered" ? unanswered : undefined,
+          onPick: () => pick(v),
         }))}
       />
       <ListTools>
         <ListSearch input={input} label={t`Search discussions`} value={q} onChange={(v) => set({ q: v })} />
         <ListFilter fields={fields} />
       </ListTools>
-      <FilterChips fields={fields} onClear={() => set({ q: "", site: "", sort: "" })} />
+      <FilterChips fields={fields} onClear={() => set({ q: "", site: "", sort: "", view: "" })} />
     </>
   )
   return (
@@ -143,13 +163,16 @@ export function DocsPage() {
       title={t`Docs`}
       nav={
         !nothing && (
-          <UnderlineNav
+          <PageTabs
             label={t`Docs`}
             current={onPages ? "pages" : "discussions"}
-            items={[
-              { key: "discussions", to: at("/docs"), label: t`Discussions`, count: unanswered || undefined },
-              { key: "pages", to: at("/docs", { tab: "pages" }), label: t`Pages` },
-            ]}
+            tabs={[
+              { key: "discussions", to: at("/docs"), label: t`Discussions`, count: unanswered },
+              { key: "pages", to: at("/docs", { tab: "pages" }), label: t`Pages`, count: pageCount },
+            ].map((tab) => ({
+              ...tab,
+              count: tab.count > 0 && <span className="y-bd">{i18n.number(tab.count)}</span>,
+            }))}
           />
         )
       }
@@ -164,16 +187,14 @@ export function DocsPage() {
       }
       actions={
         <>
-          <Button variant="outline" title={`${t`Start from a conversation`} (c)`} onClick={() => setDialog("from")}>
-            <MessageSquarePlusIcon data-icon="inline-start" />
-            <Trans>Start from a conversation</Trans>
-          </Button>
-          <Button title={`${t`Connect a site`} (i)`} onClick={() => setDialog("connect")}>
-            <PlusIcon data-icon="inline-start" />
+          <Button variant="outline" title={`${t`Connect a site`} (i)`} onClick={() => setDialog("connect")}>
+            <LinkIcon aria-hidden className="y-i" size={16} />
             <Trans>Connect a site</Trans>
           </Button>
+          <ActionMenu keys groups={[actions.filter((a) => a.id !== "docs-connect")]} />
         </>
       }
+      page="Docs"
     >
       {nothing ? (
         <>
@@ -196,16 +217,10 @@ export function DocsPage() {
         </>
       ) : onPages ? (
         <>
-          <Pages
-            scope={scope}
-            sites={sites.length > 1 && <ListFilter fields={fields.filter((f) => f.key === "site")} />}
-          />
-          <DocsTop scope={scope} part="sites" onView={(v) => set({ view: v, tab: "" })} />
-          <DocsBottom scope={scope} onPages={() => show("pages")} />
+          <Pages scope={scope} />
         </>
       ) : (
         <>
-          <DocsTop scope={scope} part="waiting" onView={(v) => set({ view: v })} />
           {view === "pending" ? (
             <ListFrame>
               {head}
@@ -224,6 +239,25 @@ export function DocsPage() {
       )}
       {dialog === "from" && <FromConversation onClose={() => setDialog(undefined)} />}
       {dialog === "connect" && <ConnectSite onClose={() => setDialog(undefined)} />}
+      {dialog === "sites" && (
+        <PanelDialog
+          title={<Trans>Sites and ratings</Trans>}
+          onClose={() => setDialog(undefined)}
+          className="sm:max-w-[640px]"
+        >
+          <div className="flex flex-col gap-4">
+            <PagesTotals scope={scope} />
+            <DocsTop scope={scope} />
+            <DocsBottom
+              scope={scope}
+              onPages={() => {
+                setDialog(undefined)
+                show("pages")
+              }}
+            />
+          </div>
+        </PanelDialog>
+      )}
     </Page>
   )
 }

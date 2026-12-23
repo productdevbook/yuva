@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {Открыт # разговор.} few {Открыт�
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# диалог} few {# диалога} many {# диалогов} other {# диалога}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# обсуждение ждёт ответа} few {# обсуждения ждут ответа} many {# обсуждений ждут ответа} other {# обсуждения ждут ответа}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# проверка пройдена} few {# про
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Коды входа приходят на этот адрес; у вас также есть # ключ доступа.} few {Коды входа приходят на этот адрес; у вас также есть # ключа доступа.} many {Коды входа приходят на этот адрес; у вас также есть # ключей доступа.} other {Коды входа приходят на этот адрес; у вас также есть # ключа доступа.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# публикация ждёт одобрения} few {# публикации ждут одобрения} many {# публикаций ждут одобрения} other {# публикации ждут одобрения}}"
@@ -9158,6 +9156,10 @@ msgstr "Каждая переписка в корзине, которую вы �
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Все разговоры с {since} есть в Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Каждый импортированный диалог закрыт."
@@ -13609,22 +13611,6 @@ msgstr "Другие настройки"
 msgid "More ways to send"
 msgstr "Другие способы отправки"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Самые активные"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Больше всего дизлайков"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Самые полезные"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Больше всего лайков"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Открыть корпоративные приложения"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Открытые отзывы"
 
@@ -16666,10 +16651,6 @@ msgstr "Открыть ответ"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Открыть настройки"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Открыть без ответа"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Почтовый адрес"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Опубликовано вами и отмечено как принятое решение."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Публикации, ожидающие одобрения, появятся у читателей после вашего одобрения."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Страница предпочтений"
@@ -18323,7 +18300,6 @@ msgstr "Доли по рассылкам"
 msgid "Rating"
 msgstr "Оценка"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Оценки"
@@ -21385,6 +21361,7 @@ msgstr "Показывать текст сообщения в уведомлен
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Сайт не разрешён"
 msgid "Sites"
 msgstr "Сайты"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Сайты, загрузившие окно чата за последние 90 дней, сначала новые. Обновляется в реальном времени."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "сортировка"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Сортировка"
 
@@ -24334,12 +24314,6 @@ msgstr "Старый ящик перестаёт получать почту д�
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "самый давний {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Самый старый ждёт с {0}: «{1}»."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Визиты на ваши сайты с utm_campaign={campaign} с начала отправки, которые аналитика считает без cookie."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Голоса"
 
@@ -27550,8 +27523,6 @@ msgstr "Ждёте приглашение? Откройте ссылку из п
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

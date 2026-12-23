@@ -1485,7 +1485,6 @@ msgstr "{open, plural, other {# 個對話未處理。}}"
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, other {# 個對話}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, other {# 個討論等待回覆}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, other {# 項檢查通過}}"
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, other {登入碼會寄到此地址；你還有 # 個通行金鑰。}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, other {# 篇帖子等待審批}}"
@@ -9158,6 +9156,10 @@ msgstr "垃圾箱中您有權刪除的每個對話 ({n} 個) 將連同其訊息�
 msgid "Every conversation since {since} is in Yuva."
 msgstr "自 {since} 起的每個對話都已在 Yuva 中。"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "匯入的每個對話都已關閉。"
@@ -13609,22 +13611,6 @@ msgstr "更多設定"
 msgid "More ways to send"
 msgstr "更多傳送方式"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "最活躍"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "最多踩"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "最有幫助"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "最多贊"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "開啟企業應用程式"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "未處理的意見回饋"
 
@@ -16666,10 +16651,6 @@ msgstr "開啟回覆"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "開啟設定"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "開啟未回答的"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "郵寄地址"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "由你釋出,並已標為被採納的回答。"
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "等待審批的帖子在你批准後才會顯示給讀者。"
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "偏好設定頁面"
@@ -18323,7 +18300,6 @@ msgstr "每次群發的比率"
 msgid "Rating"
 msgstr "評分"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "評分"
@@ -21385,6 +21361,7 @@ msgstr "在通知中顯示訊息內容"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "站點不被允許"
 msgid "Sites"
 msgstr "站點"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "最近 90 天載入過聊天視窗的站點，最新的在前。即時更新。"
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "排序"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "排序"
 
@@ -24334,12 +24314,6 @@ msgstr "舊信箱不再接收該域名的郵件。"
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "最早的 {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "最早的從 {0} 起一直在等待：“{1}”。"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "傳送開始以來帶有 utm_campaign={campaign} 的網站存取,由分析在無 Cookie 的情況下統計。"
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "票數"
 
@@ -27550,8 +27523,6 @@ msgstr "在等邀請嗎？請開啟郵件中的連結；無需建立工作區。
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

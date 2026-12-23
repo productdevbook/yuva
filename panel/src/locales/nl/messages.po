@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# gesprek is open.} other {# gesprekken zijn open.}}
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# gesprek} other {# gesprekken}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# discussie wacht op een antwoord} other {# discussies wachten op een antwoord}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# controle geslaagd} other {# controles geslaagd}}
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Inlogcodes komen op dit adres binnen; je hebt ook # passkey.} other {Inlogcodes komen op dit adres binnen; je hebt ook # passkeys.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# bericht wacht op goedkeuring} other {# berichten wachten op goedkeuring}}"
@@ -9158,6 +9156,10 @@ msgstr "Elk gesprek in de prullenbak dat je mag verwijderen ({n}) wordt meteen v
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Elk gesprek sinds {since} staat in Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Elk geïmporteerd gesprek is gesloten."
@@ -13609,22 +13611,6 @@ msgstr "Meer instellingen"
 msgid "More ways to send"
 msgstr "Meer manieren om te verzenden"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Meest actief"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Meest afgekeurd"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Meest nuttig"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Meest geliefd"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Bedrijfstoepassingen openen"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Open feedback"
 
@@ -16666,10 +16651,6 @@ msgstr "Het antwoord openen"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "De instellingen openen"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "De onbeantwoorde openen"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Postadres"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Door jou geplaatst en gemarkeerd als geaccepteerd antwoord."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Berichten die op goedkeuring wachten, verschijnen voor lezers zodra je ze goedkeurt."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Voorkeurenpagina"
@@ -18323,7 +18300,6 @@ msgstr "Percentages per mailing"
 msgid "Rating"
 msgstr "Beoordeling"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Beoordelingen"
@@ -21385,6 +21361,7 @@ msgstr "Berichttekst tonen in de melding"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Site niet toegestaan"
 msgid "Sites"
 msgstr "Sites"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Sites die het chatvenster in de afgelopen 90 dagen hebben geladen, de nieuwste eerst. Werkt live bij."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "sorteren"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Sorteren"
 
@@ -24334,12 +24314,6 @@ msgstr "De oude mailbox ontvangt geen mail meer voor dat domein."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "de oudste {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "De oudste wacht sinds {0}: “{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Bezoeken aan je sites met utm_campaign={campaign} sinds het verzenden begon, door Analytics zonder cookies geteld."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Stemmen"
 
@@ -27550,8 +27523,6 @@ msgstr "Wacht je op een uitnodiging? Open de link in de e-mail; je hoeft geen we
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

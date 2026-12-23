@@ -1485,7 +1485,6 @@ msgstr "{open, plural, other {# 件の会話が未解決です。}}"
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, other {会話 # 件}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, other {返信待ちのディスカッションが # 件あります}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, other {# 件のチェックに合格}}"
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, other {サインインコードはこのアドレスに届きます。パスキーも # 件あります。}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, other {承認待ちの投稿が # 件あります}}"
@@ -9158,6 +9156,10 @@ msgstr "ゴミ箱にある、削除できるすべての会話 ({n} 件) が、�
 msgid "Every conversation since {since} is in Yuva."
 msgstr "{since} 以降のすべての会話が Yuva にあります。"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "インポートしたすべての会話が完了済みです。"
@@ -13609,22 +13611,6 @@ msgstr "その他の設定"
 msgid "More ways to send"
 msgstr "その他の送信方法"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "最もアクティブ"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "低評価が多い順"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "最も役に立った"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "高評価が多い順"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "エンタープライズ アプリケーションを開く"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "オープンなフィードバック"
 
@@ -16666,10 +16651,6 @@ msgstr "返信を開く"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "設定を開く"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "未回答を開く"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "郵送先住所"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "あなたが投稿し、承認済みの回答としてマークされました。"
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "承認待ちの投稿は、承認すると読者に表示されます。"
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "配信設定ページ"
@@ -18323,7 +18300,6 @@ msgstr "一斉配信ごとの率"
 msgid "Rating"
 msgstr "評価"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "評価"
@@ -21385,6 +21361,7 @@ msgstr "通知にメッセージの本文を表示する"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "許可されていないサイト"
 msgid "Sites"
 msgstr "サイト"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "過去 90 日間にチャットウィンドウを読み込んだサイト（新しい順）。リアルタイムで更新されます。"
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "並べ替え"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "並べ替え"
 
@@ -24334,12 +24314,6 @@ msgstr "旧メールボックスは、そのドメインのメールを受信し
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "最も古いもの {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "最も古いものは {0} から待機中です：「{1}」。"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "送信開始以降の、utm_campaign={campaign} が付いたサイトへの訪問。アナリティクスが Cookie なしで集計しています。"
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "投票"
 
@@ -27550,8 +27523,6 @@ msgstr "招待をお待ちですか？メール内のリンクを開いてくだ
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

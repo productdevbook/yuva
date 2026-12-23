@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {محادثة واحدة مفتوحة.} two {محاد
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, zero {# محادثة} one {محادثة واحدة} two {محادثتان} few {# محادثات} many {# محادثة} other {# محادثة}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {نقاش واحد بانتظار رد} two {نقاشان بانتظار رد} few {# نقاشات بانتظار رد} many {# نقاشًا بانتظار رد} other {# نقاش بانتظار رد}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {نجح # فحص} two {نجح فحصان} few {نج
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, zero {تصل رموز تسجيل الدخول إلى هذا العنوان؛ ولديك أيضًا # مفتاح مرور.} one {تصل رموز تسجيل الدخول إلى هذا العنوان؛ ولديك أيضًا مفتاح مرور واحد.} two {تصل رموز تسجيل الدخول إلى هذا العنوان؛ ولديك أيضًا مفتاحا مرور.} few {تصل رموز تسجيل الدخول إلى هذا العنوان؛ ولديك أيضًا # مفاتيح مرور.} many {تصل رموز تسجيل الدخول إلى هذا العنوان؛ ولديك أيضًا # مفتاح مرور.} other {تصل رموز تسجيل الدخول إلى هذا العنوان؛ ولديك أيضًا # مفتاح مرور.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {منشور واحد بانتظار الموافقة} two {منشوران بانتظار الموافقة} few {# منشورات بانتظار الموافقة} many {# منشورًا بانتظار الموافقة} other {# منشور بانتظار الموافقة}}"
@@ -9158,6 +9156,10 @@ msgstr "كل محادثة في المهملات يحق لك حذفها ({n}) ت�
 msgid "Every conversation since {since} is in Yuva."
 msgstr "كل محادثة منذ {since} موجودة في Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "كل محادثة مستوردة مغلقة."
@@ -13609,22 +13611,6 @@ msgstr "مزيد من الإعدادات"
 msgid "More ways to send"
 msgstr "طرق أخرى للإرسال"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "الأكثر نشاطًا"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "الأكثر عدم إعجاب"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "الأكثر فائدة"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "الأكثر إعجابًا"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "فتح Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "الملاحظات المفتوحة"
 
@@ -16666,10 +16651,6 @@ msgstr "فتح الرد"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "فتح الإعدادات"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "فتح غير المجاب عنها"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "العنوان البريدي"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "نشرتها أنت ومميّزة كإجابة مقبولة."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "تظهر المنشورات التي تنتظر الموافقة للقرّاء بمجرد موافقتك عليها."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "صفحة التفضيلات"
@@ -18323,7 +18300,6 @@ msgstr "النسب لكل رسالة جماعية"
 msgid "Rating"
 msgstr "التقييم"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "التقييمات"
@@ -21385,6 +21361,7 @@ msgstr "إظهار نص الرسالة في الإشعار"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "الموقع غير مسموح"
 msgid "Sites"
 msgstr "المواقع"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "المواقع التي حمّلت نافذة الدردشة خلال آخر 90 يومًا، الأحدث أولًا. تتحدث مباشرة."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "ترتيب"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "ترتيب"
 
@@ -24334,12 +24314,6 @@ msgstr "يتوقف صندوق البريد القديم عن استقبال بر
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "الأقدم {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "الأقدم ينتظر منذ {0}: “{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "زيارات مواقعك بـ utm_campaign={campaign} منذ بدء الإرسال، تحتسبها التحليلات بلا ملفات تعريف ارتباط."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "الأصوات"
 
@@ -27550,8 +27523,6 @@ msgstr "تنتظر دعوة؟ افتح الرابط في البريد؛ لا ت�
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# konversation är öppen.} other {# konversationer 
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# konversation} other {# konversationer}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# diskussion väntar på svar} other {# diskussioner väntar på svar}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# kontroll godkänd} other {# kontroller godkända
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Inloggningskoder kommer till den här adressen; du har också # nyckel.} other {Inloggningskoder kommer till den här adressen; du har också # nycklar.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# inlägg väntar på godkännande} other {# inlägg väntar på godkännande}}"
@@ -9158,6 +9156,10 @@ msgstr "Varje konversation i papperskorgen som du får radera ({n}) raderas dire
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Varje konversation sedan {since} finns i Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Varje importerad konversation är stängd."
@@ -13609,22 +13611,6 @@ msgstr "Fler inställningar"
 msgid "More ways to send"
 msgstr "Fler sätt att skicka"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Mest aktiva"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Mest ogillade"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Mest till hjälp"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Mest gillade"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Öppna Företagsprogram"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Öppen feedback"
 
@@ -16666,10 +16651,6 @@ msgstr "Öppna svaret"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Öppna inställningarna"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Öppna de obesvarade"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Postadress"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Postat av dig och markerat som godkänt svar."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Inlägg som väntar på godkännande visas för läsare när du godkänner dem."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Inställningssida"
@@ -18323,7 +18300,6 @@ msgstr "Andelar per utskick"
 msgid "Rating"
 msgstr "Betyg"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Betyg"
@@ -21385,6 +21361,7 @@ msgstr "Visa meddelandets text i notisen"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Webbplatsen är inte tillåten"
 msgid "Sites"
 msgstr "Webbplatser"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Webbplatser som läst in chattfönstret de senaste 90 dagarna, nyaste först. Uppdateras live."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "sortera"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Sortera"
 
@@ -24334,12 +24314,6 @@ msgstr "Den gamla brevlådan slutar ta emot e-post för den domänen."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "den äldsta {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Den äldsta har väntat sedan {0}: ”{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Besök på dina webbplatser med utm_campaign={campaign} sedan utskicket började, räknade av Analytics utan cookies."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Röster"
 
@@ -27550,8 +27523,6 @@ msgstr "Väntar du på en inbjudan? Öppna länken i e-postmeddelandet; du behö
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

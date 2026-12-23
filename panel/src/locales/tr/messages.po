@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# konuşma açık.} other {# konuşma açık.}}"
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# konuşmada} other {# konuşmada}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# tartışma yanıt bekliyor} other {# tartışma yanıt bekliyor}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# denetim geçti} other {# denetim geçti}}"
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Giriş kodları bu adrese gelir; ayrıca # geçiş anahtarınız var.} other {Giriş kodları bu adrese gelir; ayrıca # geçiş anahtarınız var.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# gönderi onay bekliyor} other {# gönderi onay bekliyor}}"
@@ -9158,6 +9156,10 @@ msgstr "Çöp kutusunda silme yetkiniz olan her konuşma ({n}), mesajları ve do
 msgid "Every conversation since {since} is in Yuva."
 msgstr "{since} tarihinden bu yana tüm konuşmalar Yuva'da."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Her tartışma"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Aktarılan her konuşma kapatılır."
@@ -13609,22 +13611,6 @@ msgstr "Diğer ayarlar"
 msgid "More ways to send"
 msgstr "Diğer gönderme seçenekleri"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "En hareketli"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "En az beğenilen"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "En yararlı"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "En çok beğenilen"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Enterprise applications sayfasını aç"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Açık geri bildirim"
 
@@ -16666,10 +16651,6 @@ msgstr "Yanıtı aç"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Ayarları aç"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Yanıtsızları aç"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Posta adresi"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Sizin adınıza gönderilir ve kabul edilen yanıt olarak işaretlenir."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Onay bekleyen gönderiler, onayladığınızda okurlara görünür."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Tercih sayfası"
@@ -18323,7 +18300,6 @@ msgstr "Bülten başına oranlar"
 msgid "Rating"
 msgstr "Değerlendirme"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Değerlendirmeler"
@@ -21385,6 +21361,7 @@ msgstr "Bildirimde ileti metnini göster"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Siteye izin verilmiyor"
 msgid "Sites"
 msgstr "Siteler"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Siteler ve puanlar"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Son 90 günde sohbet penceresini yükleyen siteler, en yenisi önce. Canlı güncellenir."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "sıralama"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Sırala"
 
@@ -24334,12 +24314,6 @@ msgstr "Eski posta kutusu o alan adına gelen e-postaları artık almaz."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "en eskisi {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "En eskisi {0} gönderildi ve hâlâ bekliyor: “{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Gönderim başladığından beri utm_campaign={campaign} ile sitelerinize yapılan ziyaretler; Analitik tarafından çerezsiz sayılır."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Oylar"
 
@@ -27550,8 +27523,6 @@ msgstr "Davet mi bekliyorsunuz? E-postadaki bağlantıyı açın; çalışma ala
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

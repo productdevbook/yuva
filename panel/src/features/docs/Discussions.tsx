@@ -7,7 +7,6 @@ import { DiscussionState } from "@/features/discussions/DiscussionState"
 import { useDiscussions } from "@/features/discussions/queries"
 import { pageLabel, useAuthorName } from "@/features/discussions/text"
 import { DiscussionBulk } from "@/features/docs/DiscussionBulk"
-import { host } from "@/features/public/kinds"
 import { useBulkRun } from "@/features/public/useBulkRun"
 import { useGo } from "@/features/public/useGo"
 import { useRows } from "@/hooks/use-rows"
@@ -44,55 +43,49 @@ export function Discussions({
     {
       key: "discussion",
       head: t`Discussion`,
-      width: "minmax(240px,2fr)",
+      width: "minmax(0,2.4fr)",
       main: true,
       cell: (d) => {
         const pending = d.pending_posts ?? 0
-        const line = [nameOf(d.author), !onPage && pageLabel(d.page, d.page_title), !onPage && host(d.page)]
-          .filter(Boolean)
-          .join(" · ")
         return (
-          <span className="flex min-w-0 flex-col">
-            <span dir="auto" className="truncate font-medium">
+          <span className="y-col">
+            <b dir="auto" className="y-b5 y-el">
               {d.title}
-            </span>
-            <span className="truncate text-[13px] text-ink-quiet">
-              {line}
+            </b>
+            <small className="y-s12 y-q y-el">
+              {onPage ? (
+                nameOf(d.author)
+              ) : (
+                <span className="y-mono" dir="ltr">
+                  {pageLabel(d.page)}
+                </span>
+              )}
               {pending > 0 && (
-                <span className="text-warn">
+                <span className="y-tn-wa">
                   {" · "}
                   <Trans>{pending} waiting for approval</Trans>
                 </span>
               )}
-            </span>
+            </small>
           </span>
         )
       },
     },
-    { key: "state", head: t`Status`, width: "minmax(120px,0.8fr)", end: true, cell: (d) => <DiscussionState d={d} /> },
+    { key: "state", head: t`Status`, width: "150px", end: true, cell: (d) => <DiscussionState d={d} /> },
     {
       key: "replies",
       head: t`Replies`,
-      width: "minmax(64px,0.4fr)",
+      width: "80px",
       num: true,
-      from: "md",
       phone: false,
       cell: (d) => number.format(d.reply_count),
     },
     {
-      key: "votes",
-      head: t`Votes`,
-      width: "minmax(64px,0.4fr)",
-      num: true,
-      from: "lg",
-      phone: false,
-      cell: (d) => number.format(d.votes),
-    },
-    {
       key: "last",
       head: t`Last activity`,
-      width: "minmax(104px,0.7fr)",
-      cell: (d) => <span className="text-ink-quiet">{formatRelative(d.last_activity_at, i18n.locale)}</span>,
+      width: "130px",
+      phone: false,
+      cell: (d) => formatRelative(d.last_activity_at, i18n.locale),
     },
   ]
   return (

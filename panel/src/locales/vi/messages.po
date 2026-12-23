@@ -1485,7 +1485,6 @@ msgstr "{open, plural, other {# cuộc trò chuyện đang mở.}}"
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, other {# cuộc trò chuyện}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, other {# thảo luận đang chờ trả lời}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, other {# kiểm tra đã đạt}}"
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, other {Mã đăng nhập gửi đến địa chỉ này; bạn cũng có # khóa truy cập.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, other {# bài đăng đang chờ duyệt}}"
@@ -9158,6 +9156,10 @@ msgstr "Mọi cuộc trò chuyện trong Thùng rác mà bạn được phép x�
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Mọi cuộc trò chuyện từ {since} đều có trong Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Mọi cuộc trò chuyện đã nhập đều đã đóng."
@@ -13609,22 +13611,6 @@ msgstr "Thêm cài đặt"
 msgid "More ways to send"
 msgstr "Thêm cách gửi"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Hoạt động nhiều nhất"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Bị không thích nhiều nhất"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Hữu ích nhất"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Được thích nhiều nhất"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Mở Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Phản hồi đang mở"
 
@@ -16666,10 +16651,6 @@ msgstr "Mở phản hồi"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Mở cài đặt"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Mở mục chưa trả lời"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Địa chỉ bưu điện"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Do bạn đăng và được đánh dấu là câu trả lời được chấp nhận."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Bài đăng chờ duyệt sẽ hiện với người đọc sau khi bạn duyệt."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Trang tùy chọn"
@@ -18323,7 +18300,6 @@ msgstr "Tỷ lệ theo từng thư hàng loạt"
 msgid "Rating"
 msgstr "Đánh giá"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Đánh giá"
@@ -21385,6 +21361,7 @@ msgstr "Hiện nội dung tin nhắn trong thông báo"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Trang web không được phép"
 msgid "Sites"
 msgstr "Trang web"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Các trang web đã tải cửa sổ chat trong 90 ngày qua, mới nhất trước. Cập nhật trực tiếp."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "sắp xếp"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Sắp xếp"
 
@@ -24334,12 +24314,6 @@ msgstr "Hộp thư cũ ngừng nhận thư cho tên miền đó."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "lâu nhất {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Mục cũ nhất đã chờ từ {0}: “{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Lượt truy cập vào các trang của bạn với utm_campaign={campaign} từ khi bắt đầu gửi, được Phân tích đếm mà không dùng cookie."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Lượt bình chọn"
 
@@ -27550,8 +27523,6 @@ msgstr "Đang chờ lời mời? Hãy mở liên kết trong e-mail; bạn khôn
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# konverzace je otevřená.} few {# konverzace jsou 
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# konverzace} few {# konverzace} many {# konverzace} other {# konverzací}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# diskuze čeká na odpověď} few {# diskuze čekají na odpověď} many {# diskuze čeká na odpověď} other {# diskuzí čeká na odpověď}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# kontrola prošla} few {# kontroly prošly} many 
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Přihlašovací kódy chodí na tuto adresu; máte také # přístupový klíč.} few {Přihlašovací kódy chodí na tuto adresu; máte také # přístupové klíče.} many {Přihlašovací kódy chodí na tuto adresu; máte také # přístupového klíče.} other {Přihlašovací kódy chodí na tuto adresu; máte také # přístupových klíčů.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# příspěvek čeká na schválení} few {# příspěvky čekají na schválení} many {# příspěvku čeká na schválení} other {# příspěvků čeká na schválení}}"
@@ -9158,6 +9156,10 @@ msgstr "Každá konverzace v koši, kterou smíte smazat ({n}), se okamžitě sm
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Každá konverzace od {since} je v Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Každá importovaná konverzace je uzavřena."
@@ -13609,22 +13611,6 @@ msgstr "Další nastavení"
 msgid "More ways to send"
 msgstr "Další způsoby odeslání"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Nejaktivnější"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Nejméně oblíbené"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Nejužitečnější"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Nejoblíbenější"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Otevřít Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Otevřená zpětná vazba"
 
@@ -16666,10 +16651,6 @@ msgstr "Otevřít odpověď"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Otevřít nastavení"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Otevřít nezodpovězené"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Poštovní adresa"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Odesláno vámi a označeno jako přijatá odpověď."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Příspěvky čekající na schválení se čtenářům zobrazí po vašem schválení."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Stránka předvoleb"
@@ -18323,7 +18300,6 @@ msgstr "Míry podle hromadné zprávy"
 msgid "Rating"
 msgstr "Hodnocení"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Hodnocení"
@@ -21385,6 +21361,7 @@ msgstr "Zobrazit text zprávy v oznámení"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Web není povolen"
 msgid "Sites"
 msgstr "Weby"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Weby, které za posledních 90 dní načetly okno chatu, od nejnovějšího. Aktualizuje se živě."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "řadit"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Řadit"
 
@@ -24334,12 +24314,6 @@ msgstr "Stará schránka přestane pro tuto doménu přijímat poštu."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "nejstarší {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Nejstarší čeká od {0}: „{1}“."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Návštěvy vašich webů s utm_campaign={campaign} od zahájení odesílání, započítané Analytikou bez cookies."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Hlasy"
 
@@ -27550,8 +27523,6 @@ msgstr "Čekáte na pozvánku? Otevřete odkaz v e-mailu; pracovní prostor vytv
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

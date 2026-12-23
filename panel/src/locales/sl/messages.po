@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {Odprt je # pogovor.} two {Odprta sta # pogovora.} fe
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# pogovor} two {# pogovora} few {# pogovori} other {# pogovorov}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# razprava čaka na odgovor} two {# razpravi čakata na odgovor} few {# razprave čakajo na odgovor} other {# razprav čaka na odgovor}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# preverjanje uspešno} two {# preverjanji uspešn
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Kode za prijavo pridejo na ta naslov; imate tudi # ključ za dostop.} two {Kode za prijavo pridejo na ta naslov; imate tudi # ključa za dostop.} few {Kode za prijavo pridejo na ta naslov; imate tudi # ključe za dostop.} other {Kode za prijavo pridejo na ta naslov; imate tudi # ključev za dostop.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# objava čaka na odobritev} two {# objavi čakata na odobritev} few {# objave čakajo na odobritev} other {# objav čaka na odobritev}}"
@@ -9158,6 +9156,10 @@ msgstr "Vsak pogovor v košu, ki ga smete izbrisati ({n}), se takoj izbriše s s
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Vsi pogovori od {since} so v Yuvi."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Vsak uvožen pogovor je zaprt."
@@ -13609,22 +13611,6 @@ msgstr "Več nastavitev"
 msgid "More ways to send"
 msgstr "Več načinov pošiljanja"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Najbolj aktivni"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Najmanj priljubljeni"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Najbolj koristni"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Najbolj priljubljeni"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Odpri Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Odprte povratne informacije"
 
@@ -16666,10 +16651,6 @@ msgstr "Odpri odgovor"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Odpri nastavitve"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Odpri tiste brez odgovora"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Poštni naslov"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Objavili ste in označeno kot sprejet odgovor."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Objave, ki čakajo na odobritev, se bralcem pokažejo, ko jih odobrite."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Stran nastavitev"
@@ -18323,7 +18300,6 @@ msgstr "Stopnje po množičnih sporočilih"
 msgid "Rating"
 msgstr "Ocena"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Ocene"
@@ -21385,6 +21361,7 @@ msgstr "Prikaži besedilo sporočila v obvestilu"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Spletno mesto ni dovoljeno"
 msgid "Sites"
 msgstr "Spletna mesta"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Spletna mesta, ki so naložila okno klepeta v zadnjih 90 dneh, najnovejša najprej. Posodablja se sproti."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "razvrsti"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Razvrsti"
 
@@ -24334,12 +24314,6 @@ msgstr "Stari nabiralnik preneha prejemati pošto za to domeno."
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "najstarejši {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Najstarejši čaka od {0}: „{1}“."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Obiski vaših spletnih mest z utm_campaign={campaign} od začetka pošiljanja, ki jih Analitika šteje brez piškotkov."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Glasovi"
 
@@ -27550,8 +27523,6 @@ msgstr "Čakate na povabilo? Odprite povezavo iz e-sporočila; delovnega prostor
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

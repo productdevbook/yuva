@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# συνομιλία είναι ανοιχτή.} oth
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# συνομιλία} other {# συνομιλίες}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# συζήτηση περιμένει απάντηση} other {# συζητήσεις περιμένουν απάντηση}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# έλεγχος πέρασε} other {# έλεγχ
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Οι κωδικοί σύνδεσης έρχονται σε αυτή τη διεύθυνση· έχετε επίσης # κλειδί πρόσβασης.} other {Οι κωδικοί σύνδεσης έρχονται σε αυτή τη διεύθυνση· έχετε επίσης # κλειδιά πρόσβασης.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# ανάρτηση περιμένει έγκριση} other {# αναρτήσεις περιμένουν έγκριση}}"
@@ -9158,6 +9156,10 @@ msgstr "Κάθε συνομιλία στον Κάδο που μπορείτε ν
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Κάθε συνομιλία από {since} βρίσκεται στο Yuva."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Κάθε εισαγμένη συνομιλία είναι κλειστή."
@@ -13609,22 +13611,6 @@ msgstr "Περισσότερες ρυθμίσεις"
 msgid "More ways to send"
 msgstr "Περισσότεροι τρόποι αποστολής"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Πιο ενεργά"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Περισσότερα «δεν μου αρέσει»"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Πιο χρήσιμα"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Περισσότερα «μου αρέσει»"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Άνοιγμα Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Ανοιχτά σχόλια"
 
@@ -16666,10 +16651,6 @@ msgstr "Άνοιγμα της απάντησης"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Άνοιγμα των ρυθμίσεων"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Άνοιγμα των αναπάντητων"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Ταχυδρομική διεύθυνση"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Αναρτήθηκε από εσάς και σημάνθηκε ως η αποδεκτή απάντηση."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Οι αναρτήσεις που περιμένουν έγκριση εμφανίζονται στους αναγνώστες μόλις τις εγκρίνετε."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Σελίδα προτιμήσεων"
@@ -18323,7 +18300,6 @@ msgstr "Ποσοστά ανά μαζική αποστολή"
 msgid "Rating"
 msgstr "Βαθμολογία"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Βαθμολογίες"
@@ -21385,6 +21361,7 @@ msgstr "Εμφάνιση του κειμένου του μηνύματος στ�
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Ο ιστότοπος δεν επιτρέπεται"
 msgid "Sites"
 msgstr "Ιστότοποι"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Ιστότοποι που φόρτωσαν το παράθυρο συνομιλίας τις τελευταίες 90 ημέρες, με τον νεότερο πρώτο. Ενημερώνεται ζωντανά."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "ταξινόμηση"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Ταξινόμηση"
 
@@ -24334,12 +24314,6 @@ msgstr "Το παλιό γραμματοκιβώτιο σταματά να λα�
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "η παλαιότερη {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Το παλαιότερο περιμένει από {0}: «{1}»."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Επισκέψεις στους ιστότοπούς σας με utm_campaign={campaign} από την έναρξη της αποστολής, που μετρούν τα Αναλυτικά στοιχεία χωρίς cookies."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Ψήφοι"
 
@@ -27550,8 +27523,6 @@ msgstr "Περιμένετε πρόσκληση; Ανοίξτε τον σύνδ�
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

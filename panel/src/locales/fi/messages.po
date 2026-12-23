@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# keskustelu on auki.} other {# keskustelua on auki.
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# keskustelu} other {# keskustelua}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# keskustelu odottaa vastausta} other {# keskustelua odottaa vastausta}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# tarkistus läpäisty} other {# tarkistusta läp�
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Kirjautumiskoodit tulevat tähän osoitteeseen; sinulla on myös # pääsyavain.} other {Kirjautumiskoodit tulevat tähän osoitteeseen; sinulla on myös # pääsyavainta.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# viesti odottaa hyväksyntää} other {# viestiä odottaa hyväksyntää}}"
@@ -9158,6 +9156,10 @@ msgstr "Jokainen roskakorin keskustelu, jonka saat poistaa ({n}), poistetaan het
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Jokainen keskustelu {since} alkaen on Yuvassa."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "Jokainen tuotu keskustelu on suljettu."
@@ -13609,22 +13611,6 @@ msgstr "Lisää asetuksia"
 msgid "More ways to send"
 msgstr "Muita lähetystapoja"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Aktiivisimmat"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Eniten ei-pidetyt"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Hyödyllisimmät"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Eniten pidetyt"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Avaa Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Avoin palaute"
 
@@ -16666,10 +16651,6 @@ msgstr "Avaa vastaus"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "Avaa asetukset"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Avaa vastaamattomat"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "Postiosoite"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Julkaisit sen ja se on merkitty hyväksytyksi vastaukseksi."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Hyväksyntää odottavat viestit näkyvät lukijoille, kun hyväksyt ne."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "Asetussivu"
@@ -18323,7 +18300,6 @@ msgstr "Osuudet joukkolähetyksittäin"
 msgid "Rating"
 msgstr "Arvio"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Arviot"
@@ -21385,6 +21361,7 @@ msgstr "Näytä viestin teksti ilmoituksessa"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "Sivusto ei sallittu"
 msgid "Sites"
 msgstr "Sivustot"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Sivustot, jotka latasivat chat-ikkunan viimeisten 90 päivän aikana, uusin ensin. Päivittyy livenä."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "lajittele"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Lajittele"
 
@@ -24334,12 +24314,6 @@ msgstr "Vanha postilaatikko lakkaa vastaanottamasta postia kyseiselle verkkotunn
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "vanhin {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Vanhin on odottanut {0} alkaen: ”{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Käynnit sivustoillesi, joilla on utm_campaign={campaign}, lähetyksen alkamisesta lähtien, Analytiikan laskemina ilman evästeitä."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Äänet"
 
@@ -27550,8 +27523,6 @@ msgstr "Odotatko kutsua? Avaa sähköpostin linkki; sinun ei tarvitse luoda työ
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx

@@ -1485,7 +1485,6 @@ msgstr "{open, plural, one {# உரையாடல் திறந்துள�
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# உரையாடல்} other {# உரையாடல்கள்}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# விவாதம் பதிலுக்காகக் காத்திருக்கிறது} other {# விவாதங்கள் பதிலுக்காகக் காத்திருக்கின்றன}}"
@@ -1523,7 +1522,6 @@ msgstr "{passed, plural, one {# சரிபார்ப்பு தேர்�
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {உள்நுழைவுக் குறியீடுகள் இந்த முகவரிக்கு வரும்; உங்களிடம் # கடவுச்சாவியும் உள்ளது.} other {உள்நுழைவுக் குறியீடுகள் இந்த முகவரிக்கு வரும்; உங்களிடம் # கடவுச்சாவிகளும் உள்ளன.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# இடுகை ஒப்புதலுக்காகக் காத்திருக்கிறது} other {# இடுகைகள் ஒப்புதலுக்காகக் காத்திருக்கின்றன}}"
@@ -9158,6 +9156,10 @@ msgstr "நீங்கள் நீக்கக்கூடிய குப்�
 msgid "Every conversation since {since} is in Yuva."
 msgstr "{since} முதல் ஒவ்வொரு உரையாடலும் Yuva இல் உள்ளது."
 
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
 msgstr "இறக்குமதி செய்யப்பட்ட ஒவ்வோர் உரையாடலும் மூடப்பட்டுள்ளது."
@@ -13609,22 +13611,6 @@ msgstr "மேலும் அமைப்புகள்"
 msgid "More ways to send"
 msgstr "அனுப்ப மேலும் வழிகள்"
 
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "மிகவும் செயலில்"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "மிகவும் விரும்பப்படாதவை"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "மிகவும் உதவியவை"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "மிகவும் விரும்பப்பட்டவை"
-
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -16522,7 +16508,6 @@ msgid "Open Enterprise applications"
 msgstr "Enterprise applications-ஐத் திற"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "திறந்த கருத்துகள்"
 
@@ -16666,10 +16651,6 @@ msgstr "பதிலைத் திற"
 #: src/features/broadcasts/lists/SubscribeForm.tsx
 msgid "Open the settings"
 msgstr "அமைப்புகளைத் திற"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "பதிலளிக்கப்படாதவற்றைத் திற"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
@@ -17843,10 +17824,6 @@ msgstr "அஞ்சல் முகவரி"
 msgid "Posted by you and marked as the accepted answer."
 msgstr "நீங்கள் இடுகையிட்டு ஏற்கப்பட்ட பதில் எனக் குறித்தது."
 
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "ஒப்புதலுக்காகக் காத்திருக்கும் இடுகைகள் நீங்கள் அங்கீகரித்ததும் வாசகர்களுக்குத் தெரியும்."
-
 #: src/lib/enums.ts
 msgid "Preference page"
 msgstr "விருப்பப் பக்கம்"
@@ -18323,7 +18300,6 @@ msgstr "ஒளிபரப்பு வாரியாக விகிதங்�
 msgid "Rating"
 msgstr "மதிப்பீடு"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "மதிப்பீடுகள்"
@@ -21385,6 +21361,7 @@ msgstr "அறிவிப்பில் செய்தியின் உர�
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21912,6 +21889,10 @@ msgstr "தளம் அனுமதிக்கப்படவில்லை"
 msgid "Sites"
 msgstr "தளங்கள்"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "கடந்த 90 நாட்களில் அரட்டை சாளரத்தை ஏற்றிய தளங்கள், புதியது முதலில். நேரலையில் புதுப்பிக்கும்."
@@ -22238,7 +22219,6 @@ msgid "sort"
 msgstr "வரிசைப்படுத்து"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "வரிசைப்படுத்து"
 
@@ -24334,12 +24314,6 @@ msgstr "பழைய அஞ்சல்பெட்டி அந்த டொம
 #: src/features/inbox/QueueStats.tsx
 msgid "the oldest {wait}"
 msgstr "மிகப் பழையது {wait}"
-
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "பழமையானது {0} முதல் காத்திருக்கிறது: “{1}”."
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
@@ -27473,7 +27447,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "அனுப்புதல் தொடங்கியதிலிருந்து utm_campaign={campaign} உடன் உங்கள் தளங்களுக்கான வருகைகள், பகுப்பாய்வால் குக்கீகள் இல்லாமல் எண்ணப்பட்டவை."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "வாக்குகள்"
 
@@ -27550,8 +27523,6 @@ msgstr "அழைப்புக்காகக் காத்திருக�
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
