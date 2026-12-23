@@ -159,6 +159,7 @@ extension APIRequest {
     static func deleteDevice(_ id: String) -> APIRequest { APIRequest(method: "DELETE", path: "/v1/me/devices/\(id)") }
     static func testDevice(_ id: String) -> APIRequest { APIRequest(method: "POST", path: "/v1/me/devices/\(id)/test") }
     static let apps = APIRequest(path: "/v1/me/apps")
+    static func signOutApp(_ id: String) -> APIRequest { APIRequest(method: "DELETE", path: "/v1/me/apps/\(id)") }
 
     // MARK: Signatures
 

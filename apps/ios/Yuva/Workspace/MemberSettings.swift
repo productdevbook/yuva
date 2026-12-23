@@ -235,6 +235,18 @@ final class MemberSettings {
         }
     }
 
+    /// The app stays listed until the server has signed it out.
+    func signOut(_ app: MemberApp) async throws {
+        try await apps.change({ _ in }) { now in
+            do {
+                try await self.workspace.data(for: .signOutApp(app.id))
+            } catch APIError.problem(let problem) where problem.status == 404 && problem.code == "not_found" {}
+            return now.filter { $0.id != app.id }
+        }
+        // Its device went with it.
+        await loadDevices()
+    }
+
     // MARK: Signatures
 
     func loadSignatures() async { await signatures.load(readSignatures) }
@@ -281,5 +293,4 @@ final class MemberSettings {
     // MARK: On the server's pages
 
     var accountPage: URL { workspace.account.server.endpoint("/account") }
-    var appsPage: URL { workspace.account.server.endpoint("/settings/profile", query: ["workspace": workspace.account.workspaceID]) }
 }

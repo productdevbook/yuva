@@ -17,12 +17,11 @@ struct DevicesView: View {
             }
             if let apps = settings.apps.value {
                 Section {
-                    ForEach(apps) { AppRow(app: $0) }
-                    Link(destination: settings.appsPage) { BrowserLabel(title: "Sign Out Other Apps") }
+                    ForEach(apps) { AppRow(settings: settings, app: $0) }
                 } header: {
                     Text("Signed-In Apps")
                 } footer: {
-                    Text("The apps signed in as you, in all your workspaces. This app can sign out only itself; you sign out the others in the panel.")
+                    Text("The apps signed in as you, in all your workspaces. Sign out one you lost or do not know.")
                 }
             } else if let failure = settings.apps.failure {
                 Section("Signed-In Apps") { StaleNotice(failure: failure, updatedAt: nil) }
@@ -51,11 +50,44 @@ private struct DeviceRow: View {
 }
 
 private struct AppRow: View {
+    @Bindable var settings: MemberSettings
     let app: MemberApp
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var isAsking = false
+    @State private var isSigningOut = false
+
+    private var name: String { app.deviceName.isEmpty ? app.clientName : app.deviceName }
+
     var body: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+        layout {
+            description.frame(maxWidth: .infinity, alignment: .leading)
+            if !app.current {
+                Button("Sign Out", role: .destructive) { isAsking = true }
+                    .buttonStyle(.borderless)
+                    .disabled(isSigningOut)
+                    .accessibilityHint(Text(verbatim: "\(name), \(app.workspaceName)"))
+                    .confirmationDialog("Sign Out of \(name)?", isPresented: $isAsking, titleVisibility: .visible) {
+                        Button("Sign Out", role: .destructive, action: signOut)
+                    } message: {
+                        Text("\(app.clientName) in \(app.workspaceName) is signed out at once. To use it there again, sign in again.")
+                    }
+            }
+        }
+    }
+
+    private func signOut() {
+        isSigningOut = true
+        $settings.refusal.run {
+            defer { isSigningOut = false }
+            try await settings.signOut(app)
+        }
+    }
+
+    private var description: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: app.deviceName.isEmpty ? app.clientName : app.deviceName)
+            Text(verbatim: name)
             if app.current { Text("This App").font(.subheadline).foregroundStyle(.tint) }
             Group {
                 Text(verbatim: "\(app.clientName) · \(app.workspaceName)")

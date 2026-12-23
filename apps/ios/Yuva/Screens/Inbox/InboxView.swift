@@ -54,7 +54,11 @@ struct InboxView: View {
         }
         .listStyle(.plain)
         .overlay { placeholder }
-        .safeAreaBar(edge: .top) { if search.isEmpty { ViewBar(view: $filter.view, counts: workspace.counts) } }
+        // Not a safeAreaBar: when the inbox is opened again, the system draws the blur of its scroll edge over the bar.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if search.isEmpty { ViewBar(view: $filter.view, counts: workspace.counts).background(.bar) }
+        }
+        .scrollEdgeEffectHidden(search.isEmpty, for: .top)
         .navigationTitle(Text(verbatim: accounts.account(workspace.account.id)?.workspaceName ?? workspace.account.workspaceName))
         .navigationSubtitle(subtitle)
         .navigationBarTitleDisplayMode(.inline)
