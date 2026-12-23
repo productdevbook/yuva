@@ -2991,6 +2991,8 @@ msgid "Active"
 msgstr "സജീവം"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonActivityDrawer.tsx
@@ -8101,6 +8103,7 @@ msgid "Desktop notifications are blocked for this site in the browser's settings
 msgstr "ബ്രൗസറിന്റെ ക്രമീകരണങ്ങളിൽ ഈ സൈറ്റിന് ഡെസ്ക്ടോപ്പ് അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു, അതിനാൽ ശബ്ദം മാത്രം പ്ലേ ആകും."
 
 #: src/features/account/AppsBox.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx

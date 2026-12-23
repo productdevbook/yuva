@@ -7,7 +7,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Box } from "@/features/broadcasts/Box"
-import { useBroadcasts } from "@/features/broadcasts/broadcastQueries"
+import { useBroadcasts, useReport } from "@/features/broadcasts/broadcastQueries"
 import { useLanguageReport } from "@/features/broadcasts/languageReport"
 import { Points, sentOnes } from "@/features/broadcasts/LastSent"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
@@ -86,8 +86,8 @@ function Results({
   report: BroadcastReport | undefined
   previous: Broadcast | undefined
   loading: boolean
-  picked: Metric
-  onPick: (m: Metric) => void
+  picked?: Metric
+  onPick?: (m: Metric) => void
 }) {
   const { t } = useLingui()
   const num = useNumber()
@@ -144,38 +144,41 @@ function Results({
         </p>
       }
     >
-      <ul
-        className={cn(
-          "grid grid-cols-2 [&>li]:border-s [&>li:nth-child(odd)]:border-s-0 max-sm:[&>li:nth-child(n+3)]:border-t",
-          figures.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3",
-          "sm:[&>li]:border-s sm:[&>li:first-child]:border-s-0"
-        )}
-      >
+      <ul className="y-figs max-sm:grid-cols-2!" style={{ "--n": figures.length } as React.CSSProperties}>
         {figures.map((f) => {
           const count = c?.[f.key] ?? 0
           const diff = previous && f.key !== "sent" ? rate(f.key) - rate(f.key, previous.counts) : 0
+          const body = (
+            <>
+              <span className="y-lb block">{f.label}</span>
+              {loading ? (
+                <Skeleton className="h-8 w-16" />
+              ) : (
+                <span className="flex items-baseline gap-2">
+                  <span className="y-v tabular-nums">{num(count)}</span>
+                  {previous && f.key !== "sent" && <Points value={diff} goodDown={f.goodDown} />}
+                </span>
+              )}
+              <span className="y-cmp block">{f.note}</span>
+            </>
+          )
           return (
-            <li key={f.key} className="min-w-0">
-              <button
-                type="button"
-                aria-pressed={picked === f.key}
-                onClick={() => onPick(f.key)}
-                className={cn(
-                  "relative flex h-full w-full flex-col gap-0.5 p-4 text-start outline-none hover:bg-muted/50 focus-visible:bg-muted",
-                  picked === f.key && "shadow-[inset_0_-2px_0_var(--brand)]"
-                )}
-              >
-                <span className="text-[13px] text-ink-quiet">{f.label}</span>
-                {loading ? (
-                  <Skeleton className="h-8 w-16" />
-                ) : (
-                  <span className="flex items-baseline gap-2">
-                    <span className="text-2xl leading-8 font-semibold tracking-tight tabular-nums">{num(count)}</span>
-                    {previous && f.key !== "sent" && <Points value={diff} goodDown={f.goodDown} />}
-                  </span>
-                )}
-                <span className="text-[13px] text-ink-quiet">{f.note}</span>
-              </button>
+            <li key={f.key} className="y-fig min-w-0">
+              {onPick ? (
+                <button
+                  type="button"
+                  aria-pressed={picked === f.key}
+                  onClick={() => onPick(f.key)}
+                  className={cn(
+                    "-m-4 flex h-[calc(100%+2rem)] w-[calc(100%+2rem)] flex-col p-4 text-start outline-none hover:bg-muted/50 focus-visible:bg-muted",
+                    picked === f.key && "shadow-[inset_0_-2px_0_var(--brand)]"
+                  )}
+                >
+                  {body}
+                </button>
+              ) : (
+                body
+              )}
             </li>
           )
         })}
@@ -183,6 +186,13 @@ function Results({
       {report && <Rest report={report} />}
     </Box>
   )
+}
+
+export function ReportFigures({ b }: { b: Broadcast }) {
+  const previous = usePrevious(b)
+  const report = useReport(b.id)
+  if (report.error && !report.data) return <ErrorAlert error={report.error} onRetry={() => void report.refetch()} />
+  return <Results b={b} report={report.data} previous={previous} loading={report.isPending} />
 }
 
 export function Report({ b }: { b: Broadcast }) {

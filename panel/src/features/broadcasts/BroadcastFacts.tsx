@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
+import { Fragment } from "react"
 import { Link } from "@hamur/adapter-react"
 
-import { Facts, type FactRow } from "@/components/Facts"
-import { Side } from "@/components/Side"
+import type { FactRow } from "@/components/Facts"
 import { useConditionText } from "@/features/broadcasts/audience"
 import { useRuleText } from "@/features/broadcasts/Details"
 import { listLink } from "@/features/broadcasts/listQueries"
@@ -13,6 +13,22 @@ import { useScoped } from "@/features/broadcasts/useScoped"
 import type { Broadcast } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
 import { wallClock, zoneCity, zonedDateTime, zoneLabel } from "@/lib/zones"
+
+function Section({ title, rows }: { title: string; rows: FactRow[] }) {
+  return (
+    <section data-side className="y-sec">
+      <h3>{title}</h3>
+      <dl className="y-fa">
+        {rows.map(([label, value, key]) => (
+          <Fragment key={key ?? label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+  )
+}
 
 export function BroadcastFacts({ b, people }: { b: Broadcast; people?: number }) {
   const { t, i18n } = useLingui()
@@ -35,13 +51,13 @@ export function BroadcastFacts({ b, people }: { b: Broadcast; people?: number })
       a.list_ids.length > 0 ? (
         <span key="lists" className="flex flex-col items-end">
           {a.list_ids.map((id) => (
-            <Link key={id} to={at(listLink(id))} className="text-link hover:underline">
+            <Link key={id} to={at(listLink(id))} className="y-lk">
               {listName(id)}
             </Link>
           ))}
         </span>
       ) : (
-        <span key="none" className="text-ink-quiet">{t`None chosen`}</span>
+        <span key="none" className="y-q">{t`None chosen`}</span>
       ),
     ],
     [t({ message: "Subscribers", context: "broadcast facts" }), count !== undefined ? num(count) : "—"],
@@ -70,15 +86,9 @@ export function BroadcastFacts({ b, people }: { b: Broadcast; people?: number })
   ]
   return (
     <>
-      <Side title={t({ message: "To", context: "broadcast facts" })}>
-        <Facts rows={to} />
-      </Side>
-      <Side title={t({ message: "When", context: "broadcast facts" })}>
-        <Facts rows={when} />
-      </Side>
-      <Side title={t({ message: "Tracking", context: "broadcast facts" })}>
-        <Facts rows={tracking} />
-      </Side>
+      <Section title={t({ message: "To", context: "broadcast facts" })} rows={to} />
+      <Section title={t({ message: "When", context: "broadcast facts" })} rows={when} />
+      <Section title={t({ message: "Tracking", context: "broadcast facts" })} rows={tracking} />
     </>
   )
 }

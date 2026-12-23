@@ -2991,6 +2991,8 @@ msgid "Active"
 msgstr "ਸਰਗਰਮ"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonActivityDrawer.tsx
@@ -8101,6 +8103,7 @@ msgid "Desktop notifications are blocked for this site in the browser's settings
 msgstr "ਬ੍ਰਾਊਜ਼ਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਸਾਈਟ ਲਈ ਡੈਸਕਟਾਪ ਨੋਟੀਫਿਕੇਸ਼ਨ ਬਲੌਕ ਹਨ, ਇਸ ਲਈ ਸਿਰਫ਼ ਆਵਾਜ਼ ਵੱਜਦੀ ਹੈ।"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx

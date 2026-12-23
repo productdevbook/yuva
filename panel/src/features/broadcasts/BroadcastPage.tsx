@@ -1,23 +1,25 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { InfoIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { Page } from "@/components/Page"
+import { SheetPage } from "@/components/SheetPage"
 import { Button } from "@/components/ui/button"
 import { ActionProblem } from "@/features/broadcasts/ActionProblem"
 import { useBroadcastTrail } from "@/features/broadcasts/BackToList"
 import { Activity } from "@/features/broadcasts/Activity"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
 import { isActive, useBroadcastAction, type BroadcastAction } from "@/features/broadcasts/broadcastQueries"
+import { BroadcastFacts } from "@/features/broadcasts/BroadcastFacts"
 import { BroadcastLine } from "@/features/broadcasts/BroadcastLine"
 import { BroadcastNav, useNeighbours } from "@/features/broadcasts/BroadcastNav"
 import { ContentCard } from "@/features/broadcasts/ContentCard"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { Details } from "@/features/broadcasts/Details"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
-import { PageTabs } from "@/features/broadcasts/PageTabs"
 import { Recipients } from "@/features/broadcasts/Recipients"
-import { Report } from "@/features/broadcasts/Report"
+import { Report, ReportFigures } from "@/features/broadcasts/Report"
 import { SendingBanner } from "@/features/broadcasts/SendingBanner"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { useDeletion } from "@/features/broadcasts/useDeletion"
@@ -36,8 +38,8 @@ import { useInboxes } from "@/lib/workspace"
 const PaceDialog = lazy(() => import("@/features/broadcasts/SendingDialogs").then((m) => ({ default: m.PaceDialog })))
 const HoursDialog = lazy(() => import("@/features/broadcasts/SendingDialogs").then((m) => ({ default: m.HoursDialog })))
 
-const TABS = ["report", "recipients", "broadcast"] as const
-type Tab = (typeof TABS)[number]
+const SHEETS = ["report", "recipients", "details", "activity"] as const
+type Sheet = (typeof SHEETS)[number]
 
 export function BroadcastPage({ b }: { b: Broadcast }) {
   const { t } = useLingui()
@@ -59,13 +61,15 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
   const paused = b.state === "paused"
   const live = scheduled || isActive(b)
   const { name } = b
-  const tabs: [Tab, string][] = [
-    ["report", t`Report`],
-    ...(canManage ? [["recipients", t`Recipients`] as [Tab, string]] : []),
+  const sent = b.counts.sent > 0
+  const sheets: [Sheet, string, string?][] = [
+    ...(sent ? [["report", t`Report`, "r"] as [Sheet, string, string]] : []),
+    ...(canManage ? [["recipients", t`Recipients`, "d"] as [Sheet, string, string]] : []),
+    ["details", t`Details`, "b"],
+    ["activity", t`Activity`],
   ]
-  const asked = params.get("tab")
-  const tab = scheduled ? "broadcast" : (tabs.find(([v]) => v === asked)?.[0] ?? "report")
-  const open = (v: Tab) => set({ tab: v === "report" ? "" : v })
+  const sheet = sheets.find(([v]) => v === params.get("tab"))
+  const open = (v: Sheet | "") => set({ tab: v })
   const run = (a: BroadcastAction) => action.mutate(a)
   const cancel = () =>
     confirm({
@@ -112,32 +116,23 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
           ? [{ id: "broadcast-cancel", label: t`Cancel broadcast`, keys: "X", run: cancel, destructive: true }]
           : [{ id: "broadcast-delete", label: t`Delete`, run: askDelete, destructive: true }],
       ]
-  const tabKeys: Record<Tab, string> = { report: "r", recipients: "d", broadcast: "b" }
-  const sections: PageAction[] = scheduled
-    ? []
-    : tabs.filter(([v]) => v !== tab).map(([v, label]) => ({ id: `broadcast-open-${v}`, label, run: () => open(v) }))
+  const sections: PageAction[] = sheets.map(([v, label, key]) => ({
+    id: `broadcast-open-${v}`,
+    label,
+    keys: key,
+    run: () => open(v),
+  }))
   usePageActions({
     title: t`Broadcast`,
-    actions: [
-      ...(main ? [main] : []),
-      ...rest.flat(),
-      ...neighbours.actions,
-      ...(scheduled
-        ? []
-        : tabs.map(([v, label]) => ({ id: `broadcast-tab-${v}`, label, keys: tabKeys[v], run: () => open(v) }))),
-    ],
+    actions: [...(main ? [main] : []), ...rest.flat(), ...neighbours.actions, ...sections],
   })
   return (
     <Page
       title={name}
       crumbs={{ trail, name, badges: <BroadcastState b={b} /> }}
       sub={<BroadcastLine b={b} />}
-      nav={
-        !scheduled &&
-        tab !== "report" &&
-        tabs.length > 1 && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />
-      }
-      aside={<BroadcastAside b={b} />}
+      page="Broadcast"
+      aside={<BroadcastFacts b={b} />}
       actions={
         <>
           <BroadcastNav prev={neighbours.prev} next={neighbours.next} />
@@ -151,27 +146,44 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
               {main.label}
             </Button>
           )}
-          {(rest.length > 0 || sections.length > 0) && <ActionMenu keys groups={[sections, ...rest]} />}
+          <ActionMenu outline keys={!sheet} groups={[sections, ...rest]} />
         </>
       }
     >
       <StatusNotice />
       <ActionProblem b={b} error={action.error} />
-      <SendingBanner b={b} />
-      {tab === "report" && <Report b={b} />}
-      {tab !== "recipients" && (
-        <ContentCard
-          inboxId={b.inbox_id}
-          channelId={b.channel_id}
-          designId={b.design_id}
-          subject={b.subject}
-          preheader={b.preheader ?? ""}
-          canEditDesign={canManage}
-        />
+      {scheduled || sending ? (
+        <div className="y-note y-in">
+          <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <SendingBanner b={b} />
+          </div>
+        </div>
+      ) : (
+        <SendingBanner b={b} />
       )}
-      {tab === "recipients" && <Recipients b={b} />}
-      {tab === "broadcast" && <Details b={b} without={[...ASIDE_KEYS, "created", "scheduled", "test"]} />}
-      <Activity b={b} />
+      {sent && <ReportFigures b={b} />}
+      <ContentCard
+        inboxId={b.inbox_id}
+        channelId={b.channel_id}
+        designId={b.design_id}
+        subject={b.subject}
+        preheader={b.preheader ?? ""}
+        canEditDesign={canManage}
+      />
+      {sheet && (
+        <SheetPage title={sheet[1]} onClose={() => open("")}>
+          {sheet[0] === "report" && <Report b={b} />}
+          {sheet[0] === "recipients" && <Recipients b={b} />}
+          {sheet[0] === "details" && (
+            <>
+              <Details b={b} without={[...ASIDE_KEYS, "created", "scheduled", "test"]} />
+              <BroadcastAside b={b} rest />
+            </>
+          )}
+          {sheet[0] === "activity" && <Activity b={b} />}
+        </SheetPage>
+      )}
       <Suspense fallback={null}>
         {dialog === "pace" && <PaceDialog b={b} rate={rate} onClose={() => setDialog(null)} />}
         {dialog === "hours" && <HoursDialog b={b} inboxZone={inboxZone} onClose={() => setDialog(null)} />}

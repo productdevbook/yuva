@@ -2985,6 +2985,8 @@ msgid "Active"
 msgstr "Active"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
+#: src/features/broadcasts/DraftPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonActivityDrawer.tsx
@@ -8095,6 +8097,7 @@ msgid "Desktop notifications are blocked for this site in the browser's settings
 msgstr "Desktop notifications are blocked for this site in the browser's settings, so only the sound plays."
 
 #: src/features/account/AppsBox.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
