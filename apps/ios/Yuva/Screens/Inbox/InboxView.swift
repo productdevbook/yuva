@@ -28,37 +28,40 @@ struct InboxView: View {
 
     var body: some View {
         List(selection: $conversation) {
-            if let failure = list.failure, !list.items.isEmpty {
-                StaleNotice(failure: failure, updatedAt: list.updatedAt).listRowSeparator(.hidden)
+            Section {
+                if let failure = list.failure, !list.items.isEmpty {
+                    StaleNotice(failure: failure, updatedAt: list.updatedAt).listRowSeparator(.hidden)
+                }
+                if !workspace.outbox.stopped.isEmpty || workspace.outbox.isInterrupted {
+                    OutboxNotice(outbox: workspace.outbox) { sheet = .outbox }.listRowSeparator(.hidden)
+                }
+                ForEach(list.items) { item in
+                    ConversationRow(conversation: item, directory: workspace.directory, filter: filter)
+                        .tag(item.id)
+                        .listRowSeparator(item.id == list.items.first?.id ? .hidden : .automatic, edges: .top)
+                        .swipeActions(edge: .leading) { readButton(item) }
+                        .swipeActions(edge: .trailing) { swipes(item) }
+                        .contextMenu {
+                            TriageMenu(conversation: item, workspace: workspace, sheet: $triage, snoozing: $snoozing, refusal: $refusal)
+                        }
+                }
+                if list.nextCursor != nil {
+                    ProgressView()
+                        .frame(maxWidth: .infinity)
+                        .listRowSeparator(.hidden)
+                        .id(list.items.count)
+                        .task { await list.loadMore() }
+                }
+            } header: {
+                // In a bar over the list, this scroll view can get the inset of the navigation bar too, which moves the views out of sight.
+                if search.isEmpty {
+                    ViewBar(view: $filter.view, counts: workspace.counts).listRowInsets(EdgeInsets())
+                }
             }
-            if !workspace.outbox.stopped.isEmpty || workspace.outbox.isInterrupted {
-                OutboxNotice(outbox: workspace.outbox) { sheet = .outbox }.listRowSeparator(.hidden)
-            }
-            ForEach(list.items) { item in
-                ConversationRow(conversation: item, directory: workspace.directory, filter: filter)
-                    .tag(item.id)
-                    .listRowSeparator(item.id == list.items.first?.id ? .hidden : .automatic, edges: .top)
-                    .swipeActions(edge: .leading) { readButton(item) }
-                    .swipeActions(edge: .trailing) { swipes(item) }
-                    .contextMenu {
-                        TriageMenu(conversation: item, workspace: workspace, sheet: $triage, snoozing: $snoozing, refusal: $refusal)
-                    }
-            }
-            if list.nextCursor != nil {
-                ProgressView()
-                    .frame(maxWidth: .infinity)
-                    .listRowSeparator(.hidden)
-                    .id(list.items.count)
-                    .task { await list.loadMore() }
-            }
+            .listSectionMargins(.top, 0)
         }
         .listStyle(.plain)
         .overlay { placeholder }
-        // Not a safeAreaBar: when the inbox is opened again, the system draws the blur of its scroll edge over the bar.
-        .safeAreaInset(edge: .top, spacing: 0) {
-            if search.isEmpty { ViewBar(view: $filter.view, counts: workspace.counts).background(.bar) }
-        }
-        .scrollEdgeEffectHidden(search.isEmpty, for: .top)
         .navigationTitle(Text(verbatim: accounts.account(workspace.account.id)?.workspaceName ?? workspace.account.workspaceName))
         .navigationSubtitle(subtitle)
         .navigationBarTitleDisplayMode(.inline)
