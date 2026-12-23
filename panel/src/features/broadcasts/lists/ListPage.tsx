@@ -8,7 +8,6 @@ import { Page } from "@/components/Page"
 import { Pill } from "@/components/Pill"
 import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { useBackAddress } from "@/features/broadcasts/BackToList"
 import { Figures } from "@/features/broadcasts/Figures"
@@ -54,36 +53,32 @@ function Notices({
 }) {
   if (list.archived_at)
     return (
-      <Alert>
-        <ArchiveIcon />
-        <AlertDescription>
-          <p>
-            <Trans>This list is archived. It takes no new subscribers and broadcasts cannot pick it.</Trans>
-          </p>
+      <div className="y-note y-in">
+        <ArchiveIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+        <p className="y-grow">
+          <Trans>This list is archived. It takes no new subscribers and broadcasts cannot pick it.</Trans>{" "}
           {onRestore && (
-            <Button variant="outline" size="sm" onClick={onRestore}>
+            <button type="button" className="y-lk" onClick={onRestore}>
               <Trans>Restore</Trans>
-            </Button>
+            </button>
           )}
-        </AlertDescription>
-      </Alert>
+        </p>
+      </div>
     )
   if (list.sender_ready || !onSettings) return null
   return (
-    <Alert>
-      <MailWarningIcon className="text-warn" />
-      <AlertDescription>
-        <p>
-          <Trans>
-            This list has no e-mail channel that can send, so forms send no confirmation, new form subscribers keep
-            waiting and nobody gets a welcome mail.
-          </Trans>
-        </p>
-        <button type="button" className="underline underline-offset-4" onClick={onSettings}>
+    <div className="y-note">
+      <MailWarningIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+      <p className="y-grow">
+        <Trans>
+          This list has no e-mail channel that can send, so forms send no confirmation, new form subscribers keep
+          waiting and nobody gets a welcome mail.
+        </Trans>{" "}
+        <button type="button" className="y-lk" onClick={onSettings}>
           <Trans>Pick a sender in the settings</Trans>
         </button>
-      </AlertDescription>
-    </Alert>
+      </p>
+    </div>
   )
 }
 
@@ -94,6 +89,7 @@ function ListFigures({ list }: { list: MailingList }) {
   const fresh = month !== undefined && num(month)
   return (
     <Figures
+      label={t`Subscribers`}
       items={[
         {
           key: "subscribed",
@@ -166,6 +162,12 @@ export function ListPage() {
           [
             ...(mayAdd ? [{ id: "list-import", label: t`Import CSV`, keys: "i", run: () => go("import") }] : []),
             { id: "list-export", label: t`Consent export`, keys: "E", run: () => setLayer("export") },
+            ...(mayAdd
+              ? [
+                  { id: "list-broadcast", label: t`Broadcast to this list`, run: () => setLayer("broadcast") },
+                  { id: "list-triggered", label: t`Triggered e-mail`, run: () => setLayer("triggered") },
+                ]
+              : []),
           ],
           [
             { id: "list-archive", label: l.archived_at ? t`Restore` : t`Archive`, run: toggleArchive },
@@ -199,29 +201,21 @@ export function ListPage() {
     .join(" · ")
   return (
     <Page
-      title={l?.name ?? t`List`}
+      page="List"
+      title={
+        <>
+          {l && <ProductMark inbox={product} />}
+          <span className="min-w-0">{l?.name ?? t`List`}</span>
+        </>
+      }
       crumbs={{
         trail: [{ label: t`Lists`, to: back }],
-        name: (
-          <span className="flex min-w-0 items-center gap-3">
-            {l && <ProductMark inbox={product} />}
-            {l?.name ?? t`List`}
-          </span>
-        ),
+        name: l?.name ?? t`List`,
         badges: l && (l.public ? <Pill tone="info">{t`Public`}</Pill> : <Pill>{t`Private`}</Pill>),
       }}
       sub={about && <span dir="auto">{about}</span>}
       nav={l && tab !== "subscribers" && <PageTabs label={t`List`} value={tab} tabs={labels} onChange={go} />}
-      aside={
-        l && (
-          <ListAside
-            list={l}
-            onSettings={() => go("settings")}
-            onExport={() => setLayer("export")}
-            onNew={(triggered) => setLayer(triggered ? "triggered" : "broadcast")}
-          />
-        )
-      }
+      aside={l && <ListAside list={l} />}
       actions={
         <>
           {l && (
@@ -236,7 +230,9 @@ export function ListPage() {
               <Trans>Add subscriber</Trans>
             </Button>
           )}
-          {menu.some((g) => g.length > 0) && <ActionMenu keys={!layer} groups={menu.filter((g) => g.length > 0)} />}
+          {menu.some((g) => g.length > 0) && (
+            <ActionMenu outline keys={!layer} groups={menu.filter((g) => g.length > 0)} />
+          )}
         </>
       }
     >

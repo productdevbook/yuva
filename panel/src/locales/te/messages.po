@@ -5453,7 +5453,7 @@ msgstr "బ్రాడ్‌కాస్ట్ పేరు లేదా వి
 msgid "Broadcast sending"
 msgstr "బ్రాడ్‌కాస్ట్ పంపడం"
 
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Broadcast to this list"
 msgstr "ఈ జాబితాకు బ్రాడ్‌కాస్ట్"
 
@@ -5758,10 +5758,6 @@ msgstr "రద్దు చేయలేరు"
 msgid "Cannot send"
 msgstr "పంపలేదు"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Cannot send yet"
-msgstr "ఇంకా పంపలేదు"
-
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Carries the first 300 characters of the message or note, which then leave Yuva for Slack. Off, a post carries only the subject, the contact’s name and a link."
 msgstr "సందేశం లేదా నోట్ యొక్క మొదటి 300 అక్షరాలను కలిగి ఉంటుంది, అవి Yuva నుండి Slackకు వెళ్తాయి. ఆఫ్‌లో ఉంటే, పోస్ట్‌లో సబ్జెక్ట్, కాంటాక్ట్ పేరు మరియు లింక్ మాత్రమే ఉంటాయి."
@@ -5791,7 +5787,6 @@ msgstr "సర్టిఫికేట్"
 msgid "Certificate expires {date}"
 msgstr "సర్టిఫికెట్ {date}న ముగుస్తుంది"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -6754,7 +6749,6 @@ msgid "Connections"
 msgstr "కనెక్షన్‌లు"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Consent export"
 msgstr "సమ్మతి ఎగుమతి"
@@ -6767,7 +6761,6 @@ msgstr "సమ్మతి ఇచ్చారు"
 msgid "Consent record"
 msgstr "సమ్మతి రికార్డ్"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "సమ్మతి రికార్డులు"
@@ -7265,7 +7258,6 @@ msgstr "అనుకూల ఫీల్డ్‌లను సృష్టిం�
 msgid "Create, change, reorder and delete automation rules"
 msgstr "ఆటోమేషన్ నియమాలను సృష్టించండి, మార్చండి, క్రమం మార్చండి, తొలగించండి"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Created"
@@ -12505,7 +12497,6 @@ msgid "Links will point at this server’s link domain instead of your own. Spam
 msgstr "లింక్‌లు మీ స్వంతదానికి బదులుగా ఈ సర్వర్ లింక్ డొమైన్‌ను సూచిస్తాయి. స్పామ్ ఫిల్టర్‌లు లింక్ డొమైన్‌లను చూస్తాయి."
 
 #: src/features/broadcasts/BroadcastFacts.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -13082,7 +13073,6 @@ msgstr "{email}కు మెయిల్‌ను స్పామ్‌గా �
 msgid "Marked your mail as spam on {date}"
 msgstr "{date}న మీ మెయిల్‌ను స్పామ్‌గా గుర్తించారు"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -14257,7 +14247,6 @@ msgstr "వచ్చే వారం"
 msgid "Next, choose where they go."
 msgstr "తర్వాత, అవి ఎక్కడికి వెళ్లాలో ఎంచుకోండి."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
@@ -14499,10 +14488,6 @@ msgstr "ఇమెయిల్ చిరునామా ఇవ్వలేదు"
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "No e-mail channel"
 msgstr "ఇ-మెయిల్ ఛానెల్ లేదు"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No e-mail channel yet."
-msgstr "ఇంకా ఇ-మెయిల్ ఛానెల్ లేదు."
 
 #: src/features/conversation/composer/EmojiPanel.tsx
 msgid "No emoji found."
@@ -14913,10 +14898,6 @@ msgstr "No tracker is connected yet. Ask an owner or admin to connect GitHub or 
 #: src/features/linking/IssueDialog.tsx
 msgid "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
 msgstr "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No triggered e-mail starts when someone joins this list."
-msgstr "ఎవరైనా ఈ జాబితాలో చేరినప్పుడు ఏ ట్రిగ్గర్డ్ ఇ-మెయిల్ ప్రారంభం కాదు."
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "No triggered e-mails yet"
@@ -16029,10 +16010,6 @@ msgstr "ఒకసారి రాసిన ఒక జవాబు, లింక�
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "One row per event, oldest first: who agreed or left, when, how, from which page and IP address, and the words they saw. Keep it as proof of consent (GDPR Art. 7, KVKK), to answer a person who asks what you hold, or to register consents with İYS yourself. Spreadsheet formulas in the CSV are made harmless."
 msgstr "ఒక్కో ఈవెంట్‌కు ఒక అడ్డు వరుస, పాతది ముందుగా: ఎవరు అంగీకరించారు లేదా వెళ్లిపోయారు, ఎప్పుడు, ఎలా, ఏ పేజీ మరియు IP చిరునామా నుండి, మరియు వారు చూసిన పదాలు. దీన్ని సమ్మతికి రుజువుగా (GDPR Art. 7, KVKK) ఉంచండి, మీ వద్ద ఏముందో అడిగే వ్యక్తికి జవాబివ్వడానికి, లేదా సమ్మతులను İYS లో మీరే నమోదు చేయడానికి. CSV లోని స్ప్రెడ్‌షీట్ ఫార్ములాలు హానిరహితంగా చేయబడతాయి."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "One row per event: who agreed or left, when, how, from which page and what text they saw. Proof for GDPR and KVKK."
-msgstr "ప్రతి ఈవెంట్‌కు ఒక అడ్డు వరుస: ఎవరు అంగీకరించారు లేదా వదిలారు, ఎప్పుడు, ఎలా, ఏ పేజీ నుండి మరియు ఏ టెక్స్ట్ చూశారు. GDPR మరియు KVKKకు రుజువు."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "One shortcut for a reply and what happens to the conversation when it is sent: labels, assignee, status and priority."
@@ -18481,7 +18458,6 @@ msgstr "సిద్ధంగా ఉంది"
 msgid "Ready to import"
 msgstr "దిగుమతికి సిద్ధంగా ఉంది"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/sender.ts
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Ready to send"
@@ -20676,7 +20652,6 @@ msgstr "డిజైన్ లేకుండా పంపండి"
 msgid "Send yourself a test"
 msgstr "మీకు మీరే ఒక టెస్ట్ పంపండి"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -22377,10 +22352,6 @@ msgstr "Starts on {local}"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Starts on {start}"
 msgstr "{start}న మొదలవుతుంది"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Starts on joining"
-msgstr "చేరినప్పుడు ప్రారంభమవుతుంది"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/TriggerFields.tsx
@@ -26246,7 +26217,7 @@ msgid "Triggered"
 msgstr "ట్రిగ్గర్ అయింది"
 
 #: src/features/broadcasts/DraftPage.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Triggered e-mail"
@@ -27679,7 +27650,6 @@ msgstr "వారానికి సోమవారం, నెలకు 1వ త
 msgid "Weeks"
 msgstr "వారాలు"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "Welcome mail"
 msgstr "Welcome mail"
@@ -28606,7 +28576,6 @@ msgstr "{ago} రాశారు"
 msgid "Wrote: {title}"
 msgstr "రాశారు: {title}"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts

@@ -5453,7 +5453,7 @@ msgstr "Name oder Betreff"
 msgid "Broadcast sending"
 msgstr "Broadcast-Versand"
 
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Broadcast to this list"
 msgstr "Broadcast an diese Liste"
 
@@ -5758,10 +5758,6 @@ msgstr "Lässt sich nicht rückgängig machen"
 msgid "Cannot send"
 msgstr "Kann nicht senden"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Cannot send yet"
-msgstr "Kann noch nicht senden"
-
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Carries the first 300 characters of the message or note, which then leave Yuva for Slack. Off, a post carries only the subject, the contact’s name and a link."
 msgstr "Enthält die ersten 300 Zeichen der Nachricht oder Notiz, die dann Yuva Richtung Slack verlassen. Ausgeschaltet enthält ein Beitrag nur den Betreff, den Namen des Kontakts und einen Link."
@@ -5791,7 +5787,6 @@ msgstr "Zertifikat"
 msgid "Certificate expires {date}"
 msgstr "Zertifikat läuft am {date} ab"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -6754,7 +6749,6 @@ msgid "Connections"
 msgstr "Verbindungen"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Consent export"
 msgstr "Einwilligungs-Export"
@@ -6767,7 +6761,6 @@ msgstr "Einwilligung erteilt"
 msgid "Consent record"
 msgstr "Einwilligungsnachweis"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "Einwilligungsnachweise"
@@ -7265,7 +7258,6 @@ msgstr "Eigene Felder anlegen, ändern und löschen"
 msgid "Create, change, reorder and delete automation rules"
 msgstr "Automatisierungsregeln erstellen, ändern, sortieren und löschen"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Created"
@@ -12505,7 +12497,6 @@ msgid "Links will point at this server’s link domain instead of your own. Spam
 msgstr "Links verweisen auf die Link-Domain dieses Servers statt auf Ihre eigene. Spamfilter achten auf Link-Domains."
 
 #: src/features/broadcasts/BroadcastFacts.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -13082,7 +13073,6 @@ msgstr "Mail an {email} als Spam markiert"
 msgid "Marked your mail as spam on {date}"
 msgstr "Hat Ihre E-Mail am {date} als Spam markiert"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -14257,7 +14247,6 @@ msgstr "Nächste Woche"
 msgid "Next, choose where they go."
 msgstr "Wählen Sie als Nächstes, wohin sie gehen."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
@@ -14499,10 +14488,6 @@ msgstr "Keine E-Mail-Adresse angegeben"
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "No e-mail channel"
 msgstr "Kein E-Mail-Kanal"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No e-mail channel yet."
-msgstr "Noch kein E-Mail-Kanal."
 
 #: src/features/conversation/composer/EmojiPanel.tsx
 msgid "No emoji found."
@@ -14913,10 +14898,6 @@ msgstr "Noch ist kein Tracker verbunden. Bitten Sie einen Inhaber oder Admin, Gi
 #: src/features/linking/IssueDialog.tsx
 msgid "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
 msgstr "Noch ist kein Tracker verbunden. Verbinden Sie GitHub oder Linear in den <0>Einstellungen</0>."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No triggered e-mail starts when someone joins this list."
-msgstr "Keine ausgelöste E-Mail startet, wenn jemand dieser Liste beitritt."
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "No triggered e-mails yet"
@@ -16029,10 +16010,6 @@ msgstr "Eine einmal geschriebene Antwort geht an jede offene verknüpfte Unterha
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "One row per event, oldest first: who agreed or left, when, how, from which page and IP address, and the words they saw. Keep it as proof of consent (GDPR Art. 7, KVKK), to answer a person who asks what you hold, or to register consents with İYS yourself. Spreadsheet formulas in the CSV are made harmless."
 msgstr "Eine Zeile pro Ereignis, älteste zuerst: wer zugestimmt hat oder gegangen ist, wann, wie, von welcher Seite und IP-Adresse und den Wortlaut, den die Person sah. Bewahren Sie sie als Nachweis der Einwilligung auf (DSGVO Art. 7, KVKK), um eine Person zu beantworten, die fragt, was Sie speichern, oder um Einwilligungen selbst bei İYS zu registrieren. Tabellenformeln in der CSV werden unschädlich gemacht."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "One row per event: who agreed or left, when, how, from which page and what text they saw. Proof for GDPR and KVKK."
-msgstr "Eine Zeile pro Ereignis: wer zugestimmt hat oder gegangen ist, wann, wie, von welcher Seite und welchen Text die Person sah. Nachweis für DSGVO und KVKK."
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "One shortcut for a reply and what happens to the conversation when it is sent: labels, assignee, status and priority."
@@ -18481,7 +18458,6 @@ msgstr "Bereit"
 msgid "Ready to import"
 msgstr "Bereit zum Import"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/sender.ts
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Ready to send"
@@ -20676,7 +20652,6 @@ msgstr "Ohne das Design senden"
 msgid "Send yourself a test"
 msgstr "Senden Sie sich einen Test"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -22377,10 +22352,6 @@ msgstr "Startet am {local}"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Starts on {start}"
 msgstr "Beginnt am {start}"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Starts on joining"
-msgstr "Startet beim Beitritt"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/TriggerFields.tsx
@@ -26246,7 +26217,7 @@ msgid "Triggered"
 msgstr "Ausgelöst"
 
 #: src/features/broadcasts/DraftPage.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Triggered e-mail"
@@ -27679,7 +27650,6 @@ msgstr "Wöchentlich kommt am Montag, monatlich am 1., um 08:00 in Ihrer Zeitzon
 msgid "Weeks"
 msgstr "Wochen"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "Welcome mail"
 msgstr "Willkommens-E-Mail"
@@ -28606,7 +28576,6 @@ msgstr "schrieb {ago}"
 msgid "Wrote: {title}"
 msgstr "Schrieb: {title}"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts

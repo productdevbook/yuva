@@ -44,24 +44,20 @@ export function SubscriberTable({
       cell: (s) => {
         const second = s.contact.name ? s.email : (components(s) ?? t`Name unknown`)
         return (
-          <span className="flex min-w-0 items-center gap-3">
+          <div className="y-who">
             <PersonAvatar name={s.contact.name || s.email} />
-            <span className="flex min-w-0 flex-col">
+            <span className="y-col">
               <button
                 type="button"
                 dir="auto"
-                className="truncate text-start font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+                className="y-b5 y-el text-start outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
                 onClick={() => onOpen(s.id)}
               >
                 {s.contact.name || s.email}
               </button>
-              {second && (
-                <span className="truncate text-[13px] text-ink-quiet" dir="auto">
-                  {second}
-                </span>
-              )}
+              {second && <small dir="auto">{second}</small>}
             </span>
-          </span>
+          </div>
         )
       },
     },

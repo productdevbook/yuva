@@ -5453,7 +5453,7 @@ msgstr "ब्रॉडकास्ट का नाम या विषय"
 msgid "Broadcast sending"
 msgstr "ब्रॉडकास्ट भेजना"
 
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Broadcast to this list"
 msgstr "इस सूची को ब्रॉडकास्ट करें"
 
@@ -5758,10 +5758,6 @@ msgstr "इसे पहले जैसा नहीं किया जा स
 msgid "Cannot send"
 msgstr "भेज नहीं सकता"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Cannot send yet"
-msgstr "अभी भेज नहीं सकता"
-
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Carries the first 300 characters of the message or note, which then leave Yuva for Slack. Off, a post carries only the subject, the contact’s name and a link."
 msgstr "संदेश या नोट के पहले 300 अक्षर साथ जाते हैं, जो फिर Yuva से Slack में चले जाते हैं। बंद होने पर पोस्ट में केवल विषय, कॉन्टैक्ट का नाम और एक लिंक होता है।"
@@ -5791,7 +5787,6 @@ msgstr "प्रमाणपत्र"
 msgid "Certificate expires {date}"
 msgstr "सर्टिफ़िकेट {date} को समाप्त होता है"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -6754,7 +6749,6 @@ msgid "Connections"
 msgstr "कनेक्शन"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Consent export"
 msgstr "सहमति एक्सपोर्ट"
@@ -6767,7 +6761,6 @@ msgstr "सहमति दी गई"
 msgid "Consent record"
 msgstr "सहमति रिकॉर्ड"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "सहमति रिकॉर्ड"
@@ -7265,7 +7258,6 @@ msgstr "कस्टम फ़ील्ड बनाएँ, बदलें औ�
 msgid "Create, change, reorder and delete automation rules"
 msgstr "ऑटोमेशन नियम बनाएँ, बदलें, क्रम बदलें और हटाएँ"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Created"
@@ -12505,7 +12497,6 @@ msgid "Links will point at this server’s link domain instead of your own. Spam
 msgstr "लिंक आपके अपने के बजाय इस सर्वर के लिंक डोमेन की ओर इशारा करेंगे। स्पैम फ़िल्टर लिंक डोमेन देखते हैं।"
 
 #: src/features/broadcasts/BroadcastFacts.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -13082,7 +13073,6 @@ msgstr "{email} को भेजे मेल को स्पैम चिह�
 msgid "Marked your mail as spam on {date}"
 msgstr "{date} को आपके मेल को स्पैम चिह्नित किया"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -14257,7 +14247,6 @@ msgstr "अगला सप्ताह"
 msgid "Next, choose where they go."
 msgstr "आगे, चुनें कि वे कहाँ जाएँ।"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
@@ -14499,10 +14488,6 @@ msgstr "कोई ई-मेल पता नहीं दिया"
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "No e-mail channel"
 msgstr "कोई ईमेल चैनल नहीं"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No e-mail channel yet."
-msgstr "अभी कोई ईमेल चैनल नहीं।"
 
 #: src/features/conversation/composer/EmojiPanel.tsx
 msgid "No emoji found."
@@ -14913,10 +14898,6 @@ msgstr "No tracker is connected yet. Ask an owner or admin to connect GitHub or 
 #: src/features/linking/IssueDialog.tsx
 msgid "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
 msgstr "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No triggered e-mail starts when someone joins this list."
-msgstr "इस सूची में कोई जुड़ने पर कोई ट्रिगर्ड ईमेल शुरू नहीं होता।"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "No triggered e-mails yet"
@@ -16029,10 +16010,6 @@ msgstr "एक बार लिखा गया एक जवाब हर ख�
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "One row per event, oldest first: who agreed or left, when, how, from which page and IP address, and the words they saw. Keep it as proof of consent (GDPR Art. 7, KVKK), to answer a person who asks what you hold, or to register consents with İYS yourself. Spreadsheet formulas in the CSV are made harmless."
 msgstr "हर इवेंट के लिए एक पंक्ति, पुराना पहले: कौन सहमत हुआ या गया, कब, कैसे, किस पेज और IP पते से, और उन्होंने कौन से शब्द देखे। इसे सहमति के सबूत के रूप में रखें (GDPR Art. 7, KVKK), किसी पूछने वाले को बताने के लिए कि आपके पास क्या है, या खुद İYS में सहमतियाँ दर्ज करने के लिए। CSV में स्प्रेडशीट फ़ॉर्मूले हानिरहित बना दिए जाते हैं।"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "One row per event: who agreed or left, when, how, from which page and what text they saw. Proof for GDPR and KVKK."
-msgstr "हर इवेंट की एक पंक्ति: किसने सहमति दी या छोड़ा, कब, कैसे, किस पेज से और कौन सा टेक्स्ट देखा। GDPR और KVKK का प्रमाण।"
 
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "One shortcut for a reply and what happens to the conversation when it is sent: labels, assignee, status and priority."
@@ -18481,7 +18458,6 @@ msgstr "तैयार"
 msgid "Ready to import"
 msgstr "इम्पोर्ट के लिए तैयार"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/sender.ts
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Ready to send"
@@ -20676,7 +20652,6 @@ msgstr "डिज़ाइन के बिना भेजें"
 msgid "Send yourself a test"
 msgstr "खुद को एक टेस्ट भेजें"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -22377,10 +22352,6 @@ msgstr "Starts on {local}"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Starts on {start}"
 msgstr "{start} से शुरू"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Starts on joining"
-msgstr "जुड़ते ही शुरू होता है"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/TriggerFields.tsx
@@ -26246,7 +26217,7 @@ msgid "Triggered"
 msgstr "ट्रिगर हुआ"
 
 #: src/features/broadcasts/DraftPage.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Triggered e-mail"
@@ -27679,7 +27650,6 @@ msgstr "साप्ताहिक सोमवार को आता है, 
 msgid "Weeks"
 msgstr "सप्ताह"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "Welcome mail"
 msgstr "Welcome mail"
@@ -28606,7 +28576,6 @@ msgstr "{ago} लिखा"
 msgid "Wrote: {title}"
 msgstr "लिखा: {title}"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
