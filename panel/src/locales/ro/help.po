@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: c.article_count
+#: src/features/help/Collections.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# articol} few {# articole} other {# de articole}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,6 +59,11 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/SearchGaps.tsx
+msgid "{0, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{0, plural, one {# search, no result} other {# searches, no result}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -63,6 +73,11 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 #: src/features/help/ArticleNotice.tsx
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {Cititorii au deschis # conversație după acest articol} few {Cititorii au deschis # conversații după acest articol} other {Cititorii au deschis # de conversații după acest articol}}"
+
+#. placeholder {0}: w.code
+#: src/features/help/ArticleTable.tsx
+msgid "{0} out of date"
+msgstr "{0} out of date"
 
 #. placeholder {0}: s?.helpful_up ?? 0
 #. placeholder {1}: s?.helpful_down ?? 0
@@ -81,10 +96,6 @@ msgstr "{n, plural, one {# articol} few {# articole} other {# de articole}}"
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
-
-#: src/features/help/SearchGaps.tsx
-msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
-msgstr "{searches, plural, one {# căutare fără rezultat} few {# căutări fără rezultat} other {# de căutări fără rezultat}}"
 
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
@@ -136,7 +147,6 @@ msgstr "O imagine https."
 
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "Articol"
 
@@ -152,22 +162,10 @@ msgstr "citiri ale articolului"
 msgid "Article title"
 msgstr "Titlul articolului"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Article views"
-msgstr "Vizualizări de articole"
-
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Articles"
 msgstr "Articole"
-
-#: src/features/help/Collections.tsx
-msgid "Articles in this collection"
-msgstr "Articole din această colecție"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Articles that did not help"
-msgstr "Articole care nu au ajutat"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
@@ -209,10 +207,6 @@ msgstr "Cancel import"
 msgid "Cancelled"
 msgstr "Cancelled"
 
-#: src/features/help/Articles.tsx
-msgid "Changed"
-msgstr "Modificat"
-
 #: src/features/help/text.ts
 msgid "Chart"
 msgstr "Grafic"
@@ -224,10 +218,6 @@ msgstr "Chat"
 #: src/features/help/HelpSettings.tsx
 msgid "Chat channel"
 msgstr "Canal de chat"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Chats started"
-msgstr "Chaturi începute"
 
 #: src/features/help/importText.ts
 msgid "Checking the sign-in"
@@ -261,7 +251,6 @@ msgid "Collections group articles so visitors can browse. Articles can stay with
 msgstr "Colecțiile grupează articolele pentru ca vizitatorii să poată naviga. Articolele pot rămâne și fără colecție."
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Comments"
 msgstr "Comentarii"
 
@@ -273,11 +262,6 @@ msgstr "Comentarii: {shown}. Deschide-le în căsuță"
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
 msgstr "Compară cu cel publicat"
-
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-msgid "Conversations"
-msgstr "Conversații"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Conversations started"
@@ -410,6 +394,10 @@ msgstr "Ciornă trimisă. Un proprietar sau un administrator o poate publica."
 msgid "Drafts"
 msgstr "Ciorne"
 
+#: src/features/help/Collections.tsx
+msgid "Drag, or press Alt with the arrow keys, to move it."
+msgstr "Drag, or press Alt with the arrow keys, to move it."
+
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
 msgstr "Importuri anterioare"
@@ -429,6 +417,10 @@ msgstr "Editează articolul"
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "Gol"
+
+#: src/features/help/Articles.tsx
+msgid "Every article"
+msgstr "Every article"
 
 #: src/features/help/Articles.tsx
 msgid "Every collection"
@@ -489,12 +481,6 @@ msgstr "Centru de ajutor șters"
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
 msgstr "Setările centrului de ajutor"
-
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Helpful"
-msgstr "Util"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -570,8 +556,8 @@ msgid "Languages"
 msgstr "Limbi"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Last {d} days"
-msgstr "Ultimele {d} zile"
+msgid "last {days} days"
+msgstr "last {days} days"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Last 30 days"
@@ -615,10 +601,6 @@ msgid "More for {name}"
 msgstr "Mai mult pentru {name}"
 
 #: src/features/help/Collections.tsx
-msgid "Move {name}. Drag, or press Alt with the arrow keys."
-msgstr "Mută {name}. Trage sau apasă Alt cu săgețile."
-
-#: src/features/help/Collections.tsx
 msgid "Move down"
 msgstr "Mută în jos"
 
@@ -657,17 +639,9 @@ msgstr "Articol nou"
 msgid "New collection"
 msgstr "Colecție nouă"
 
-#: src/features/help/SearchGaps.tsx
-msgid "No article got a “no” in this period."
-msgstr "Niciun articol nu a primit un „nu” în această perioadă."
-
 #: src/features/help/Articles.tsx
 msgid "No article matches."
 msgstr "Niciun articol nu se potrivește."
-
-#: src/features/help/SearchGaps.tsx
-msgid "No article was read in this period."
-msgstr "Niciun articol nu a fost citit în această perioadă."
 
 #: src/features/help/Articles.tsx
 msgid "No articles in this tab"
@@ -819,18 +793,9 @@ msgstr "citiri care au devenit conversație"
 msgid "Reads, {days} days"
 msgstr "Citiri, {days} zile"
 
-#. placeholder {0}: report?.days ?? 30
-#: src/features/help/Articles.tsx
-msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
-msgstr "Citirile, voturile utile și conversațiile numără ultimele {0} zile. Conversațiile sunt cele pe care un cititor le-a început imediat după ce a citit articolul."
-
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
 msgstr "Redirects"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Report period"
-msgstr "Perioada raportului"
 
 #: src/features/help/Revisions.tsx
 msgid "Restore this version"
@@ -844,10 +809,6 @@ msgstr "Restaurată"
 #: src/features/help/Revisions.tsx
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
 msgstr "Restaurarea unei versiuni înlocuiește ciorna. Textul publicat rămâne până publici."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Results opened"
-msgstr "Rezultate deschise"
 
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
@@ -889,8 +850,8 @@ msgid "Search words"
 msgstr "Cuvinte de căutare"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Searches"
-msgstr "Căutări"
+msgid "Searches that found nothing"
+msgstr "Searches that found nothing"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
@@ -900,10 +861,6 @@ msgstr "Căutări fără rezultat"
 #: src/features/help/HelpTop.tsx
 msgid "searches, {0} without a result"
 msgstr "căutări, {0} fără rezultat"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Sent"
-msgstr "Trimis"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Sent in a chat"
@@ -1021,10 +978,6 @@ msgstr "ori trimis într-un chat"
 msgid "Title"
 msgstr "Titlu"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Top articles"
-msgstr "Cele mai citite articole"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Top level"
 msgstr "Nivel superior"
@@ -1032,6 +985,10 @@ msgstr "Nivel superior"
 #: src/features/help/ArticlePage.tsx
 msgid "Translation deleted"
 msgstr "Traducere ștearsă"
+
+#: src/features/help/Articles.tsx
+msgid "Translations"
+msgstr "Translations"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -1051,11 +1008,14 @@ msgstr "Retragi publicarea acestei traduceri?"
 msgid "Unpublished"
 msgstr "Nepublicat"
 
+#: src/features/help/Articles.tsx
+msgid "Unpublished changes"
+msgstr "Modificări nepublicate"
+
 #: src/features/help/ArticleTable.tsx
 msgid "Untitled"
 msgstr "Fără titlu"
 
-#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Actualizat"
@@ -1080,21 +1040,14 @@ msgstr "Vezi pe pagină"
 msgid "View the public page"
 msgstr "Vezi pagina publică"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Views"
-msgstr "Vizualizări"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
+#: src/features/help/HelpPage.tsx
 #: src/features/help/HelpTop.tsx
 msgid "What readers did"
 msgstr "Ce au făcut cititorii"
-
-#: src/features/help/SearchGaps.tsx
-msgid "What visitors read"
-msgstr "Ce citesc vizitatorii"
 
 #: src/features/help/ArticleReaders.tsx
 #: src/features/help/Articles.tsx
