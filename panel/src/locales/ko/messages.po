@@ -2953,10 +2953,6 @@ msgstr "{end}까지 완료 예정"
 msgid "About one article"
 msgstr "문서 하나에 대한 의견"
 
-#: src/features/contact/ContactPage.tsx
-msgid "About this person"
-msgstr "이 사람 정보"
-
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "About using {inboxName}, sent to everyone who matches. Never advertising."
 msgstr "About using {inboxName}, sent to everyone who matches. Never advertising."
@@ -3035,7 +3031,6 @@ msgid "Active"
 msgstr "활성"
 
 #: src/features/broadcasts/Activity.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "활동"
@@ -3711,6 +3706,7 @@ msgstr "Alex Morgan"
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
@@ -5324,6 +5320,7 @@ msgstr "차단"
 msgid "Block contact"
 msgstr "연락처 차단"
 
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -6915,11 +6912,11 @@ msgid "Conversation to try it on"
 msgstr "시험해 볼 대화"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/inbox/ConversationList.tsx
 #: src/features/inbox/InboxPage.tsx
@@ -7397,7 +7394,6 @@ msgstr "사용자 지정 필드"
 msgid "Custom range…"
 msgstr "직접 지정…"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -9232,7 +9228,6 @@ msgstr "모든 유형"
 msgid "Every year"
 msgstr "매년"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/views/ViewDialog.tsx
@@ -9283,6 +9278,10 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
 msgstr "나에게 메시지를 보냈거나 채팅이 있는 곳에서 로그인한 모든 사람이 여기에 표시됩니다."
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Everyone who writes to you, or signs in where your chat runs."
+msgstr "연락해 온 사람과 채팅이 있는 곳에 로그인한 모든 사람입니다."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -9757,13 +9756,10 @@ msgid "First rows of the file"
 msgstr "파일의 처음 행"
 
 #: src/features/broadcasts/audience.ts
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "처음 확인됨"
-
-#: src/features/contact/PersonMeta.tsx
-msgid "First seen {since}"
-msgstr "처음 확인된 시점: {since}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
@@ -12268,6 +12264,10 @@ msgstr "마지막 사용 {used}"
 msgid "Last version found in the App Store: {version}"
 msgstr "App Store에서 마지막으로 찾은 버전: {version}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Last wrote"
+msgstr "마지막 연락"
+
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "{span} 지속"
@@ -12643,6 +12643,7 @@ msgstr "티켓을 불러오는 중…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 msgid "Lists"
@@ -13591,6 +13592,7 @@ msgstr "왼쪽이 최신인 월 단위"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
+#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "더보기"
 
@@ -13890,6 +13892,10 @@ msgstr "리스트 이름"
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "새 받은 편지함 이름"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Name or e-mail"
+msgstr "이름 또는 이메일"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Name unknown"
@@ -15066,7 +15072,6 @@ msgid "Nobody follows this conversation"
 msgstr "이 대화를 팔로우하는 사람이 없습니다"
 
 #: src/features/broadcasts/TestForm.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "찾은 사람 없음"
 
@@ -15127,6 +15132,10 @@ msgstr "이 기간에는 가입하거나 탈퇴한 사람이 없습니다."
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "중복으로 보이는 사람이 없습니다"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Nobody matches this filter"
+msgstr "이 필터에 맞는 사람이 없습니다"
 
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
@@ -16963,7 +16972,6 @@ msgstr "시간 경과"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17348,6 +17356,7 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17454,6 +17463,7 @@ msgstr "사람이 추가되었습니다"
 msgid "Person data"
 msgstr "사람 데이터"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Person fields"
 msgstr "사람 필드"
@@ -17781,8 +17791,10 @@ msgid "Plain text. Links work."
 msgstr "일반 텍스트. 링크는 사용할 수 있습니다."
 
 #: src/features/contact/Companies.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 msgid "Plan"
 msgstr "플랜"
 
@@ -18026,6 +18038,7 @@ msgstr "선제 메시지"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
@@ -20026,6 +20039,7 @@ msgid "Save this audience"
 msgstr "이 대상 저장"
 
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20057,6 +20071,7 @@ msgstr "저장된 질문"
 msgid "Saved replies"
 msgstr "저장된 답장"
 
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20255,7 +20270,6 @@ msgstr "이름이나 이메일로 검색"
 msgid "Search by name or e-mail address"
 msgstr "이름 또는 이메일 주소로 검색"
 
-#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 msgid "Search by name, e-mail or id"
 msgstr "이름, 이메일, ID로 검색"
@@ -21402,14 +21416,6 @@ msgstr "새 버전이 나오면 메시지 표시"
 msgid "Show a preview of new replies"
 msgstr "새 답장 미리보기 표시"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show activity"
-msgstr "활동 표시"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show all conversations"
-msgstr "모든 대화 표시"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
 msgstr "모든 사람 표시"
@@ -21520,10 +21526,6 @@ msgstr "로고 옆에 이름 표시"
 msgid "Show the number of new updates on the chat button"
 msgstr "채팅 버튼에 새 소식 수 표시"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show the overview"
-msgstr "개요 표시"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Show the people of {0}"
@@ -21540,10 +21542,6 @@ msgstr "독자에게 표시"
 #: src/features/status/StatusSettings.tsx
 msgid "Show uptime"
 msgstr "가동률 표시"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show visits"
-msgstr "방문 표시"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Shown after the subject in most inboxes. Empty uses the design’s own."
@@ -26370,6 +26368,10 @@ msgstr "{person} 님의 {inbox} 접근 권한을 회수했습니다"
 msgid "Took away the access of the team {team} to {inbox}"
 msgstr "{team} 팀의 {inbox} 접근 권한을 회수함"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Total"
+msgstr "합계"
+
 #: src/features/linking/IssueDialog.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
@@ -27457,7 +27459,6 @@ msgstr "방문자 · {where}"
 
 #: src/app/places.ts
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/docs/Traffic.tsx
 #: src/features/overview/Sections.tsx
@@ -27531,7 +27532,6 @@ msgstr "오늘 방문자"
 
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"

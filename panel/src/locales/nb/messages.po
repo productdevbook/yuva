@@ -2953,10 +2953,6 @@ msgstr "ferdig rundt {end}"
 msgid "About one article"
 msgstr "Om én artikkel"
 
-#: src/features/contact/ContactPage.tsx
-msgid "About this person"
-msgstr "Om denne personen"
-
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "About using {inboxName}, sent to everyone who matches. Never advertising."
 msgstr "About using {inboxName}, sent to everyone who matches. Never advertising."
@@ -3035,7 +3031,6 @@ msgid "Active"
 msgstr "Aktiv"
 
 #: src/features/broadcasts/Activity.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktivitet"
@@ -3711,6 +3706,7 @@ msgstr "Alex Morgan"
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
@@ -5324,6 +5320,7 @@ msgstr "Blokker"
 msgid "Block contact"
 msgstr "Blokker kontakt"
 
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -6915,11 +6912,11 @@ msgid "Conversation to try it on"
 msgstr "Samtale å prøve den på"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/inbox/ConversationList.tsx
 #: src/features/inbox/InboxPage.tsx
@@ -7397,7 +7394,6 @@ msgstr "Egendefinert felt"
 msgid "Custom range…"
 msgstr "Egendefinert periode…"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -9232,7 +9228,6 @@ msgstr "Hver type"
 msgid "Every year"
 msgstr "Hvert år"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/views/ViewDialog.tsx
@@ -9283,6 +9278,10 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
 msgstr "Alle som skriver til deg, eller logger inn der chatten din kjører, vises her."
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Everyone who writes to you, or signs in where your chat runs."
+msgstr "Alle som skriver til dere eller logger på der chatten deres kjører."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -9757,13 +9756,10 @@ msgid "First rows of the file"
 msgstr "De første radene i filen"
 
 #: src/features/broadcasts/audience.ts
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Først sett"
-
-#: src/features/contact/PersonMeta.tsx
-msgid "First seen {since}"
-msgstr "Først sett {since}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
@@ -12268,6 +12264,10 @@ msgstr "sist brukt {used}"
 msgid "Last version found in the App Store: {version}"
 msgstr "Sist funnet versjon i App Store: {version}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Last wrote"
+msgstr "Skrev sist"
+
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "varte {span}"
@@ -12643,6 +12643,7 @@ msgstr "Lister sakene …"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 msgid "Lists"
@@ -13591,6 +13592,7 @@ msgstr "Måneder med den nyeste til venstre"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
+#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Mer"
 
@@ -13890,6 +13892,10 @@ msgstr "Navnet på listen"
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Navn på den nye postboksen"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Name or e-mail"
+msgstr "Navn eller e-post"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Name unknown"
@@ -15066,7 +15072,6 @@ msgid "Nobody follows this conversation"
 msgstr "Ingen følger denne samtalen"
 
 #: src/features/broadcasts/TestForm.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Ingen funnet"
 
@@ -15127,6 +15132,10 @@ msgstr "Ingen ble med eller forlot i dette området."
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Ingen ser ut som duplikater"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Nobody matches this filter"
+msgstr "Ingen passer med dette filteret"
 
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
@@ -16963,7 +16972,6 @@ msgstr "Over tid"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17348,6 +17356,7 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17454,6 +17463,7 @@ msgstr "Person lagt til"
 msgid "Person data"
 msgstr "Persondata"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Person fields"
 msgstr "Personfelt"
@@ -17781,8 +17791,10 @@ msgid "Plain text. Links work."
 msgstr "Ren tekst. Lenker fungerer."
 
 #: src/features/contact/Companies.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 msgid "Plan"
 msgstr "Plan"
 
@@ -18026,6 +18038,7 @@ msgstr "Proaktive meldinger"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
@@ -20026,6 +20039,7 @@ msgid "Save this audience"
 msgstr "Lagre denne målgruppen"
 
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20057,6 +20071,7 @@ msgstr "Lagrede spørsmål"
 msgid "Saved replies"
 msgstr "Lagrede svar"
 
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20255,7 +20270,6 @@ msgstr "Søk etter navn eller e-post"
 msgid "Search by name or e-mail address"
 msgstr "Søk etter navn eller e-postadresse"
 
-#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Søk etter navn, e-post eller id"
@@ -21402,14 +21416,6 @@ msgstr "Vis en melding når det finnes en nyere versjon"
 msgid "Show a preview of new replies"
 msgstr "Vis en forhåndsvisning av nye svar"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show activity"
-msgstr "Vis aktivitet"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show all conversations"
-msgstr "Vis alle samtaler"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
 msgstr "Vis alle personer"
@@ -21520,10 +21526,6 @@ msgstr "Vis navnet ved siden av logoen"
 msgid "Show the number of new updates on the chat button"
 msgstr "Vis antall nyheter på chat-knappen"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show the overview"
-msgstr "Vis oversikten"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Show the people of {0}"
@@ -21540,10 +21542,6 @@ msgstr "Vis for lesere"
 #: src/features/status/StatusSettings.tsx
 msgid "Show uptime"
 msgstr "Vis oppetid"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show visits"
-msgstr "Vis besøk"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Shown after the subject in most inboxes. Empty uses the design’s own."
@@ -26370,6 +26368,10 @@ msgstr "Fjernet tilgangen til {person} til {inbox}"
 msgid "Took away the access of the team {team} to {inbox}"
 msgstr "Fjernet teamet {team}s tilgang til {inbox}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Total"
+msgstr "Totalt"
+
 #: src/features/linking/IssueDialog.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
@@ -27457,7 +27459,6 @@ msgstr "Besøkende · {where}"
 
 #: src/app/places.ts
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/docs/Traffic.tsx
 #: src/features/overview/Sections.tsx
@@ -27531,7 +27532,6 @@ msgstr "Besøkende, i dag"
 
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"

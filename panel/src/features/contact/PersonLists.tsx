@@ -12,7 +12,7 @@ import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
-export function PersonLists({ contactId }: { contactId: string }) {
+export function PersonLists({ contactId, boxed }: { contactId: string; boxed?: boolean }) {
   const { i18n } = useLingui()
   const { workspaceId: ws, canManage } = useSession()
   const text = useEnumText()
@@ -35,7 +35,7 @@ export function PersonLists({ contactId }: { contactId: string }) {
   })
   if (!lists.error && !lists.data?.length) return null
   return (
-    <Side title={<Trans>Newsletters</Trans>}>
+    <Side boxed={boxed} title={<Trans>Newsletters</Trans>}>
       <ErrorAlert error={lists.error ?? save.error} />
       <ul className="flex flex-col gap-2">
         {lists.data?.map((s) => (

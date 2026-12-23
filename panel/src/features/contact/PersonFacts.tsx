@@ -2,15 +2,19 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { BadgeCheckIcon } from "lucide-react"
 
 import { CopyValue } from "@/components/CopyValue"
+import { ProductMark } from "@/components/ProductMark"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import type { FactRow } from "@/components/Facts"
 import { Button } from "@/components/ui/button"
+import { planOf } from "@/features/contact/directory"
 import { useContactEntries } from "@/features/contact/entries"
 import { PersonField } from "@/features/contact/PersonField"
 import { useClearUndeliverable } from "@/features/contact/queries"
 import { Side } from "@/features/contact/Side"
 import type { Contact, UndeliverableEmail } from "@/lib/api"
-import { formatDate, useLanguageName } from "@/lib/format"
+import { formatDate, formatRelative, useLanguageName } from "@/lib/format"
+import { productOf, useProducts } from "@/lib/products"
+import { useMinute } from "@/lib/sla"
 import { useInboxes } from "@/lib/workspace"
 
 function Refused({ contactId, address }: { contactId: string; address: UndeliverableEmail }) {
@@ -92,6 +96,71 @@ export function PersonFacts({ contact }: { contact: Contact }) {
           </div>
         ))}
       </dl>
+    </Side>
+  )
+}
+
+function FactList({ rows }: { rows: [string, React.ReactNode][] }) {
+  return (
+    <dl className="flex flex-col gap-2.5">
+      {rows.map(([label, value]) => (
+        <div key={label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3">
+          <dt className="truncate text-muted-foreground">{label}</dt>
+          <dd className="wrap-anywhere" dir="auto">
+            {value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export function PersonProduct({ contact }: { contact: Contact }) {
+  const { t } = useLingui()
+  const products = useProducts()
+  const own = [...new Set(contact.inboxes.map((i) => productOf(products, i.id)))].filter((p) => p !== undefined)
+  const plan = planOf(contact)
+  if (own.length === 0 && !plan) return null
+  return (
+    <Side title={<Trans>Product</Trans>}>
+      <FactList
+        rows={[
+          ...(own.length > 0
+            ? [
+                [
+                  t`Product`,
+                  <span key="products" className="flex flex-col gap-1">
+                    {own.map((p) => (
+                      <span key={p.id} className="flex items-center gap-1.5">
+                        <ProductMark inbox={p.inbox} size="xs" />
+                        <span className="truncate">{p.inbox.name}</span>
+                      </span>
+                    ))}
+                  </span>,
+                ] as [string, React.ReactNode],
+              ]
+            : []),
+          ...(plan ? [[t`Plan`, plan] as [string, React.ReactNode]] : []),
+        ]}
+      />
+    </Side>
+  )
+}
+
+export function PersonTotals({ contact }: { contact: Contact }) {
+  const { t, i18n } = useLingui()
+  const now = useMinute()
+  const activity = contact.activity
+  if (!activity) return null
+  const last = activity.last_conversation_at
+  return (
+    <Side title={<Trans>Conversations</Trans>}>
+      <FactList
+        rows={[
+          [t`Total`, new Intl.NumberFormat(i18n.locale).format(activity.conversations)],
+          ...(last ? [[t`Last wrote`, formatRelative(last, i18n.locale, now)] as [string, React.ReactNode]] : []),
+        ]}
+      />
     </Side>
   )
 }

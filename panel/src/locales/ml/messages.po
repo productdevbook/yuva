@@ -2953,10 +2953,6 @@ msgstr "{end}-ഓടെ പൂർത്തിയാകും"
 msgid "About one article"
 msgstr "ഒരു ലേഖനത്തെക്കുറിച്ച്"
 
-#: src/features/contact/ContactPage.tsx
-msgid "About this person"
-msgstr "ഈ വ്യക്തിയെക്കുറിച്ച്"
-
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "About using {inboxName}, sent to everyone who matches. Never advertising."
 msgstr "About using {inboxName}, sent to everyone who matches. Never advertising."
@@ -3035,7 +3031,6 @@ msgid "Active"
 msgstr "സജീവം"
 
 #: src/features/broadcasts/Activity.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "പ്രവർത്തനം"
@@ -3711,6 +3706,7 @@ msgstr "Alex Morgan"
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
@@ -5324,6 +5320,7 @@ msgstr "ബ്ലോക്ക്"
 msgid "Block contact"
 msgstr "കോൺടാക്റ്റ് തടയുക"
 
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -6915,11 +6912,11 @@ msgid "Conversation to try it on"
 msgstr "പരീക്ഷിക്കാനുള്ള സംഭാഷണം"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/inbox/ConversationList.tsx
 #: src/features/inbox/InboxPage.tsx
@@ -7397,7 +7394,6 @@ msgstr "ഇഷ്ടാനുസൃത ഫീൽഡ്"
 msgid "Custom range…"
 msgstr "ഇഷ്ടാനുസൃത ശ്രേണി…"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -9232,7 +9228,6 @@ msgstr "എല്ലാ തരവും"
 msgid "Every year"
 msgstr "എല്ലാ വർഷവും"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/views/ViewDialog.tsx
@@ -9283,6 +9278,10 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
 msgstr "നിങ്ങൾക്ക് എഴുതുന്ന, അല്ലെങ്കിൽ നിങ്ങളുടെ ചാറ്റ് പ്രവർത്തിക്കുന്നിടത്ത് സൈൻ ഇൻ ചെയ്യുന്ന എല്ലാവരും ഇവിടെ പ്രത്യക്ഷപ്പെടും."
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Everyone who writes to you, or signs in where your chat runs."
+msgstr "നിങ്ങൾക്ക് എഴുതുന്നവരും നിങ്ങളുടെ ചാറ്റ് ഉള്ളിടത്ത് സൈൻ ഇൻ ചെയ്യുന്നവരും എല്ലാം."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -9757,13 +9756,10 @@ msgid "First rows of the file"
 msgstr "ഫയലിന്റെ ആദ്യ വരികൾ"
 
 #: src/features/broadcasts/audience.ts
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "ആദ്യം കണ്ടത്"
-
-#: src/features/contact/PersonMeta.tsx
-msgid "First seen {since}"
-msgstr "ആദ്യം കണ്ടത് {since}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
@@ -12268,6 +12264,10 @@ msgstr "അവസാന ഉപയോഗം {used}"
 msgid "Last version found in the App Store: {version}"
 msgstr "App Store-ൽ അവസാനം കണ്ടെത്തിയ പതിപ്പ്: {version}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Last wrote"
+msgstr "അവസാനം എഴുതിയത്"
+
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "{span} നീണ്ടു"
@@ -12643,6 +12643,7 @@ msgstr "ടിക്കറ്റുകൾ പട്ടികപ്പെടു�
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 msgid "Lists"
@@ -13591,6 +13592,7 @@ msgstr "ഇടതുവശത്ത് ഏറ്റവും പുതിയത�
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
+#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "കൂടുതൽ"
 
@@ -13890,6 +13892,10 @@ msgstr "ലിസ്റ്റിന്റെ പേര്"
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "പുതിയ ഇൻബോക്സിന്റെ പേര്"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Name or e-mail"
+msgstr "പേര് അല്ലെങ്കിൽ ഇ-മെയിൽ"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Name unknown"
@@ -15066,7 +15072,6 @@ msgid "Nobody follows this conversation"
 msgstr "ആരും ഈ സംഭാഷണം പിന്തുടരുന്നില്ല"
 
 #: src/features/broadcasts/TestForm.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "ആരെയും കണ്ടെത്തിയില്ല"
 
@@ -15127,6 +15132,10 @@ msgstr "ഈ ശ്രേണിയിൽ ആരും ചേരുകയോ ഒ�
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "ഡ്യൂപ്ലിക്കേറ്റ് ആയി തോന്നുന്നവർ ആരുമില്ല"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Nobody matches this filter"
+msgstr "ഈ ഫിൽട്ടറിന് ചേരുന്ന ആരുമില്ല"
 
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
@@ -16963,7 +16972,6 @@ msgstr "കാലക്രമത്തിൽ"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17348,6 +17356,7 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17454,6 +17463,7 @@ msgstr "വ്യക്തിയെ ചേർത്തു"
 msgid "Person data"
 msgstr "വ്യക്തിയുടെ ഡാറ്റ"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Person fields"
 msgstr "വ്യക്തിയുടെ ഫീൽഡുകൾ"
@@ -17781,8 +17791,10 @@ msgid "Plain text. Links work."
 msgstr "പ്ലെയിൻ ടെക്സ്റ്റ്. ലിങ്കുകൾ പ്രവർത്തിക്കും."
 
 #: src/features/contact/Companies.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 msgid "Plan"
 msgstr "പ്ലാൻ"
 
@@ -18026,6 +18038,7 @@ msgstr "മുൻകൂർ സന്ദേശങ്ങൾ"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
@@ -20026,6 +20039,7 @@ msgid "Save this audience"
 msgstr "ഈ പ്രേക്ഷകരെ സേവ് ചെയ്യുക"
 
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20057,6 +20071,7 @@ msgstr "സംരക്ഷിച്ച ചോദ്യങ്ങൾ"
 msgid "Saved replies"
 msgstr "സംരക്ഷിച്ച മറുപടികൾ"
 
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20255,7 +20270,6 @@ msgstr "പേരോ ഇ-മെയിലോ ഉപയോഗിച്ച് ത�
 msgid "Search by name or e-mail address"
 msgstr "പേരോ ഇ-മെയിൽ വിലാസമോ ഉപയോഗിച്ച് തിരയുക"
 
-#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 msgid "Search by name, e-mail or id"
 msgstr "പേര്, ഇ-മെയിൽ അല്ലെങ്കിൽ ഐഡി ഉപയോഗിച്ച് തിരയുക"
@@ -21402,14 +21416,6 @@ msgstr "പുതിയ പതിപ്പ് വരുമ്പോൾ സന്
 msgid "Show a preview of new replies"
 msgstr "പുതിയ മറുപടികളുടെ പ്രിവ്യൂ കാണിക്കുക"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show activity"
-msgstr "പ്രവർത്തനം കാണിക്കുക"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show all conversations"
-msgstr "എല്ലാ സംഭാഷണങ്ങളും കാണിക്കുക"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
 msgstr "എല്ലാ ആളുകളെയും കാണിക്കുക"
@@ -21520,10 +21526,6 @@ msgstr "ലോഗോയ്ക്ക് അരികിൽ പേര് കാണ
 msgid "Show the number of new updates on the chat button"
 msgstr "ചാറ്റ് ബട്ടണിൽ പുതിയ അപ്‌ഡേറ്റുകളുടെ എണ്ണം കാണിക്കുക"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show the overview"
-msgstr "അവലോകനം കാണിക്കുക"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Show the people of {0}"
@@ -21540,10 +21542,6 @@ msgstr "വായനക്കാർക്ക് കാണിക്കുക"
 #: src/features/status/StatusSettings.tsx
 msgid "Show uptime"
 msgstr "അപ്ടൈം കാണിക്കുക"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show visits"
-msgstr "സന്ദർശനങ്ങൾ കാണിക്കുക"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Shown after the subject in most inboxes. Empty uses the design’s own."
@@ -26370,6 +26368,10 @@ msgstr "{person}-ന്റെ {inbox} ആക്സസ് പിൻവലിച�
 msgid "Took away the access of the team {team} to {inbox}"
 msgstr "{team} ടീമിന്റെ {inbox} ആക്സസ് പിൻവലിച്ചു"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Total"
+msgstr "ആകെ"
+
 #: src/features/linking/IssueDialog.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
@@ -27457,7 +27459,6 @@ msgstr "സന്ദർശകൻ · {where}"
 
 #: src/app/places.ts
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/docs/Traffic.tsx
 #: src/features/overview/Sections.tsx
@@ -27531,7 +27532,6 @@ msgstr "സന്ദർശകർ, ഇന്ന്"
 
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"

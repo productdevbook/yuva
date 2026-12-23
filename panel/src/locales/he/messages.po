@@ -2953,10 +2953,6 @@ msgstr "יסתיים בערך עד {end}"
 msgid "About one article"
 msgstr "על מאמר אחד"
 
-#: src/features/contact/ContactPage.tsx
-msgid "About this person"
-msgstr "על האדם הזה"
-
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "About using {inboxName}, sent to everyone who matches. Never advertising."
 msgstr "About using {inboxName}, sent to everyone who matches. Never advertising."
@@ -3035,7 +3031,6 @@ msgid "Active"
 msgstr "פעיל"
 
 #: src/features/broadcasts/Activity.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "פעילות"
@@ -3711,6 +3706,7 @@ msgstr "Alex Morgan"
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
@@ -5324,6 +5320,7 @@ msgstr "חסימה"
 msgid "Block contact"
 msgstr "חסימת איש קשר"
 
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -6915,11 +6912,11 @@ msgid "Conversation to try it on"
 msgstr "שיחה לניסיון"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/inbox/ConversationList.tsx
 #: src/features/inbox/InboxPage.tsx
@@ -7397,7 +7394,6 @@ msgstr "שדה מותאם אישית"
 msgid "Custom range…"
 msgstr "טווח מותאם…"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -9232,7 +9228,6 @@ msgstr "כל סוג"
 msgid "Every year"
 msgstr "בכל שנה"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/views/ViewDialog.tsx
@@ -9283,6 +9278,10 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
 msgstr "כל מי שכותב אליכם או מתחבר במקום שבו הצ׳אט פועל מופיע כאן."
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Everyone who writes to you, or signs in where your chat runs."
+msgstr "כל מי שכותב לכם או מתחבר במקום שבו הצ׳אט שלכם פועל."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -9757,13 +9756,10 @@ msgid "First rows of the file"
 msgstr "השורות הראשונות של הקובץ"
 
 #: src/features/broadcasts/audience.ts
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "נראה לראשונה"
-
-#: src/features/contact/PersonMeta.tsx
-msgid "First seen {since}"
-msgstr "נראה לראשונה {since}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
@@ -12268,6 +12264,10 @@ msgstr "שימוש אחרון {used}"
 msgid "Last version found in the App Store: {version}"
 msgstr "הגרסה האחרונה שנמצאה ב-App Store: {version}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Last wrote"
+msgstr "כתב/ה לאחרונה"
+
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "נמשך {span}"
@@ -12643,6 +12643,7 @@ msgstr "מציג את הכרטיסים…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 msgid "Lists"
@@ -13591,6 +13592,7 @@ msgstr "חודשים מהחדש משמאל"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
+#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "עוד"
 
@@ -13890,6 +13892,10 @@ msgstr "שם הרשימה"
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "שם תיבת הדואר החדשה"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Name or e-mail"
+msgstr "שם או אימייל"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Name unknown"
@@ -15066,7 +15072,6 @@ msgid "Nobody follows this conversation"
 msgstr "אף אחד לא עוקב אחרי השיחה הזו"
 
 #: src/features/broadcasts/TestForm.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "לא נמצא אף אחד"
 
@@ -15127,6 +15132,10 @@ msgstr "אף אחד לא הצטרף או עזב בחלון הזה."
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "אף אחד לא נראה ככפילות"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Nobody matches this filter"
+msgstr "אף אחד לא תואם למסנן הזה"
 
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
@@ -16963,7 +16972,6 @@ msgstr "לאורך זמן"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17348,6 +17356,7 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17454,6 +17463,7 @@ msgstr "האדם נוסף"
 msgid "Person data"
 msgstr "נתוני אדם"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Person fields"
 msgstr "שדות אדם"
@@ -17781,8 +17791,10 @@ msgid "Plain text. Links work."
 msgstr "טקסט פשוט. קישורים עובדים."
 
 #: src/features/contact/Companies.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 msgid "Plan"
 msgstr "תוכנית"
 
@@ -18026,6 +18038,7 @@ msgstr "הודעות יזומות"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
@@ -20026,6 +20039,7 @@ msgid "Save this audience"
 msgstr "שמירת הקהל הזה"
 
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20057,6 +20071,7 @@ msgstr "שאלות שמורות"
 msgid "Saved replies"
 msgstr "תשובות שמורות"
 
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20255,7 +20270,6 @@ msgstr "חיפוש לפי שם או דוא״ל"
 msgid "Search by name or e-mail address"
 msgstr "חיפוש לפי שם או כתובת אימייל"
 
-#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 msgid "Search by name, e-mail or id"
 msgstr "חיפוש לפי שם, אימייל או מזהה"
@@ -21402,14 +21416,6 @@ msgstr "הצגת הודעה כשיוצאת גרסה חדשה יותר"
 msgid "Show a preview of new replies"
 msgstr "הצגת תצוגה מקדימה של תשובות חדשות"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show activity"
-msgstr "הצגת פעילות"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show all conversations"
-msgstr "הצגת כל השיחות"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
 msgstr "הצגת כל האנשים"
@@ -21520,10 +21526,6 @@ msgstr "הצגת השם לצד הלוגו"
 msgid "Show the number of new updates on the chat button"
 msgstr "הצגת מספר החידושים בכפתור הצ׳אט"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show the overview"
-msgstr "הצגת הסקירה"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Show the people of {0}"
@@ -21540,10 +21542,6 @@ msgstr "הצגה לקוראים"
 #: src/features/status/StatusSettings.tsx
 msgid "Show uptime"
 msgstr "הצגת זמינות"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show visits"
-msgstr "הצגת ביקורים"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Shown after the subject in most inboxes. Empty uses the design’s own."
@@ -26370,6 +26368,10 @@ msgstr "שלל/ה מ-{person} את הגישה אל {inbox}"
 msgid "Took away the access of the team {team} to {inbox}"
 msgstr "שלל/ה מהצוות {team} את הגישה אל {inbox}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Total"
+msgstr "סה״כ"
+
 #: src/features/linking/IssueDialog.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
@@ -27457,7 +27459,6 @@ msgstr "מבקר · {where}"
 
 #: src/app/places.ts
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/docs/Traffic.tsx
 #: src/features/overview/Sections.tsx
@@ -27531,7 +27532,6 @@ msgstr "מבקרים, היום"
 
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"

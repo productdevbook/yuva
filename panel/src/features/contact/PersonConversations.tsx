@@ -83,9 +83,9 @@ export function PersonConversations({ contact, limit, more }: { contact: Contact
   const reply =
     summary?.median_first_reply_seconds === undefined ? "" : formatSpan(summary.median_first_reply_seconds, i18n.locale)
   return (
-    <section className="flex min-w-0 flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h2 className="font-medium">
+    <section className="flex min-w-0 flex-col gap-3 rounded-xl border bg-card px-4 pt-2.5 pb-2">
+      <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2">
+        <h2 className="text-base font-semibold">
           <Trans>Conversations</Trans>
           <span className="ms-2 text-muted-foreground tabular-nums">{contact.activity?.conversations}</span>
         </h2>

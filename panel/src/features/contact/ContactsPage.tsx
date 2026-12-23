@@ -1,11 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { DownloadIcon, PlusIcon, UploadIcon } from "lucide-react"
+import { PlusIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { LinkButton } from "@/components/LinkButton"
 import { ListError } from "@/components/ListError"
 import { ListEmpty, ListFrame, ListSearch, ListTable, ListTools } from "@/components/List"
+import { ListColumnsButton, useHiddenColumns } from "@/components/ListControls"
 import { Page } from "@/components/Page"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Button } from "@/components/ui/button"
@@ -18,7 +18,6 @@ import { useContactViewMutations, useContactViews, useExportPeople } from "@/fea
 import { filtersOf } from "@/features/contact/views"
 import { PeopleBulk } from "@/features/contact/PeopleBulk"
 import { ActiveFilters, PeopleFilter } from "@/features/contact/PeopleFilter"
-import { PeopleNav, usePeopleNames } from "@/features/contact/PeopleNav"
 import { PeopleTable } from "@/features/contact/PeopleTable"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useListCursor } from "@/features/inbox/listCursor"
@@ -47,7 +46,7 @@ export function ContactsPage() {
   const search = useQueryString()
   const directory = useDirectory()
   const { query, people, tab, set } = directory
-  const names = usePeopleNames()
+  const [hidden, setHidden] = useHiddenColumns("people", ["plan", "tags", "lists", "created"])
   const duplicates = useDuplicates()
   const pairs = duplicates.pairs
   const views = useContactViews().data ?? []
@@ -122,12 +121,22 @@ export function ContactsPage() {
         <ListSearch
           input={input}
           label={t`Search people`}
-          placeholder={t`Search by name, e-mail or id`}
+          placeholder={t`Name or e-mail`}
           value={directory.q}
           onChange={(q) => set({ q })}
           onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
         />
         <PeopleFilter directory={directory} />
+        <ListColumnsButton
+          columns={[
+            { key: "plan", label: t`Plan` },
+            { key: "tags", label: t`People tags` },
+            { key: "lists", label: t`Lists` },
+            { key: "created", label: t`First seen` },
+          ]}
+          hidden={hidden}
+          onChange={setHidden}
+        />
       </ListTools>
       <ActiveFilters directory={directory} />
     </>
@@ -135,33 +144,11 @@ export function ContactsPage() {
   return (
     <Page
       title={t`People`}
-      heading={view?.name ?? names[current as keyof typeof names] ?? names.all}
-      count={listing && !view ? total : undefined}
+      heading={t`People`}
+      sub={<Trans>Everyone who writes to you, or signs in where your chat runs.</Trans>}
       scroller={scroller}
-      tabs={
-        <PeopleNav
-          current={current}
-          at={at}
-          duplicates={pairs.length > 0 && duplicates.more ? `${pairs.length}+` : pairs.length}
-          counts={counts}
-          views={views}
-          save={saveTo}
-        />
-      }
       actions={
         <>
-          {canManage && (
-            <LinkButton variant="outline" to="/contacts/import" className="max-sm:hidden">
-              <UploadIcon data-icon="inline-start" />
-              <Trans>Import</Trans>
-            </LinkButton>
-          )}
-          {canManage && listing && (
-            <Button variant="outline" className="max-lg:hidden" disabled={exporting.isPending} onClick={exportAll}>
-              <DownloadIcon data-icon="inline-start" />
-              <Trans>Export all matching</Trans>
-            </Button>
-          )}
           <Button onClick={() => setAdding(true)}>
             <PlusIcon data-icon="inline-start" />
             <Trans>Add person</Trans>
@@ -176,7 +163,10 @@ export function ContactsPage() {
                   run: () => set({ tab: tab === "duplicates" ? "" : "duplicates" }),
                 },
                 ...(canManage
-                  ? [{ id: "people-import-menu", label: t`Import`, run: () => void navigate("/contacts/import") }]
+                  ? [
+                      { id: "people-import-menu", label: t`Import`, run: () => void navigate("/contacts/import") },
+                      { id: "people-fields", label: t`Person fields`, run: () => void navigate("/settings/fields") },
+                    ]
                   : []),
                 ...(exportable ? [{ id: "people-export-menu", label: t`Export all matching`, run: exportAll }] : []),
                 ...(saveTo
@@ -202,6 +192,18 @@ export function ContactsPage() {
       }
     >
       {tab === "all" && !directory.narrowed && <DuplicatesBanner pairs={pairs} to={at({ tab: "duplicates" })} />}
+      {!listing && (
+        <ListFrame>
+          <PeopleHead
+            current={current}
+            at={at}
+            counts={counts}
+            duplicates={pairs.length > 0 && duplicates.more ? `${pairs.length}+` : pairs.length}
+            views={views}
+            save={saveTo}
+          />
+        </ListFrame>
+      )}
       {!listing && tools}
       {tab === "duplicates" ? (
         <Suspense fallback={<RowSkeletons count={4} />}>
@@ -219,7 +221,14 @@ export function ContactsPage() {
         )
       ) : (
         <ListFrame>
-          <PeopleHead directory={directory} at={at} />
+          <PeopleHead
+            current={current}
+            at={at}
+            counts={counts}
+            duplicates={pairs.length > 0 && duplicates.more ? `${pairs.length}+` : pairs.length}
+            views={views}
+            save={saveTo}
+          />
           {tools}
           {query.error && !query.data ? (
             <div className="border-t p-4">
@@ -232,6 +241,7 @@ export function ContactsPage() {
               foot={<PeopleFoot directory={directory} total={total} />}
               bulk={canManage && <PeopleBulk people={people} selection={selection} />}
               people={people}
+              hidden={hidden}
               cursorId={cursorId}
               selection={canManage ? selection : undefined}
               search={search}
@@ -244,7 +254,7 @@ export function ContactsPage() {
             />
           ) : directory.narrowed ? (
             <ListEmpty
-              title={<Trans>Nobody found</Trans>}
+              title={<Trans>Nobody matches this filter</Trans>}
               action={
                 <Button variant="outline" onClick={directory.clear}>
                   <Trans>Clear the filters</Trans>

@@ -114,7 +114,9 @@ export function PeopleTable({
   onSort,
   foot,
   bulk,
+  hidden,
 }: {
+  hidden?: string[]
   foot?: React.ReactNode
   bulk?: React.ReactNode
   people: (Contact & { online?: boolean })[]
@@ -243,6 +245,7 @@ export function PeopleTable({
         selection={selection}
         cursorId={cursorId}
         bulk={bulk}
+        hidden={hidden}
       />
       {foot}
     </>

@@ -3,7 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ProductMark } from "@/components/ProductMark"
 import { useContactPresence } from "@/features/contact/queries"
 import type { Contact } from "@/lib/api"
-import { formatDate, formatRelative } from "@/lib/format"
+import { formatRelative } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
 import { useMinute } from "@/lib/sla"
 
@@ -28,15 +28,19 @@ function Seen({ contact }: { contact: Contact }) {
 }
 
 export function PersonMeta({ contact }: { contact: Contact }) {
-  const { i18n } = useLingui()
   const products = useProducts()
   const company = contact.attributes?.company
-  const since = formatDate(contact.created_at, i18n.locale)
+  const email = contact.emails[0]
   return (
     <>
       {typeof company === "string" && company && (
         <span className="max-w-full truncate font-medium text-foreground" dir="auto" title={company}>
           {company}
+        </span>
+      )}
+      {email && (
+        <span className="max-w-full truncate" dir="auto">
+          {email}
         </span>
       )}
       {contact.inboxes.slice(0, 3).map((i) => (
@@ -47,9 +51,6 @@ export function PersonMeta({ contact }: { contact: Contact }) {
           </span>
         </span>
       ))}
-      <span>
-        <Trans>First seen {since}</Trans>
-      </span>
       <Seen contact={contact} />
     </>
   )

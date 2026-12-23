@@ -15,7 +15,7 @@ import { formatShort } from "@/lib/format"
 import { useSession } from "@/lib/session"
 import { memberName, useMemberMap } from "@/lib/workspace"
 
-export function PersonNotes({ contactId }: { contactId: string }) {
+export function PersonNotes({ contactId, boxed }: { contactId: string; boxed?: boolean }) {
   const { t, i18n } = useLingui()
   const { membership, canManage } = useSession()
   const members = useMemberMap()
@@ -31,7 +31,7 @@ export function PersonNotes({ contactId }: { contactId: string }) {
     return a.type === "bot" ? a.name || t`Bot` : m ? memberName(m) : t`A former teammate`
   }
   return (
-    <Side title={<Trans>Notes</Trans>}>
+    <Side boxed={boxed} title={<Trans>Notes</Trans>}>
       <ul className="flex flex-col gap-2 empty:hidden">
         {(notes.data?.pages.flatMap((p) => p.items) ?? []).map((n) => (
           <li key={n.id} className="flex gap-2 rounded-lg bg-note p-2.5">

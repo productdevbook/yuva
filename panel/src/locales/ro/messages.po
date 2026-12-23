@@ -2953,10 +2953,6 @@ msgstr "gata aproximativ până la {end}"
 msgid "About one article"
 msgstr "Despre un articol"
 
-#: src/features/contact/ContactPage.tsx
-msgid "About this person"
-msgstr "Despre această persoană"
-
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "About using {inboxName}, sent to everyone who matches. Never advertising."
 msgstr "About using {inboxName}, sent to everyone who matches. Never advertising."
@@ -3035,7 +3031,6 @@ msgid "Active"
 msgstr "Activ"
 
 #: src/features/broadcasts/Activity.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Activitate"
@@ -3711,6 +3706,7 @@ msgstr "Alex Morgan"
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
@@ -5324,6 +5320,7 @@ msgstr "Blochează"
 msgid "Block contact"
 msgstr "Blochează contactul"
 
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -6915,11 +6912,11 @@ msgid "Conversation to try it on"
 msgstr "Conversația pe care să încerci"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/inbox/ConversationList.tsx
 #: src/features/inbox/InboxPage.tsx
@@ -7397,7 +7394,6 @@ msgstr "Câmp personalizat"
 msgid "Custom range…"
 msgstr "Interval personalizat…"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -9232,7 +9228,6 @@ msgstr "Toate tipurile"
 msgid "Every year"
 msgstr "În fiecare an"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/views/ViewDialog.tsx
@@ -9283,6 +9278,10 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
 msgstr "Toți cei care îți scriu sau se autentifică acolo unde rulează chatul tău apar aici."
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Everyone who writes to you, or signs in where your chat runs."
+msgstr "Toți cei care vă scriu sau se conectează acolo unde rulează chatul dumneavoastră."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -9757,13 +9756,10 @@ msgid "First rows of the file"
 msgstr "Primele rânduri ale fișierului"
 
 #: src/features/broadcasts/audience.ts
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Văzut prima dată"
-
-#: src/features/contact/PersonMeta.tsx
-msgid "First seen {since}"
-msgstr "Văzut prima dată {since}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
@@ -12268,6 +12264,10 @@ msgstr "folosit ultima oară {used}"
 msgid "Last version found in the App Store: {version}"
 msgstr "Ultima versiune găsită în App Store: {version}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Last wrote"
+msgstr "A scris ultima dată"
+
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "a durat {span}"
@@ -12643,6 +12643,7 @@ msgstr "Se listează tichetele…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 msgid "Lists"
@@ -13591,6 +13592,7 @@ msgstr "Luni, de la cea mai nouă în stânga"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
+#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Mai mult"
 
@@ -13890,6 +13892,10 @@ msgstr "Numele listei"
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Numele noii căsuțe"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Name or e-mail"
+msgstr "Nume sau e-mail"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Name unknown"
@@ -15066,7 +15072,6 @@ msgid "Nobody follows this conversation"
 msgstr "Nimeni nu urmărește această conversație"
 
 #: src/features/broadcasts/TestForm.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Nu s-a găsit nimeni"
 
@@ -15127,6 +15132,10 @@ msgstr "Nimeni nu s-a alăturat sau nu a plecat în acest interval."
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Nimeni nu pare un duplicat"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Nobody matches this filter"
+msgstr "Nimeni nu corespunde acestui filtru"
 
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
@@ -16963,7 +16972,6 @@ msgstr "În timp"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17348,6 +17356,7 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17454,6 +17463,7 @@ msgstr "Persoană adăugată"
 msgid "Person data"
 msgstr "Datele persoanei"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Person fields"
 msgstr "Câmpurile persoanei"
@@ -17781,8 +17791,10 @@ msgid "Plain text. Links work."
 msgstr "Text simplu. Linkurile funcționează."
 
 #: src/features/contact/Companies.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 msgid "Plan"
 msgstr "Plan"
 
@@ -18026,6 +18038,7 @@ msgstr "Mesaje proactive"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
@@ -20026,6 +20039,7 @@ msgid "Save this audience"
 msgstr "Salvează această audiență"
 
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20057,6 +20071,7 @@ msgstr "Întrebări salvate"
 msgid "Saved replies"
 msgstr "Răspunsuri salvate"
 
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20255,7 +20270,6 @@ msgstr "Caută după nume sau e-mail"
 msgid "Search by name or e-mail address"
 msgstr "Caută după nume sau adresă de e-mail"
 
-#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Caută după nume, e-mail sau ID"
@@ -21402,14 +21416,6 @@ msgstr "Afișează un mesaj când apare o versiune mai nouă"
 msgid "Show a preview of new replies"
 msgstr "Arată o previzualizare a răspunsurilor noi"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show activity"
-msgstr "Arată activitatea"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show all conversations"
-msgstr "Arată toate conversațiile"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
 msgstr "Arată toate persoanele"
@@ -21520,10 +21526,6 @@ msgstr "Arată numele lângă siglă"
 msgid "Show the number of new updates on the chat button"
 msgstr "Afișează numărul de noutăți pe butonul de chat"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show the overview"
-msgstr "Arată prezentarea generală"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Show the people of {0}"
@@ -21540,10 +21542,6 @@ msgstr "Arată cititorilor"
 #: src/features/status/StatusSettings.tsx
 msgid "Show uptime"
 msgstr "Arată disponibilitatea"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show visits"
-msgstr "Arată vizitele"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Shown after the subject in most inboxes. Empty uses the design’s own."
@@ -26370,6 +26368,10 @@ msgstr "I-a retras lui {person} accesul la {inbox}"
 msgid "Took away the access of the team {team} to {inbox}"
 msgstr "A retras accesul echipei {team} la {inbox}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Total"
+msgstr "Total"
+
 #: src/features/linking/IssueDialog.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
@@ -27457,7 +27459,6 @@ msgstr "Vizitator · {where}"
 
 #: src/app/places.ts
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/docs/Traffic.tsx
 #: src/features/overview/Sections.tsx
@@ -27531,7 +27532,6 @@ msgstr "Vizitatori, azi"
 
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"

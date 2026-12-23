@@ -2953,10 +2953,6 @@ msgstr "perkiraan selesai pada {end}"
 msgid "About one article"
 msgstr "Tentang satu artikel"
 
-#: src/features/contact/ContactPage.tsx
-msgid "About this person"
-msgstr "Tentang orang ini"
-
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "About using {inboxName}, sent to everyone who matches. Never advertising."
 msgstr "About using {inboxName}, sent to everyone who matches. Never advertising."
@@ -3035,7 +3031,6 @@ msgid "Active"
 msgstr "Aktif"
 
 #: src/features/broadcasts/Activity.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktivitas"
@@ -3711,6 +3706,7 @@ msgstr "Alex Morgan"
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
@@ -5324,6 +5320,7 @@ msgstr "Blokir"
 msgid "Block contact"
 msgstr "Blokir kontak"
 
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -6915,11 +6912,11 @@ msgid "Conversation to try it on"
 msgstr "Percakapan untuk mencobanya"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/inbox/ConversationList.tsx
 #: src/features/inbox/InboxPage.tsx
@@ -7397,7 +7394,6 @@ msgstr "Kolom khusus"
 msgid "Custom range…"
 msgstr "Rentang kustom…"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -9232,7 +9228,6 @@ msgstr "Semua jenis"
 msgid "Every year"
 msgstr "Setiap tahun"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/views/ViewDialog.tsx
@@ -9283,6 +9278,10 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
 msgstr "Semua orang yang menulis kepada Anda, atau masuk di tempat chat Anda berjalan, muncul di sini."
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Everyone who writes to you, or signs in where your chat runs."
+msgstr "Semua orang yang menulis kepada Anda atau masuk di tempat chat Anda berjalan."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -9757,13 +9756,10 @@ msgid "First rows of the file"
 msgstr "Baris pertama file"
 
 #: src/features/broadcasts/audience.ts
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Pertama terlihat"
-
-#: src/features/contact/PersonMeta.tsx
-msgid "First seen {since}"
-msgstr "Pertama terlihat {since}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
@@ -12268,6 +12264,10 @@ msgstr "terakhir digunakan {used}"
 msgid "Last version found in the App Store: {version}"
 msgstr "Versi terakhir yang ditemukan di App Store: {version}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Last wrote"
+msgstr "Terakhir menulis"
+
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "berlangsung {span}"
@@ -12643,6 +12643,7 @@ msgstr "Membuat daftar tiket…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 msgid "Lists"
@@ -13591,6 +13592,7 @@ msgstr "Bulan dari yang terbaru di kiri"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
+#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Lainnya"
 
@@ -13890,6 +13892,10 @@ msgstr "Nama milis"
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Nama kotak masuk baru"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Name or e-mail"
+msgstr "Nama atau email"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Name unknown"
@@ -15066,7 +15072,6 @@ msgid "Nobody follows this conversation"
 msgstr "Tidak ada yang mengikuti percakapan ini"
 
 #: src/features/broadcasts/TestForm.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Tidak ada yang ditemukan"
 
@@ -15127,6 +15132,10 @@ msgstr "Tidak ada yang bergabung atau keluar pada rentang ini."
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Tidak ada yang tampak duplikat"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Nobody matches this filter"
+msgstr "Tidak ada yang cocok dengan filter ini"
 
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
@@ -16963,7 +16972,6 @@ msgstr "Dari waktu ke waktu"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17348,6 +17356,7 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17454,6 +17463,7 @@ msgstr "Orang ditambahkan"
 msgid "Person data"
 msgstr "Data orang"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Person fields"
 msgstr "Kolom orang"
@@ -17781,8 +17791,10 @@ msgid "Plain text. Links work."
 msgstr "Teks biasa. Tautan berfungsi."
 
 #: src/features/contact/Companies.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 msgid "Plan"
 msgstr "Paket"
 
@@ -18026,6 +18038,7 @@ msgstr "Pesan proaktif"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
@@ -20026,6 +20039,7 @@ msgid "Save this audience"
 msgstr "Simpan audiens ini"
 
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20057,6 +20071,7 @@ msgstr "Pertanyaan tersimpan"
 msgid "Saved replies"
 msgstr "Balasan tersimpan"
 
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20255,7 +20270,6 @@ msgstr "Cari menurut nama atau e-mail"
 msgid "Search by name or e-mail address"
 msgstr "Cari berdasarkan nama atau alamat e-mail"
 
-#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Cari berdasarkan nama, e-mail, atau id"
@@ -21402,14 +21416,6 @@ msgstr "Tampilkan pesan saat ada versi yang lebih baru"
 msgid "Show a preview of new replies"
 msgstr "Tampilkan pratinjau balasan baru"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show activity"
-msgstr "Tampilkan aktivitas"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show all conversations"
-msgstr "Tampilkan semua percakapan"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
 msgstr "Tampilkan semua orang"
@@ -21520,10 +21526,6 @@ msgstr "Tampilkan nama di samping logo"
 msgid "Show the number of new updates on the chat button"
 msgstr "Tampilkan jumlah pembaruan baru di tombol chat"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show the overview"
-msgstr "Tampilkan ikhtisar"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Show the people of {0}"
@@ -21540,10 +21542,6 @@ msgstr "Tampilkan ke pembaca"
 #: src/features/status/StatusSettings.tsx
 msgid "Show uptime"
 msgstr "Tampilkan uptime"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show visits"
-msgstr "Tampilkan kunjungan"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Shown after the subject in most inboxes. Empty uses the design’s own."
@@ -26370,6 +26368,10 @@ msgstr "Mencabut akses {person} ke {inbox}"
 msgid "Took away the access of the team {team} to {inbox}"
 msgstr "Mencabut akses tim {team} ke {inbox}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Total"
+msgstr "Total"
+
 #: src/features/linking/IssueDialog.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
@@ -27457,7 +27459,6 @@ msgstr "Pengunjung · {where}"
 
 #: src/app/places.ts
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/docs/Traffic.tsx
 #: src/features/overview/Sections.tsx
@@ -27531,7 +27532,6 @@ msgstr "Pengunjung, hari ini"
 
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"

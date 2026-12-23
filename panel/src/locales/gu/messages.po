@@ -2953,10 +2953,6 @@ msgstr "{end} સુધીમાં લગભગ પૂર્ણ"
 msgid "About one article"
 msgstr "એક લેખ વિશે"
 
-#: src/features/contact/ContactPage.tsx
-msgid "About this person"
-msgstr "આ વ્યક્તિ વિશે"
-
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "About using {inboxName}, sent to everyone who matches. Never advertising."
 msgstr "About using {inboxName}, sent to everyone who matches. Never advertising."
@@ -3035,7 +3031,6 @@ msgid "Active"
 msgstr "સક્રિય"
 
 #: src/features/broadcasts/Activity.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "પ્રવૃત્તિ"
@@ -3711,6 +3706,7 @@ msgstr "Alex Morgan"
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
@@ -5324,6 +5320,7 @@ msgstr "બ્લૉક કરો"
 msgid "Block contact"
 msgstr "સંપર્ક બ્લૉક કરો"
 
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -6915,11 +6912,11 @@ msgid "Conversation to try it on"
 msgstr "અજમાવવા માટેની વાતચીત"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/inbox/ConversationList.tsx
 #: src/features/inbox/InboxPage.tsx
@@ -7397,7 +7394,6 @@ msgstr "કસ્ટમ ફીલ્ડ"
 msgid "Custom range…"
 msgstr "કસ્ટમ શ્રેણી…"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -9232,7 +9228,6 @@ msgstr "દરેક પ્રકાર"
 msgid "Every year"
 msgstr "દર વર્ષે"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/views/ViewDialog.tsx
@@ -9283,6 +9278,10 @@ msgstr "Everyone who signs in. Conditions keep only contacts whose attributes ma
 #: src/features/contact/ContactsPage.tsx
 msgid "Everyone who writes to you, or signs in where your chat runs, appears here."
 msgstr "જે કોઈ તમને લખે છે, અથવા જ્યાં તમારી ચેટ ચાલે છે ત્યાં સાઇન ઇન કરે છે, તે અહીં દેખાય છે."
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Everyone who writes to you, or signs in where your chat runs."
+msgstr "તમને લખનાર અથવા જ્યાં તમારી ચેટ ચાલે છે ત્યાં સાઇન ઇન કરનાર દરેક વ્યક્તિ."
 
 #: src/features/setup/OwnerField.tsx
 msgid "Everyone with access to the inbox reads it."
@@ -9757,13 +9756,10 @@ msgid "First rows of the file"
 msgstr "ફાઇલની પહેલી પંક્તિઓ"
 
 #: src/features/broadcasts/audience.ts
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "પહેલી વાર જોયું"
-
-#: src/features/contact/PersonMeta.tsx
-msgid "First seen {since}"
-msgstr "પહેલી વાર જોયા {since}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
@@ -12268,6 +12264,10 @@ msgstr "{used} છેલ્લે વપરાયું"
 msgid "Last version found in the App Store: {version}"
 msgstr "App Store માં છેલ્લે મળેલું વર્ઝન: {version}"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Last wrote"
+msgstr "છેલ્લે લખ્યું"
+
 #: src/features/status/Incidents.tsx
 msgid "lasted {span}"
 msgstr "{span} ચાલ્યું"
@@ -12643,6 +12643,7 @@ msgstr "ટિકિટ લિસ્ટ થઈ રહી છે…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 msgid "Lists"
@@ -13591,6 +13592,7 @@ msgstr "મહિના, ડાબી બાજુ સૌથી નવો"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
+#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "વધુ"
 
@@ -13890,6 +13892,10 @@ msgstr "લિસ્ટનું નામ"
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "નવા ઇનબૉક્સનું નામ"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Name or e-mail"
+msgstr "નામ અથવા ઈ-મેઇલ"
 
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Name unknown"
@@ -15066,7 +15072,6 @@ msgid "Nobody follows this conversation"
 msgstr "આ વાતચીતને કોઈ અનુસરતું નથી"
 
 #: src/features/broadcasts/TestForm.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "કોઈ મળ્યું નહીં"
 
@@ -15127,6 +15132,10 @@ msgstr "આ વિન્ડોમાં કોઈ જોડાયું કે �
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "કોઈ ડુપ્લિકેટ લાગતું નથી"
+
+#: src/features/contact/ContactsPage.tsx
+msgid "Nobody matches this filter"
+msgstr "આ ફિલ્ટર સાથે કોઈ મેળ ખાતું નથી"
 
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
@@ -16963,7 +16972,6 @@ msgstr "સમય સાથે"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17348,6 +17356,7 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17454,6 +17463,7 @@ msgstr "વ્યક્તિ ઉમેરી"
 msgid "Person data"
 msgstr "વ્યક્તિનો ડેટા"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Person fields"
 msgstr "વ્યક્તિના ફીલ્ડ"
@@ -17781,8 +17791,10 @@ msgid "Plain text. Links work."
 msgstr "સાદું લખાણ. લિંક કામ કરે છે."
 
 #: src/features/contact/Companies.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/filterNames.ts
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 msgid "Plan"
 msgstr "પ્લાન"
 
@@ -18026,6 +18038,7 @@ msgstr "પ્રોએક્ટિવ સંદેશા"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
@@ -20026,6 +20039,7 @@ msgid "Save this audience"
 msgstr "આ પ્રેક્ષકો સાચવો"
 
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20057,6 +20071,7 @@ msgstr "સાચવેલા પ્રશ્નો"
 msgid "Saved replies"
 msgstr "સાચવેલા જવાબ"
 
+#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20255,7 +20270,6 @@ msgstr "નામ અથવા ઇમેઇલથી શોધો"
 msgid "Search by name or e-mail address"
 msgstr "નામ અથવા ઇમેઇલ સરનામાથી શોધો"
 
-#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 msgid "Search by name, e-mail or id"
 msgstr "નામ, ઇમેઇલ અથવા આઇડીથી શોધો"
@@ -21402,14 +21416,6 @@ msgstr "નવું વર્ઝન આવે ત્યારે સંદે�
 msgid "Show a preview of new replies"
 msgstr "નવા જવાબોનું પૂર્વાવલોકન બતાવો"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show activity"
-msgstr "પ્રવૃત્તિ બતાવો"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show all conversations"
-msgstr "બધી વાતચીતો બતાવો"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Show all people"
 msgstr "બધા લોકો બતાવો"
@@ -21520,10 +21526,6 @@ msgstr "લોગોની બાજુમાં નામ બતાવો"
 msgid "Show the number of new updates on the chat button"
 msgstr "ચેટ બટન પર નવા અપડેટની સંખ્યા બતાવો"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Show the overview"
-msgstr "ઓવરવ્યૂ બતાવો"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Show the people of {0}"
@@ -21540,10 +21542,6 @@ msgstr "વાચકોને બતાવો"
 #: src/features/status/StatusSettings.tsx
 msgid "Show uptime"
 msgstr "અપટાઇમ બતાવો"
-
-#: src/features/contact/ContactPage.tsx
-msgid "Show visits"
-msgstr "મુલાકાતો બતાવો"
 
 #: src/features/broadcasts/ContentFields.tsx
 msgid "Shown after the subject in most inboxes. Empty uses the design’s own."
@@ -26370,6 +26368,10 @@ msgstr "{person} ની {inbox} ની ઍક્સેસ પાછી ખેં
 msgid "Took away the access of the team {team} to {inbox}"
 msgstr "ટીમ {team} ની {inbox} ની ઍક્સેસ પાછી લીધી"
 
+#: src/features/contact/PersonFacts.tsx
+msgid "Total"
+msgstr "કુલ"
+
 #: src/features/linking/IssueDialog.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Tracker"
@@ -27457,7 +27459,6 @@ msgstr "મુલાકાતી · {where}"
 
 #: src/app/places.ts
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/docs/Traffic.tsx
 #: src/features/overview/Sections.tsx
@@ -27531,7 +27532,6 @@ msgstr "મુલાકાતીઓ, આજે"
 
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/docs/Traffic.tsx
 msgid "Visits"
