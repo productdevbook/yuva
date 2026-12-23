@@ -119,6 +119,10 @@ msgstr "Προσθήκη συνδέσμου"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "Προσθέστε πρώτα ένα μπλοκ μηνύματος: δείχνει πού μπαίνει το κείμενο που γράφει ένα μέλος."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "Προσθήκη μπλοκ"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "Προσθέστε δικές σας γραμμές πάνω από το υποχρεωτικό υποσέλιδο"
@@ -202,13 +206,13 @@ msgstr "Βάση"
 msgid "Base language"
 msgstr "Βασική γλώσσα"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "Κενό"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "Μπλοκ"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "Μπλοκ και επίπεδα"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "Διαδρομή πλοήγησης"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "Περιήγηση στη συλλογή"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "Κουμπιά"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -298,6 +304,7 @@ msgstr "Επιλογή εικόνας"
 msgid "Clear formatting"
 msgstr "Καθαρισμός μορφοποίησης"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "Κλείσιμο"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "Περιγραφή για αναγνώστες οθόνης"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "Σχέδιο"
 
@@ -743,7 +751,6 @@ msgstr "Γλώσσες"
 msgid "Large"
 msgstr "Μεγάλο"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "Επίπεδα"
@@ -760,10 +767,6 @@ msgstr "Η διάταξη είναι κοινή για όλες τις γλώσ�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "Αριστερά"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "Αριστερός πίνακας"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "Σταθερού πλάτους"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "Μετακίνηση κάτω"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "Μετακίνηση του μπλοκ"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "Μετακίνηση πάνω"
 
@@ -1189,6 +1194,10 @@ msgstr "Ενότητα"
 msgid "Select {name}"
 msgstr "Επιλογή: {name}"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "Επιλέξτε ένα μπλοκ για επεξεργασία."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Επιλογή του σχεδίου κάτω από τον δείκτη"
@@ -1307,6 +1316,14 @@ msgstr "Ξεκινήστε από ένα κενό e-mail με απλά χρώμ�
 msgid "Start from an empty page"
 msgstr "Έναρξη από κενή σελίδα"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "Έναρξη με αυτό"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "Ξεκινήστε με δικά σας μπλοκ"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Διαγράμμιση"
@@ -1318,6 +1335,10 @@ msgstr "Σύστημα"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Αφαιρέστε το πρώτα από αυτά τα σχέδια ή αρχειοθετήστε τα:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "Πρότυπο"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "Μορφοποίηση κειμένου"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "Κείμενο στα αγγλικά"
 
@@ -1389,6 +1411,10 @@ msgstr "Εδώ εμφανίζεται το μήνυμα που γράφετε"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "Η νέα έκδοση ξεκινά με τα κείμενα της βασικής γλώσσας. Διάταξη, εικόνες και σύνδεσμοι μένουν κοινά· μεταφράζετε μόνο τα κείμενα."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "Το χρώμα του προϊόντος έρχεται από μόνο του."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "Σύνδεσμος διαγραφής συνδρομής"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "Σχέδιο χωρίς τίτλο"
 
@@ -1602,6 +1629,10 @@ msgstr "Προβολή"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "Ιστότοπος"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "Με τι θέλετε να ξεκινήσετε;"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

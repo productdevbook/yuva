@@ -119,6 +119,10 @@ msgstr "Afegeix un enllaç"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "Primer afegeix un bloc de missatge: marca on va el text que escriu un membre."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "Afegeix un bloc"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "Afegeix les teves pròpies línies sobre el peu obligatori"
@@ -202,13 +206,13 @@ msgstr "Base"
 msgid "Base language"
 msgstr "Llengua base"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "En blanc"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "Blocs"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "Blocs i capes"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "Ruta de navegació"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "Explora la galeria"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "Botons"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "Cancel·la"
 
@@ -298,6 +304,7 @@ msgstr "Tria una imatge"
 msgid "Clear formatting"
 msgstr "Esborra el format"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "Tanca"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "Descripció per als lectors de pantalla"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "Disseny"
 
@@ -743,7 +751,6 @@ msgstr "Llengües"
 msgid "Large"
 msgstr "Gran"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "Capes"
@@ -760,10 +767,6 @@ msgstr "El disseny és comú a totes les llengües. Canvia a {language} per modi
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "Esquerra"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "Tauler esquerre"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "Monoespaiat"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "Mou avall"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "Mou el bloc"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "Mou amunt"
 
@@ -1189,6 +1194,10 @@ msgstr "Secció"
 msgid "Select {name}"
 msgstr "Selecciona {name}"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "Selecciona un bloc per editar-lo."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Selecciona el disseny sota el cursor"
@@ -1307,6 +1316,14 @@ msgstr "Comença des d'un correu buit amb colors simples."
 msgid "Start from an empty page"
 msgstr "Comença des d’una pàgina buida"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "Comença amb aquest"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "Comença amb els teus blocs"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Ratllat"
@@ -1318,6 +1335,10 @@ msgstr "Sistema"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Treu-lo primer d'aquests dissenys o arxiva'ls:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "Plantilla"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "Format del text"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "Text en anglès"
 
@@ -1389,6 +1411,10 @@ msgstr "Aquí apareix el missatge que escrius"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "La nova versió comença amb els textos de la llengua base. El disseny, les imatges i els enllaços es comparteixen; només tradueixes els textos."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "El color del producte s’aplica sol."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "Enllaç de baixa"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "Disseny sense títol"
 
@@ -1602,6 +1629,10 @@ msgstr "Mostra"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "Lloc web"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "Amb què vols començar?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

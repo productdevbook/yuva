@@ -1,7 +1,8 @@
 import { useDraggable, useDroppable } from "@dnd-kit/core"
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CircleAlertIcon, EyeOffIcon, TriangleAlertIcon } from "lucide-react"
+import { ChevronDownIcon, ChevronUpIcon, CircleAlertIcon, EyeOffIcon, TriangleAlertIcon } from "lucide-react"
 
+import { IconButton } from "@/components/IconButton"
 import { useDesigner, useDrag } from "@/features/designs/designer/context"
 import { BlockIcon } from "@/features/designs/designer/icons"
 import { containerOf, ROOT, type Block } from "@/features/designs/doc"
@@ -36,7 +37,7 @@ function LayerList({ container, blocks, depth }: { container: string; blocks: Bl
       {blocks.map((b, i) => (
         <div key={b.id}>
           {line(i)}
-          <Layer block={b} container={container} index={i} depth={depth} />
+          <Layer block={b} container={container} index={i} last={i === blocks.length - 1} depth={depth} />
         </div>
       ))}
       {line(blocks.length)}
@@ -44,7 +45,19 @@ function LayerList({ container, blocks, depth }: { container: string; blocks: Bl
   )
 }
 
-function Layer({ block, container, index, depth }: { block: Block; container: string; index: number; depth: number }) {
+function Layer({
+  block,
+  container,
+  index,
+  last,
+  depth,
+}: {
+  block: Block
+  container: string
+  index: number
+  last: boolean
+  depth: number
+}) {
   const { t } = useLingui()
   const d = useDesigner()
   const names = useBlockNames()
@@ -58,37 +71,51 @@ function Layer({ block, container, index, depth }: { block: Block; container: st
   const text = plainText(textOf(block)) || names[block.type]
   return (
     <>
-      <button
-        ref={(el) => {
-          drag.setNodeRef(el)
-          over.setNodeRef(el)
-        }}
-        {...drag.listeners}
-        {...drag.attributes}
-        type="button"
-        role="button"
-        aria-current={d.selected === block.id || undefined}
-        style={indent(depth)}
-        className={cn(
-          "flex h-8 w-full items-center gap-2 rounded-md pe-2 text-start text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
-          d.selected === block.id && "bg-muted font-medium"
+      <div className="group/layer flex items-center gap-0.5">
+        <button
+          ref={(el) => {
+            drag.setNodeRef(el)
+            over.setNodeRef(el)
+          }}
+          {...drag.listeners}
+          {...drag.attributes}
+          type="button"
+          role="button"
+          aria-current={d.selected === block.id || undefined}
+          style={indent(depth)}
+          className={cn(
+            "flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md pe-2 text-start text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+            d.selected === block.id && "bg-muted font-medium"
+          )}
+          onClick={() => {
+            d.select(block.id)
+            document
+              .querySelector(`[data-block="${block.id}"]`)
+              ?.scrollIntoView({ block: "nearest", behavior: "smooth" })
+          }}
+        >
+          <BlockIcon type={block.type} />
+          <span className="min-w-0 flex-1 truncate">{text}</span>
+          {block.hide && block.hide !== "none" && <EyeOffIcon className="size-3.5 shrink-0 text-muted-foreground" />}
+          {issues.some((i) => !isWarning(i)) ? (
+            <CircleAlertIcon className="size-3.5 shrink-0 text-late" aria-label={t`Has problems`} />
+          ) : (
+            issues.length > 0 && (
+              <TriangleAlertIcon className="size-3.5 shrink-0 text-warn" aria-label={t`Has warnings`} />
+            )
+          )}
+        </button>
+        {!d.locked && (
+          <>
+            <IconButton label={t`Move up`} size="icon-xs" disabled={index === 0} onClick={() => d.nudge(block.id, -1)}>
+              <ChevronUpIcon />
+            </IconButton>
+            <IconButton label={t`Move down`} size="icon-xs" disabled={last} onClick={() => d.nudge(block.id, 1)}>
+              <ChevronDownIcon />
+            </IconButton>
+          </>
         )}
-        onClick={() => {
-          d.select(block.id)
-          document.querySelector(`[data-block="${block.id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" })
-        }}
-      >
-        <BlockIcon type={block.type} />
-        <span className="min-w-0 flex-1 truncate">{text}</span>
-        {block.hide && block.hide !== "none" && <EyeOffIcon className="size-3.5 shrink-0 text-muted-foreground" />}
-        {issues.some((i) => !isWarning(i)) ? (
-          <CircleAlertIcon className="size-3.5 shrink-0 text-late" aria-label={t`Has problems`} />
-        ) : (
-          issues.length > 0 && (
-            <TriangleAlertIcon className="size-3.5 shrink-0 text-warn" aria-label={t`Has warnings`} />
-          )
-        )}
-      </button>
+      </div>
       {block.type === "section" && (
         <LayerList container={containerOf("section", block.id)} blocks={block.blocks as Block[]} depth={depth + 1} />
       )}

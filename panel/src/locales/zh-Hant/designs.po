@@ -119,6 +119,10 @@ msgstr "新增連結"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "請先新增訊息區塊：它標出成員所寫文字的位置。"
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "新增區塊"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "在必需的頁尾上方新增你自己的內容"
@@ -202,13 +206,13 @@ msgstr "基礎"
 msgid "Base language"
 msgstr "基礎語言"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "空白"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "區塊"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "區塊和圖層"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "麵包屑導航"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "瀏覽範本庫"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "按鈕"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "取消"
 
@@ -298,6 +304,7 @@ msgstr "選擇圖片"
 msgid "Clear formatting"
 msgstr "清除格式"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "關閉"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "螢幕閱讀器描述"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "設計"
 
@@ -743,7 +751,6 @@ msgstr "語言"
 msgid "Large"
 msgstr "大"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "圖層"
@@ -760,10 +767,6 @@ msgstr "版面由所有語言共用。切換到{language}即可修改。"
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "左"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "左側面板"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "等寬"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "下移"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "移動區塊"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "上移"
 
@@ -1189,6 +1194,10 @@ msgstr "版塊"
 msgid "Select {name}"
 msgstr "選取 {name}"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "選擇一個區塊進行編輯。"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "選取游標所在的設計"
@@ -1307,6 +1316,14 @@ msgstr "從使用簡單顏色的空白郵件開始。"
 msgid "Start from an empty page"
 msgstr "從空白頁開始"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "用這個開始"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "從你自己的區塊開始"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "刪除線"
@@ -1318,6 +1335,10 @@ msgstr "系統"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "請先把它從這些設計中移除,或將這些設計歸檔:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "範本"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "文字格式"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "英文文字"
 
@@ -1389,6 +1411,10 @@ msgstr "你寫的訊息會顯示在這裡"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "新版本從基礎語言的文字開始。版面、圖片和連結維持共用；你只需翻譯文字。"
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "產品的顏色會自動帶入。"
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "退訂連結"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "未命名設計"
 
@@ -1602,6 +1629,10 @@ msgstr "檢視"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "網站"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "你想從什麼開始？"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

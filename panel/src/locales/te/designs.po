@@ -119,6 +119,10 @@ msgstr "లింక్‌ను జోడించండి"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "ముందుగా సందేశ బ్లాక్ జోడించండి: సభ్యుడు రాసే వచనం ఎక్కడ వస్తుందో అది సూచిస్తుంది."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "బ్లాక్ జోడించండి"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "అవసరమైన ఫుటర్ పైన మీ స్వంత లైన్‌లను జోడించండి"
@@ -202,13 +206,13 @@ msgstr "బేస్"
 msgid "Base language"
 msgstr "బేస్ భాష"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "ఖాళీ"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "బ్లాక్‌లు"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "బ్లాక్‌లు మరియు లేయర్‌లు"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "బ్రెడ్‌క్రంబ్"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "గ్యాలరీ చూడండి"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "బటన్‌లు"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "రద్దు చేయండి"
 
@@ -298,6 +304,7 @@ msgstr "చిత్రాన్ని ఎంచుకోండి"
 msgid "Clear formatting"
 msgstr "ఫార్మాటింగ్‌ను క్లియర్ చేయండి"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "మూసివేయండి"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "స్క్రీన్ రీడర్‌ల కోసం వివరణ"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "డిజైన్"
 
@@ -743,7 +751,6 @@ msgstr "భాషలు"
 msgid "Large"
 msgstr "పెద్ద"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "లేయర్‌లు"
@@ -760,10 +767,6 @@ msgstr "లేఅవుట్ అన్ని భాషలకూ ఉమ్మడ
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "ఎడమ"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "ఎడమ ప్యానెల్"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "మోనోస్పేస్"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "కిందకు తరలించండి"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "బ్లాక్‌ను తరలించండి"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "పైకి తరలించండి"
 
@@ -1189,6 +1194,10 @@ msgstr "విభాగం"
 msgid "Select {name}"
 msgstr "{name} ఎంచుకోండి"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "సవరించడానికి ఒక బ్లాక్‌ను ఎంచుకోండి."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "కర్సర్ కింద ఉన్న డిజైన్‌ను ఎంచుకోండి"
@@ -1307,6 +1316,14 @@ msgstr "సాధారణ రంగులతో ఖాళీ మెయిల్
 msgid "Start from an empty page"
 msgstr "ఖాళీ పేజీ నుండి ప్రారంభించండి"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "దీనితో ప్రారంభించండి"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "మీ స్వంత బ్లాక్‌లతో ప్రారంభించండి"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "కొట్టివేత"
@@ -1318,6 +1335,10 @@ msgstr "సిస్టమ్"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "ముందుగా దీన్ని ఈ డిజైన్‌ల నుండి తీసివేయండి, లేదా వాటిని ఆర్కైవ్ చేయండి:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "టెంప్లేట్"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "టెక్స్ట్ ఫార్మాటింగ్"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "ఆంగ్లంలో టెక్స్ట్"
 
@@ -1389,6 +1411,10 @@ msgstr "మీరు రాసే సందేశం ఇక్కడ కని�
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "కొత్త వెర్షన్ బేస్ భాష పాఠాలతో మొదలవుతుంది. లేఅవుట్, చిత్రాలు, లింక్‌లు ఉమ్మడిగానే ఉంటాయి; మీరు పాఠాలను మాత్రమే అనువదిస్తారు."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "ఉత్పత్తి రంగు దానంతట అదే వస్తుంది."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "అన్‌సబ్‌స్క్రైబ్ లింక్"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "పేరు లేని డిజైన్"
 
@@ -1602,6 +1629,10 @@ msgstr "చూడండి"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "వెబ్‌సైట్"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "మీరు దేనితో ప్రారంభించాలనుకుంటున్నారు?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

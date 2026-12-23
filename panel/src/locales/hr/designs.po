@@ -119,6 +119,10 @@ msgstr "Dodaj poveznicu"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "Prvo dodajte blok poruke: označava gdje ide tekst koji član napiše."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "Dodaj blok"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "Dodajte vlastite retke iznad obaveznog podnožja"
@@ -202,13 +206,13 @@ msgstr "Osnova"
 msgid "Base language"
 msgstr "Osnovni jezik"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "Prazno"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "Blokovi"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "Blokovi i slojevi"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "Putanja"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "Pregledaj galeriju"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "Gumbi"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -298,6 +304,7 @@ msgstr "Odaberi sliku"
 msgid "Clear formatting"
 msgstr "Očisti oblikovanje"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "Zatvori"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "Opis za čitače zaslona"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "Dizajn"
 
@@ -743,7 +751,6 @@ msgstr "Jezici"
 msgid "Large"
 msgstr "Veliko"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "Slojevi"
@@ -760,10 +767,6 @@ msgstr "Raspored je zajednički svim jezicima. Prebacite se na {language} da bis
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "Lijevo"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "Lijeva ploča"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "Monospace"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "Pomakni dolje"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "Premjesti blok"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "Pomakni gore"
 
@@ -1189,6 +1194,10 @@ msgstr "Odjeljak"
 msgid "Select {name}"
 msgstr "Odaberi: {name}"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "Odaberite blok za uređivanje."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Odaberi dizajn pod pokazivačem"
@@ -1307,6 +1316,14 @@ msgstr "Počnite s praznom porukom s jednostavnim bojama."
 msgid "Start from an empty page"
 msgstr "Počni s praznom stranicom"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "Počni s ovim"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "Počnite s vlastitim blokovima"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Precrtano"
@@ -1318,6 +1335,10 @@ msgstr "Sustav"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Prvo ga uklonite iz ovih dizajna ili ih arhivirajte:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "Predložak"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "Oblikovanje teksta"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "Tekst na engleskom"
 
@@ -1389,6 +1411,10 @@ msgstr "Ovdje se prikazuje poruka koju pišete"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "Nova verzija počinje tekstovima osnovnog jezika. Raspored, slike i poveznice ostaju zajednički; prevodite samo tekstove."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "Boja proizvoda dolazi sama."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "Poveznica za odjavu"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "Dizajn bez naziva"
 
@@ -1602,6 +1629,10 @@ msgstr "Pogledaj"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "Web-mjesto"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "S čim želite početi?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

@@ -119,6 +119,10 @@ msgstr "ಲಿಂಕ್ ಸೇರಿಸಿ"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "ಮೊದಲು ಸಂದೇಶ ಬ್ಲಾಕ್ ಸೇರಿಸಿ: ಸದಸ್ಯರು ಬರೆಯುವ ಪಠ್ಯ ಎಲ್ಲಿ ಬರುತ್ತದೆ ಎಂದು ಅದು ಗುರುತಿಸುತ್ತದೆ."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "ಬ್ಲಾಕ್ ಸೇರಿಸಿ"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "ಅಗತ್ಯ ಅಡಿಟಿಪ್ಪಣಿಯ ಮೇಲೆ ನಿಮ್ಮ ಸ್ವಂತ ಸಾಲುಗಳನ್ನು ಸೇರಿಸಿ"
@@ -202,13 +206,13 @@ msgstr "ಮೂಲ"
 msgid "Base language"
 msgstr "ಮೂಲ ಭಾಷೆ"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "ಖಾಲಿ"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "ಬ್ಲಾಕ್‌ಗಳು"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "ಬ್ಲಾಕ್‌ಗಳು ಮತ್ತು ಲೇಯರ್‌ಗಳು"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "ಬ್ರೆಡ್‌ಕ್ರಂಬ್"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "ಗ್ಯಾಲರಿ ನೋಡಿ"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "ಬಟನ್‌ಗಳು"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "ರದ್ದುಗೊಳಿಸಿ"
 
@@ -298,6 +304,7 @@ msgstr "ಚಿತ್ರ ಆರಿಸಿ"
 msgid "Clear formatting"
 msgstr "ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ತೆರವುಗೊಳಿಸಿ"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "ಮುಚ್ಚಿ"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "ಸ್ಕ್ರೀನ್ ರೀಡರ್‌ಗಳಿಗೆ ವಿವರಣೆ"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "ವಿನ್ಯಾಸ"
 
@@ -743,7 +751,6 @@ msgstr "ಭಾಷೆಗಳು"
 msgid "Large"
 msgstr "ದೊಡ್ಡ"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "ಲೇಯರ್‌ಗಳು"
@@ -760,10 +767,6 @@ msgstr "ವಿನ್ಯಾಸ ರಚನೆ ಎಲ್ಲಾ ಭಾಷೆಗಳಿ
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "ಎಡ"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "ಎಡ ಪ್ಯಾನೆಲ್"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "ಮೊನೊಸ್ಪೇಸ್"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "ಕೆಳಗೆ ಸರಿಸಿ"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "ಬ್ಲಾಕ್ ಸರಿಸಿ"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "ಮೇಲೆ ಸರಿಸಿ"
 
@@ -1189,6 +1194,10 @@ msgstr "ವಿಭಾಗ"
 msgid "Select {name}"
 msgstr "{name} ಆಯ್ಕೆಮಾಡಿ"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "ಸಂಪಾದಿಸಲು ಒಂದು ಬ್ಲಾಕ್ ಆರಿಸಿ."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "ಕರ್ಸರ್‌ನ ಕೆಳಗಿನ ವಿನ್ಯಾಸವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
@@ -1307,6 +1316,14 @@ msgstr "ಸರಳ ಬಣ್ಣಗಳಿರುವ ಖಾಲಿ ಮೇಲ್‌ನ
 msgid "Start from an empty page"
 msgstr "ಖಾಲಿ ಪುಟದಿಂದ ಪ್ರಾರಂಭಿಸಿ"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "ಇದರಿಂದ ಆರಂಭಿಸಿ"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "ನಿಮ್ಮ ಸ್ವಂತ ಬ್ಲಾಕ್‌ಗಳಿಂದ ಆರಂಭಿಸಿ"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "ಸ್ಟ್ರೈಕ್‌ಥ್ರೂ"
@@ -1318,6 +1335,10 @@ msgstr "ಸಿಸ್ಟಮ್"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "ಮೊದಲು ಅದನ್ನು ಈ ವಿನ್ಯಾಸಗಳಿಂದ ತೆಗೆಯಿರಿ, ಅಥವಾ ಅವನ್ನು ಆರ್ಕೈವ್ ಮಾಡಿ:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "ಟೆಂಪ್ಲೇಟ್"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "ಪಠ್ಯ ಫಾರ್ಮ್ಯಾಟಿಂಗ್"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಪಠ್ಯ"
 
@@ -1389,6 +1411,10 @@ msgstr "ನೀವು ಬರೆಯುವ ಸಂದೇಶ ಇಲ್ಲಿ ಕಾ�
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "ಹೊಸ ಆವೃತ್ತಿ ಮೂಲ ಭಾಷೆಯ ಪಠ್ಯಗಳೊಂದಿಗೆ ಆರಂಭವಾಗುತ್ತದೆ. ರಚನೆ, ಚಿತ್ರಗಳು ಮತ್ತು ಲಿಂಕ್‌ಗಳು ಹಂಚಿಕೊಂಡಂತೆಯೇ ಇರುತ್ತವೆ; ನೀವು ಪಠ್ಯಗಳನ್ನು ಮಾತ್ರ ಅನುವಾದಿಸುತ್ತೀರಿ."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "ಉತ್ಪನ್ನದ ಬಣ್ಣ ತಾನಾಗಿಯೇ ಬರುತ್ತದೆ."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "ಚಂದಾದಾರಿಕೆ ರದ್ದತಿ ಲಿಂಕ್"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "ಹೆಸರಿಲ್ಲದ ವಿನ್ಯಾಸ"
 
@@ -1602,6 +1629,10 @@ msgstr "ನೋಡಿ"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "ವೆಬ್‌ಸೈಟ್"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "ನೀವು ಯಾವುದರಿಂದ ಆರಂಭಿಸಲು ಬಯಸುತ್ತೀರಿ?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

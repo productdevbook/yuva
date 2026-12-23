@@ -119,6 +119,10 @@ msgstr "Add a link"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "Add a message block first: it marks where the text a member writes goes."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "Add block"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "Add your own lines above the required footer"
@@ -202,13 +206,13 @@ msgstr "Base"
 msgid "Base language"
 msgstr "Base language"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "Blank"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "Blocks"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "Blocks and layers"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "Browse the gallery"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "Buttons"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -298,6 +304,7 @@ msgstr "Choose an image"
 msgid "Clear formatting"
 msgstr "Clear formatting"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "Close"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "Description for screen readers"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "Design"
 
@@ -743,7 +751,6 @@ msgstr "Languages"
 msgid "Large"
 msgstr "Large"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "Layers"
@@ -760,10 +767,6 @@ msgstr "Layout is shared by all languages. Switch to {language} to change it."
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "Left"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "Left panel"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "Monospace"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "Move down"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "Move the block"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "Move up"
 
@@ -1189,6 +1194,10 @@ msgstr "Section"
 msgid "Select {name}"
 msgstr "Select {name}"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "Select a block to edit it."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Select the design under the cursor"
@@ -1307,6 +1316,14 @@ msgstr "Start from an empty mail with simple colours."
 msgid "Start from an empty page"
 msgstr "Start from an empty page"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "Start with this"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "Start with your own blocks"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Strikethrough"
@@ -1318,6 +1335,10 @@ msgstr "System"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Take it out of these designs first, or archive them:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "Template"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "Text formatting"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "Text in English"
 
@@ -1389,6 +1411,10 @@ msgstr "The message you write appears here"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "The product’s colour comes by itself."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "Unsubscribe link"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "Untitled design"
 
@@ -1602,6 +1629,10 @@ msgstr "View"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "Website"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "What would you like to start with?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

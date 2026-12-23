@@ -119,6 +119,10 @@ msgstr "링크 추가"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "먼저 메시지 블록을 추가하세요. 멤버가 쓴 글이 들어갈 자리를 표시합니다."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "블록 추가"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "필수 바닥글 위에 직접 쓴 줄 추가"
@@ -202,13 +206,13 @@ msgstr "기본"
 msgid "Base language"
 msgstr "기본 언어"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "빈 디자인"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "블록"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "블록과 레이어"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "탐색 경로"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "갤러리 둘러보기"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "버튼"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "취소"
 
@@ -298,6 +304,7 @@ msgstr "이미지 선택"
 msgid "Clear formatting"
 msgstr "서식 지우기"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "닫기"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "스크린 리더용 설명"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "디자인"
 
@@ -743,7 +751,6 @@ msgstr "언어"
 msgid "Large"
 msgstr "큼"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "레이어"
@@ -760,10 +767,6 @@ msgstr "레이아웃은 모든 언어에서 공유됩니다. 바꾸려면 {langu
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "왼쪽"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "왼쪽 패널"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "고정폭"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "아래로 이동"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "블록 이동"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "위로 이동"
 
@@ -1189,6 +1194,10 @@ msgstr "섹션"
 msgid "Select {name}"
 msgstr "{name} 선택"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "편집할 블록을 선택하세요."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "커서가 있는 디자인 선택"
@@ -1307,6 +1316,14 @@ msgstr "단순한 색상의 빈 메일로 시작하세요."
 msgid "Start from an empty page"
 msgstr "빈 페이지에서 시작"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "이것으로 시작"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "직접 블록으로 시작합니다"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "취소선"
@@ -1318,6 +1335,10 @@ msgstr "시스템"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "먼저 이 디자인에서 빼거나 보관하세요:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "템플릿"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "텍스트 서식"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "영어 텍스트"
 
@@ -1389,6 +1411,10 @@ msgstr "작성한 메시지가 여기에 나타납니다"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "새 버전은 기본 언어의 텍스트로 시작합니다. 레이아웃, 이미지, 링크는 공유되며 텍스트만 번역합니다."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "제품 색상은 자동으로 적용됩니다."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "구독 취소 링크"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "제목 없는 디자인"
 
@@ -1602,6 +1629,10 @@ msgstr "보기"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "웹사이트"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "무엇으로 시작할까요?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

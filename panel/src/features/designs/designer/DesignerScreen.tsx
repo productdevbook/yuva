@@ -116,7 +116,7 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
   }
   const focusBlocks = () => {
     setMode("edit")
-    requestAnimationFrame(() => palette.current?.querySelector("button")?.focus())
+    requestAnimationFrame(() => palette.current?.querySelector<HTMLButtonElement>("[data-add]")?.focus())
   }
   const side =
     panel === "checks" ? (
@@ -135,72 +135,75 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
   return (
     <DesignerContext.Provider value={designer}>
       <div className="flex min-h-0 flex-1 flex-col">
-        <DesignerHeader
-          name={state.name}
-          onName={(name) => commit({ ...state, name }, "name")}
-          onNameDone={() => !state.name.trim() && commit({ ...state, name: initial.name })}
-          readOnly={readOnly}
-          phone={phone}
-          mode={mode}
-          onMode={setMode}
-          dark={dark}
-          onDark={() => setDark(!dark)}
-          status={save.status}
-          issues={issues}
-          history={history}
-          actions={[
-            { id: "design-blocks", label: t`Add a block`, keys: "a", run: focusBlocks, quiet: true },
-            {
-              id: "design-move",
-              label: t`Move the block`,
-              keys: "m",
-              run: () =>
-                selected && document.querySelector<HTMLElement>(`[data-block="${selected}"] > [data-handle]`)?.focus(),
-              quiet: true,
-            },
-            {
-              id: "design-settings",
-              label: t`Design settings`,
-              keys: "t",
-              run: () => designer.select(null),
-              quiet: true,
-            },
-            {
-              id: "design-image",
-              label: t`Choose an image`,
-              keys: "i",
-              run: () => block?.type === "image" && !designer.locked && setLibrary(block.id),
-              quiet: true,
-            },
-            { id: "design-language", label: t`Next language`, keys: "l", run: nextLanguage, quiet: true },
-            ...(readOnly
-              ? []
-              : [{ id: "design-languages", label: t`Languages`, keys: "L", run: () => toggle("languages") }]),
-            { id: "design-versions", label: t`Versions`, keys: "v", run: () => toggle("versions") },
-          ]}
-          rest={actions.menu}
-          onChecks={() => toggle("checks")}
-          onRetry={() => void save.flush()}
-          onTest={() => void save.flush().then(() => setPanel("test"))}
-          onSaveVersion={doc.schema === 1 ? actions.saveVersion : undefined}
-        />
-        <LanguageBar onEdit={readOnly || phone ? undefined : () => setPanel("languages")} />
-        {readOnly && (
-          <Alert className="m-3 w-auto">
-            <TriangleAlertIcon />
-            <AlertDescription>
-              <Trans>A newer version of Yuva made this design. You can look at it here, but not change it.</Trans>
-            </AlertDescription>
-          </Alert>
-        )}
-        {save.status === "invalid" && save.errors.length === 0 && (
-          <ErrorAlert error={save.problem} className="m-3 w-auto" />
-        )}
         <DragContext.Provider value={dragging.drag}>
           <DndContext {...dragging.handlers}>
             <div className="flex min-h-0 flex-1">
               {mode === "edit" && !phone && <Blocks list={palette} onAdd={add} />}
               <main className="flex min-w-0 flex-1 flex-col">
+                <DesignerHeader
+                  name={state.name}
+                  onName={(name) => commit({ ...state, name }, "name")}
+                  onNameDone={() => !state.name.trim() && commit({ ...state, name: initial.name })}
+                  readOnly={readOnly}
+                  phone={phone}
+                  mode={mode}
+                  onMode={setMode}
+                  dark={dark}
+                  onDark={() => setDark(!dark)}
+                  status={save.status}
+                  issues={issues}
+                  history={history}
+                  actions={[
+                    { id: "design-blocks", label: t`Add a block`, keys: "a", run: focusBlocks, quiet: true },
+                    {
+                      id: "design-move",
+                      label: t`Move the block`,
+                      keys: "m",
+                      run: () =>
+                        selected &&
+                        document.querySelector<HTMLElement>(`[data-block="${selected}"] > [data-handle]`)?.focus(),
+                      quiet: true,
+                    },
+                    {
+                      id: "design-settings",
+                      label: t`Design settings`,
+                      keys: "t",
+                      run: () => designer.select(null),
+                      quiet: true,
+                    },
+                    {
+                      id: "design-image",
+                      label: t`Choose an image`,
+                      keys: "i",
+                      run: () => block?.type === "image" && !designer.locked && setLibrary(block.id),
+                      quiet: true,
+                    },
+                    { id: "design-language", label: t`Next language`, keys: "l", run: nextLanguage, quiet: true },
+                    ...(readOnly
+                      ? []
+                      : [{ id: "design-languages", label: t`Languages`, keys: "L", run: () => toggle("languages") }]),
+                    { id: "design-versions", label: t`Versions`, keys: "v", run: () => toggle("versions") },
+                  ]}
+                  rest={actions.menu}
+                  onChecks={() => toggle("checks")}
+                  onRetry={() => void save.flush()}
+                  onTest={() => void save.flush().then(() => setPanel("test"))}
+                  onSaveVersion={doc.schema === 1 ? actions.saveVersion : undefined}
+                />
+                <LanguageBar onEdit={readOnly || phone ? undefined : () => setPanel("languages")} />
+                {readOnly && (
+                  <Alert className="m-3 w-auto">
+                    <TriangleAlertIcon />
+                    <AlertDescription>
+                      <Trans>
+                        A newer version of Yuva made this design. You can look at it here, but not change it.
+                      </Trans>
+                    </AlertDescription>
+                  </Alert>
+                )}
+                {save.status === "invalid" && save.errors.length === 0 && (
+                  <ErrorAlert error={save.problem} className="m-3 w-auto" />
+                )}
                 {phone && (
                   <p className="border-b px-4 py-2 text-sm text-muted-foreground">
                     <Trans>
@@ -236,8 +239,16 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
                   {block ? (
                     <BlockSettings key={`${block.id}${locale}`} block={block} />
                   ) : (
-                    <MailSettings state={state} onState={(s) => commit(s)} />
+                    <p className="px-4 py-8 text-center text-sm text-ink-quiet">
+                      <Trans>Select a block to edit it.</Trans>
+                    </p>
                   )}
+                  <section aria-labelledby="designer-design" className="border-t">
+                    <h2 id="designer-design" className="flex h-12 items-center px-4 font-semibold">
+                      <Trans>Design</Trans>
+                    </h2>
+                    <MailSettings state={state} onState={(s) => commit(s)} />
+                  </section>
                 </aside>
               )}
             </div>

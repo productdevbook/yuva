@@ -119,6 +119,10 @@ msgstr "ਲਿੰਕ ਜੋੜੋ"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "ਪਹਿਲਾਂ ਸੁਨੇਹਾ ਬਲਾਕ ਜੋੜੋ: ਇਹ ਦੱਸਦਾ ਹੈ ਕਿ ਮੈਂਬਰ ਦੀ ਲਿਖਤ ਕਿੱਥੇ ਆਵੇਗੀ।"
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "ਬਲਾਕ ਜੋੜੋ"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "ਲੋੜੀਂਦੇ ਫੁੱਟਰ ਦੇ ਉੱਪਰ ਆਪਣੀਆਂ ਲਾਈਨਾਂ ਜੋੜੋ"
@@ -202,13 +206,13 @@ msgstr "ਆਧਾਰ"
 msgid "Base language"
 msgstr "ਆਧਾਰ ਭਾਸ਼ਾ"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "ਖਾਲੀ"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "ਬਲਾਕ"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "ਬਲਾਕ ਅਤੇ ਲੇਅਰ"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "ਬ੍ਰੈੱਡਕ੍ਰੰਬ"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "ਗੈਲਰੀ ਦੇਖੋ"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "ਬਟਨ"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "ਰੱਦ ਕਰੋ"
 
@@ -298,6 +304,7 @@ msgstr "ਚਿੱਤਰ ਚੁਣੋ"
 msgid "Clear formatting"
 msgstr "ਫਾਰਮੈਟਿੰਗ ਹਟਾਓ"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "ਬੰਦ ਕਰੋ"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "ਸਕ੍ਰੀਨ ਰੀਡਰਾਂ ਲਈ ਵੇਰਵਾ"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "ਡਿਜ਼ਾਈਨ"
 
@@ -743,7 +751,6 @@ msgstr "ਭਾਸ਼ਾਵਾਂ"
 msgid "Large"
 msgstr "ਵੱਡਾ"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "ਲੇਅਰ"
@@ -760,10 +767,6 @@ msgstr "ਲੇਆਉਟ ਸਾਰੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "ਖੱਬੇ"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "ਖੱਬਾ ਪੈਨਲ"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "ਮੋਨੋਸਪੇਸ"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "ਹੇਠਾਂ ਲਿਜਾਓ"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "ਬਲਾਕ ਹਿਲਾਓ"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "ਉੱਪਰ ਲਿਜਾਓ"
 
@@ -1189,6 +1194,10 @@ msgstr "ਸੈਕਸ਼ਨ"
 msgid "Select {name}"
 msgstr "{name} ਚੁਣੋ"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "ਸੋਧਣ ਲਈ ਇੱਕ ਬਲਾਕ ਚੁਣੋ।"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "ਕਰਸਰ ਹੇਠਲਾ ਡਿਜ਼ਾਈਨ ਚੁਣੋ"
@@ -1307,6 +1316,14 @@ msgstr "ਸਾਦੇ ਰੰਗਾਂ ਵਾਲੀ ਖਾਲੀ ਮੇਲ ਤੋ�
 msgid "Start from an empty page"
 msgstr "ਖਾਲੀ ਪੰਨੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "ਇਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "ਆਪਣੇ ਬਲਾਕਾਂ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "ਕੱਟੀ ਹੋਈ ਲਕੀਰ"
@@ -1318,6 +1335,10 @@ msgstr "ਸਿਸਟਮ"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "ਪਹਿਲਾਂ ਇਹਨਾਂ ਡਿਜ਼ਾਈਨਾਂ ਵਿੱਚੋਂ ਇਸਨੂੰ ਕੱਢੋ, ਜਾਂ ਇਹਨਾਂ ਨੂੰ ਆਰਕਾਈਵ ਕਰੋ:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "ਟੈਂਪਲੇਟ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "ਟੈਕਸਟ ਫਾਰਮੈਟਿੰਗ"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਟੈਕਸਟ"
 
@@ -1389,6 +1411,10 @@ msgstr "ਤੁਹਾਡਾ ਲਿਖਿਆ ਸੁਨੇਹਾ ਇੱਥੇ ਦ�
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "ਨਵਾਂ ਸੰਸਕਰਣ ਆਧਾਰ ਭਾਸ਼ਾ ਦੀਆਂ ਲਿਖਤਾਂ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ। ਲੇਆਉਟ, ਤਸਵੀਰਾਂ ਅਤੇ ਲਿੰਕ ਸਾਂਝੇ ਰਹਿੰਦੇ ਹਨ; ਤੁਸੀਂ ਸਿਰਫ਼ ਲਿਖਤਾਂ ਦਾ ਅਨੁਵਾਦ ਕਰਦੇ ਹੋ।"
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "ਉਤਪਾਦ ਦਾ ਰੰਗ ਆਪਣੇ ਆਪ ਆਉਂਦਾ ਹੈ।"
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "ਅਨਸਬਸਕ੍ਰਾਈਬ ਲਿੰਕ"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "ਬਿਨਾਂ ਨਾਮ ਦਾ ਡਿਜ਼ਾਈਨ"
 
@@ -1602,6 +1629,10 @@ msgstr "ਵੇਖੋ"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "ਵੈੱਬਸਾਈਟ"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "ਤੁਸੀਂ ਕਿਸ ਨਾਲ ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੋਗੇ?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

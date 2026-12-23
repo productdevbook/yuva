@@ -119,6 +119,10 @@ msgstr "เพิ่มลิงก์"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "เพิ่มบล็อกข้อความก่อน: เป็นตัวบอกว่าข้อความที่สมาชิกเขียนจะอยู่ตรงไหน"
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "เพิ่มบล็อก"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "เพิ่มบรรทัดของคุณเองเหนือส่วนท้ายที่จำเป็น"
@@ -202,13 +206,13 @@ msgstr "หลัก"
 msgid "Base language"
 msgstr "ภาษาหลัก"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "ว่าง"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "บล็อก"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "บล็อกและเลเยอร์"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "เส้นทางนำทาง"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "ดูแกลเลอรี"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "ปุ่ม"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -298,6 +304,7 @@ msgstr "เลือกรูปภาพ"
 msgid "Clear formatting"
 msgstr "ล้างการจัดรูปแบบ"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "ปิด"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "คำอธิบายสำหรับโปรแกรมอ่านหน้าจอ"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "ดีไซน์"
 
@@ -743,7 +751,6 @@ msgstr "ภาษา"
 msgid "Large"
 msgstr "ใหญ่"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "เลเยอร์"
@@ -760,10 +767,6 @@ msgstr "เลย์เอาต์ใช้ร่วมกันทุกภา
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "ซ้าย"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "แผงซ้าย"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "Monospace"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "เลื่อนลง"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "ย้ายบล็อก"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "เลื่อนขึ้น"
 
@@ -1189,6 +1194,10 @@ msgstr "ส่วน"
 msgid "Select {name}"
 msgstr "เลือก {name}"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "เลือกบล็อกเพื่อแก้ไข"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "เลือกการออกแบบที่เคอร์เซอร์อยู่"
@@ -1307,6 +1316,14 @@ msgstr "เริ่มจากอีเมลว่างพร้อมสี
 msgid "Start from an empty page"
 msgstr "เริ่มจากหน้าว่าง"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "เริ่มด้วยอันนี้"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "เริ่มด้วยบล็อกของคุณเอง"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "ขีดทับ"
@@ -1318,6 +1335,10 @@ msgstr "ระบบ"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "นำออกจากดีไซน์เหล่านี้ก่อน หรือเก็บถาวร:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "เทมเพลต"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "การจัดรูปแบบข้อความ"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "ข้อความเป็นภาษาอังกฤษ"
 
@@ -1389,6 +1411,10 @@ msgstr "ข้อความที่คุณเขียนจะแสดง
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "เวอร์ชันใหม่เริ่มจากข้อความของภาษาหลัก เลย์เอาต์ รูปภาพ และลิงก์ยังใช้ร่วมกัน คุณแปลเฉพาะข้อความ"
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "สีของผลิตภัณฑ์จะมาเอง"
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "ลิงก์ยกเลิกการสมัครรับ"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "ดีไซน์ที่ไม่มีชื่อ"
 
@@ -1602,6 +1629,10 @@ msgstr "ดู"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "เว็บไซต์"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "คุณอยากเริ่มด้วยอะไร"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

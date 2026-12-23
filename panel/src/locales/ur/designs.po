@@ -119,6 +119,10 @@ msgstr "لنک شامل کریں"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "پہلے پیغام کا بلاک شامل کریں: یہ بتاتا ہے کہ رکن کا لکھا متن کہاں آئے گا۔"
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "بلاک شامل کریں"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "مطلوبہ فوٹر کے اوپر اپنی سطریں شامل کریں"
@@ -202,13 +206,13 @@ msgstr "بنیاد"
 msgid "Base language"
 msgstr "بنیادی زبان"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "خالی"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "بلاکس"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "بلاکس اور لیئرز"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "بریڈ کرمب"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "گیلری دیکھیں"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "بٹنز"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "منسوخ کریں"
 
@@ -298,6 +304,7 @@ msgstr "تصویر چنیں"
 msgid "Clear formatting"
 msgstr "فارمیٹنگ صاف کریں"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "بند کریں"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "اسکرین ریڈرز کے لیے تفصیل"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "ڈیزائن"
 
@@ -743,7 +751,6 @@ msgstr "زبانیں"
 msgid "Large"
 msgstr "بڑا"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "لیئرز"
@@ -760,10 +767,6 @@ msgstr "لے آؤٹ تمام زبانوں میں مشترک ہے۔ اسے بدل
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "بائیں"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "بایاں پینل"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "مونو اسپیس"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "نیچے لے جائیں"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "بلاک ہلائیں"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "اوپر لے جائیں"
 
@@ -1189,6 +1194,10 @@ msgstr "سیکشن"
 msgid "Select {name}"
 msgstr "{name} منتخب کریں"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "ترمیم کے لیے ایک بلاک منتخب کریں۔"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "کرسر کے نیچے والا ڈیزائن منتخب کریں"
@@ -1307,6 +1316,14 @@ msgstr "سادہ رنگوں والی خالی میل سے شروع کریں۔"
 msgid "Start from an empty page"
 msgstr "خالی صفحے سے شروع کریں"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "اس سے شروع کریں"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "اپنے بلاکس سے شروع کریں"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "کٹی ہوئی لکیر"
@@ -1318,6 +1335,10 @@ msgstr "سسٹم"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "پہلے اسے ان ڈیزائنز سے نکالیں، یا انہیں آرکائیو کریں:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "ٹیمپلیٹ"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "متن کی فارمیٹنگ"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "انگریزی میں متن"
 
@@ -1389,6 +1411,10 @@ msgstr "آپ کا لکھا پیغام یہاں ظاہر ہوتا ہے"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "نیا ورژن بنیادی زبان کے متن سے شروع ہوتا ہے۔ لے آؤٹ، تصاویر اور لنکس مشترک رہتے ہیں؛ آپ صرف متن کا ترجمہ کرتے ہیں۔"
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "پروڈکٹ کا رنگ خود بخود آ جاتا ہے۔"
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "ان سبسکرائب لنک"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "بے نام ڈیزائن"
 
@@ -1602,6 +1629,10 @@ msgstr "دیکھیں"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "ویب سائٹ"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "آپ کس چیز سے شروع کرنا چاہیں گے؟"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

@@ -119,6 +119,10 @@ msgstr "Pridať odkaz"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "Najprv pridajte blok správy: označuje, kam príde text, ktorý člen napíše."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "Pridať blok"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "Pridajte vlastné riadky nad povinnú pätičku"
@@ -202,13 +206,13 @@ msgstr "Základ"
 msgid "Base language"
 msgstr "Základný jazyk"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "Prázdny"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "Bloky"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "Bloky a vrstvy"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "Drobčeková navigácia"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "Prehliadať galériu"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "Tlačidlá"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "Zrušiť"
 
@@ -298,6 +304,7 @@ msgstr "Vybrať obrázok"
 msgid "Clear formatting"
 msgstr "Vymazať formátovanie"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "Zavrieť"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "Popis pre čítačky obrazovky"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "Návrh"
 
@@ -743,7 +751,6 @@ msgstr "Jazyky"
 msgid "Large"
 msgstr "Veľké"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "Vrstvy"
@@ -760,10 +767,6 @@ msgstr "Rozloženie je spoločné pre všetky jazyky. Ak ho chcete zmeniť, prep
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "Vľavo"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "Ľavý panel"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "Neproporcionálne"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "Posunúť nadol"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "Presunúť blok"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "Posunúť nahor"
 
@@ -1189,6 +1194,10 @@ msgstr "Sekcia"
 msgid "Select {name}"
 msgstr "Vybrať: {name}"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "Vyberte blok, ktorý chcete upraviť."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "Vybrať dizajn pod kurzorom"
@@ -1307,6 +1316,14 @@ msgstr "Začnite prázdnou správou s jednoduchými farbami."
 msgid "Start from an empty page"
 msgstr "Začať z prázdnej stránky"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "Začať s týmto"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "Začnite s vlastnými blokmi"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "Preškrtnutie"
@@ -1318,6 +1335,10 @@ msgstr "Systém"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "Najprv ho z týchto návrhov odstráňte, alebo ich archivujte:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "Šablóna"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "Formátovanie textu"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "Text v angličtine"
 
@@ -1389,6 +1411,10 @@ msgstr "Tu sa zobrazí správa, ktorú napíšete"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "Nová verzia začína textami základného jazyka. Rozloženie, obrázky a odkazy zostávajú spoločné; prekladáte len texty."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "Farba produktu sa doplní sama."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "Odkaz na odhlásenie"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "Návrh bez názvu"
 
@@ -1602,6 +1629,10 @@ msgstr "Zobraziť"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "Web"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "S čím chcete začať?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

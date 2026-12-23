@@ -119,6 +119,10 @@ msgstr "একটি লিংক যোগ করুন"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "আগে একটি বার্তা ব্লক যোগ করুন: এটি দেখায় সদস্যের লেখা কোথায় বসবে।"
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "ব্লক যোগ করুন"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "আবশ্যিক ফুটারের উপরে নিজের লাইন যোগ করুন"
@@ -202,13 +206,13 @@ msgstr "ভিত্তি"
 msgid "Base language"
 msgstr "ভিত্তি ভাষা"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "খালি"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "ব্লক"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "ব্লক ও লেয়ার"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "ব্রেডক্রাম্ব"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "গ্যালারি দেখুন"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "বোতাম"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "বাতিল"
 
@@ -298,6 +304,7 @@ msgstr "একটি ছবি বেছে নিন"
 msgid "Clear formatting"
 msgstr "ফরম্যাটিং সরান"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "বন্ধ করুন"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "স্ক্রিন রিডারের জন্য বিবরণ"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "ডিজাইন"
 
@@ -743,7 +751,6 @@ msgstr "ভাষা"
 msgid "Large"
 msgstr "বড়"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "লেয়ার"
@@ -760,10 +767,6 @@ msgstr "লেআউট সব ভাষায় একই। বদলাত�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "বাঁয়ে"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "বাঁ প্যানেল"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "মনোস্পেস"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "নিচে নামান"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "ব্লক সরান"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "উপরে তুলুন"
 
@@ -1189,6 +1194,10 @@ msgstr "সেকশন"
 msgid "Select {name}"
 msgstr "{name} নির্বাচন করুন"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "সম্পাদনা করতে একটি ব্লক বেছে নিন।"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "কার্সরের নিচের ডিজাইন বেছে নিন"
@@ -1307,6 +1316,14 @@ msgstr "সাধারণ রংসহ খালি মেইল থেকে �
 msgid "Start from an empty page"
 msgstr "খালি পেজ থেকে শুরু করুন"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "এটি দিয়ে শুরু করুন"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "নিজের ব্লক দিয়ে শুরু করুন"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "কাটা দাগ"
@@ -1318,6 +1335,10 @@ msgstr "সিস্টেম"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "আগে এগুলো থেকে সরান, বা এগুলো আর্কাইভ করুন:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "টেমপ্লেট"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "লেখার ফরম্যাটিং"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "ইংরেজিতে লেখা"
 
@@ -1389,6 +1411,10 @@ msgstr "আপনার লেখা বার্তা এখানে দে�
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "নতুন সংস্করণ ভিত্তি ভাষার লেখা দিয়ে শুরু হয়। লেআউট, ছবি ও লিংক একই থাকে; আপনি শুধু লেখা অনুবাদ করেন।"
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "প্রোডাক্টের রং নিজে থেকেই আসে।"
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "আনসাবস্ক্রাইব লিংক"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "নামহীন ডিজাইন"
 
@@ -1602,6 +1629,10 @@ msgstr "দেখুন"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "ওয়েবসাইট"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "আপনি কী দিয়ে শুরু করতে চান?"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

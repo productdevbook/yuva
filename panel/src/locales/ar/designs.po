@@ -119,6 +119,10 @@ msgstr "إضافة رابط"
 msgid "Add a message block first: it marks where the text a member writes goes."
 msgstr "أضف كتلة رسالة أولًا: تحدد مكان النص الذي يكتبه العضو."
 
+#: src/features/designs/designer/Blocks.tsx
+msgid "Add block"
+msgstr "إضافة كتلة"
+
 #: src/features/designs/designer/BlockBody.tsx
 msgid "Add your own lines above the required footer"
 msgstr "أضف أسطرك الخاصة فوق التذييل المطلوب"
@@ -202,13 +206,13 @@ msgstr "أساسية"
 msgid "Base language"
 msgstr "اللغة الأساسية"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Blank"
+msgstr "فارغ"
+
 #: src/features/designs/designer/Blocks.tsx
 msgid "Blocks"
 msgstr "الكتل"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Blocks and layers"
-msgstr "الكتل والطبقات"
 
 #: src/features/designs/designer/TextTools.tsx
 msgid "Bold"
@@ -227,6 +231,7 @@ msgid "Breadcrumb"
 msgstr "مسار التنقل"
 
 #: src/features/designs/DesignsPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Browse the gallery"
 msgstr "تصفّح المعرض"
 
@@ -256,6 +261,7 @@ msgid "Buttons"
 msgstr "الأزرار"
 
 #: src/features/designs/designer/DeleteImage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -298,6 +304,7 @@ msgstr "اختيار صورة"
 msgid "Clear formatting"
 msgstr "مسح التنسيق"
 
+#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Close"
 msgstr "إغلاق"
@@ -419,6 +426,7 @@ msgid "Description for screen readers"
 msgstr "وصف لقارئات الشاشة"
 
 #: src/features/designs/designer/DesignerPage.tsx
+#: src/features/designs/designer/DesignerScreen.tsx
 msgid "Design"
 msgstr "التصميم"
 
@@ -743,7 +751,6 @@ msgstr "اللغات"
 msgid "Large"
 msgstr "كبير"
 
-#: src/features/designs/designer/Blocks.tsx
 #: src/features/designs/designer/Layers.tsx
 msgid "Layers"
 msgstr "الطبقات"
@@ -760,10 +767,6 @@ msgstr "التخطيط مشترك بين كل اللغات. انتقل إلى {l
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Left"
 msgstr "يسار"
-
-#: src/features/designs/designer/Blocks.tsx
-msgid "Left panel"
-msgstr "اللوحة اليسرى"
 
 #: src/features/designs/designer/LanguagesDialog.tsx
 #: src/features/designs/designer/MailSettings.tsx
@@ -863,6 +866,7 @@ msgid "Monospace"
 msgstr "أحادي المسافة"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move down"
 msgstr "نقل لأسفل"
 
@@ -871,6 +875,7 @@ msgid "Move the block"
 msgstr "نقل الكتلة"
 
 #: src/features/designs/designer/BlockSettings.tsx
+#: src/features/designs/designer/Layers.tsx
 msgid "Move up"
 msgstr "نقل لأعلى"
 
@@ -1189,6 +1194,10 @@ msgstr "قسم"
 msgid "Select {name}"
 msgstr "تحديد {name}"
 
+#: src/features/designs/designer/DesignerScreen.tsx
+msgid "Select a block to edit it."
+msgstr "اختر كتلة لتعديلها."
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
 msgstr "تحديد التصميم تحت المؤشر"
@@ -1307,6 +1316,14 @@ msgstr "ابدأ من رسالة فارغة بألوان بسيطة."
 msgid "Start from an empty page"
 msgstr "البدء من صفحة فارغة"
 
+#: src/features/designs/StartDialog.tsx
+msgid "Start with this"
+msgstr "البدء بهذا"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Start with your own blocks"
+msgstr "ابدأ بكتلك الخاصة"
+
 #: src/features/designs/designer/TextTools.tsx
 msgid "Strikethrough"
 msgstr "يتوسطه خط"
@@ -1318,6 +1335,10 @@ msgstr "النظام"
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Take it out of these designs first, or archive them:"
 msgstr "أخرجه من هذه التصاميم أولًا، أو أرشفها:"
+
+#: src/features/designs/StartDialog.tsx
+msgid "Template"
+msgstr "قالب"
 
 #: src/features/designs/GalleryPage.tsx
 msgid "Template gallery"
@@ -1347,6 +1368,7 @@ msgid "Text formatting"
 msgstr "تنسيق النص"
 
 #: src/features/designs/GalleryPage.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Text in English"
 msgstr "النص بالإنجليزية"
 
@@ -1389,6 +1411,10 @@ msgstr "تظهر هنا الرسالة التي تكتبها"
 #: src/features/designs/designer/LanguagesDialog.tsx
 msgid "The new version starts with the texts of the base language. Layout, images and links stay shared; you translate only the texts."
 msgstr "تبدأ النسخة الجديدة بنصوص اللغة الأساسية. يبقى التخطيط والصور والروابط مشتركة؛ وتترجم النصوص فقط."
+
+#: src/features/designs/StartDialog.tsx
+msgid "The product’s colour comes by itself."
+msgstr "يأتي لون المنتج تلقائيًا."
 
 #: src/features/designs/text.ts
 msgid "The required footer of this version is in English: Yuva has no footer words in this language."
@@ -1560,6 +1586,7 @@ msgid "Unsubscribe link"
 msgstr "رابط إلغاء الاشتراك"
 
 #: src/features/designs/NewDesignDialog.tsx
+#: src/features/designs/StartDialog.tsx
 msgid "Untitled design"
 msgstr "تصميم بلا عنوان"
 
@@ -1602,6 +1629,10 @@ msgstr "عرض"
 #: src/features/designs/text.ts
 msgid "Website"
 msgstr "الموقع"
+
+#: src/features/designs/StartDialog.tsx
+msgid "What would you like to start with?"
+msgstr "بماذا تريد أن تبدأ؟"
 
 #: src/features/designs/designer/FallbackField.tsx
 msgid "When it is empty, write"

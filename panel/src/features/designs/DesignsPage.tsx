@@ -3,7 +3,7 @@ import "@/features/designs/i18n"
 import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PaletteIcon, PlusIcon } from "lucide-react"
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import { Navigate, useRouter } from "@hamur/adapter-react"
 
 import { scoped } from "@/app/places"
@@ -16,6 +16,7 @@ import { ScopeChip } from "@/components/ScopeChip"
 import { Button } from "@/components/ui/button"
 import { ArchiveDesigns } from "@/features/designs/ArchiveDesigns"
 import { DesignGrid, DesignGridSkeleton } from "@/features/designs/DesignGrid"
+import { StartDialog } from "@/features/designs/StartDialog"
 import { designLink, useDesigns } from "@/features/designs/designQueries"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useAddress } from "@/hooks/use-address"
@@ -54,11 +55,12 @@ function DesignList() {
   const { cursorId, moveCursor, openCursor } = useListCursor(rows, null, open, true, scroller, true, true)
   const selection = useSelection(archived ? [] : rows.map((d) => d.id), `${inbox}|${query}|${archived}|${talk}`)
   const tab = archived ? "archived" : talk ? "conversations" : "used"
+  const [starting, setStarting] = useState(false)
   usePageActions({
     title: t`Designs`,
     actions: [
       { id: "designs-search", label: t`Search designs`, run: () => input.current?.focus() },
-      { id: "designs-new", label: t`New design`, keys: "c", run: () => void navigate(gallery) },
+      { id: "designs-new", label: t`New design`, keys: "c", run: () => setStarting(true) },
       {
         id: "designs-archived",
         label: t`Show archived`,
@@ -79,10 +81,10 @@ function DesignList() {
       note={t`How broadcasts and replies look in e-mail. Owners and admins edit them.`}
       scroller={scroller}
       actions={
-        <LinkButton to={gallery}>
+        <Button onClick={() => setStarting(true)}>
           <PlusIcon data-icon="inline-start" />
           <Trans>New design</Trans>
-        </LinkButton>
+        </Button>
       }
     >
       {designs.error && !designs.data ? (
@@ -175,6 +177,7 @@ function DesignList() {
           )}
         </ListFrame>
       )}
+      {starting && <StartDialog gallery={gallery} onClose={() => setStarting(false)} />}
     </Page>
   )
 }
