@@ -3,15 +3,18 @@ import { PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ApiError, api, unwrap } from "@/lib/api"
-import { Card, SearchRows, CardRow, SaveCard } from "@/components/SettingsCard"
+import { ListEmpty } from "@/components/List"
+import { SettingCard } from "@/components/SettingRow"
+import { CardRow, SearchRows } from "@/components/SettingsCard"
 import { Lead, Optional } from "@/components/SettingsBlocks"
+import { LinkForm } from "@/features/linking/LinkForm"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { TeamTabs } from "@/features/settings/team/TeamTabs"
 import { useAddress } from "@/hooks/use-address"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -32,17 +35,15 @@ function NewTeam({ onClose }: { onClose: () => void }) {
   const taken = teams.some((x) => x.name.toLocaleLowerCase() === name.trim().toLocaleLowerCase())
   const conflict = create.error instanceof ApiError && create.error.status === 409
   return (
-    <SaveCard
-      title={<Trans>New team</Trans>}
-      text={<Trans>You set its members, inboxes and automatic assignment on the team’s page.</Trans>}
-      note={<Trans>Name up to 64 characters, description up to 500.</Trans>}
+    <LinkForm
+      title={t`New team`}
+      description={<Trans>You set its members, inboxes and automatic assignment on the team’s page.</Trans>}
       submit={<Trans>Create team</Trans>}
-      changed={!!name.trim()}
-      ready={!taken}
-      saving={create.isPending}
+      busy={create.isPending}
+      ready={!!name.trim() && !taken}
       error={conflict ? undefined : create.error}
-      onCancel={onClose}
-      onSave={() => create.mutate(undefined, { onSuccess: (team) => void navigate(`/team/teams/${team.id}`) })}
+      onClose={onClose}
+      onSubmit={() => create.mutate(undefined, { onSuccess: (team) => void navigate(`/team/teams/${team.id}`) })}
     >
       <TextField
         id="team-name"
@@ -50,7 +51,6 @@ function NewTeam({ onClose }: { onClose: () => void }) {
         autoFocus
         maxLength={64}
         placeholder={t`Billing`}
-        className="max-w-[400px]"
         error={((touched && taken) || conflict) && <Trans>There is already a team with this name.</Trans>}
         value={name}
         onBlur={() => setTouched(true)}
@@ -67,7 +67,7 @@ function NewTeam({ onClose }: { onClose: () => void }) {
         value={description}
         onChange={setDescription}
       />
-    </SaveCard>
+    </LinkForm>
   )
 }
 
@@ -105,18 +105,18 @@ function Coverage() {
 
 export function TeamsPage() {
   const { t } = useLingui()
-  const { canManage } = useSession()
+  const { canManage, membership } = useSession()
   const teams = useTeams()
   const { params, set } = useAddress()
   const adding = canManage && params.has("new")
-  const count = teams.data?.length ?? 0
+  const name = membership.workspace.name
   return (
     <SettingsPage
       part="teams"
-      intro={
-        <Trans>Group members such as billing or support; every member of a team sees the inboxes given to it.</Trans>
-      }
-      meta={count > 0 && <Badge variant="outline">{count}</Badge>}
+      title={t`Team`}
+      wide
+      intro={<Trans>The people who work in {name} and their teams.</Trans>}
+      nav={<TeamTabs current="teams" />}
       actions={
         canManage && (
           <Button onClick={() => set({ new: "1" })}>
@@ -128,43 +128,39 @@ export function TeamsPage() {
     >
       <Coverage />
       {adding && <NewTeam onClose={() => set({ new: "" })} />}
-      <Loaded
-        query={teams}
-        empty={
-          !adding && (
-            <Trans>Group members, such as billing or support, and give the group its inboxes in one place.</Trans>
-          )
-        }
-      >
-        {(rows) =>
-          rows.length > 0 && (
-            <Card
-              rows={
-                <div role="list" aria-label={t`Teams`}>
-                  <SearchRows items={rows} text={(x) => `${x.name} ${x.description}`} label={t`Search teams`}>
-                    {(shown) =>
-                      shown.map((x) => (
-                        <CardRow
-                          key={x.id}
-                          to={`/team/teams/${x.id}`}
-                          title={x.name}
-                          text={x.description || undefined}
-                          end={
-                            <span className="text-muted-foreground tabular-nums max-sm:hidden">
-                              <Plural value={x.member_ids.length} one="# member" other="# members" />
-                              {" · "}
-                              <Plural value={x.inbox_ids.length} one="# inbox" other="# inboxes" />
-                            </span>
-                          }
-                        />
-                      ))
-                    }
-                  </SearchRows>
-                </div>
-              }
-            />
-          )
-        }
+      <Loaded query={teams}>
+        {(rows) => (
+          <SettingCard label={t`Teams`}>
+            {rows.length === 0 ? (
+              <ListEmpty
+                title={<Trans>No teams yet</Trans>}
+                text={
+                  <Trans>Group members, such as billing or support, and give the group its inboxes in one place.</Trans>
+                }
+              />
+            ) : (
+              <SearchRows items={rows} text={(x) => `${x.name} ${x.description}`} label={t`Search teams`}>
+                {(shown) =>
+                  shown.map((x) => (
+                    <CardRow
+                      key={x.id}
+                      to={`/team/teams/${x.id}`}
+                      title={<span className="font-medium">{x.name}</span>}
+                      text={x.description || undefined}
+                      end={
+                        <span className="text-ink-quiet tabular-nums max-sm:hidden">
+                          <Plural value={x.member_ids.length} one="# member" other="# members" />
+                          {" · "}
+                          <Plural value={x.inbox_ids.length} one="# inbox" other="# inboxes" />
+                        </span>
+                      }
+                    />
+                  ))
+                }
+              </SearchRows>
+            )}
+          </SettingCard>
+        )}
       </Loaded>
     </SettingsPage>
   )

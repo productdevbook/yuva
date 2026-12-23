@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon, XIcon } from "lucide-react"
+import { useLayoutEffect, useRef, useState } from "react"
 import { Link } from "@hamur/adapter-react"
 
 import { useIsPhone } from "@/app/frame"
@@ -157,15 +158,54 @@ export type ListColumn<R> = {
 
 const FROM = { md: "(min-width: 768px)", lg: "(min-width: 1024px)", xl: "(min-width: 1280px)" }
 
-function useShown<R>(columns: ListColumn<R>[]) {
+const RANK = { md: 1, lg: 2, xl: 3 }
+const GAP = 16
+const PADDING = 32
+const CHECK = 20
+
+function least(width: string) {
+  return Number(/^(?:minmax\()?(\d+)px/.exec(width)?.[1] ?? 0)
+}
+
+export function fitColumns<R>(columns: ListColumn<R>[], room: number, selectable: boolean) {
+  const shown = [...columns]
+  const need = () =>
+    shown.reduce((sum, c) => sum + least(c.width) + GAP, PADDING - GAP + (selectable ? CHECK + GAP : 0))
+  while (need() > room) {
+    const rank = (c: ListColumn<R>) => (c.from ? RANK[c.from] : 0)
+    const top = Math.max(...shown.map(rank))
+    if (top === 0) break
+    const at = shown.findLastIndex((c) => rank(c) === top)
+    shown.splice(at, 1)
+  }
+  return shown
+}
+
+function useShown<R>(columns: ListColumn<R>[], selectable: boolean) {
   const phone = useIsPhone()
   const md = useMediaQuery(FROM.md)
   const lg = useMediaQuery(FROM.lg)
   const xl = useMediaQuery(FROM.xl)
   const fits = { md, lg, xl }
+  const box = useRef<HTMLDivElement>(null)
+  const [room, setRoom] = useState(Infinity)
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const watch = new ResizeObserver(() => setRoom(el.clientWidth))
+    watch.observe(el)
+    return () => watch.disconnect()
+  }, [])
   return {
+    box,
     phone,
-    columns: columns.filter((c) => (phone ? c.phone !== false : !c.from || fits[c.from])),
+    columns: phone
+      ? columns.filter((c) => c.phone !== false)
+      : fitColumns(
+          columns.filter((c) => !c.from || fits[c.from]),
+          room,
+          selectable
+        ),
   }
 }
 
@@ -297,11 +337,11 @@ export function ListTable<R>({
   bulk?: React.ReactNode
 }) {
   const { t } = useLingui()
-  const { phone, columns } = useShown(all)
+  const { box, phone, columns } = useShown(all, !!selection)
   const cols = template(columns, !!selection)
   const selecting = !!selection && selection.count > 0
   return (
-    <div role="table" aria-label={label} aria-busy={loading}>
+    <div ref={box} role="table" aria-label={label} aria-busy={loading}>
       {selecting && bulk ? bulk : !phone && <Head columns={columns} selection={selection} />}
       {loading
         ? Array.from({ length: 5 }, (_, i) => (
@@ -348,11 +388,24 @@ export function ListTable<R>({
                     )}
                   </div>
                 )}
-                {columns.map((c) => (
-                  <div key={c.key} role="cell" className={cellLook(c as ListColumn<unknown>, phone, !!selection)}>
-                    {c.main && to ? <RowLink to={to(row)}>{c.cell(row)}</RowLink> : c.cell(row)}
-                  </div>
-                ))}
+                {columns.map((c) => {
+                  const value = c.cell(row)
+                  const labelled = phone && !c.main && !c.end && !!c.head && value != null && value !== false
+                  return (
+                    <div key={c.key} role="cell" className={cellLook(c as ListColumn<unknown>, phone, !!selection)}>
+                      {c.main && to ? (
+                        <RowLink to={to(row)}>{value}</RowLink>
+                      ) : labelled ? (
+                        <span className="flex min-w-0 items-baseline gap-1.5">
+                          <span className="shrink-0">{c.head}</span>
+                          <span className="min-w-0 truncate text-ink">{value}</span>
+                        </span>
+                      ) : (
+                        value
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             )
           })}

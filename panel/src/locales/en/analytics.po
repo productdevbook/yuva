@@ -270,7 +270,7 @@ msgstr "Add a website or app"
 msgid "Add and install"
 msgstr "Add and install"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Add note"
 
@@ -478,7 +478,7 @@ msgstr "Compare with"
 msgid "Compare with the days"
 msgstr "Compare with the days"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Compared days"
 
@@ -610,7 +610,7 @@ msgstr "Custom and built-in events."
 msgid "Custom range…"
 msgstr "Custom range…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Daily"
 
@@ -1073,7 +1073,7 @@ msgstr "Goals"
 msgid "Goals in the last 30 minutes"
 msgstr "Goals in the last 30 minutes"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Group by"
 
@@ -1109,7 +1109,7 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host or app"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Hourly"
 
@@ -1464,6 +1464,7 @@ msgstr "No share links yet. Owners and admins make them."
 msgid "Nobody reached the first step in this range."
 msgstr "Nobody reached the first step in this range."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "None"
@@ -1504,7 +1505,7 @@ msgstr "Nothing"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Nothing counted in this range."
 
@@ -1777,21 +1778,9 @@ msgstr "Paying customers from Germany"
 msgid "Per 1,000 views"
 msgstr "Per 1,000 views"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "per day"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Per day"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "per hour"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "per week"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Render the component once, in the root layout. It renders nothing; useYu
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Report"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Report pages"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "The first event arrived at {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "The goals of a deleted funnel stay; only this report goes."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "The hatched bar is not complete yet."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
@@ -2400,6 +2397,10 @@ msgstr "This year"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Three exports are already running in this workspace. Try again when one finishes."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Time"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Website or app"
 msgid "Week {i}"
 msgstr "Week {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Weekly"
 

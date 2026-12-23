@@ -23,6 +23,7 @@
 .s-home .end .objs{position:relative;width:420px;height:230px}
 .s-home .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .s-home .faq{max-width:860px;margin-top:40px;border-top:1px solid var(--line)}
+.s-home main>.sec,.s-home>footer{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 @media (prefers-reduced-motion:reduce){.s-home *{transition:none!important;animation:none!important}}
 @media (max-width:900px){.s-home .end .objs{display:none}.s-home .end .in{grid-template-columns:1fr}}
 @media (max-width:720px){

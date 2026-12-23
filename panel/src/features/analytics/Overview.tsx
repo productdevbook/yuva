@@ -1,17 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { ActivityIcon } from "lucide-react"
+import { Link } from "@hamur/adapter-react"
 
 import { Bars } from "@/components/Bars"
 import { LinkButton } from "@/components/LinkButton"
 import type { Stat } from "@/components/Stats"
 import { Box } from "@/features/analytics/Box"
+import { FigureChart } from "@/features/analytics/FigureChart"
 import { offersPersistent, useCurrentProperty } from "@/features/analytics/current"
 import { deviceCard, groupDimensions, type Group } from "@/features/analytics/dimensions"
 import { OverviewInsights } from "@/features/analytics/Insights"
 import { SUPPORT_FILTERS } from "@/features/analytics/insightText"
 import { useAnalytics, useRealtime, useShare } from "@/features/analytics/queries"
 import { scopeOf, useView } from "@/features/analytics/state"
-import { StatTiles } from "@/features/analytics/StatTiles"
-import { TimeChart } from "@/features/analytics/TimeChart"
 import {
   formatCompact,
   formatMetric,
@@ -21,7 +22,7 @@ import {
   type NumMetric,
 } from "@/features/analytics/text"
 import { change } from "@/features/overview/data"
-import { Card, CardBody } from "@/features/reports/Card"
+import { Card } from "@/features/reports/Card"
 import { openBucket } from "@/lib/openBucket"
 
 const METRICS: NumMetric[] = ["visitors", "visits", "pageviews", "views_per_visit", "bounce_rate", "visit_duration"]
@@ -93,16 +94,13 @@ function Now() {
   if (!live?.visitors) return null
   const n = new Intl.NumberFormat(i18n.locale).format(live.visitors)
   return (
-    <LinkButton
-      variant="link"
-      size="sm"
-      className="self-start px-0"
+    <Link
       to={share ? `/share/${share.token}/realtime` : `/analytics/${property.id}/realtime`}
+      className="flex items-center gap-3 rounded-xl bg-link-tint px-4 py-3 text-[13px] font-semibold text-link outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span className="text-good">
-        <Trans>{n} visitors in the last 30 minutes</Trans>
-      </span>
-    </LinkButton>
+      <ActivityIcon aria-hidden className="size-4 shrink-0" />
+      <Trans>{n} visitors in the last 30 minutes</Trans>
+    </Link>
   )
 }
 
@@ -129,22 +127,21 @@ function Returning() {
       }
       footer={<Trans>Consented visitors only</Trans>}
     >
-      <CardBody>
-        <Bars
-          label={t`New and returning`}
-          rows={rows.map((r) => {
-            const value = r.dimensions[0] ?? ""
-            const visitors = num(r.metrics, "visitors") ?? 0
-            return {
-              key: value,
-              label: text.visitorType[value],
-              value: visitors,
-              shown: formatCompact(visitors, i18n.locale),
-              onPick: () => addFilter("visitor_type", value),
-            }
-          })}
-        />
-      </CardBody>
+      <Bars
+        ruled
+        label={t`New and returning`}
+        rows={rows.map((r) => {
+          const value = r.dimensions[0] ?? ""
+          const visitors = num(r.metrics, "visitors") ?? 0
+          return {
+            key: value,
+            label: text.visitorType[value],
+            value: visitors,
+            shown: formatCompact(visitors, i18n.locale),
+            onPick: () => addFilter("visitor_type", value),
+          }
+        })}
+      />
     </Card>
   )
 }
@@ -163,12 +160,11 @@ export function Overview() {
     { group: "devices", title: t`Devices`, dims: deviceCard(property) },
   ]
   return (
-    <div className="flex flex-col gap-4 lg:gap-6">
+    <div className="flex flex-col gap-4">
       <Now />
-      <StatTiles label={t`Figures`} stats={stats} loading={loading} />
-      <TimeChart metric={view.metric} />
+      <FigureChart label={t`Figures`} stats={stats} loading={loading} metric={view.metric} />
       {!share && <OverviewInsights property={property} view={view} />}
-      <div className="grid items-start gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 md:grid-cols-2">
         {boxes
           .filter((b) => !share || share.views.includes(b.group))
           .map((b) => (

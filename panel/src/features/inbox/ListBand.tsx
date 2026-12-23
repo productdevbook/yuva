@@ -25,7 +25,7 @@ export function ListBand({ address, sel, count }: { address: InboxAddress; sel: 
         />
       )}
       {tabs && <StatusTabs address={address} />}
-      <div className="ms-auto max-lg:hidden">
+      <div className="ms-auto max-lg:hidden @max-3xl:hidden">
         <Suspense fallback={null}>
           <BandFilters address={address} />
         </Suspense>

@@ -66,7 +66,7 @@ function Row({ c }: { c: ConversationListItem }) {
   const loading = asks && messages.isPending
   const question = askedIn(c, messages.data?.pages.flatMap((p) => p.items) ?? [])
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-2.5 sm:px-[18px]">
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-2.5">
       <Link
         to={`/inbox/${c.id}`}
         className="flex min-w-0 flex-1 basis-56 flex-col rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"

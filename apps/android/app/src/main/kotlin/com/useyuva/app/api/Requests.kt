@@ -152,6 +152,8 @@ object Requests {
 
     val apps = ApiRequest("/v1/me/apps", Page.serializer(MemberApp.serializer()))
 
+    fun deleteApp(id: String) = ApiRequest("/v1/me/apps/$id", "DELETE", read = nothing)
+
     fun setSignature(inbox: String, text: String) = ApiRequest(
         "/v1/me/signatures/$inbox", "PUT", body = json("body" to JsonPrimitive(text)), read = MemberSignature.serializer().reader(),
     )

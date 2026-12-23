@@ -17,7 +17,7 @@ struct RootView: View {
                 NavigationStack { ServerView() }
             } else {
                 NavigationSplitView(preferredCompactColumn: $column) {
-                    WorkspaceList()
+                    WorkspaceList(selection: selection)
                 } content: {
                     if let workspace {
                         InboxView(workspace: workspace, conversation: $conversation, column: $column).id(workspace.account.id)
@@ -57,11 +57,7 @@ struct RootView: View {
                 Task { await timeline?.markRead() }
             }
         }
-        .onChange(of: open, initial: true) {
-            conversation = nil
-            workspace = open.flatMap { accounts.workspace($0) }
-            follow()
-        }
+        .onChange(of: open, initial: true) { openSelected() }
         .onChange(of: pushes.route, initial: true) { follow() }
         .onChange(of: accounts.unread) { pushes.showBadge() }
         .onChange(of: conversation) {
@@ -72,6 +68,22 @@ struct RootView: View {
         .task(id: Live(workspace: workspace?.account.id, isOn: scenePhase != .background)) {
             if scenePhase != .background { await workspace?.stayLive() }
         }
+    }
+
+    /// Opens a tapped workspace at once: the column is pushed right away, and an inbox that comes into it an update later
+    /// has no search field.
+    private var selection: Binding<Account.ID?> {
+        Binding { accounts.selection } set: {
+            accounts.selection = $0
+            openSelected()
+        }
+    }
+
+    private func openSelected() {
+        guard workspace?.account.id != open else { return }
+        conversation = nil
+        workspace = open.flatMap { accounts.workspace($0) }
+        follow()
     }
 
     /// Goes where a notification leads, once its workspace is the one on the screen.

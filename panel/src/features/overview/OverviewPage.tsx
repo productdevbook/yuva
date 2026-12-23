@@ -123,6 +123,7 @@ export function OverviewPage() {
         </>
       }
       aside={loaded?.aside}
+      asideFirst={false}
     >
       {loaded ? (
         loaded.main

@@ -3,6 +3,8 @@ import SwiftUI
 
 /// The switcher: every signed-in workspace, by server.
 struct WorkspaceList: View {
+    @Binding var selection: Account.ID?
+
     @Environment(Accounts.self) private var accounts
     @Environment(\.webAuthenticationSession) private var browser
     @State private var isAddingServer = false
@@ -10,8 +12,7 @@ struct WorkspaceList: View {
     @State private var attempt = SignInAttempt()
 
     var body: some View {
-        @Bindable var accounts = accounts
-        List(selection: $accounts.selection) {
+        List(selection: $selection) {
             ForEach(accounts.servers) { group in
                 Section {
                     ForEach(group.accounts) { account in

@@ -27,19 +27,19 @@ function Cell({
   return (
     <Link
       to={to}
-      className="flex min-w-0 flex-col px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset max-md:min-w-10 max-md:shrink-0 max-md:flex-row max-md:items-baseline max-md:gap-1 max-md:px-0 max-md:py-2.5 max-md:hover:bg-transparent"
+      className="flex min-w-0 flex-col px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset @max-3xl:min-w-10 @max-3xl:shrink-0 @max-3xl:flex-row @max-3xl:items-baseline @max-3xl:gap-1 @max-3xl:px-0 @max-3xl:py-2.5 @max-3xl:hover:bg-transparent"
     >
       <span
         className={cn(
-          "flex items-center gap-1.5 text-xl leading-snug font-medium tabular-nums max-md:text-sm",
+          "flex items-center gap-1.5 text-xl leading-snug font-medium tabular-nums @max-3xl:text-sm",
           tone === "late" ? "text-late" : tone === "warn" ? "text-warn" : "text-foreground"
         )}
       >
-        {tone === "late" && <AlarmClockIcon aria-hidden className="size-4 max-md:size-3.5" />}
+        {tone === "late" && <AlarmClockIcon aria-hidden className="size-4 @max-3xl:size-3.5" />}
         {value}
       </span>
-      <span className="truncate text-[13px] text-muted-foreground max-md:hidden">{text}</span>
-      <span className="truncate text-[13px] text-muted-foreground md:hidden">{short}</span>
+      <span className="truncate text-[13px] text-muted-foreground @max-3xl:hidden">{text}</span>
+      <span className="truncate text-[13px] text-muted-foreground @3xl:hidden">{short}</span>
     </Link>
   )
 }
@@ -83,7 +83,7 @@ export function QueueStats({ address, rows }: { address: InboxAddress; rows: Con
     <div
       role="group"
       aria-label={t`State of the queue`}
-      className="grid grid-cols-4 overflow-hidden rounded-lg border bg-background md:divide-x max-md:-mx-4 max-md:flex max-md:gap-4 max-md:overflow-x-auto max-md:rounded-none max-md:border-x-0 max-md:bg-band max-md:px-4 max-md:[scrollbar-width:none] rtl:divide-x-reverse"
+      className="grid grid-cols-4 overflow-hidden rounded-lg border bg-background @3xl:divide-x @max-3xl:flex @max-3xl:gap-4 @max-3xl:overflow-x-auto @max-3xl:px-4 @max-3xl:[scrollbar-width:none] max-md:-mx-4 max-md:rounded-none max-md:border-x-0 max-md:bg-band rtl:divide-x-reverse"
     >
       <Cell
         to={href({ sla_state: "breached" })}
@@ -123,7 +123,7 @@ export function QueueStats({ address, rows }: { address: InboxAddress; rows: Con
           short={<Trans>longest wait</Trans>}
         />
       ) : (
-        <span className="max-md:hidden" />
+        <span className="@max-3xl:hidden" />
       )}
     </div>
   )

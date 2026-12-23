@@ -24,7 +24,7 @@ type Line = { key: string; icon: LucideIcon; tone: "up" | "down" | "new"; text: 
 function LineRow({ line }: { line: Line }) {
   const Icon = line.icon
   return (
-    <li className="flex items-start gap-3 border-t px-4 py-2.5 sm:px-[18px]">
+    <li className="flex items-start gap-3 border-t px-4 py-2.5">
       <span
         className={cn(
           "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full [&_svg]:size-3.5",
@@ -51,7 +51,7 @@ function Group({ title, lines }: { title: React.ReactNode; lines: Line[] }) {
   if (lines.length === 0) return null
   return (
     <>
-      <h3 className="border-t bg-band px-4 py-1.5 text-xs font-medium text-muted-foreground sm:px-[18px]">{title}</h3>
+      <h3 className="border-t bg-band px-4 py-1.5 text-xs font-medium text-muted-foreground">{title}</h3>
       <ul>
         {lines.map((l) => (
           <LineRow key={l.key} line={l} />
@@ -198,7 +198,7 @@ export function Changes({ s, period }: { s: Summary; period: ReportPeriod }) {
       ))}
       <Group title={<Trans>Support</Trans>} lines={support} />
       {support.length === 0 && (
-        <p className="border-t px-4 py-3 text-sm text-muted-foreground sm:px-[18px]">
+        <p className="border-t px-4 py-3 text-sm text-muted-foreground">
           <Trans>Support figures stayed close to the compared days.</Trans>
         </p>
       )}

@@ -14,7 +14,7 @@ import { Comments } from "@/features/reports/ratings/Comments"
 import { RatingsDaily } from "@/features/reports/ratings/RatingsDaily"
 import { RatingsTable } from "@/features/reports/ratings/RatingsTable"
 import { Split } from "@/features/reports/Split"
-import { DataNote } from "@/features/reports/SupportSummary"
+import { DataNote } from "@/features/reports/SupportFigures"
 import { GoalNote } from "@/features/reports/targets/GoalNote"
 
 export function Satisfaction({ period }: { period: ReportPeriod }) {
@@ -60,7 +60,7 @@ export function Satisfaction({ period }: { period: ReportPeriod }) {
           </span>
         }
       >
-        <div className="flex flex-col gap-4 p-4 sm:px-[18px]">
+        <div className="flex flex-col gap-4 p-4">
           <div className="grid items-center gap-x-10 gap-y-3 md:grid-cols-[auto_1fr]">
             <div className="flex flex-col gap-1">
               <span className="text-[13px] text-muted-foreground">
@@ -74,7 +74,7 @@ export function Satisfaction({ period }: { period: ReportPeriod }) {
                 {earlier !== undefined && <Trans>previous period {percent.format(earlier)}</Trans>}
               </span>
             </div>
-            <p className="max-w-lg text-[15px]">
+            <p className="max-w-lg text-base">
               <Trans>
                 Of <b className="font-medium">{rated}</b> ratings <b className="font-medium">{goodPart}</b> were good
                 and <b className="font-medium">{badN}</b> bad.

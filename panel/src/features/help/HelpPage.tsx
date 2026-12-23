@@ -24,6 +24,7 @@ import { NewArticle } from "@/features/help/NewArticle"
 import { SearchGaps } from "@/features/help/SearchGaps"
 import { PageList } from "@/features/public/PageList"
 import { PagePreview } from "@/features/public/PagePreview"
+import { rangeOf } from "@/features/public/Tiles"
 import { OpenButton } from "@/features/public/OpenButton"
 import { PageSub } from "@/features/public/PageSub"
 import { useGo } from "@/features/public/useGo"
@@ -95,7 +96,8 @@ function Center({ center }: { center: HelpCenter }) {
       {create.label}
     </Button>
   )
-  const report = useHelpReport(center.id, 30)
+  const days = rangeOf(params.get("days"))
+  const report = useHelpReport(center.id, days)
   const gaps = report.data?.no_result_queries.length
   const empty = onCollections ? collections.length === 0 : center.counts.articles === 0
   return (
@@ -135,7 +137,15 @@ function Center({ center }: { center: HelpCenter }) {
       }
     >
       {menu.rest}
-      {part === "articles" && <HelpTop center={center} report={report.data} />}
+      {part === "articles" && (
+        <HelpTop
+          center={center}
+          report={report.data}
+          loading={report.isPending}
+          days={days}
+          onDays={(d) => set({ days: d === 30 ? "" : String(d) })}
+        />
+      )}
       {part === "report" ? (
         <SearchGaps center={center} onWrite={setWriting} />
       ) : onCollections ? (

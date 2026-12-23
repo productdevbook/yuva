@@ -93,6 +93,16 @@ export function ListHead({
             />
           </span>
         )}
+        {!action && (
+          <IconButton
+            label={t`New conversation`}
+            size="icon"
+            className="size-10 max-md:hidden @3xl:hidden"
+            onClick={write}
+          >
+            <PlusIcon />
+          </IconButton>
+        )}
         <MenuButton
           align="end"
           className="w-64"

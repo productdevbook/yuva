@@ -270,7 +270,7 @@ msgstr "ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಆ್ಯಪ್ ಸೇರಿಸ
 msgid "Add and install"
 msgstr "ಸೇರಿಸಿ ಮತ್ತು ಸ್ಥಾಪಿಸಿ"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ"
 
@@ -478,7 +478,7 @@ msgstr "ಇದರೊಂದಿಗೆ ಹೋಲಿಸಿ"
 msgid "Compare with the days"
 msgstr "ದಿನಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "ಹೋಲಿಸಿದ ದಿನಗಳು"
 
@@ -610,7 +610,7 @@ msgstr "ಕಸ್ಟಮ್ ಮತ್ತು ಅಂತರ್ನಿರ್ಮಿತ 
 msgid "Custom range…"
 msgstr "ಕಸ್ಟಮ್ ಅವಧಿ…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "ದೈನಂದಿನ"
 
@@ -1073,7 +1073,7 @@ msgstr "ಗುರಿಗಳು"
 msgid "Goals in the last 30 minutes"
 msgstr "ಕಳೆದ 30 ನಿಮಿಷಗಳಲ್ಲಿ ಗುರಿಗಳು"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "ಇದರ ಪ್ರಕಾರ ಗುಂಪು ಮಾಡಿ"
 
@@ -1109,7 +1109,7 @@ msgstr "ಹೋಸ್ಟ್"
 msgid "Host or app"
 msgstr "ಹೋಸ್ಟ್ ಅಥವಾ ಆ್ಯಪ್"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "ಗಂಟೆಗೊಮ್ಮೆ"
 
@@ -1464,6 +1464,7 @@ msgstr "ಇನ್ನೂ ಹಂಚಿಕೆ ಲಿಂಕ್‌ಗಳಿಲ್ಲ.
 msgid "Nobody reached the first step in this range."
 msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಯಾರೂ ಮೊದಲ ಹಂತ ತಲುಪಲಿಲ್ಲ."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "ಯಾವುದೂ ಇಲ್ಲ"
@@ -1504,7 +1505,7 @@ msgstr "ಏನೂ ಇಲ್ಲ"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಏನೂ ಎಣಿಕೆಯಾಗಿಲ್ಲ."
 
@@ -1777,21 +1778,9 @@ msgstr "ಜರ್ಮನಿಯ ಪಾವತಿಸುವ ಗ್ರಾಹಕರು"
 msgid "Per 1,000 views"
 msgstr "1,000 ವೀಕ್ಷಣೆಗಳಿಗೆ"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "ದಿನಕ್ಕೆ"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "ದಿನಕ್ಕೆ"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "ಗಂಟೆಗೆ"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "ವಾರಕ್ಕೆ"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "ಕಾಂಪೊನೆಂಟ್ ಅನ್ನು ರೂಟ್ ಲೇಔಟ
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "ವರದಿ"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "ವರದಿ ಪುಟಗಳು"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "ಮೊದಲ ಈವೆಂಟ್ {at} ಕ್ಕೆ ಬಂದಿತು."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "ಅಳಿಸಿದ ಫನಲ್‌ನ ಗುರಿಗಳು ಉಳಿಯುತ್ತವೆ; ಈ ವರದಿ ಮಾತ್ರ ಹೋಗುತ್ತದೆ."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "ಗೆರೆಗಳಿರುವ ಸ್ತಂಭ ಇನ್ನೂ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "ಕೀಲಿ ಚಾಟ್ ಕೀಲಿಯಂತೆ ಸಾರ್ವಜನಿಕ: ಪ್ರತಿ ಪುಟ ಅದನ್ನು ಹೊತ್ತಿರುತ್ತದೆ, ಮತ್ತು ಅದು ಪ್ರಾಪರ್ಟಿಯ ಡೊಮೇನ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ."
@@ -2400,6 +2397,10 @@ msgstr "ಈ ವರ್ಷ"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಮೂರು ರಫ್ತುಗಳು ಚಲಿಸುತ್ತಿವೆ. ಒಂದು ಮುಗಿದಾಗ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "ಸಮಯ"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "ವೆಬ್‌ಸೈಟ್ ಅಥವಾ ಆ್ಯಪ್"
 msgid "Week {i}"
 msgstr "ವಾರ {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "ವಾರಕ್ಕೊಮ್ಮೆ"
 

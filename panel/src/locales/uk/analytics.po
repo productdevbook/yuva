@@ -270,7 +270,7 @@ msgstr "Додати сайт або застосунок"
 msgid "Add and install"
 msgstr "Додати й установити"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Додати нотатку"
 
@@ -478,7 +478,7 @@ msgstr "Порівняти з"
 msgid "Compare with the days"
 msgstr "Порівняти з днями"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Порівнювані дні"
 
@@ -610,7 +610,7 @@ msgstr "Власні та вбудовані події."
 msgid "Custom range…"
 msgstr "Власний період…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "За днями"
 
@@ -1073,7 +1073,7 @@ msgstr "Цілі"
 msgid "Goals in the last 30 minutes"
 msgstr "Цілі за останні 30 хвилин"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Групувати за"
 
@@ -1109,7 +1109,7 @@ msgstr "Хост"
 msgid "Host or app"
 msgstr "Хост або застосунок"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "За годинами"
 
@@ -1464,6 +1464,7 @@ msgstr "Посилань для спільного доступу поки не�
 msgid "Nobody reached the first step in this range."
 msgstr "У цьому періоді ніхто не дійшов до першого кроку."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Немає"
@@ -1504,7 +1505,7 @@ msgstr "Нічого"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "У цьому періоді нічого не пораховано."
 
@@ -1777,21 +1778,9 @@ msgstr "Клієнти, що платять, з Німеччини"
 msgid "Per 1,000 views"
 msgstr "На 1000 переглядів"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "на день"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "На день"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "на годину"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "на тиждень"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Відобразіть компонент один раз у корен�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Звіт"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Сторінки звіту"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Перша подія надійшла о {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Цілі видаленої воронки залишаються; видаляється лише цей звіт."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Заштрихований стовпець ще не завершений."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Ключ публічний, як ключ чату: він є на кожній сторінці й працює лише на доменах ресурсу."
@@ -2400,6 +2397,10 @@ msgstr "Цього року"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "У цьому робочому просторі вже тривають три експорти. Повторіть, коли один завершиться."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Час"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Сайт або застосунок"
 msgid "Week {i}"
 msgstr "Тиждень {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Щотижня"
 

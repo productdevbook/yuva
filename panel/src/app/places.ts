@@ -15,8 +15,10 @@ import {
   InboxIcon,
   LayoutGridIcon,
   LayoutDashboardIcon,
+  MailIcon,
   MegaphoneIcon,
   SettingsIcon,
+  ShieldCheckIcon,
   ThumbsUpIcon,
   UsersIcon,
   type LucideIcon,
@@ -73,6 +75,8 @@ export function usePlaces(): Place[] {
         { to: "/broadcasts/triggered", label: t`Triggered`, icon: ZapIcon },
         { to: "/broadcasts/lists", label: t`Lists`, icon: UsersIcon },
         { to: "/broadcasts/designs", label: t`Designs`, icon: LayoutTemplateIcon },
+        { to: "/broadcasts/deliverability", label: t`Deliverability`, icon: ShieldCheckIcon },
+        { to: "/broadcasts/senders", label: t`Senders`, icon: MailIcon },
       ],
     },
     {
@@ -82,7 +86,7 @@ export function usePlaces(): Place[] {
       icon: GlobeIcon,
       group: true,
       pages: [
-        { to: "/public", label: t`Summary`, icon: LayoutGridIcon, side: false },
+        { to: "/public", label: t`Summary`, icon: LayoutGridIcon },
         { to: "/knowledge", label: t`Help center`, keys: SHORTCUTS.helpCenter, icon: BookOpenIcon },
         { to: "/updates", label: t`Updates`, keys: SHORTCUTS.updates, icon: SparklesIcon },
         { to: "/board", label: t`Roadmap`, keys: SHORTCUTS.roadmap, icon: MapIcon },

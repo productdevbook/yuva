@@ -75,6 +75,10 @@ msgstr "{0, plural, other {독자가 이 문서를 읽은 후 대화 #개를 열
 msgid "{0} yes, {1} no"
 msgstr "예 {0}, 아니요 {1}"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, other {도움이 되었다는 응답, #표}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "문서"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "문서를 삭제했습니다"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "문서 조회"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "독자가 읽은 직후 문의를 보냈습니다."
 msgid "Reads"
 msgstr "조회"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "대화로 이어진 조회"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "검색"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "결과 없는 검색"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "검색, 결과 없음 {0}건"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "이 문서가 공개됩니다."
 msgid "This help center no longer exists."
 msgstr "이 도움말 센터는 더 이상 없습니다."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "채팅으로 보낸 횟수"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "제목"
@@ -1070,6 +1091,10 @@ msgstr "조회수"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "독자가 한 일"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

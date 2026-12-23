@@ -75,6 +75,10 @@ msgstr "{0, plural, one {हा लेख वाचल्यानंतर व�
 msgid "{0} yes, {1} no"
 msgstr "{0} होय, {1} नाही"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {उपयुक्त वाटले, # मत} other {उपयुक्त वाटले, # मते}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "लेख"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "लेख हटवला"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "लेख वाचने"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "वाचकांनी ते वाचल्यानंतर लग
 msgid "Reads"
 msgstr "वाचने"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "संभाषण बनलेली वाचने"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "शोध"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "निकाल नसलेले शोध"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "शोध, {0} निकालाशिवाय"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "हा लेख सार्वजनिक होईल."
 msgid "This help center no longer exists."
 msgstr "हे मदत केंद्र आता अस्तित्वात नाही."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "चॅटमध्ये पाठवल्याची संख्या"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "शीर्षक"
@@ -1070,6 +1091,10 @@ msgstr "व्ह्यू"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "वाचकांनी काय केले"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

@@ -75,6 +75,10 @@ msgstr "{0, plural, one {ഈ ലേഖനത്തിന് ശേഷം വാ�
 msgid "{0} yes, {1} no"
 msgstr "{0} അതെ, {1} അല്ല"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {സഹായകമെന്ന് കണ്ടെത്തി, # വോട്ട്} other {സഹായകമെന്ന് കണ്ടെത്തി, # വോട്ടുകൾ}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "ലേഖനം"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "ലേഖനം ഇല്ലാതാക്കി"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "ലേഖന വായനകൾ"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "വായിച്ച ഉടൻ വായനക്കാർ നിങ്
 msgid "Reads"
 msgstr "വായനകൾ"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "സംഭാഷണമായി മാറിയ വായനകൾ"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "തിരയലുകൾ"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "ഫലമില്ലാത്ത തിരയലുകൾ"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "തിരയലുകൾ, {0} ഫലമില്ലാത്തവ"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "ഈ ലേഖനം പൊതുവാകും."
 msgid "This help center no longer exists."
 msgstr "ഈ സഹായ കേന്ദ്രം ഇപ്പോൾ നിലവിലില്ല."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "ഒരു ചാറ്റിൽ അയച്ച തവണ"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "തലക്കെട്ട്"
@@ -1070,6 +1091,10 @@ msgstr "കാഴ്ചകൾ"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "വായനക്കാർ ചെയ്തത്"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

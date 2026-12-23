@@ -75,6 +75,10 @@ msgstr "{0, plural, one {Los lectores abrieron # conversación tras este artícu
 msgid "{0} yes, {1} no"
 msgstr "{0} sí, {1} no"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {les resultó útil, # voto} other {les resultó útil, # votos}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "Artículo"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Artículo eliminado"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "lecturas del artículo"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "Los lectores te escribieron justo después de leerlo."
 msgid "Reads"
 msgstr "Lecturas"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "lecturas que se convirtieron en conversación"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "Búsquedas"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Búsquedas sin resultado"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "búsquedas, {0} sin resultado"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "Este artículo pasará a ser público."
 msgid "This help center no longer exists."
 msgstr "Este centro de ayuda ya no existe."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "veces enviado en un chat"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Título"
@@ -1070,6 +1091,10 @@ msgstr "Vistas"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "Lo que hicieron los lectores"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

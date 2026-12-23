@@ -75,6 +75,10 @@ msgstr "{0, plural, one {Okurlar bu makaleden sonra # konuşma açtı} other {Ok
 msgid "{0} yes, {1} no"
 msgstr "{0} evet, {1} hayır"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {yararlı buldu, # oy} other {yararlı buldu, # oy}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# taslak kaydedildi} other {# taslak kaydedildi}}"
@@ -136,6 +140,10 @@ msgstr "Makale"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Makale silindi"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "makale okunması"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "Okurlar makaleyi okuduktan hemen sonra size yazdı."
 msgid "Reads"
 msgstr "Okunma"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "konuşmaya dönüşen okunma"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "Aramalar"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Sonuçsuz aramalar"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "arama, {0} tanesi sonuçsuz"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "Bu makale herkese açık olacak."
 msgid "This help center no longer exists."
 msgstr "Bu yardım merkezi artık yok."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "kez sohbette gönderildi"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Başlık"
@@ -1070,6 +1091,10 @@ msgstr "Görüntüleme"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Başlaması bekleniyor"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "Okurların yaptıkları"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

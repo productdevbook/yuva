@@ -270,7 +270,7 @@ msgstr "Lägg till en webbplats eller app"
 msgid "Add and install"
 msgstr "Lägg till och installera"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Lägg till anteckning"
 
@@ -478,7 +478,7 @@ msgstr "Jämför med"
 msgid "Compare with the days"
 msgstr "Jämför med dagarna"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Jämförda dagar"
 
@@ -610,7 +610,7 @@ msgstr "Anpassade och inbyggda händelser."
 msgid "Custom range…"
 msgstr "Anpassat intervall…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Dagligen"
 
@@ -1073,7 +1073,7 @@ msgstr "Mål"
 msgid "Goals in the last 30 minutes"
 msgstr "Mål de senaste 30 minuterna"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Gruppera efter"
 
@@ -1109,7 +1109,7 @@ msgstr "Värd"
 msgid "Host or app"
 msgstr "Värd eller app"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Varje timme"
 
@@ -1464,6 +1464,7 @@ msgstr "Inga delningslänkar ännu. Ägare och admins skapar dem."
 msgid "Nobody reached the first step in this range."
 msgstr "Ingen nådde det första steget i det här intervallet."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Inga"
@@ -1504,7 +1505,7 @@ msgstr "Ingenting"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Inget räknades i det här intervallet."
 
@@ -1777,21 +1778,9 @@ msgstr "Betalande kunder från Tyskland"
 msgid "Per 1,000 views"
 msgstr "Per 1 000 visningar"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "per dag"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Per dag"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "per timme"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "per vecka"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Rendera komponenten en gång, i rotlayouten. Den renderar ingenting; use
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Rapport"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Rapportsidor"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Den första händelsen kom {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Målen i en raderad tratt finns kvar; bara den här rapporten försvinner."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Den streckade stapeln är inte klar än."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Nyckeln är publik, som en chattnyckel: varje sida bär den, och den fungerar bara på propertyns domäner."
@@ -2400,6 +2397,10 @@ msgstr "I år"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Tre exporter pågår redan i den här arbetsytan. Försök igen när en är klar."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Tid"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Webbplats eller app"
 msgid "Week {i}"
 msgstr "Vecka {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Veckovis"
 

@@ -44,7 +44,7 @@ export function SlaDaily({ period }: { period: ReportPeriod }) {
   }[query.granularity]
   return (
     <Card>
-      <CardBody className="pt-3.5">
+      <CardBody>
         <ChartBlock
           bars
           title={title}

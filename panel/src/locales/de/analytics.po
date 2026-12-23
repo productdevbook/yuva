@@ -270,7 +270,7 @@ msgstr "Website oder App hinzufügen"
 msgid "Add and install"
 msgstr "Hinzufügen und installieren"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Notiz hinzufügen"
 
@@ -478,7 +478,7 @@ msgstr "Vergleichen mit"
 msgid "Compare with the days"
 msgstr "Mit den Tagen vergleichen"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Verglichene Tage"
 
@@ -610,7 +610,7 @@ msgstr "Eigene und eingebaute Ereignisse."
 msgid "Custom range…"
 msgstr "Eigener Zeitraum …"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Täglich"
 
@@ -1073,7 +1073,7 @@ msgstr "Ziele"
 msgid "Goals in the last 30 minutes"
 msgstr "Ziele in den letzten 30 Minuten"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Gruppieren nach"
 
@@ -1109,7 +1109,7 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host oder App"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Stündlich"
 
@@ -1464,6 +1464,7 @@ msgstr "Noch keine Freigabelinks. Eigentümer und Admins erstellen sie."
 msgid "Nobody reached the first step in this range."
 msgstr "Niemand hat in diesem Zeitraum den ersten Schritt erreicht."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Keine"
@@ -1504,7 +1505,7 @@ msgstr "Nichts"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "In diesem Zeitraum wurde nichts gezählt."
 
@@ -1777,21 +1778,9 @@ msgstr "Zahlende Kunden aus Deutschland"
 msgid "Per 1,000 views"
 msgstr "Pro 1.000 Aufrufe"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "pro Tag"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Pro Tag"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "pro Stunde"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "pro Woche"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Rendern Sie die Komponente einmal im Root-Layout. Sie rendert nichts; us
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Melden"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Berichtsseiten"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Das erste Ereignis kam um {at} an."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Die Ziele eines gelöschten Trichters bleiben; nur dieser Bericht verschwindet."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Der schraffierte Balken ist noch nicht vollständig."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Der Schlüssel ist öffentlich, wie ein Chat-Schlüssel: Jede Seite trägt ihn, und er funktioniert nur auf den Domains der Property."
@@ -2400,6 +2397,10 @@ msgstr "Dieses Jahr"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "In diesem Workspace laufen bereits drei Exporte. Versuchen Sie es erneut, wenn einer fertig ist."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Zeit"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Website oder App"
 msgid "Week {i}"
 msgstr "Woche {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Wöchentlich"
 

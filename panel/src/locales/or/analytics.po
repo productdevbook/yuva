@@ -270,7 +270,7 @@ msgstr "ୱେବସାଇଟ୍ ବା ଆପ୍ ଯୋଡ଼ନ୍ତୁ"
 msgid "Add and install"
 msgstr "ଯୋଡ଼ି ଇନଷ୍ଟଲ୍ କରନ୍ତୁ"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "ନୋଟ୍ ଯୋଡ଼ନ୍ତୁ"
 
@@ -478,7 +478,7 @@ msgstr "ସହିତ ତୁଳନା କରନ୍ତୁ"
 msgid "Compare with the days"
 msgstr "ଦିନ ସହ ତୁଳନା କରନ୍ତୁ"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "ତୁଳନା କରାଯାଇଥିବା ଦିନ"
 
@@ -610,7 +610,7 @@ msgstr "କଷ୍ଟମ୍ ଓ ବିଲ୍ଟ-ଇନ୍ ଇଭେଣ୍ଟ।"
 msgid "Custom range…"
 msgstr "କଷ୍ଟମ୍ ସୀମା…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "ଦୈନିକ"
 
@@ -1073,7 +1073,7 @@ msgstr "ଲକ୍ଷ୍ୟ"
 msgid "Goals in the last 30 minutes"
 msgstr "ଗତ 30 ମିନିଟ୍‌ର ଲକ୍ଷ୍ୟ"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "ଅନୁସାରେ ଗୋଷ୍ଠୀବଦ୍ଧ କରନ୍ତୁ"
 
@@ -1109,7 +1109,7 @@ msgstr "ହୋଷ୍ଟ"
 msgid "Host or app"
 msgstr "ହୋଷ୍ଟ କିମ୍ବା ଆପ୍"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "ଘଣ୍ଟାକୁ"
 
@@ -1464,6 +1464,7 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ ସେୟାର୍ ଲିଙ୍କ୍ ନ
 msgid "Nobody reached the first step in this range."
 msgstr "ଏହି ସୀମାରେ କେହି ପ୍ରଥମ ପଦକ୍ଷେପରେ ପହଞ୍ଚିଲେ ନାହିଁ।"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "କିଛି ନାହିଁ"
@@ -1504,7 +1505,7 @@ msgstr "କିଛି ନାହିଁ"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "ଏହି ସୀମାରେ କିଛି ଗଣାଯାଇନାହିଁ।"
 
@@ -1777,21 +1778,9 @@ msgstr "ଜର୍ମାନୀରୁ ଦେୟ ଦେଉଥିବା ଗ୍ରା
 msgid "Per 1,000 views"
 msgstr "1,000 ଦେଖାକୁ"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "ଦିନକୁ"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "ଦିନକୁ"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "ଘଣ୍ଟାକୁ"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "ସପ୍ତାହକୁ"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "କମ୍ପୋନେଣ୍ଟକୁ ରୁଟ୍ ଲେଆଉଟ୍ର�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "ରିପୋର୍ଟ"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "ରିପୋର୍ଟ ପୃଷ୍ଠା"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "ପ୍ରଥମ ଇଭେଣ୍ଟ {at} ରେ ଆସିଲା।"
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "ଲିଭାଯାଇଥିବା ଫନେଲ୍‌ର ଲକ୍ଷ୍ୟ ରହେ; କେବଳ ଏହି ରିପୋର୍ଟ ଯାଏ।"
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "ଗାର ଥିବା ସ୍ତମ୍ଭ ଏପର୍ଯ୍ୟନ୍ତ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇନାହିଁ।"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "କୀ ଚ୍ୟାଟ୍ କୀ ପରି ସାର୍ବଜନୀନ: ପ୍ରତ୍ୟେକ ପୃଷ୍ଠା ଏହାକୁ ବହନ କରେ, ଏବଂ ଏହା କେବଳ ପ୍ରପର୍ଟିର ଡୋମେନରେ କାମ କରେ।"
@@ -2400,6 +2397,10 @@ msgstr "ଏହି ବର୍ଷ"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "ଏହି ୱାର୍କସ୍ପେସ୍ରେ ତିନୋଟି ଏକ୍ସପୋର୍ଟ ପୂର୍ବରୁ ଚାଲିଛି। ଗୋଟିଏ ଶେଷ ହେଲେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "ସମୟ"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "ୱେବସାଇଟ୍ କିମ୍ବା ଆପ୍"
 msgid "Week {i}"
 msgstr "ସପ୍ତାହ {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "ସାପ୍ତାହିକ"
 

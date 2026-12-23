@@ -5,16 +5,9 @@ import { Link, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
-import {
-  AttentionCard,
-  Card,
-  CardBody,
-  CardFoot,
-  CardHeading,
-  CardRow,
-  CardStack,
-  SearchRows,
-} from "@/components/SettingsCard"
+import { ListEmpty } from "@/components/List"
+import { SettingCard } from "@/components/SettingRow"
+import { AttentionCard, CardStack, SearchRows } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { Switch } from "@/components/ui/switch"
 import { Loaded } from "@/features/settings/Loaded"
@@ -72,14 +65,20 @@ export function RulesPage() {
   const add = count < LIMIT && (
     <LinkButton to={`${LIST}/new`}>
       <PlusIcon data-icon="inline-start" />
-      <Trans>New rule</Trans>
+      <Trans>Add rule</Trans>
     </LinkButton>
   )
   return (
     <SettingsPage
       part="automation"
       meta={rules.data && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(count)}</Badge>}
-      intro={<Trans>When a conversation changes, rules label, assign, reply, snooze or call a webhook.</Trans>}
+      wide
+      intro={
+        <Trans>
+          What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once
+          per trigger; what a rule changes never starts another rule.
+        </Trans>
+      }
       actions={add}
     >
       <Loaded query={rules}>
@@ -130,22 +129,13 @@ export function RulesPage() {
                   }
                 />
               )}
-              <Card bare>
-                <CardBody>
-                  <CardHeading
-                    title={<Trans>Run order</Trans>}
-                    text={
-                      <Trans>
-                        Rules run in this order, each at most once per trigger; what a rule changes never starts another
-                        rule.
-                      </Trans>
-                    }
-                  />
-                </CardBody>
+              <SettingCard label={t`Rules`}>
                 {rows.length === 0 && (
-                  <CardRow className="justify-center text-[13px] text-muted-foreground">
-                    <Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>
-                  </CardRow>
+                  <ListEmpty
+                    title={<Trans>No rules yet</Trans>}
+                    text={<Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>}
+                    action={add}
+                  />
                 )}
                 <SortRows ids={ids} onOrder={order.mutate}>
                   <SearchRows items={rows} text={(r) => r.name} label={t`Search rules`}>
@@ -164,7 +154,7 @@ export function RulesPage() {
                             disabled={order.isPending}
                           >
                             {(handle) => (
-                              <CardRow className="gap-2 py-0 pe-2">
+                              <div className="flex min-h-[52px] items-center gap-2 pe-2 ps-4">
                                 {handle}
                                 <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
                                   {n + 1}
@@ -208,7 +198,7 @@ export function RulesPage() {
                                     ),
                                   ]}
                                 />
-                              </CardRow>
+                              </div>
                             )}
                           </SortRow>
                         )
@@ -217,18 +207,18 @@ export function RulesPage() {
                   </SearchRows>
                 </SortRows>
                 {toggle.error || order.error ? (
-                  <CardBody>
+                  <div className="px-4 py-3">
                     <ErrorAlert error={toggle.error ?? order.error} />
-                  </CardBody>
+                  </div>
                 ) : null}
-                <CardFoot
-                  note={
-                    <Trans>
-                      Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100.
-                    </Trans>
-                  }
-                />
-              </Card>
+              </SettingCard>
+              {rows.length > 1 && (
+                <p className="text-[13px] text-ink-quiet">
+                  <Trans>
+                    Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100.
+                  </Trans>
+                </p>
+              )}
             </CardStack>
           )
         }}

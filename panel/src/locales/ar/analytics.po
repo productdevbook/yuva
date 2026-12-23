@@ -270,7 +270,7 @@ msgstr "إضافة موقع أو تطبيق"
 msgid "Add and install"
 msgstr "إضافة وتثبيت"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "إضافة ملاحظة"
 
@@ -478,7 +478,7 @@ msgstr "مقارنة مع"
 msgid "Compare with the days"
 msgstr "مقارنة مع الأيام"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "الأيام المقارَنة"
 
@@ -610,7 +610,7 @@ msgstr "أحداث مخصصة ومضمَّنة."
 msgid "Custom range…"
 msgstr "نطاق مخصص…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "يوميًا"
 
@@ -1073,7 +1073,7 @@ msgstr "الأهداف"
 msgid "Goals in the last 30 minutes"
 msgstr "الأهداف في آخر 30 دقيقة"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "تجميع حسب"
 
@@ -1109,7 +1109,7 @@ msgstr "المضيف"
 msgid "Host or app"
 msgstr "المضيف أو التطبيق"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "كل ساعة"
 
@@ -1464,6 +1464,7 @@ msgstr "لا روابط مشاركة بعد. ينشئها المالكون وا�
 msgid "Nobody reached the first step in this range."
 msgstr "لم يبلغ أحد الخطوة الأولى في هذا النطاق."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "بلا"
@@ -1504,7 +1505,7 @@ msgstr "لا شيء"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "لم يُحتسب شيء في هذا النطاق."
 
@@ -1777,21 +1778,9 @@ msgstr "عملاء يدفعون من ألمانيا"
 msgid "Per 1,000 views"
 msgstr "لكل 1,000 مشاهدة"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "في اليوم"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "في اليوم"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "في الساعة"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "في الأسبوع"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "اعرض المكوّن مرة واحدة، في التخطيط الجذ
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "إبلاغ"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "صفحات التقارير"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "وصل أول حدث في {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "تبقى أهداف مسار التحويل المحذوف؛ ويزول هذا التقرير فقط."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "العمود المخطط لم يكتمل بعد."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "المفتاح عام، مثل مفتاح الدردشة: تحمله كل صفحة، ولا يعمل إلا على نطاقات الموقع."
@@ -2400,6 +2397,10 @@ msgstr "هذا العام"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "ثلاث عمليات تصدير تعمل بالفعل في مساحة العمل هذه. حاول مجددًا عند انتهاء إحداها."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "الوقت"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "موقع أو تطبيق"
 msgid "Week {i}"
 msgstr "الأسبوع {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "أسبوعيًا"
 
