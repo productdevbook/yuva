@@ -2406,10 +2406,6 @@ msgstr "Koncept byl upraven"
 msgid "A draft was written"
 msgstr "Koncept byl napsán"
 
-#: src/features/migrations/Frame.tsx
-msgid "A dry run: check once more before copying."
-msgstr "Zkušební běh: před kopírováním ještě jednou zkontrolujte."
-
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "A figure left empty here follows the target for all products."
 msgstr "Údaj, který zde zůstane prázdný, se řídí cílem pro všechny produkty."
@@ -3221,10 +3217,16 @@ msgid "Add Cc or Bcc"
 msgstr "Přidat kopii nebo skrytou kopii"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ProductsPage.tsx
 msgid "Add channel"
 msgstr "Přidat kanál"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Add channel · {step} / {steps}"
+msgstr "Přidat kanál · {step} / {steps}"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
@@ -5184,6 +5186,7 @@ msgstr "Ayşe"
 
 #: src/components/PageBar.tsx
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/TeamStep.tsx
 msgid "Back"
@@ -5844,7 +5847,6 @@ msgstr "Certifikát vyprší {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
-#: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -5986,12 +5988,25 @@ msgstr "Změna odesílací domény vypne podepisování DKIM, dokud ho pro novou
 #: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Channel"
 msgstr "Kanál"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added."
+msgstr "Kanál přidán."
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. Add this code:"
+msgstr "Kanál přidán. Přidejte tento kód:"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. So the e-mail you send does not land in spam, add the DNS records."
+msgstr "Kanál přidán. Aby vaše e-maily nekončily ve spamu, přidejte záznamy DNS."
 
 #: src/features/setup/SetupPreview.tsx
 msgid "Channel key"
@@ -6868,6 +6883,7 @@ msgstr "Obsah"
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/migrations/SourceStep.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 msgid "Continue"
 msgstr "Pokračovat"
@@ -8383,6 +8399,7 @@ msgstr "hotovo"
 #: src/features/overview/SetupSteps.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/SecretDialog.tsx
 #: src/features/status/MonitorToken.tsx
 msgid "Done"
@@ -9078,10 +9095,6 @@ msgstr "Zadejte URL http nebo https bez uživatelského jména a hesla."
 msgid "Enter one valid e-mail address."
 msgstr "Zadejte jednu platnou e-mailovou adresu."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you connect it."
-msgstr "Zadejte adresu schránky, ze které dnes odpovídáte. Yuva najde jejího poskytovatele; nic se nečte, dokud ji nepřipojíte."
-
 #: src/features/migrations/guides.ts
 msgid "Enter the address of your Chatwoot, the account number and the token below. Reset the token in Chatwoot when the migration is done."
 msgstr "Níže zadejte adresu vašeho Chatwootu, číslo účtu a token. Po dokončení migrace token v Chatwootu resetujte."
@@ -9397,7 +9410,6 @@ msgstr "Exportovat konverzace s jejich zprávami"
 msgid "Export data"
 msgstr "Exportovat data"
 
-#: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
 msgstr "Exportní soubor"
@@ -9559,6 +9571,11 @@ msgstr "Čísla podle seznamu"
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
+msgid "File"
+msgstr "Soubor"
+
+#: src/features/migrations/SourceStep.tsx
+msgctxt "migration source"
 msgid "File"
 msgstr "Soubor"
 
@@ -9888,10 +9905,6 @@ msgstr "Na 8 hodin"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "For a client that only starts local programs, use the <0>yuva mcp stdio</0> bridge from the setup guide."
 msgstr "Pro klienta, který jen spouští místní programy, použijte most <0>yuva mcp stdio</0> z průvodce nastavením."
-
-#: src/features/migrations/SourceStep.tsx
-msgid "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a zip. Enter the address its mail was sent to above."
-msgstr "Pro velmi velkou schránku nebo takovou, do které se Yuva nemůže přihlásit: Google Takeout, mbox, nebo .eml či Maildir v archivu zip. Výše zadejte adresu, na kterou se její pošta posílala."
 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
@@ -10554,8 +10567,8 @@ msgid "Help centers are turned off on this server."
 msgstr "Centra nápovědy jsou na tomto serveru vypnutá."
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Help desk"
-msgstr "Helpdesk"
+msgid "Help desks"
+msgstr "Helpdesky"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Help Scout has no read-only permission, so the app could change data; Yuva's connection refuses every request that is not a read."
@@ -10652,10 +10665,6 @@ msgstr "Nejvyšší priorita první"
 #: src/features/status/StatusPage.tsx
 msgid "History"
 msgstr "Historie"
-
-#: src/features/migrations/Frame.tsx
-msgid "History arrives newest first; your team keeps working meanwhile."
-msgstr "Historie přichází od nejnovější; váš tým mezitím pracuje dál."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -12937,14 +12946,11 @@ msgid "Mail to your support address, answered from it"
 msgstr "Pošta na vaši adresu podpory, odpovídáno z ní"
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Mailbox"
-msgstr "Poštovní schránka"
-
-#: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
 msgstr "Adresa schránky"
 
 #: src/features/migrations/parts.tsx
+#: src/features/migrations/SourceStep.tsx
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Mailboxes"
 msgstr "Schránky"
@@ -15381,10 +15387,6 @@ msgstr "Nepřipraveno"
 msgid "Not ready yet"
 msgstr "Zatím není připraveno"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Not right? Pick your provider"
-msgstr "Nesedí to? Vyberte svého poskytovatele"
-
 #: src/features/settings/rules/text.ts
 msgid "not run"
 msgstr "neprovedeno"
@@ -15548,6 +15550,10 @@ msgstr "Nic nepřišlo."
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "V {provider} se nic nezměnilo; účet si můžete ponechat jako archiv."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Nothing changes at the source; Yuva only reads."
+msgstr "Ve zdroji se nic nemění; Yuva jen čte."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing done yet"
@@ -16669,6 +16675,10 @@ msgstr "Otevřít odpověď"
 msgid "Open status page"
 msgstr "Otevřít stavovou stránku"
 
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Open the channel"
+msgstr "Otevřít kanál"
+
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
@@ -16831,17 +16841,9 @@ msgstr "Nebo přeposílejte poštu pro tuto adresu do Cloudflare Email Workeru v
 msgid "Or let bots send in the API key settings."
 msgstr "Nebo nechte boty odesílat v nastavení klíče API."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Or move from a help desk"
-msgstr "Nebo přejděte z helpdesku"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or pick your provider"
-msgstr "Nebo vyberte svého poskytovatele"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or put this in <0>~/.cursor/mcp.json</0> for every project, or in <1>.cursor/mcp.json</1> for one:"
@@ -16854,10 +16856,6 @@ msgstr "Nebo spusťte <0>/mcp</0> uvnitř relace. Na počítači bez prohlíže�
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or run the command below, or put the configuration in <0>.vscode/mcp.json</0> (or run <1>MCP: Add Server</1>):"
 msgstr "Nebo spusťte příkaz níže, nebo vložte konfiguraci do <0>.vscode/mcp.json</0> (nebo spusťte <1>MCP: Add Server</1>):"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or upload an export file"
-msgstr "Nebo nahrajte exportní soubor"
 
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/settings/inbox/SlaPage.tsx
@@ -18581,10 +18579,6 @@ msgstr "Přečteno, aby se navrhly adresy vašeho týmu: jeho pošta pochází z
 #: src/features/settings/connections/apiText.ts
 msgid "Read What's new changelogs and their entries"
 msgstr "Číst přehledy Novinek a jejich záznamy"
-
-#: src/features/migrations/Frame.tsx
-msgid "Read-only access to the source."
-msgstr "Přístup ke zdroji jen pro čtení."
 
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -20751,10 +20745,6 @@ msgstr "Pošlete mi kód"
 msgid "Send me one now"
 msgstr "Pošlete mi jeden hned"
 
-#: src/features/migrations/Frame.tsx
-msgid "Send new mail to Yuva; Yuva checks that it arrives."
-msgstr "Pošlete novou poštu do Yuva; Yuva zkontroluje, že dorazila."
-
 #: src/features/status/EmailSubscribers.tsx
 msgid "Send notices by e-mail"
 msgstr "Odesílat oznámení e-mailem"
@@ -21469,6 +21459,10 @@ msgstr "Zobrazit jako odeslané"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "Show conversations"
 msgstr "Zobrazit konverzace"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Show DNS records"
+msgstr "Zobrazit záznamy DNS"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
@@ -22987,10 +22981,6 @@ msgstr "Synchronizace se zastaví a token Yuvy pro {provider} se smaže. Co od t
 msgid "Syncing"
 msgstr "Synchronizuje se"
 
-#: src/features/migrations/Frame.tsx
-msgid "Syncing stops and the access details are deleted."
-msgstr "Synchronizace se zastaví a přístupové údaje se smažou."
-
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -23362,6 +23352,10 @@ msgstr "Adresa, na kterou zákazníci píší; pošta, která tam dorazí, skon�
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "Adresa musí začínat https."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The address the exported mail was sent to."
+msgstr "Adresa, na kterou byly exportované e-maily odeslány."
 
 #: src/features/migrations/SourceStep.tsx
 msgid "The address your customers write to. Conversations go into the inbox whose e-mail channel receives it, unless the Map step sends a brand or mailbox elsewhere."
@@ -24346,6 +24340,10 @@ msgstr "Schránka odmítla přihlášení"
 #: src/features/migrations/text.ts
 msgid "The mailbox refused the sign-in over IMAP"
 msgstr "Schránka odmítla přihlášení přes IMAP"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The mailbox you answer from today. Yuva can find its provider from it."
+msgstr "Schránka, ze které dnes odpovídáte. Yuva podle ní najde poskytovatele."
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
@@ -26191,10 +26189,6 @@ msgstr "E-mail s lístkem nedorazil"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Ticket e-mail does not arrive after payment"
 msgstr "E-mail s lístkem po platbě nedorazí"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Tickets come over with their replies, notes, tags, status and assignee. Enter your support address above."
-msgstr "Tikety přijdou s odpověďmi, poznámkami, tagy, stavem a přiřazenou osobou. Výše zadejte adresu podpory."
 
 #: src/components/ChartBlock.tsx
 #: src/components/SendLater.tsx
@@ -28284,14 +28278,6 @@ msgstr "Kam zákazníci píší do {0}; každý kanál má vlastní stránku pro
 msgid "Where does it go?"
 msgstr "Kam to jde?"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Where is your mail now?"
-msgstr "Kde je teď vaše pošta?"
-
-#: src/features/migrations/Frame.tsx
-msgid "Where it goes, and which addresses are your team's."
-msgstr "Kam jde a které adresy patří vašemu týmu."
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Where new issues go when nobody picks a repository, as owner/repo."
 msgstr "Where new issues go when nobody picks a repository, as owner/repo."
@@ -28303,6 +28289,10 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 #: src/features/setup/AddChannelPage.tsx
 msgid "Where should customers write to {name}?"
 msgstr "Kam mají zákazníci psát do {name}?"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Where should the history come from?"
+msgstr "Odkud má historie přijít?"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
@@ -28316,13 +28306,9 @@ msgstr "Kde se chat načetl"
 msgid "Where they come from"
 msgstr "Odkud přicházejí"
 
-#: src/features/migrations/Frame.tsx
-msgid "Where your e-mail is now."
-msgstr "Kde je nyní váš e-mail."
-
-#: src/features/migrations/Frame.tsx
-msgid "Which folders, and how far back."
-msgstr "Které složky a jak hluboko do minulosti."
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Where will your customers write to you from?"
+msgstr "Odkud vám budou zákazníci psát?"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Which mail it answers"
@@ -28335,6 +28321,10 @@ msgstr "Pro který produkt to je?"
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Which product is the list for?"
 msgstr "Pro který produkt je skupina?"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Which product?"
+msgstr "Který produkt?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

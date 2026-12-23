@@ -2406,10 +2406,6 @@ msgstr "초안이 편집되었을 때"
 msgid "A draft was written"
 msgstr "초안이 작성되었을 때"
 
-#: src/features/migrations/Frame.tsx
-msgid "A dry run: check once more before copying."
-msgstr "시험 실행입니다. 복사하기 전에 한 번 더 확인하세요."
-
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "A figure left empty here follows the target for all products."
 msgstr "여기서 비워 둔 수치는 모든 제품의 목표를 따릅니다."
@@ -3221,10 +3217,16 @@ msgid "Add Cc or Bcc"
 msgstr "참조 또는 숨은 참조 추가"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ProductsPage.tsx
 msgid "Add channel"
 msgstr "채널 추가"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Add channel · {step} / {steps}"
+msgstr "채널 추가 · {step} / {steps}"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
@@ -5184,6 +5186,7 @@ msgstr "Ayşe"
 
 #: src/components/PageBar.tsx
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/TeamStep.tsx
 msgid "Back"
@@ -5844,7 +5847,6 @@ msgstr "인증서 만료: {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
-#: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -5986,12 +5988,25 @@ msgstr "발송 도메인을 바꾸면 새 도메인에서 다시 켤 때까지 D
 #: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Channel"
 msgstr "채널"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added."
+msgstr "채널을 추가했습니다."
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. Add this code:"
+msgstr "채널을 추가했습니다. 이 코드를 넣으세요:"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. So the e-mail you send does not land in spam, add the DNS records."
+msgstr "채널을 추가했습니다. 보낸 메일이 스팸으로 가지 않도록 DNS 레코드를 추가하세요."
 
 #: src/features/setup/SetupPreview.tsx
 msgid "Channel key"
@@ -6868,6 +6883,7 @@ msgstr "콘텐츠"
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/migrations/SourceStep.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 msgid "Continue"
 msgstr "계속"
@@ -8383,6 +8399,7 @@ msgstr "완료"
 #: src/features/overview/SetupSteps.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/SecretDialog.tsx
 #: src/features/status/MonitorToken.tsx
 msgid "Done"
@@ -9078,10 +9095,6 @@ msgstr "사용자 이름과 비밀번호가 없는 http 또는 https URL을 입�
 msgid "Enter one valid e-mail address."
 msgstr "올바른 이메일 주소 하나를 입력하세요."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you connect it."
-msgstr "지금 답장하고 있는 메일함의 주소를 입력하세요. Yuva가 제공업체를 찾습니다. 연결하기 전에는 아무것도 읽지 않습니다."
-
 #: src/features/migrations/guides.ts
 msgid "Enter the address of your Chatwoot, the account number and the token below. Reset the token in Chatwoot when the migration is done."
 msgstr "아래에 Chatwoot 주소, 계정 번호, 토큰을 입력하세요. 이전이 끝나면 Chatwoot에서 토큰을 재설정하세요."
@@ -9397,7 +9410,6 @@ msgstr "대화와 메시지 내보내기"
 msgid "Export data"
 msgstr "데이터 내보내기"
 
-#: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
 msgstr "내보내기 파일"
@@ -9559,6 +9571,11 @@ msgstr "리스트별 수치"
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
+msgid "File"
+msgstr "파일"
+
+#: src/features/migrations/SourceStep.tsx
+msgctxt "migration source"
 msgid "File"
 msgstr "파일"
 
@@ -9888,10 +9905,6 @@ msgstr "8시간 동안"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "For a client that only starts local programs, use the <0>yuva mcp stdio</0> bridge from the setup guide."
 msgstr "로컬 프로그램만 실행하는 클라이언트에는 설정 가이드의 <0>yuva mcp stdio</0> 브리지를 사용하세요."
-
-#: src/features/migrations/SourceStep.tsx
-msgid "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a zip. Enter the address its mail was sent to above."
-msgstr "매우 큰 메일함이나 Yuva가 로그인할 수 없는 메일함에는 Google Takeout, mbox, 또는 zip 안의 .eml이나 Maildir를 사용하세요. 위에 메일을 받은 주소를 입력하세요."
 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
@@ -10554,7 +10567,7 @@ msgid "Help centers are turned off on this server."
 msgstr "이 서버에서는 도움말 센터가 꺼져 있습니다."
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Help desk"
+msgid "Help desks"
 msgstr "헬프데스크"
 
 #: src/features/migrations/SignInNotes.tsx
@@ -10652,10 +10665,6 @@ msgstr "우선순위 높은 순"
 #: src/features/status/StatusPage.tsx
 msgid "History"
 msgstr "기록"
-
-#: src/features/migrations/Frame.tsx
-msgid "History arrives newest first; your team keeps working meanwhile."
-msgstr "기록은 최신순으로 도착하며, 그동안 팀은 계속 작업할 수 있습니다."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -12937,14 +12946,11 @@ msgid "Mail to your support address, answered from it"
 msgstr "지원 주소로 온 메일을 그 주소로 답장"
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Mailbox"
-msgstr "메일함"
-
-#: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
 msgstr "메일함 주소"
 
 #: src/features/migrations/parts.tsx
+#: src/features/migrations/SourceStep.tsx
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Mailboxes"
 msgstr "메일함"
@@ -15381,10 +15387,6 @@ msgstr "준비 안 됨"
 msgid "Not ready yet"
 msgstr "아직 준비되지 않음"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Not right? Pick your provider"
-msgstr "맞지 않나요? 제공업체를 선택하세요"
-
 #: src/features/settings/rules/text.ts
 msgid "not run"
 msgstr "실행되지 않음"
@@ -15548,6 +15550,10 @@ msgstr "들어온 것이 없습니다."
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider}에는 변경이 없습니다. 원하면 계정을 보관용으로 두세요."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Nothing changes at the source; Yuva only reads."
+msgstr "원본은 바뀌지 않으며 Yuva는 읽기만 합니다."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing done yet"
@@ -16669,6 +16675,10 @@ msgstr "답장 열기"
 msgid "Open status page"
 msgstr "상태 페이지 열기"
 
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Open the channel"
+msgstr "채널 열기"
+
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
@@ -16831,17 +16841,9 @@ msgstr "또는 이 주소의 메일을 Yuva 저장소 edge/의 Cloudflare Email 
 msgid "Or let bots send in the API key settings."
 msgstr "또는 API 키 설정에서 봇의 발송을 허용하세요."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Or move from a help desk"
-msgstr "또는 헬프 데스크에서 이전"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or pick your provider"
-msgstr "또는 제공업체 선택"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or put this in <0>~/.cursor/mcp.json</0> for every project, or in <1>.cursor/mcp.json</1> for one:"
@@ -16854,10 +16856,6 @@ msgstr "또는 세션 안에서 <0>/mcp</0>를 실행하세요. 브라우저가 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or run the command below, or put the configuration in <0>.vscode/mcp.json</0> (or run <1>MCP: Add Server</1>):"
 msgstr "또는 아래 명령을 실행하거나 설정을 <0>.vscode/mcp.json</0>에 넣으세요(또는 <1>MCP: Add Server</1> 실행):"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or upload an export file"
-msgstr "또는 내보내기 파일 업로드"
 
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/settings/inbox/SlaPage.tsx
@@ -18581,10 +18579,6 @@ msgstr "팀 주소를 제안하기 위해 읽습니다. 메일은 전체 메일�
 #: src/features/settings/connections/apiText.ts
 msgid "Read What's new changelogs and their entries"
 msgstr "'새 소식' 변경 내역과 항목 읽기"
-
-#: src/features/migrations/Frame.tsx
-msgid "Read-only access to the source."
-msgstr "원본에 대한 읽기 전용 접근입니다."
 
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -20751,10 +20745,6 @@ msgstr "코드 보내기"
 msgid "Send me one now"
 msgstr "지금 하나 보내기"
 
-#: src/features/migrations/Frame.tsx
-msgid "Send new mail to Yuva; Yuva checks that it arrives."
-msgstr "Yuva로 새 메일을 보내세요. Yuva가 도착하는지 확인합니다."
-
 #: src/features/status/EmailSubscribers.tsx
 msgid "Send notices by e-mail"
 msgstr "이메일로 알림 보내기"
@@ -21469,6 +21459,10 @@ msgstr "발송됨으로 표시"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "Show conversations"
 msgstr "대화 보기"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Show DNS records"
+msgstr "DNS 레코드 보기"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
@@ -22987,10 +22981,6 @@ msgstr "동기화가 중지되고 {provider}용 Yuva 토큰이 삭제됩니다. 
 msgid "Syncing"
 msgstr "동기화 중"
 
-#: src/features/migrations/Frame.tsx
-msgid "Syncing stops and the access details are deleted."
-msgstr "동기화가 중지되고 접근 정보가 삭제됩니다."
-
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -23362,6 +23352,10 @@ msgstr "고객이 메일을 보내는 주소입니다. 이 주소로 도착한 �
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "주소는 https로 시작해야 합니다."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The address the exported mail was sent to."
+msgstr "내보낸 메일이 받은 주소입니다."
 
 #: src/features/migrations/SourceStep.tsx
 msgid "The address your customers write to. Conversations go into the inbox whose e-mail channel receives it, unless the Map step sends a brand or mailbox elsewhere."
@@ -24346,6 +24340,10 @@ msgstr "메일함이 로그인을 거부했습니다"
 #: src/features/migrations/text.ts
 msgid "The mailbox refused the sign-in over IMAP"
 msgstr "메일함이 IMAP 로그인을 거부했습니다"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The mailbox you answer from today. Yuva can find its provider from it."
+msgstr "지금 답장하는 메일함입니다. Yuva가 제공업체를 찾아냅니다."
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
@@ -26191,10 +26189,6 @@ msgstr "티켓 이메일이 오지 않았습니다"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Ticket e-mail does not arrive after payment"
 msgstr "결제 후 티켓 이메일이 오지 않습니다"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Tickets come over with their replies, notes, tags, status and assignee. Enter your support address above."
-msgstr "티켓은 답글, 메모, 태그, 상태, 담당자와 함께 가져옵니다. 위에 지원 주소를 입력하세요."
 
 #: src/components/ChartBlock.tsx
 #: src/components/SendLater.tsx
@@ -28284,14 +28278,6 @@ msgstr "고객이 {0}에 문의하는 곳입니다. 각 채널에는 설정과 �
 msgid "Where does it go?"
 msgstr "어디로 가나요?"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Where is your mail now?"
-msgstr "지금 메일은 어디에 있나요?"
-
-#: src/features/migrations/Frame.tsx
-msgid "Where it goes, and which addresses are your team's."
-msgstr "이동 위치와 팀의 주소입니다."
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Where new issues go when nobody picks a repository, as owner/repo."
 msgstr "Where new issues go when nobody picks a repository, as owner/repo."
@@ -28303,6 +28289,10 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 #: src/features/setup/AddChannelPage.tsx
 msgid "Where should customers write to {name}?"
 msgstr "고객이 {name}에 어디로 문의해야 하나요?"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Where should the history come from?"
+msgstr "기록을 어디에서 가져올까요?"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
@@ -28316,13 +28306,9 @@ msgstr "채팅이 로드된 곳"
 msgid "Where they come from"
 msgstr "유입 경로"
 
-#: src/features/migrations/Frame.tsx
-msgid "Where your e-mail is now."
-msgstr "현재 이메일이 있는 곳입니다."
-
-#: src/features/migrations/Frame.tsx
-msgid "Which folders, and how far back."
-msgstr "어떤 폴더를, 얼마나 거슬러 올라갈지 정합니다."
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Where will your customers write to you from?"
+msgstr "고객이 어디에서 연락하나요?"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Which mail it answers"
@@ -28335,6 +28321,10 @@ msgstr "어느 제품용인가요?"
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Which product is the list for?"
 msgstr "이 리스트는 어떤 제품용인가요?"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Which product?"
+msgstr "어떤 제품인가요?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

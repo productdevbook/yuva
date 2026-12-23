@@ -2406,10 +2406,6 @@ msgstr "ಒಂದು ಡ್ರಾಫ್ಟ್ ಅನ್ನು ಸಂಪಾದಿ
 msgid "A draft was written"
 msgstr "ಒಂದು ಡ್ರಾಫ್ಟ್ ಬರೆಯಲಾಯಿತು"
 
-#: src/features/migrations/Frame.tsx
-msgid "A dry run: check once more before copying."
-msgstr "ಡ್ರೈ ರನ್: ನಕಲಿಸುವ ಮೊದಲು ಇನ್ನೊಮ್ಮೆ ಪರಿಶೀಲಿಸಿ."
-
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "A figure left empty here follows the target for all products."
 msgstr "ಇಲ್ಲಿ ಖಾಲಿ ಬಿಟ್ಟ ಅಂಕಿ ಎಲ್ಲಾ ಉತ್ಪನ್ನಗಳ ಗುರಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ."
@@ -3221,10 +3217,16 @@ msgid "Add Cc or Bcc"
 msgstr "Cc ಅಥವಾ Bcc ಸೇರಿಸಿ"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ProductsPage.tsx
 msgid "Add channel"
 msgstr "ಚಾನೆಲ್ ಸೇರಿಸಿ"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Add channel · {step} / {steps}"
+msgstr "ಚಾನಲ್ ಸೇರಿಸಿ · {step} / {steps}"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
@@ -5184,6 +5186,7 @@ msgstr "Ayşe"
 
 #: src/components/PageBar.tsx
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/TeamStep.tsx
 msgid "Back"
@@ -5844,7 +5847,6 @@ msgstr "ಪ್ರಮಾಣಪತ್ರ {date} ರಂದು ಮುಕ್ತಾಯ
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
-#: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -5986,12 +5988,25 @@ msgstr "ಕಳುಹಿಸುವ ಡೊಮೇನ್ ಬದಲಾಯಿಸಿದ�
 #: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Channel"
 msgstr "ಚಾನೆಲ್"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added."
+msgstr "ಚಾನಲ್ ಸೇರಿಸಲಾಗಿದೆ."
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. Add this code:"
+msgstr "ಚಾನಲ್ ಸೇರಿಸಲಾಗಿದೆ. ಈ ಕೋಡ್ ಸೇರಿಸಿ:"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. So the e-mail you send does not land in spam, add the DNS records."
+msgstr "ಚಾನಲ್ ಸೇರಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಇಮೇಲ್ ಸ್ಪ್ಯಾಮ್‌ಗೆ ಹೋಗದಂತೆ DNS ದಾಖಲೆಗಳನ್ನು ಸೇರಿಸಿ."
 
 #: src/features/setup/SetupPreview.tsx
 msgid "Channel key"
@@ -6868,6 +6883,7 @@ msgstr "ವಿಷಯ"
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/migrations/SourceStep.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 msgid "Continue"
 msgstr "ಮುಂದುವರಿಸಿ"
@@ -8383,6 +8399,7 @@ msgstr "ಮುಗಿದಿದೆ"
 #: src/features/overview/SetupSteps.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/SecretDialog.tsx
 #: src/features/status/MonitorToken.tsx
 msgid "Done"
@@ -9078,10 +9095,6 @@ msgstr "ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ
 msgid "Enter one valid e-mail address."
 msgstr "ಒಂದು ಮಾನ್ಯ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you connect it."
-msgstr "ನೀವು ಇಂದು ಉತ್ತರಿಸುತ್ತಿರುವ ಮೇಲ್‌ಬಾಕ್ಸ್‌ನ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ. Yuva ಅದರ ಪೂರೈಕೆದಾರರನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತದೆ; ನೀವು ಸಂಪರ್ಕಿಸುವವರೆಗೆ ಏನನ್ನೂ ಓದಲಾಗುವುದಿಲ್ಲ."
-
 #: src/features/migrations/guides.ts
 msgid "Enter the address of your Chatwoot, the account number and the token below. Reset the token in Chatwoot when the migration is done."
 msgstr "ಕೆಳಗೆ ನಿಮ್ಮ Chatwoot ವಿಳಾಸ, ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು ಟೋಕನ್ ನಮೂದಿಸಿ. ಸ್ಥಳಾಂತರ ಮುಗಿದಾಗ Chatwoot ನಲ್ಲಿ ಟೋಕನ್ ಅನ್ನು ಮರುಹೊಂದಿಸಿ."
@@ -9397,7 +9410,6 @@ msgstr "ಸಂಭಾಷಣೆಗಳನ್ನು ಅವುಗಳ ಸಂದೇಶ�
 msgid "Export data"
 msgstr "ಡೇಟಾ ರಫ್ತು ಮಾಡಿ"
 
-#: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
 msgstr "ರಫ್ತು ಫೈಲ್"
@@ -9559,6 +9571,11 @@ msgstr "ಪಟ್ಟಿಯ ಪ್ರಕಾರ ಅಂಕಿಅಂಶಗಳು"
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
+msgid "File"
+msgstr "ಫೈಲ್"
+
+#: src/features/migrations/SourceStep.tsx
+msgctxt "migration source"
 msgid "File"
 msgstr "ಫೈಲ್"
 
@@ -9888,10 +9905,6 @@ msgstr "8 ಗಂಟೆಗಳಿಗೆ"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "For a client that only starts local programs, use the <0>yuva mcp stdio</0> bridge from the setup guide."
 msgstr "ಸ್ಥಳೀಯ ಪ್ರೋಗ್ರಾಂಗಳನ್ನು ಮಾತ್ರ ಆರಂಭಿಸುವ ಕ್ಲೈಂಟ್‌ಗೆ, ಸೆಟಪ್ ಮಾರ್ಗದರ್ಶಿಯಲ್ಲಿರುವ <0>yuva mcp stdio</0> ಬ್ರಿಡ್ಜ್ ಬಳಸಿ."
-
-#: src/features/migrations/SourceStep.tsx
-msgid "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a zip. Enter the address its mail was sent to above."
-msgstr "ಬಹಳ ದೊಡ್ಡ ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗೆ, ಅಥವಾ Yuva ಸೈನ್ ಇನ್ ಮಾಡಲಾಗದ ಒಂದಕ್ಕೆ: Google Takeout, mbox, ಅಥವಾ zip ನಲ್ಲಿ .eml ಅಥವಾ Maildir. ಅದರ ಮೇಲ್ ಕಳುಹಿಸಿದ ವಿಳಾಸವನ್ನು ಮೇಲೆ ನಮೂದಿಸಿ."
 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
@@ -10554,8 +10567,8 @@ msgid "Help centers are turned off on this server."
 msgstr "ಈ ಸರ್ವರ್‌ನಲ್ಲಿ ಸಹಾಯ ಕೇಂದ್ರಗಳನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ."
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Help desk"
-msgstr "ಹೆಲ್ಪ್ ಡೆಸ್ಕ್"
+msgid "Help desks"
+msgstr "ಹೆಲ್ಪ್ ಡೆಸ್ಕ್‌ಗಳು"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Help Scout has no read-only permission, so the app could change data; Yuva's connection refuses every request that is not a read."
@@ -10652,10 +10665,6 @@ msgstr "ಅತ್ಯಧಿಕ ಆದ್ಯತೆ ಮೊದಲು"
 #: src/features/status/StatusPage.tsx
 msgid "History"
 msgstr "ಇತಿಹಾಸ"
-
-#: src/features/migrations/Frame.tsx
-msgid "History arrives newest first; your team keeps working meanwhile."
-msgstr "ಇತಿಹಾಸ ಹೊಸದು ಮೊದಲು ಬರುತ್ತದೆ; ಅಷ್ಟರಲ್ಲಿ ನಿಮ್ಮ ತಂಡ ಕೆಲಸ ಮುಂದುವರಿಸುತ್ತದೆ."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -12937,14 +12946,11 @@ msgid "Mail to your support address, answered from it"
 msgstr "ನಿಮ್ಮ ಬೆಂಬಲ ವಿಳಾಸಕ್ಕೆ ಮೇಲ್, ಅದರಿಂದಲೇ ಉತ್ತರಿಸಲಾಗಿದೆ"
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Mailbox"
-msgstr "ಮೇಲ್‌ಬಾಕ್ಸ್"
-
-#: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
 msgstr "ಮೇಲ್‌ಬಾಕ್ಸ್ ವಿಳಾಸ"
 
 #: src/features/migrations/parts.tsx
+#: src/features/migrations/SourceStep.tsx
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Mailboxes"
 msgstr "ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗಳು"
@@ -15381,10 +15387,6 @@ msgstr "ಸಿದ್ಧವಿಲ್ಲ"
 msgid "Not ready yet"
 msgstr "ಇನ್ನೂ ಸಿದ್ಧವಿಲ್ಲ"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Not right? Pick your provider"
-msgstr "ಸರಿಯಿಲ್ಲವೇ? ನಿಮ್ಮ ಪೂರೈಕೆದಾರರನ್ನು ಆರಿಸಿ"
-
 #: src/features/settings/rules/text.ts
 msgid "not run"
 msgstr "ಚಲಿಸಲಿಲ್ಲ"
@@ -15548,6 +15550,10 @@ msgstr "ಏನೂ ಬಂದಿಲ್ಲ."
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider} ನಲ್ಲಿ ಏನೂ ಬದಲಾಗಿಲ್ಲ; ಬೇಕಾದರೆ ಖಾತೆಯನ್ನು ಆರ್ಕೈವ್ ಆಗಿ ಇರಿಸಿ."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Nothing changes at the source; Yuva only reads."
+msgstr "ಮೂಲದಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ; Yuva ಓದುತ್ತದೆ ಮಾತ್ರ."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing done yet"
@@ -16669,6 +16675,10 @@ msgstr "ಉತ್ತರ ತೆರೆಯಿರಿ"
 msgid "Open status page"
 msgstr "ಸ್ಥಿತಿ ಪುಟ ತೆರೆಯಿರಿ"
 
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Open the channel"
+msgstr "ಚಾನಲ್ ತೆರೆಯಿರಿ"
+
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
@@ -16831,17 +16841,9 @@ msgstr "ಅಥವಾ ಈ ವಿಳಾಸದ ಮೇಲ್ ಅನ್ನು Yuva �
 msgid "Or let bots send in the API key settings."
 msgstr "ಅಥವಾ API ಕೀಲಿ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಬಾಟ್‌ಗಳಿಗೆ ಕಳುಹಿಸಲು ಬಿಡಿ."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Or move from a help desk"
-msgstr "ಅಥವಾ ಹೆಲ್ಪ್ ಡೆಸ್ಕ್‌ನಿಂದ ಸರಿಸಿ"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or pick your provider"
-msgstr "ಅಥವಾ ನಿಮ್ಮ ಪೂರೈಕೆದಾರರನ್ನು ಆರಿಸಿ"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or put this in <0>~/.cursor/mcp.json</0> for every project, or in <1>.cursor/mcp.json</1> for one:"
@@ -16854,10 +16856,6 @@ msgstr "ಅಥವಾ ಸೆಷನ್‌ನೊಳಗೆ <0>/mcp</0> ಚಲಾಯ�
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or run the command below, or put the configuration in <0>.vscode/mcp.json</0> (or run <1>MCP: Add Server</1>):"
 msgstr "ಅಥವಾ ಕೆಳಗಿನ ಆಜ್ಞೆಯನ್ನು ಚಲಾಯಿಸಿ, ಅಥವಾ ಕಾನ್ಫಿಗರೇಶನ್ ಅನ್ನು <0>.vscode/mcp.json</0> ನಲ್ಲಿ ಹಾಕಿ (ಅಥವಾ <1>MCP: Add Server</1> ಚಲಾಯಿಸಿ):"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or upload an export file"
-msgstr "ಅಥವಾ ರಫ್ತು ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
 
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/settings/inbox/SlaPage.tsx
@@ -18581,10 +18579,6 @@ msgstr "ನಿಮ್ಮ ತಂಡದ ವಿಳಾಸಗಳನ್ನು ಸೂಚ
 #: src/features/settings/connections/apiText.ts
 msgid "Read What's new changelogs and their entries"
 msgstr "\"ಹೊಸದೇನಿದೆ\" ಚೇಂಜ್‌ಲಾಗ್‌ಗಳು ಮತ್ತು ಅವುಗಳ ನಮೂದುಗಳನ್ನು ಓದಿ"
-
-#: src/features/migrations/Frame.tsx
-msgid "Read-only access to the source."
-msgstr "ಮೂಲಕ್ಕೆ ಓದಲು ಮಾತ್ರ ಪ್ರವೇಶ."
 
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -20751,10 +20745,6 @@ msgstr "ನನಗೆ ಕೋಡ್ ಕಳುಹಿಸಿ"
 msgid "Send me one now"
 msgstr "ಈಗ ನನಗೊಂದು ಕಳುಹಿಸಿ"
 
-#: src/features/migrations/Frame.tsx
-msgid "Send new mail to Yuva; Yuva checks that it arrives."
-msgstr "Yuva ಗೆ ಹೊಸ ಮೇಲ್ ಕಳುಹಿಸಿ; ಅದು ತಲುಪುತ್ತದೆಯೇ ಎಂದು Yuva ಪರಿಶೀಲಿಸುತ್ತದೆ."
-
 #: src/features/status/EmailSubscribers.tsx
 msgid "Send notices by e-mail"
 msgstr "ಸೂಚನೆಗಳನ್ನು ಇಮೇಲ್ ಮೂಲಕ ಕಳುಹಿಸಿ"
@@ -21469,6 +21459,10 @@ msgstr "ಕಳುಹಿಸಿದಂತೆ ತೋರಿಸಿ"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "Show conversations"
 msgstr "ಸಂಭಾಷಣೆಗಳನ್ನು ತೋರಿಸಿ"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Show DNS records"
+msgstr "DNS ದಾಖಲೆಗಳನ್ನು ತೋರಿಸಿ"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
@@ -22987,10 +22981,6 @@ msgstr "ಸಿಂಕ್ ನಿಲ್ಲುತ್ತದೆ ಮತ್ತು {provi
 msgid "Syncing"
 msgstr "ಸಿಂಕ್ ಆಗುತ್ತಿದೆ"
 
-#: src/features/migrations/Frame.tsx
-msgid "Syncing stops and the access details are deleted."
-msgstr "ಸಿಂಕ್ ನಿಲ್ಲುತ್ತದೆ ಮತ್ತು ಪ್ರವೇಶ ವಿವರಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ."
-
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -23362,6 +23352,10 @@ msgstr "ಗ್ರಾಹಕರು ಬರೆಯುವ ವಿಳಾಸ; ಅಲ್�
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "ವಿಳಾಸ https ನಿಂದ ಪ್ರಾರಂಭವಾಗಬೇಕು."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The address the exported mail was sent to."
+msgstr "ರಫ್ತು ಮಾಡಿದ ಇಮೇಲ್‌ಗಳನ್ನು ಕಳುಹಿಸಿದ ವಿಳಾಸ."
 
 #: src/features/migrations/SourceStep.tsx
 msgid "The address your customers write to. Conversations go into the inbox whose e-mail channel receives it, unless the Map step sends a brand or mailbox elsewhere."
@@ -24346,6 +24340,10 @@ msgstr "ಮೇಲ್‌ಬಾಕ್ಸ್ ಸೈನ್-ಇನ್ ಅನ್ನು
 #: src/features/migrations/text.ts
 msgid "The mailbox refused the sign-in over IMAP"
 msgstr "ಮೇಲ್‌ಬಾಕ್ಸ್ IMAP ಮೂಲಕ ಸೈನ್-ಇನ್ ಅನ್ನು ನಿರಾಕರಿಸಿತು"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The mailbox you answer from today. Yuva can find its provider from it."
+msgstr "ನೀವು ಇಂದು ಉತ್ತರಿಸುವ ಮೇಲ್‌ಬಾಕ್ಸ್. Yuva ಇದರಿಂದ ಪೂರೈಕೆದಾರರನ್ನು ಕಂಡುಹಿಡಿಯಬಹುದು."
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
@@ -26191,10 +26189,6 @@ msgstr "ಟಿಕೆಟ್ ಇ-ಮೇಲ್ ಬರಲಿಲ್ಲ"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Ticket e-mail does not arrive after payment"
 msgstr "ಪಾವತಿಯ ನಂತರ ಟಿಕೆಟ್ ಇ-ಮೇಲ್ ಬರುವುದಿಲ್ಲ"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Tickets come over with their replies, notes, tags, status and assignee. Enter your support address above."
-msgstr "ಟಿಕೆಟ್‌ಗಳು ತಮ್ಮ ಉತ್ತರಗಳು, ಟಿಪ್ಪಣಿಗಳು, ಟ್ಯಾಗ್‌ಗಳು, ಸ್ಥಿತಿ ಮತ್ತು ನಿಯೋಜಿತರೊಂದಿಗೆ ಬರುತ್ತವೆ. ಮೇಲೆ ನಿಮ್ಮ ಬೆಂಬಲ ವಿಳಾಸ ನಮೂದಿಸಿ."
 
 #: src/components/ChartBlock.tsx
 #: src/components/SendLater.tsx
@@ -28284,14 +28278,6 @@ msgstr "{0} ಗೆ ಗ್ರಾಹಕರು ಎಲ್ಲಿ ಬರೆಯುತ�
 msgid "Where does it go?"
 msgstr "ಅದು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ?"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Where is your mail now?"
-msgstr "ನಿಮ್ಮ ಮೇಲ್ ಈಗ ಎಲ್ಲಿದೆ?"
-
-#: src/features/migrations/Frame.tsx
-msgid "Where it goes, and which addresses are your team's."
-msgstr "ಅದು ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ, ಮತ್ತು ಯಾವ ವಿಳಾಸಗಳು ನಿಮ್ಮ ತಂಡದ್ದು."
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Where new issues go when nobody picks a repository, as owner/repo."
 msgstr "Where new issues go when nobody picks a repository, as owner/repo."
@@ -28303,6 +28289,10 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 #: src/features/setup/AddChannelPage.tsx
 msgid "Where should customers write to {name}?"
 msgstr "ಗ್ರಾಹಕರು {name} ಗೆ ಎಲ್ಲಿ ಬರೆಯಬೇಕು?"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Where should the history come from?"
+msgstr "ಇತಿಹಾಸ ಎಲ್ಲಿಂದ ಬರಬೇಕು?"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
@@ -28316,13 +28306,9 @@ msgstr "ಚಾಟ್ ಎಲ್ಲಿ ಲೋಡ್ ಆಯಿತು"
 msgid "Where they come from"
 msgstr "ಅವರು ಎಲ್ಲಿಂದ ಬರುತ್ತಾರೆ"
 
-#: src/features/migrations/Frame.tsx
-msgid "Where your e-mail is now."
-msgstr "ನಿಮ್ಮ ಇ-ಮೇಲ್ ಈಗ ಎಲ್ಲಿದೆ."
-
-#: src/features/migrations/Frame.tsx
-msgid "Which folders, and how far back."
-msgstr "ಯಾವ ಫೋಲ್ಡರ್‌ಗಳು ಮತ್ತು ಎಷ್ಟು ಹಿಂದಿನವರೆಗೆ."
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Where will your customers write to you from?"
+msgstr "ನಿಮ್ಮ ಗ್ರಾಹಕರು ನಿಮಗೆ ಎಲ್ಲಿಂದ ಬರೆಯುತ್ತಾರೆ?"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Which mail it answers"
@@ -28335,6 +28321,10 @@ msgstr "ಇದು ಯಾವ ಉತ್ಪನ್ನಕ್ಕೆ?"
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Which product is the list for?"
 msgstr "ಈ ಪಟ್ಟಿ ಯಾವ ಉತ್ಪನ್ನಕ್ಕಾಗಿ?"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Which product?"
+msgstr "ಯಾವ ಉತ್ಪನ್ನ?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

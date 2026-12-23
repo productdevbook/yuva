@@ -6,11 +6,10 @@ import { useRouter } from "@hamur/adapter-react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { IconButton } from "@/components/IconButton"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { SettingsPart } from "@/components/SettingsPart"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Detection } from "@/features/migrations/Detection"
 import { Frame } from "@/features/migrations/Frame"
 import {
@@ -23,6 +22,7 @@ import {
 import { isHelpdesk } from "@/features/migrations/text"
 import { FieldRow } from "@/features/settings/inputs"
 import type { Migration, MigrationDetection, MigrationPreset, MigrationPresetId } from "@/lib/api"
+import { cn } from "@/lib/utils"
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -40,24 +40,36 @@ function Presets({
   onPick: (id: MigrationPresetId) => void
 }) {
   return (
-    <ToggleGroup
-      variant="outline"
-      aria-label={label}
-      className="flex-wrap"
-      value={value ? [value] : []}
-      onValueChange={([next]: string[]) => next && onPick(next as MigrationPresetId)}
-    >
-      {items.map((p) => (
-        <ToggleGroupItem key={p.id} value={p.id} disabled={!p.available}>
-          {p.name}
-          {!p.available && (
-            <span className="text-muted-foreground">
-              {p.id === "microsoft" ? <Trans>Not offered on this server</Trans> : <Trans>Coming later</Trans>}
+    <section className="flex flex-col gap-2">
+      <h3 className="text-[13px] font-semibold text-ink-quiet">{label}</h3>
+      <RadioGroup
+        aria-label={label}
+        value={value && items.some((p) => p.id === value) ? value : null}
+        onValueChange={(next) => next && onPick(next as MigrationPresetId)}
+        className="grid gap-2"
+      >
+        {items.map((p) => (
+          <label
+            key={p.id}
+            htmlFor={`preset-${p.id}`}
+            className={cn(
+              "flex items-start gap-3 rounded-lg border p-3 has-data-checked:border-primary has-data-checked:bg-primary/5",
+              p.available ? "cursor-pointer hover:border-line-strong" : "opacity-60"
+            )}
+          >
+            <RadioGroupItem id={`preset-${p.id}`} value={p.id} disabled={!p.available} className="mt-0.5" />
+            <span className="flex min-w-0 flex-col">
+              <span className="font-medium">{p.name}</span>
+              {!p.available && (
+                <span className="text-[13px] text-ink-quiet">
+                  {p.id === "microsoft" ? <Trans>Not offered on this server</Trans> : <Trans>Coming later</Trans>}
+                </span>
+              )}
             </span>
-          )}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
+          </label>
+        ))}
+      </RadioGroup>
+    </section>
   )
 }
 
@@ -120,32 +132,54 @@ export function SourceStep({ migration, inboxId }: { migration?: Migration; inbo
     <Frame
       step="source"
       m={migration}
-      title={<Trans>Where is your mail now?</Trans>}
-      text={
-        <Trans>
-          Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you
-          connect it.
-        </Trans>
+      title={<Trans>Where should the history come from?</Trans>}
+      text={<Trans>Nothing changes at the source; Yuva only reads.</Trans>}
+      foot={
+        <Button
+          type="submit"
+          form="migration-source"
+          className="ms-auto"
+          disabled={!valid || pending || chosen?.available === false}
+        >
+          {pending && <Spinner data-icon="inline-start" />}
+          <Trans>Continue</Trans>
+        </Button>
       }
     >
       <form
-        className="flex flex-col gap-8"
+        id="migration-source"
+        className="flex flex-col gap-6"
         onSubmit={(e) => {
           e.preventDefault()
           if (chosen) go()
           else find(true)
         }}
       >
+        {presets.isPending ? (
+          <RowSkeletons count={3} />
+        ) : (
+          group(
+            t`Mailboxes`,
+            list.filter((p) => p.source === "imap")
+          )
+        )}
+        <ErrorAlert error={presets.error} />
+        {desks.length > 0 && group(t`Help desks`, desks)}
+        {files.length > 0 && group(t({ message: "File", context: "migration source" }), files)}
         <div className="flex flex-col gap-4">
           <FieldRow
             id="migration-address"
             label={desk ? <Trans>Support address</Trans> : <Trans>Mailbox address</Trans>}
             hint={
-              desk && (
+              desk ? (
                 <Trans>
                   The address your customers write to. Conversations go into the inbox whose e-mail channel receives it,
                   unless the Map step sends a brand or mailbox elsewhere.
                 </Trans>
+              ) : chosen?.source === "file" ? (
+                <Trans>The address the exported mail was sent to.</Trans>
+              ) : (
+                <Trans>The mailbox you answer from today. Yuva can find its provider from it.</Trans>
               )
             }
           >
@@ -153,7 +187,6 @@ export function SourceStep({ migration, inboxId }: { migration?: Migration; inbo
               <Input
                 id="migration-address"
                 type="email"
-                autoFocus
                 required
                 autoComplete="email"
                 value={address}
@@ -174,50 +207,7 @@ export function SourceStep({ migration, inboxId }: { migration?: Migration; inbo
           {detection && <Detection d={detection} />}
           <ErrorAlert error={detect.error} />
         </div>
-        <SettingsPart
-          title={detection ? <Trans>Not right? Pick your provider</Trans> : <Trans>Or pick your provider</Trans>}
-        >
-          {presets.isPending ? (
-            <RowSkeletons count={2} />
-          ) : (
-            group(
-              t`Mailbox`,
-              list.filter((p) => p.source === "imap")
-            )
-          )}
-          <ErrorAlert error={presets.error} />
-        </SettingsPart>
-        {desks.length > 0 && (
-          <SettingsPart
-            title={<Trans>Or move from a help desk</Trans>}
-            text={
-              <Trans>
-                Tickets come over with their replies, notes, tags, status and assignee. Enter your support address
-                above.
-              </Trans>
-            }
-          >
-            {group(t`Help desk`, desks)}
-          </SettingsPart>
-        )}
-        {files.length > 0 && (
-          <SettingsPart
-            title={<Trans>Or upload an export file</Trans>}
-            text={
-              <Trans>
-                For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a
-                zip. Enter the address its mail was sent to above.
-              </Trans>
-            }
-          >
-            {group(t`Export file`, files)}
-          </SettingsPart>
-        )}
         <ErrorAlert error={create.error ?? update.error ?? replace.error} />
-        <Button type="submit" className="self-start" disabled={!valid || pending || chosen?.available === false}>
-          {pending && <Spinner data-icon="inline-start" />}
-          <Trans>Continue</Trans>
-        </Button>
       </form>
     </Frame>
   )

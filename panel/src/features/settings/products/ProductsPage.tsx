@@ -11,7 +11,9 @@ import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { SettingCard, SettingLine, OpenCount } from "@/components/SettingRow"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { useCounts } from "@/features/inbox/queries"
+import { AddChannelDialog } from "@/features/settings/products/AddChannelDialog"
 import { channelFix, channelTabLink, needsAttention, sendingFailure } from "@/features/settings/products/channelState"
 import { ChannelStateBadge, ChannelSummary } from "@/features/settings/products/ChannelText"
 import { useInboxChannels } from "@/features/settings/products/inboxQueries"
@@ -19,6 +21,7 @@ import { useMailboxOwner } from "@/features/settings/products/mailboxOwner"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useAddress } from "@/hooks/use-address"
 import type { Channel, Inbox } from "@/lib/api"
+import { managesInbox } from "@/lib/mailbox"
 import { useEnumText } from "@/lib/enums"
 import { useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
@@ -146,11 +149,20 @@ export function ProductsPage() {
   const lockedShown = locked.filter(
     (i) => (!only || i.mailbox?.orphaned) && (!q || i.name.toLocaleLowerCase().includes(q))
   )
+  const [adding, setAdding] = useState(false)
+  const managed = (inboxes.data ?? []).filter((i) => managesInbox(i, canManage) && !i.mailbox)
   const add = canManage && (
-    <LinkButton to="/setup/new">
-      <PlusIcon data-icon="inline-start" />
-      <Trans>Add product</Trans>
-    </LinkButton>
+    <>
+      <LinkButton variant="outline" to="/setup/new">
+        <Trans>Add product</Trans>
+      </LinkButton>
+      {managed.length > 0 && (
+        <Button onClick={() => setAdding(true)}>
+          <PlusIcon data-icon="inline-start" />
+          <Trans>Add channel</Trans>
+        </Button>
+      )}
+    </>
   )
   const total = rows.length + locked.length
   return (
@@ -227,6 +239,7 @@ export function ProductsPage() {
           )}
         </>
       )}
+      {adding && <AddChannelDialog products={managed} onClose={() => setAdding(false)} />}
     </SettingsPage>
   )
 }

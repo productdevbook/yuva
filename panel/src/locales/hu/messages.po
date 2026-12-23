@@ -2406,10 +2406,6 @@ msgstr "Egy piszkozatot szerkesztettek"
 msgid "A draft was written"
 msgstr "Egy piszkozatot megírtak"
 
-#: src/features/migrations/Frame.tsx
-msgid "A dry run: check once more before copying."
-msgstr "Próbafuttatás: másolás előtt ellenőrizd még egyszer."
-
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "A figure left empty here follows the target for all products."
 msgstr "Az itt üresen hagyott érték a minden termékre érvényes célt követi."
@@ -3221,10 +3217,16 @@ msgid "Add Cc or Bcc"
 msgstr "Másolat vagy titkos másolat hozzáadása"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ProductsPage.tsx
 msgid "Add channel"
 msgstr "Csatorna hozzáadása"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Add channel · {step} / {steps}"
+msgstr "Csatorna hozzáadása · {step} / {steps}"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
@@ -5184,6 +5186,7 @@ msgstr "Ayşe"
 
 #: src/components/PageBar.tsx
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/TeamStep.tsx
 msgid "Back"
@@ -5844,7 +5847,6 @@ msgstr "A tanúsítvány lejár: {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
-#: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -5986,12 +5988,25 @@ msgstr "A küldési domain módosítása kikapcsolja a DKIM-aláírást, amíg �
 #: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Channel"
 msgstr "Csatorna"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added."
+msgstr "Csatorna hozzáadva."
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. Add this code:"
+msgstr "Csatorna hozzáadva. Illessze be ezt a kódot:"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. So the e-mail you send does not land in spam, add the DNS records."
+msgstr "Csatorna hozzáadva. Hogy a levelei ne kerüljenek a spambe, adja hozzá a DNS-rekordokat."
 
 #: src/features/setup/SetupPreview.tsx
 msgid "Channel key"
@@ -6868,6 +6883,7 @@ msgstr "Tartalom"
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/migrations/SourceStep.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 msgid "Continue"
 msgstr "Folytatás"
@@ -8383,6 +8399,7 @@ msgstr "kész"
 #: src/features/overview/SetupSteps.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/SecretDialog.tsx
 #: src/features/status/MonitorToken.tsx
 msgid "Done"
@@ -9078,10 +9095,6 @@ msgstr "Adj meg egy http vagy https URL-t felhasználónév és jelszó nélkül
 msgid "Enter one valid e-mail address."
 msgstr "Adjon meg egy érvényes e-mail-címet."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you connect it."
-msgstr "Add meg annak a postafióknak a címét, amelyből ma válaszolsz. A Yuva megkeresi a szolgáltatóját; semmi sem kerül olvasásra, amíg nem csatlakoztatod."
-
 #: src/features/migrations/guides.ts
 msgid "Enter the address of your Chatwoot, the account number and the token below. Reset the token in Chatwoot when the migration is done."
 msgstr "Adja meg alább a Chatwoot címét, a fiókszámot és a tokent. Az áttelepítés végén állítsa vissza a tokent a Chatwootban."
@@ -9397,7 +9410,6 @@ msgstr "Beszélgetések exportálása az üzeneteikkel együtt"
 msgid "Export data"
 msgstr "Adatok exportálása"
 
-#: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
 msgstr "Exportfájl"
@@ -9559,6 +9571,11 @@ msgstr "Számok lista szerint"
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
+msgid "File"
+msgstr "Fájl"
+
+#: src/features/migrations/SourceStep.tsx
+msgctxt "migration source"
 msgid "File"
 msgstr "Fájl"
 
@@ -9888,10 +9905,6 @@ msgstr "8 órára"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "For a client that only starts local programs, use the <0>yuva mcp stdio</0> bridge from the setup guide."
 msgstr "Olyan klienshez, amely csak helyi programokat indít, használd a telepítési útmutató <0>yuva mcp stdio</0> hídját."
-
-#: src/features/migrations/SourceStep.tsx
-msgid "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a zip. Enter the address its mail was sent to above."
-msgstr "Nagyon nagy postafiókhoz, vagy olyanhoz, amelybe a Yuva nem tud bejelentkezni: Google Takeout, mbox, vagy .eml vagy Maildir zipben. Fent add meg azt a címet, amelyre a leveleit küldték."
 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
@@ -10554,8 +10567,8 @@ msgid "Help centers are turned off on this server."
 msgstr "A súgóközpontok ki vannak kapcsolva ezen a szerveren."
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Help desk"
-msgstr "Ügyfélszolgálat"
+msgid "Help desks"
+msgstr "Ügyfélszolgálati rendszerek"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Help Scout has no read-only permission, so the app could change data; Yuva's connection refuses every request that is not a read."
@@ -10652,10 +10665,6 @@ msgstr "Legmagasabb prioritás elöl"
 #: src/features/status/StatusPage.tsx
 msgid "History"
 msgstr "Előzmények"
-
-#: src/features/migrations/Frame.tsx
-msgid "History arrives newest first; your team keeps working meanwhile."
-msgstr "Az előzmények a legújabbtól érkeznek; a csapatod közben dolgozik tovább."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -12937,14 +12946,11 @@ msgid "Mail to your support address, answered from it"
 msgstr "A támogatási címedre érkező levelek, arról megválaszolva"
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Mailbox"
-msgstr "Postaláda"
-
-#: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
 msgstr "Postafiók címe"
 
 #: src/features/migrations/parts.tsx
+#: src/features/migrations/SourceStep.tsx
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Mailboxes"
 msgstr "Postafiókok"
@@ -15381,10 +15387,6 @@ msgstr "Nincs kész"
 msgid "Not ready yet"
 msgstr "Még nem kész"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Not right? Pick your provider"
-msgstr "Nem stimmel? Válaszd ki a szolgáltatódat"
-
 #: src/features/settings/rules/text.ts
 msgid "not run"
 msgstr "nem futott le"
@@ -15548,6 +15550,10 @@ msgstr "Semmi sem érkezett."
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "A(z) {provider} szolgáltatásban semmi sem változott; megtarthatod a fiókot archívumként."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Nothing changes at the source; Yuva only reads."
+msgstr "A forrásban semmi nem változik; a Yuva csak olvas."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing done yet"
@@ -16669,6 +16675,10 @@ msgstr "Válasz megnyitása"
 msgid "Open status page"
 msgstr "Állapotoldal megnyitása"
 
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Open the channel"
+msgstr "Csatorna megnyitása"
+
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
@@ -16831,17 +16841,9 @@ msgstr "Vagy továbbítsd az ennek a címnek szóló leveleket a Yuva-tárolóba
 msgid "Or let bots send in the API key settings."
 msgstr "Vagy engedd a botoknak a küldést az API-kulcs beállításaiban."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Or move from a help desk"
-msgstr "Vagy költözz egy helpdeskről"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or pick your provider"
-msgstr "Vagy válaszd ki a szolgáltatódat"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or put this in <0>~/.cursor/mcp.json</0> for every project, or in <1>.cursor/mcp.json</1> for one:"
@@ -16854,10 +16856,6 @@ msgstr "Vagy futtasd a <0>/mcp</0> parancsot egy munkamenetben. Böngésző nél
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or run the command below, or put the configuration in <0>.vscode/mcp.json</0> (or run <1>MCP: Add Server</1>):"
 msgstr "Vagy futtasd az alábbi parancsot, vagy tedd a konfigurációt a <0>.vscode/mcp.json</0> fájlba (vagy futtasd az <1>MCP: Add Server</1> parancsot):"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or upload an export file"
-msgstr "Vagy tölts fel egy exportfájlt"
 
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/settings/inbox/SlaPage.tsx
@@ -18581,10 +18579,6 @@ msgstr "Beolvasva a csapatod címeinek javaslatához: a levelei az Összes levé
 #: src/features/settings/connections/apiText.ts
 msgid "Read What's new changelogs and their entries"
 msgstr "Az Újdonságok változásnaplóinak és bejegyzéseinek olvasása"
-
-#: src/features/migrations/Frame.tsx
-msgid "Read-only access to the source."
-msgstr "Csak olvasási hozzáférés a forráshoz."
 
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -20751,10 +20745,6 @@ msgstr "Küldj nekem egy kódot"
 msgid "Send me one now"
 msgstr "Küldj most egyet"
 
-#: src/features/migrations/Frame.tsx
-msgid "Send new mail to Yuva; Yuva checks that it arrives."
-msgstr "Küldj új levelet a Yuvának; a Yuva ellenőrzi, hogy megérkezik-e."
-
 #: src/features/status/EmailSubscribers.tsx
 msgid "Send notices by e-mail"
 msgstr "Értesítések küldése e-mailben"
@@ -21469,6 +21459,10 @@ msgstr "Megjelenítés elküldöttként"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "Show conversations"
 msgstr "Beszélgetések megjelenítése"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Show DNS records"
+msgstr "DNS-rekordok megjelenítése"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
@@ -22987,10 +22981,6 @@ msgstr "A szinkronizálás leáll, és a Yuva tokenje a(z) {provider} szolgálta
 msgid "Syncing"
 msgstr "Szinkronizálás"
 
-#: src/features/migrations/Frame.tsx
-msgid "Syncing stops and the access details are deleted."
-msgstr "A szinkronizálás leáll, és a hozzáférési adatok törlődnek."
-
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -23362,6 +23352,10 @@ msgstr "A cím, amelyre az ügyfelek írnak; az oda érkező levelek ebbe a csat
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "A címnek https-sel kell kezdődnie."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The address the exported mail was sent to."
+msgstr "A cím, ahová az exportált leveleket küldték."
 
 #: src/features/migrations/SourceStep.tsx
 msgid "The address your customers write to. Conversations go into the inbox whose e-mail channel receives it, unless the Map step sends a brand or mailbox elsewhere."
@@ -24346,6 +24340,10 @@ msgstr "A postafiók elutasította a bejelentkezést"
 #: src/features/migrations/text.ts
 msgid "The mailbox refused the sign-in over IMAP"
 msgstr "A postafiók elutasította a bejelentkezést IMAP-on"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The mailbox you answer from today. Yuva can find its provider from it."
+msgstr "A postafiók, ahonnan ma válaszol. A Yuva ebből megtalálja a szolgáltatót."
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
@@ -26191,10 +26189,6 @@ msgstr "Nem érkezett meg a jegyet tartalmazó e-mail"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Ticket e-mail does not arrive after payment"
 msgstr "A jegyet tartalmazó e-mail fizetés után nem érkezik meg"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Tickets come over with their replies, notes, tags, status and assignee. Enter your support address above."
-msgstr "A jegyek a válaszaikkal, jegyzeteikkel, címkéikkel, állapotukkal és felelősükkel együtt jönnek át. Fent add meg a támogatási címed."
 
 #: src/components/ChartBlock.tsx
 #: src/components/SendLater.tsx
@@ -28284,14 +28278,6 @@ msgstr "Hová írnak az ügyfelek a(z) {0} számára; minden csatornának saját
 msgid "Where does it go?"
 msgstr "Hova megy?"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Where is your mail now?"
-msgstr "Hol van most a leveled?"
-
-#: src/features/migrations/Frame.tsx
-msgid "Where it goes, and which addresses are your team's."
-msgstr "Hová megy, és mely címek tartoznak a csapatodhoz."
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Where new issues go when nobody picks a repository, as owner/repo."
 msgstr "Where new issues go when nobody picks a repository, as owner/repo."
@@ -28303,6 +28289,10 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 #: src/features/setup/AddChannelPage.tsx
 msgid "Where should customers write to {name}?"
 msgstr "Hová írjanak az ügyfelek a(z) {name} számára?"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Where should the history come from?"
+msgstr "Honnan jöjjön az előzmény?"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
@@ -28316,13 +28306,9 @@ msgstr "Hol töltődött be a csevegés"
 msgid "Where they come from"
 msgstr "Honnan jönnek"
 
-#: src/features/migrations/Frame.tsx
-msgid "Where your e-mail is now."
-msgstr "Hol van most az e-mailed."
-
-#: src/features/migrations/Frame.tsx
-msgid "Which folders, and how far back."
-msgstr "Mely mappák, és mennyire visszamenőleg."
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Where will your customers write to you from?"
+msgstr "Honnan írnak majd az ügyfelei?"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Which mail it answers"
@@ -28335,6 +28321,10 @@ msgstr "Melyik termékhez van?"
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Which product is the list for?"
 msgstr "Melyik termékhez tartozik a lista?"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Which product?"
+msgstr "Melyik termék?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

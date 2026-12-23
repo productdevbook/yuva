@@ -2400,10 +2400,6 @@ msgstr "A draft was edited"
 msgid "A draft was written"
 msgstr "A draft was written"
 
-#: src/features/migrations/Frame.tsx
-msgid "A dry run: check once more before copying."
-msgstr "A dry run: check once more before copying."
-
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "A figure left empty here follows the target for all products."
 msgstr "A figure left empty here follows the target for all products."
@@ -3215,10 +3211,16 @@ msgid "Add Cc or Bcc"
 msgstr "Add Cc or Bcc"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ProductsPage.tsx
 msgid "Add channel"
 msgstr "Add channel"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Add channel · {step} / {steps}"
+msgstr "Add channel · {step} / {steps}"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
@@ -5178,6 +5180,7 @@ msgstr "Ayşe"
 
 #: src/components/PageBar.tsx
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/TeamStep.tsx
 msgid "Back"
@@ -5838,7 +5841,6 @@ msgstr "Certificate expires {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
-#: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -5980,12 +5982,25 @@ msgstr "Changing the sending domain turns DKIM signing off until you enable it a
 #: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Channel"
 msgstr "Channel"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added."
+msgstr "Channel added."
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. Add this code:"
+msgstr "Channel added. Add this code:"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. So the e-mail you send does not land in spam, add the DNS records."
+msgstr "Channel added. So the e-mail you send does not land in spam, add the DNS records."
 
 #: src/features/setup/SetupPreview.tsx
 msgid "Channel key"
@@ -6862,6 +6877,7 @@ msgstr "Content"
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/migrations/SourceStep.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 msgid "Continue"
 msgstr "Continue"
@@ -8377,6 +8393,7 @@ msgstr "done"
 #: src/features/overview/SetupSteps.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/SecretDialog.tsx
 #: src/features/status/MonitorToken.tsx
 msgid "Done"
@@ -9072,10 +9089,6 @@ msgstr "Enter an http or https URL without a user name or password."
 msgid "Enter one valid e-mail address."
 msgstr "Enter one valid e-mail address."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you connect it."
-msgstr "Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you connect it."
-
 #: src/features/migrations/guides.ts
 msgid "Enter the address of your Chatwoot, the account number and the token below. Reset the token in Chatwoot when the migration is done."
 msgstr "Enter the address of your Chatwoot, the account number and the token below. Reset the token in Chatwoot when the migration is done."
@@ -9391,7 +9404,6 @@ msgstr "Export conversations with their messages"
 msgid "Export data"
 msgstr "Export data"
 
-#: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
 msgstr "Export file"
@@ -9553,6 +9565,11 @@ msgstr "Figures by list"
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
+msgid "File"
+msgstr "File"
+
+#: src/features/migrations/SourceStep.tsx
+msgctxt "migration source"
 msgid "File"
 msgstr "File"
 
@@ -9882,10 +9899,6 @@ msgstr "For 8 hours"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "For a client that only starts local programs, use the <0>yuva mcp stdio</0> bridge from the setup guide."
 msgstr "For a client that only starts local programs, use the <0>yuva mcp stdio</0> bridge from the setup guide."
-
-#: src/features/migrations/SourceStep.tsx
-msgid "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a zip. Enter the address its mail was sent to above."
-msgstr "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a zip. Enter the address its mail was sent to above."
 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
@@ -10548,8 +10561,8 @@ msgid "Help centers are turned off on this server."
 msgstr "Help centers are turned off on this server."
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Help desk"
-msgstr "Help desk"
+msgid "Help desks"
+msgstr "Help desks"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Help Scout has no read-only permission, so the app could change data; Yuva's connection refuses every request that is not a read."
@@ -10646,10 +10659,6 @@ msgstr "Highest priority first"
 #: src/features/status/StatusPage.tsx
 msgid "History"
 msgstr "History"
-
-#: src/features/migrations/Frame.tsx
-msgid "History arrives newest first; your team keeps working meanwhile."
-msgstr "History arrives newest first; your team keeps working meanwhile."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -12931,14 +12940,11 @@ msgid "Mail to your support address, answered from it"
 msgstr "Mail to your support address, answered from it"
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Mailbox"
-msgstr "Mailbox"
-
-#: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
 msgstr "Mailbox address"
 
 #: src/features/migrations/parts.tsx
+#: src/features/migrations/SourceStep.tsx
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Mailboxes"
 msgstr "Mailboxes"
@@ -15375,10 +15381,6 @@ msgstr "Not ready"
 msgid "Not ready yet"
 msgstr "Not ready yet"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Not right? Pick your provider"
-msgstr "Not right? Pick your provider"
-
 #: src/features/settings/rules/text.ts
 msgid "not run"
 msgstr "not run"
@@ -15542,6 +15544,10 @@ msgstr "Nothing came in."
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "Nothing changed in {provider}; keep the account as an archive if you like."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Nothing changes at the source; Yuva only reads."
+msgstr "Nothing changes at the source; Yuva only reads."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing done yet"
@@ -16663,6 +16669,10 @@ msgstr "Open reply"
 msgid "Open status page"
 msgstr "Open status page"
 
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Open the channel"
+msgstr "Open the channel"
+
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
@@ -16825,17 +16835,9 @@ msgstr "Or forward mail for this address to the Cloudflare Email Worker in edge/
 msgid "Or let bots send in the API key settings."
 msgstr "Or let bots send in the API key settings."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Or move from a help desk"
-msgstr "Or move from a help desk"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or pick your provider"
-msgstr "Or pick your provider"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or put this in <0>~/.cursor/mcp.json</0> for every project, or in <1>.cursor/mcp.json</1> for one:"
@@ -16848,10 +16850,6 @@ msgstr "Or run <0>/mcp</0> inside a session. On a machine without a browser, add
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or run the command below, or put the configuration in <0>.vscode/mcp.json</0> (or run <1>MCP: Add Server</1>):"
 msgstr "Or run the command below, or put the configuration in <0>.vscode/mcp.json</0> (or run <1>MCP: Add Server</1>):"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or upload an export file"
-msgstr "Or upload an export file"
 
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/settings/inbox/SlaPage.tsx
@@ -18575,10 +18573,6 @@ msgstr "Read to suggest your team's addresses: its mail comes from All mail."
 #: src/features/settings/connections/apiText.ts
 msgid "Read What's new changelogs and their entries"
 msgstr "Read What's new changelogs and their entries"
-
-#: src/features/migrations/Frame.tsx
-msgid "Read-only access to the source."
-msgstr "Read-only access to the source."
 
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -20745,10 +20739,6 @@ msgstr "Send me a code"
 msgid "Send me one now"
 msgstr "Send me one now"
 
-#: src/features/migrations/Frame.tsx
-msgid "Send new mail to Yuva; Yuva checks that it arrives."
-msgstr "Send new mail to Yuva; Yuva checks that it arrives."
-
 #: src/features/status/EmailSubscribers.tsx
 msgid "Send notices by e-mail"
 msgstr "Send notices by e-mail"
@@ -21463,6 +21453,10 @@ msgstr "Show as sent"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "Show conversations"
 msgstr "Show conversations"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Show DNS records"
+msgstr "Show DNS records"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
@@ -22981,10 +22975,6 @@ msgstr "Sync stops and Yuva's token for {provider} is deleted. What reaches only
 msgid "Syncing"
 msgstr "Syncing"
 
-#: src/features/migrations/Frame.tsx
-msgid "Syncing stops and the access details are deleted."
-msgstr "Syncing stops and the access details are deleted."
-
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -23356,6 +23346,10 @@ msgstr "The address customers write to; mail that arrives there lands on this ch
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "The address must start with https."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The address the exported mail was sent to."
+msgstr "The address the exported mail was sent to."
 
 #: src/features/migrations/SourceStep.tsx
 msgid "The address your customers write to. Conversations go into the inbox whose e-mail channel receives it, unless the Map step sends a brand or mailbox elsewhere."
@@ -24340,6 +24334,10 @@ msgstr "The mailbox refused the sign-in"
 #: src/features/migrations/text.ts
 msgid "The mailbox refused the sign-in over IMAP"
 msgstr "The mailbox refused the sign-in over IMAP"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The mailbox you answer from today. Yuva can find its provider from it."
+msgstr "The mailbox you answer from today. Yuva can find its provider from it."
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
@@ -26185,10 +26183,6 @@ msgstr "Ticket e-mail did not arrive"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Ticket e-mail does not arrive after payment"
 msgstr "Ticket e-mail does not arrive after payment"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Tickets come over with their replies, notes, tags, status and assignee. Enter your support address above."
-msgstr "Tickets come over with their replies, notes, tags, status and assignee. Enter your support address above."
 
 #: src/components/ChartBlock.tsx
 #: src/components/SendLater.tsx
@@ -28278,14 +28272,6 @@ msgstr "Where customers write to {0}; each channel has its own page for settings
 msgid "Where does it go?"
 msgstr "Where does it go?"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Where is your mail now?"
-msgstr "Where is your mail now?"
-
-#: src/features/migrations/Frame.tsx
-msgid "Where it goes, and which addresses are your team's."
-msgstr "Where it goes, and which addresses are your team's."
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Where new issues go when nobody picks a repository, as owner/repo."
 msgstr "Where new issues go when nobody picks a repository, as owner/repo."
@@ -28297,6 +28283,10 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 #: src/features/setup/AddChannelPage.tsx
 msgid "Where should customers write to {name}?"
 msgstr "Where should customers write to {name}?"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Where should the history come from?"
+msgstr "Where should the history come from?"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
@@ -28310,13 +28300,9 @@ msgstr "Where the chat loaded"
 msgid "Where they come from"
 msgstr "Where they come from"
 
-#: src/features/migrations/Frame.tsx
-msgid "Where your e-mail is now."
-msgstr "Where your e-mail is now."
-
-#: src/features/migrations/Frame.tsx
-msgid "Which folders, and how far back."
-msgstr "Which folders, and how far back."
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Where will your customers write to you from?"
+msgstr "Where will your customers write to you from?"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Which mail it answers"
@@ -28329,6 +28315,10 @@ msgstr "Which product is it for?"
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Which product is the list for?"
 msgstr "Which product is the list for?"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Which product?"
+msgstr "Which product?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

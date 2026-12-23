@@ -2406,10 +2406,6 @@ msgstr "ஒரு வரைவு திருத்தப்பட்டது"
 msgid "A draft was written"
 msgstr "ஒரு வரைவு எழுதப்பட்டது"
 
-#: src/features/migrations/Frame.tsx
-msgid "A dry run: check once more before copying."
-msgstr "சோதனை ஓட்டம்: நகலெடுக்கும் முன் மீண்டும் ஒருமுறை சரிபாருங்கள்."
-
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "A figure left empty here follows the target for all products."
 msgstr "இங்கே காலியாக விடப்பட்ட எண் அனைத்துத் தயாரிப்புகளுக்கான இலக்கைப் பின்பற்றும்."
@@ -3221,10 +3217,16 @@ msgid "Add Cc or Bcc"
 msgstr "Cc அல்லது Bcc சேர்"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ProductsPage.tsx
 msgid "Add channel"
 msgstr "சேனலைச் சேர்"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Add channel · {step} / {steps}"
+msgstr "சேனலைச் சேர் · {step} / {steps}"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
@@ -5184,6 +5186,7 @@ msgstr "Ayşe"
 
 #: src/components/PageBar.tsx
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/TeamStep.tsx
 msgid "Back"
@@ -5844,7 +5847,6 @@ msgstr "சான்றிதழ் {date} அன்று காலாவதி
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
-#: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -5986,12 +5988,25 @@ msgstr "அனுப்பும் டொமைனை மாற்றினா�
 #: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Channel"
 msgstr "சேனல்"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added."
+msgstr "சேனல் சேர்க்கப்பட்டது."
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. Add this code:"
+msgstr "சேனல் சேர்க்கப்பட்டது. இந்தக் குறியீட்டைச் சேர்க்கவும்:"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. So the e-mail you send does not land in spam, add the DNS records."
+msgstr "சேனல் சேர்க்கப்பட்டது. உங்கள் மின்னஞ்சல் ஸ்பேமுக்குச் செல்லாமல் இருக்க DNS பதிவுகளைச் சேர்க்கவும்."
 
 #: src/features/setup/SetupPreview.tsx
 msgid "Channel key"
@@ -6868,6 +6883,7 @@ msgstr "உள்ளடக்கம்"
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/migrations/SourceStep.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 msgid "Continue"
 msgstr "தொடர்"
@@ -8383,6 +8399,7 @@ msgstr "முடிந்தது"
 #: src/features/overview/SetupSteps.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/SecretDialog.tsx
 #: src/features/status/MonitorToken.tsx
 msgid "Done"
@@ -9078,10 +9095,6 @@ msgstr "பயனர் பெயர் அல்லது கடவுச்ச
 msgid "Enter one valid e-mail address."
 msgstr "ஒரு செல்லுபடியான மின்னஞ்சல் முகவரியை உள்ளிடுக."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you connect it."
-msgstr "இன்று நீங்கள் பதிலளிக்கும் அஞ்சல்பெட்டியின் முகவரியை உள்ளிடுங்கள். Yuva அதன் வழங்குநரைக் கண்டறியும்; நீங்கள் இணைக்கும் வரை எதுவும் படிக்கப்படாது."
-
 #: src/features/migrations/guides.ts
 msgid "Enter the address of your Chatwoot, the account number and the token below. Reset the token in Chatwoot when the migration is done."
 msgstr "கீழே உங்கள் Chatwoot முகவரி, கணக்கு எண் மற்றும் டோக்கனை உள்ளிடவும். இடமாற்றம் முடிந்ததும் Chatwoot-இல் டோக்கனை மீட்டமைக்கவும்."
@@ -9397,7 +9410,6 @@ msgstr "உரையாடல்களை அவற்றின் செய்�
 msgid "Export data"
 msgstr "தரவை ஏற்றுமதி செய்"
 
-#: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
 msgstr "ஏற்றுமதிக் கோப்பு"
@@ -9559,6 +9571,11 @@ msgstr "பட்டியல் வாரியாகப் புள்ளி�
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
+msgid "File"
+msgstr "கோப்பு"
+
+#: src/features/migrations/SourceStep.tsx
+msgctxt "migration source"
 msgid "File"
 msgstr "கோப்பு"
 
@@ -9888,10 +9905,6 @@ msgstr "8 மணி நேரத்துக்கு"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "For a client that only starts local programs, use the <0>yuva mcp stdio</0> bridge from the setup guide."
 msgstr "உள்ளூர் நிரல்களை மட்டும் தொடங்கும் கிளையன்ட்டுக்கு, அமைவு வழிகாட்டியிலிருந்து <0>yuva mcp stdio</0> பாலத்தைப் பயன்படுத்துங்கள்."
-
-#: src/features/migrations/SourceStep.tsx
-msgid "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a zip. Enter the address its mail was sent to above."
-msgstr "மிகப் பெரிய அஞ்சல்பெட்டிக்கு, அல்லது Yuva உள்நுழைய முடியாததற்கு: Google Takeout, mbox, அல்லது zip-இல் .eml அல்லது Maildir. அதன் அஞ்சல் அனுப்பப்பட்ட முகவரியை மேலே உள்ளிடுங்கள்."
 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
@@ -10554,8 +10567,8 @@ msgid "Help centers are turned off on this server."
 msgstr "இந்தச் சேவையகத்தில் உதவி மையங்கள் அணைக்கப்பட்டுள்ளன."
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Help desk"
-msgstr "உதவி மையம்"
+msgid "Help desks"
+msgstr "ஹெல்ப் டெஸ்க்குகள்"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Help Scout has no read-only permission, so the app could change data; Yuva's connection refuses every request that is not a read."
@@ -10652,10 +10665,6 @@ msgstr "அதிக முன்னுரிமை முதலில்"
 #: src/features/status/StatusPage.tsx
 msgid "History"
 msgstr "வரலாறு"
-
-#: src/features/migrations/Frame.tsx
-msgid "History arrives newest first; your team keeps working meanwhile."
-msgstr "வரலாறு புதியது முதலில் வருகிறது; அதற்கிடையில் உங்கள் குழு வேலையைத் தொடரும்."
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -12937,14 +12946,11 @@ msgid "Mail to your support address, answered from it"
 msgstr "உங்கள் ஆதரவு முகவரிக்கு வரும் அஞ்சல், அதிலிருந்தே பதில்"
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Mailbox"
-msgstr "அஞ்சல்பெட்டி"
-
-#: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
 msgstr "அஞ்சல்பெட்டி முகவரி"
 
 #: src/features/migrations/parts.tsx
+#: src/features/migrations/SourceStep.tsx
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Mailboxes"
 msgstr "அஞ்சல்பெட்டிகள்"
@@ -15381,10 +15387,6 @@ msgstr "தயாராக இல்லை"
 msgid "Not ready yet"
 msgstr "இன்னும் தயாராகவில்லை"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Not right? Pick your provider"
-msgstr "சரியில்லையா? உங்கள் வழங்குநரைத் தேர்ந்தெடுங்கள்"
-
 #: src/features/settings/rules/text.ts
 msgid "not run"
 msgstr "இயக்கப்படவில்லை"
@@ -15548,6 +15550,10 @@ msgstr "எதுவும் வரவில்லை."
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider}-இல் எதுவும் மாறவில்லை; விரும்பினால் கணக்கைக் காப்பகமாக வைத்திருங்கள்."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Nothing changes at the source; Yuva only reads."
+msgstr "மூலத்தில் எதுவும் மாறாது; Yuva படிக்க மட்டுமே செய்யும்."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing done yet"
@@ -16669,6 +16675,10 @@ msgstr "பதிலைத் திற"
 msgid "Open status page"
 msgstr "நிலைப் பக்கத்தைத் திற"
 
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Open the channel"
+msgstr "சேனலைத் திற"
+
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
@@ -16831,17 +16841,9 @@ msgstr "அல்லது இந்த முகவரிக்கான அஞ
 msgid "Or let bots send in the API key settings."
 msgstr "அல்லது API விசை அமைப்புகளில் போட்களை அனுப்ப அனுமதிக்கவும்."
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Or move from a help desk"
-msgstr "அல்லது உதவி மையத்திலிருந்து மாறுங்கள்"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or pick your provider"
-msgstr "அல்லது உங்கள் வழங்குநரைத் தேர்ந்தெடுங்கள்"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or put this in <0>~/.cursor/mcp.json</0> for every project, or in <1>.cursor/mcp.json</1> for one:"
@@ -16854,10 +16856,6 @@ msgstr "அல்லது அமர்வுக்குள் <0>/mcp</0> ஓ�
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or run the command below, or put the configuration in <0>.vscode/mcp.json</0> (or run <1>MCP: Add Server</1>):"
 msgstr "அல்லது கீழே உள்ள கட்டளையை ஓட்டுங்கள், அல்லது உள்ளமைவை <0>.vscode/mcp.json</0>-இல் வையுங்கள் (அல்லது <1>MCP: Add Server</1> ஓட்டுங்கள்):"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or upload an export file"
-msgstr "அல்லது ஏற்றுமதிக் கோப்பைப் பதிவேற்றுங்கள்"
 
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/settings/inbox/SlaPage.tsx
@@ -18581,10 +18579,6 @@ msgstr "உங்கள் குழுவின் முகவரிகளை�
 #: src/features/settings/connections/apiText.ts
 msgid "Read What's new changelogs and their entries"
 msgstr "\"புதியவை\" மாற்றப் பதிவுகளையும் அவற்றின் உள்ளீடுகளையும் படிக்கவும்"
-
-#: src/features/migrations/Frame.tsx
-msgid "Read-only access to the source."
-msgstr "மூலத்துக்குப் படிக்க மட்டும் அணுகல்."
 
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -20751,10 +20745,6 @@ msgstr "எனக்குக் குறியீட்டை அனுப்�
 msgid "Send me one now"
 msgstr "இப்போது ஒன்றை அனுப்பு"
 
-#: src/features/migrations/Frame.tsx
-msgid "Send new mail to Yuva; Yuva checks that it arrives."
-msgstr "Yuva வுக்குப் புதிய அஞ்சலை அனுப்பவும்; அது வந்து சேர்கிறதா என Yuva சரிபார்க்கும்."
-
 #: src/features/status/EmailSubscribers.tsx
 msgid "Send notices by e-mail"
 msgstr "அறிவிப்புகளை மின்னஞ்சலில் அனுப்பு"
@@ -21469,6 +21459,10 @@ msgstr "அனுப்பியதாகக் காட்டு"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "Show conversations"
 msgstr "உரையாடல்களைக் காட்டு"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Show DNS records"
+msgstr "DNS பதிவுகளைக் காட்டு"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
@@ -22987,10 +22981,6 @@ msgstr "ஒத்திசைவு நிற்கும், {provider}-க்�
 msgid "Syncing"
 msgstr "ஒத்திசைகிறது"
 
-#: src/features/migrations/Frame.tsx
-msgid "Syncing stops and the access details are deleted."
-msgstr "ஒத்திசைவு நின்று அணுகல் விவரங்கள் நீக்கப்படும்."
-
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -23362,6 +23352,10 @@ msgstr "வாடிக்கையாளர்கள் எழுதும் �
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "முகவரி https உடன் தொடங்க வேண்டும்."
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The address the exported mail was sent to."
+msgstr "ஏற்றுமதி செய்த மின்னஞ்சல்கள் அனுப்பப்பட்ட முகவரி."
 
 #: src/features/migrations/SourceStep.tsx
 msgid "The address your customers write to. Conversations go into the inbox whose e-mail channel receives it, unless the Map step sends a brand or mailbox elsewhere."
@@ -24346,6 +24340,10 @@ msgstr "அஞ்சல்பெட்டி உள்நுழைவை மற�
 #: src/features/migrations/text.ts
 msgid "The mailbox refused the sign-in over IMAP"
 msgstr "அஞ்சல்பெட்டி IMAP வழி உள்நுழைவை மறுத்தது"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The mailbox you answer from today. Yuva can find its provider from it."
+msgstr "இன்று நீங்கள் பதிலளிக்கும் அஞ்சல்பெட்டி. Yuva இதிலிருந்து வழங்குநரைக் கண்டறியும்."
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
@@ -26191,10 +26189,6 @@ msgstr "டிக்கெட் மின்னஞ்சல் வரவில�
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Ticket e-mail does not arrive after payment"
 msgstr "பணம் செலுத்திய பிறகு டிக்கெட் மின்னஞ்சல் வருவதில்லை"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Tickets come over with their replies, notes, tags, status and assignee. Enter your support address above."
-msgstr "டிக்கெட்டுகள் அவற்றின் பதில்கள், குறிப்புகள், குறிச்சொற்கள், நிலை, ஒதுக்கப்பட்டவருடன் வரும். மேலே உங்கள் ஆதரவு முகவரியை உள்ளிடுங்கள்."
 
 #: src/components/ChartBlock.tsx
 #: src/components/SendLater.tsx
@@ -28284,14 +28278,6 @@ msgstr "{0} க்கு வாடிக்கையாளர்கள் எங
 msgid "Where does it go?"
 msgstr "இது எங்கே செல்கிறது?"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Where is your mail now?"
-msgstr "உங்கள் அஞ்சல் இப்போது எங்கே உள்ளது?"
-
-#: src/features/migrations/Frame.tsx
-msgid "Where it goes, and which addresses are your team's."
-msgstr "அது எங்கே செல்கிறது, எந்த முகவரிகள் உங்கள் குழுவுடையவை."
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Where new issues go when nobody picks a repository, as owner/repo."
 msgstr "Where new issues go when nobody picks a repository, as owner/repo."
@@ -28303,6 +28289,10 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 #: src/features/setup/AddChannelPage.tsx
 msgid "Where should customers write to {name}?"
 msgstr "{name} க்கு வாடிக்கையாளர்கள் எங்கே எழுத வேண்டும்?"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Where should the history come from?"
+msgstr "வரலாறு எங்கிருந்து வர வேண்டும்?"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
@@ -28316,13 +28306,9 @@ msgstr "அரட்டை எங்கே ஏற்றப்பட்டது"
 msgid "Where they come from"
 msgstr "அவர்கள் எங்கிருந்து வருகிறார்கள்"
 
-#: src/features/migrations/Frame.tsx
-msgid "Where your e-mail is now."
-msgstr "உங்கள் மின்னஞ்சல் இப்போது எங்கே உள்ளது."
-
-#: src/features/migrations/Frame.tsx
-msgid "Which folders, and how far back."
-msgstr "எந்தக் கோப்புறைகள், எவ்வளவு பின்னோக்கி."
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Where will your customers write to you from?"
+msgstr "உங்கள் வாடிக்கையாளர்கள் எங்கிருந்து எழுதுவார்கள்?"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Which mail it answers"
@@ -28335,6 +28321,10 @@ msgstr "இது எந்தத் தயாரிப்புக்கு?"
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Which product is the list for?"
 msgstr "இந்தப் பட்டியல் எந்தத் தயாரிப்புக்கானது?"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Which product?"
+msgstr "எந்தத் தயாரிப்பு?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

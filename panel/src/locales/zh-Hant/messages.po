@@ -2406,10 +2406,6 @@ msgstr "草稿被編輯時"
 msgid "A draft was written"
 msgstr "草稿被撰寫時"
 
-#: src/features/migrations/Frame.tsx
-msgid "A dry run: check once more before copying."
-msgstr "試執行：複製前請再檢查一次。"
-
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "A figure left empty here follows the target for all products."
 msgstr "此處留空的數值遵循所有產品的目標。"
@@ -3221,10 +3217,16 @@ msgid "Add Cc or Bcc"
 msgstr "新增副本或密件副本"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
+#: src/features/settings/products/ProductsPage.tsx
 msgid "Add channel"
 msgstr "新增頻道"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Add channel · {step} / {steps}"
+msgstr "新增管道 · {step} / {steps}"
 
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
@@ -5184,6 +5186,7 @@ msgstr "Ayşe"
 
 #: src/components/PageBar.tsx
 #: src/features/broadcasts/ConfirmSend.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/TeamStep.tsx
 msgid "Back"
@@ -5844,7 +5847,6 @@ msgstr "憑證到期時間:{date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
-#: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -5986,12 +5988,25 @@ msgstr "更改傳送域名會關閉 DKIM 簽名,直到你為新域名重新啟�
 #: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Channel"
 msgstr "頻道"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added."
+msgstr "已新增管道。"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. Add this code:"
+msgstr "已新增管道。請加入以下程式碼："
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Channel added. So the e-mail you send does not land in spam, add the DNS records."
+msgstr "已新增管道。為免郵件進入垃圾郵件，請加入 DNS 記錄。"
 
 #: src/features/setup/SetupPreview.tsx
 msgid "Channel key"
@@ -6868,6 +6883,7 @@ msgstr "內容"
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/migrations/SourceStep.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/setup/AddChannelPage.tsx
 msgid "Continue"
 msgstr "繼續"
@@ -8383,6 +8399,7 @@ msgstr "完成"
 #: src/features/overview/SetupSteps.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/AddChannelDialog.tsx
 #: src/features/settings/SecretDialog.tsx
 #: src/features/status/MonitorToken.tsx
 msgid "Done"
@@ -9078,10 +9095,6 @@ msgstr "請輸入不帶使用者名稱或密碼的 http 或 https URL。"
 msgid "Enter one valid e-mail address."
 msgstr "請輸入一個有效的電子郵件地址。"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Enter the address of the mailbox you answer from today. Yuva finds its provider; nothing is read until you connect it."
-msgstr "輸入你目前用來回覆的信箱地址。Yuva 會找到它的供應商;連線之前不會讀取任何內容。"
-
 #: src/features/migrations/guides.ts
 msgid "Enter the address of your Chatwoot, the account number and the token below. Reset the token in Chatwoot when the migration is done."
 msgstr "在下方輸入你的 Chatwoot 位址、帳戶編號和權杖。遷移完成後，請在 Chatwoot 中重設權杖。"
@@ -9397,7 +9410,6 @@ msgstr "匯出對話及其訊息"
 msgid "Export data"
 msgstr "匯出資料"
 
-#: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
 msgstr "匯出檔案"
@@ -9559,6 +9571,11 @@ msgstr "依列表統計"
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
+msgid "File"
+msgstr "檔案"
+
+#: src/features/migrations/SourceStep.tsx
+msgctxt "migration source"
 msgid "File"
 msgstr "檔案"
 
@@ -9888,10 +9905,6 @@ msgstr "8 小時"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "For a client that only starts local programs, use the <0>yuva mcp stdio</0> bridge from the setup guide."
 msgstr "對於只能啟動本地程式的用戶端,請使用設定指南中的 <0>yuva mcp stdio</0> 橋接。"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "For a very large mailbox, or one Yuva cannot sign in to: Google Takeout, mbox, or .eml or Maildir in a zip. Enter the address its mail was sent to above."
-msgstr "對於非常大的信箱,或 Yuva 無法登入的信箱:使用 Google Takeout、mbox,或 zip 中的 .eml 或 Maildir。請在上面輸入其郵件傳送到的地址。"
 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
@@ -10554,8 +10567,8 @@ msgid "Help centers are turned off on this server."
 msgstr "此伺服器已關閉說明中心。"
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Help desk"
-msgstr "服務台"
+msgid "Help desks"
+msgstr "客服系統"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Help Scout has no read-only permission, so the app could change data; Yuva's connection refuses every request that is not a read."
@@ -10652,10 +10665,6 @@ msgstr "優先順序最高的在前"
 #: src/features/status/StatusPage.tsx
 msgid "History"
 msgstr "歷史"
-
-#: src/features/migrations/Frame.tsx
-msgid "History arrives newest first; your team keeps working meanwhile."
-msgstr "歷史記錄從最新的開始到達；期間你的團隊可繼續工作。"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "History arrives quietly, newest first: no notifications, no auto-replies, nothing unread. Your team can work meanwhile."
@@ -12937,14 +12946,11 @@ msgid "Mail to your support address, answered from it"
 msgstr "發往你的支援地址的郵件,用該地址回覆"
 
 #: src/features/migrations/SourceStep.tsx
-msgid "Mailbox"
-msgstr "信箱"
-
-#: src/features/migrations/SourceStep.tsx
 msgid "Mailbox address"
 msgstr "信箱地址"
 
 #: src/features/migrations/parts.tsx
+#: src/features/migrations/SourceStep.tsx
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Mailboxes"
 msgstr "信箱"
@@ -15381,10 +15387,6 @@ msgstr "未就緒"
 msgid "Not ready yet"
 msgstr "尚未就緒"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Not right? Pick your provider"
-msgstr "不對?請選擇你的供應商"
-
 #: src/features/settings/rules/text.ts
 msgid "not run"
 msgstr "未執行"
@@ -15548,6 +15550,10 @@ msgstr "沒有新對話。"
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider} 沒有任何更改;如果你願意,可以把該帳號保留作歸檔。"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Nothing changes at the source; Yuva only reads."
+msgstr "來源端不會有任何改變；Yuva 只讀取。"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing done yet"
@@ -16669,6 +16675,10 @@ msgstr "打開回復"
 msgid "Open status page"
 msgstr "開啟狀態頁面"
 
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Open the channel"
+msgstr "開啟管道"
+
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Open the contact"
@@ -16831,17 +16841,9 @@ msgstr "或者將發往此地址的郵件轉發到 Yuva 倉庫 edge/ 中的 Clou
 msgid "Or let bots send in the API key settings."
 msgstr "或在 API 金鑰設定中允許機器人傳送。"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Or move from a help desk"
-msgstr "或從客服系統遷移"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or pick your provider"
-msgstr "或選擇你的供應商"
 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or put this in <0>~/.cursor/mcp.json</0> for every project, or in <1>.cursor/mcp.json</1> for one:"
@@ -16854,10 +16856,6 @@ msgstr "或者在會話中執行 <0>/mcp</0>。在沒有瀏覽器的機器上,�
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Or run the command below, or put the configuration in <0>.vscode/mcp.json</0> (or run <1>MCP: Add Server</1>):"
 msgstr "或者執行下面的命令,或把設定放進 <0>.vscode/mcp.json</0>(或執行 <1>MCP: Add Server</1>):"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Or upload an export file"
-msgstr "或上傳匯出檔案"
 
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/settings/inbox/SlaPage.tsx
@@ -18581,10 +18579,6 @@ msgstr "讀取以建議你團隊的地址:其郵件來自「所有郵件」。"
 #: src/features/settings/connections/apiText.ts
 msgid "Read What's new changelogs and their entries"
 msgstr "讀取「最新動態」更新記錄及其項目"
-
-#: src/features/migrations/Frame.tsx
-msgid "Read-only access to the source."
-msgstr "對來源的只讀訪問。"
 
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -20751,10 +20745,6 @@ msgstr "給我發驗證碼"
 msgid "Send me one now"
 msgstr "現在給我發一封"
 
-#: src/features/migrations/Frame.tsx
-msgid "Send new mail to Yuva; Yuva checks that it arrives."
-msgstr "向 Yuva 傳送新郵件；Yuva 會檢查它是否送達。"
-
 #: src/features/status/EmailSubscribers.tsx
 msgid "Send notices by e-mail"
 msgstr "透過電子郵件傳送通知"
@@ -21469,6 +21459,10 @@ msgstr "顯示為已傳送"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "Show conversations"
 msgstr "顯示對話"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Show DNS records"
+msgstr "顯示 DNS 記錄"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
@@ -22987,10 +22981,6 @@ msgstr "同步會停止,Yuva 用於 {provider} 的權杖會被刪除。從現在
 msgid "Syncing"
 msgstr "同步中"
 
-#: src/features/migrations/Frame.tsx
-msgid "Syncing stops and the access details are deleted."
-msgstr "同步將停止，訪問憑據將被刪除。"
-
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -23362,6 +23352,10 @@ msgstr "客戶寫信的地址；發到該地址的郵件會進入此頻道。"
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "地址必須以 https 開頭。"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The address the exported mail was sent to."
+msgstr "匯出郵件的收件地址。"
 
 #: src/features/migrations/SourceStep.tsx
 msgid "The address your customers write to. Conversations go into the inbox whose e-mail channel receives it, unless the Map step sends a brand or mailbox elsewhere."
@@ -24346,6 +24340,10 @@ msgstr "信箱拒絕了登入"
 #: src/features/migrations/text.ts
 msgid "The mailbox refused the sign-in over IMAP"
 msgstr "信箱拒絕了透過 IMAP 的登入"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "The mailbox you answer from today. Yuva can find its provider from it."
+msgstr "你現在用來回覆的信箱。Yuva 可以據此找到供應商。"
 
 #: src/features/public/writing/ReadText.tsx
 msgid "The main language has no text yet."
@@ -26191,10 +26189,6 @@ msgstr "門票郵件沒有收到"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Ticket e-mail does not arrive after payment"
 msgstr "付款後沒有收到門票郵件"
-
-#: src/features/migrations/SourceStep.tsx
-msgid "Tickets come over with their replies, notes, tags, status and assignee. Enter your support address above."
-msgstr "工單會連同其回覆、備註、標籤、狀態和負責人一起匯入。請在上面輸入你的支援地址。"
 
 #: src/components/ChartBlock.tsx
 #: src/components/SendLater.tsx
@@ -28284,14 +28278,6 @@ msgstr "客戶寫信給{0}的位置；每個頻道都有自己的設定和安裝
 msgid "Where does it go?"
 msgstr "它去哪裡?"
 
-#: src/features/migrations/SourceStep.tsx
-msgid "Where is your mail now?"
-msgstr "你的郵件現在在哪裡?"
-
-#: src/features/migrations/Frame.tsx
-msgid "Where it goes, and which addresses are your team's."
-msgstr "去向，以及哪些地址屬於你的團隊。"
-
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Where new issues go when nobody picks a repository, as owner/repo."
 msgstr "Where new issues go when nobody picks a repository, as owner/repo."
@@ -28303,6 +28289,10 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 #: src/features/setup/AddChannelPage.tsx
 msgid "Where should customers write to {name}?"
 msgstr "客戶應該從哪裡聯絡{name}？"
+
+#: src/features/migrations/SourceStep.tsx
+msgid "Where should the history come from?"
+msgstr "歷史紀錄從哪裡來？"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
@@ -28316,13 +28306,9 @@ msgstr "聊天載入的位置"
 msgid "Where they come from"
 msgstr "來源"
 
-#: src/features/migrations/Frame.tsx
-msgid "Where your e-mail is now."
-msgstr "你的郵件現在所在的位置。"
-
-#: src/features/migrations/Frame.tsx
-msgid "Which folders, and how far back."
-msgstr "哪些資料夾，以及追溯多久。"
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Where will your customers write to you from?"
+msgstr "客戶會從哪裡聯絡你？"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Which mail it answers"
@@ -28335,6 +28321,10 @@ msgstr "它用於哪個產品?"
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Which product is the list for?"
 msgstr "這個清單屬於哪個產品？"
+
+#: src/features/settings/products/AddChannelDialog.tsx
+msgid "Which product?"
+msgstr "哪個產品？"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."
