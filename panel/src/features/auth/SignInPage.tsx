@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ArrowLeftIcon, ExternalLinkIcon, ShieldCheckIcon } from "lucide-react"
+import { ExternalLinkIcon, ShieldCheckIcon } from "lucide-react"
 import { useState } from "react"
 import { Navigate } from "@hamur/adapter-react"
 
@@ -69,11 +69,16 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
   const address = <span className="font-medium break-words text-foreground">{email}</span>
   const again = (label: React.ReactNode) => (
     <>
-      <Button variant="ghost" onClick={restart}>
-        <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
+      <Button variant="link" size="sm" className="h-auto px-0 text-[13px] text-link" onClick={restart}>
         <Trans>Change address</Trans>
       </Button>
-      <Button variant="ghost" disabled={request.isPending} onClick={() => request.mutate()}>
+      <Button
+        variant="link"
+        size="sm"
+        className="h-auto px-0 text-[13px] text-link"
+        disabled={request.isPending}
+        onClick={() => request.mutate()}
+      >
         {label}
       </Button>
     </>
@@ -114,7 +119,7 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
             </div>
           </div>
           <ErrorAlert error={request.error} />
-          <Button autoFocus onClick={() => window.location.assign(sso.url)}>
+          <Button size="lg" autoFocus onClick={() => window.location.assign(sso.url)}>
             <Trans>Continue with your organisation's sign-in</Trans>
             <ExternalLinkIcon data-icon="inline-end" />
           </Button>
@@ -142,15 +147,7 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
           <Trans>Sign in to Yuva</Trans>
         )
       }
-      description={
-        reader ? (
-          reader.description
-        ) : signup === "invite" ? (
-          <Trans>Yuva on this server is invite only. Ask your team for an invitation.</Trans>
-        ) : (
-          <Trans>We e-mail you a one-time code. No password to remember.</Trans>
-        )
-      }
+      description={reader ? reader.description : <Trans>We e-mail you a one-time code. No password to remember.</Trans>}
     >
       <EmailStep
         email={email}
@@ -160,6 +157,10 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
         onRetry={ssoError && !request.error ? clearSsoError : undefined}
         onSubmit={() => request.mutate()}
         onSignedIn={done}
+        note={
+          !reader &&
+          signup === "invite" && <Trans>Yuva on this server is invite only. Ask your team for an invitation.</Trans>
+        }
       />
     </AuthLayout>
   )

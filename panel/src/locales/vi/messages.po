@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Tạo kênh email"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Tạo không gian làm việc"
 
@@ -7505,6 +7506,10 @@ msgstr "Giao diện tối"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "URL logo cho chế độ tối"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Giao diện tối"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12437,6 +12442,10 @@ msgstr "Sáng"
 #: src/app/MemberItems.tsx
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
+msgstr "Giao diện sáng"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
 msgstr "Giao diện sáng"
 
 #: src/features/settings/connections/ConnectTracker.tsx
@@ -28876,6 +28885,10 @@ msgstr "Bạn được thông báo ở đây khi có người nhắc đến bạ
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Bạn được thông báo về mọi phản hồi ở đây vì nó được giao cho bạn."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Bạn đã đăng nhập bằng {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

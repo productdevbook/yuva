@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Buat saluran email"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Buat ruang kerja"
 
@@ -7505,6 +7506,10 @@ msgstr "Tampilan gelap"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "URL logo mode gelap"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Tema gelap"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Terang"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Tampilan terang"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Tema terang"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Anda diberi tahu di sini saat seseorang menyebut Anda atau menugaskannya
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Anda diberi tahu setiap balasan di sini karena ditugaskan kepada Anda."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Anda masuk sebagai {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

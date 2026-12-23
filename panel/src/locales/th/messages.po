@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "สร้างช่องทางอีเมล"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "สร้างพื้นที่ทำงาน"
 
@@ -7505,6 +7506,10 @@ msgstr "รูปลักษณ์สีเข้ม"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "URL ของโลโก้สำหรับโหมดมืด"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "ธีมมืด"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "สว่าง"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "รูปลักษณ์สีสว่าง"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "ธีมสว่าง"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "คุณจะได้รับแจ้งที่นี่เมื
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "คุณจะได้รับแจ้งทุกการตอบกลับที่นี่เพราะมอบหมายให้คุณ"
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "คุณลงชื่อเข้าใช้ในชื่อ {email}"
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

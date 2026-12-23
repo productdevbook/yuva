@@ -25,7 +25,7 @@ export function PasskeyButton({ onSignedIn }: { onSignedIn: (me: Me) => void }) 
       <ErrorAlert
         error={passkey.error && t`The passkey sign-in did not complete. Try again or use an e-mailed code.`}
       />
-      <Button type="button" variant="outline" onClick={() => passkey.mutate()} disabled={passkey.isPending}>
+      <Button type="button" variant="outline" size="lg" onClick={() => passkey.mutate()} disabled={passkey.isPending}>
         <FingerprintIcon data-icon="inline-start" />
         <Trans>Sign in with a passkey</Trans>
       </Button>
@@ -41,7 +41,9 @@ export function EmailStep({
   onRetry,
   onSubmit,
   onSignedIn,
+  note,
 }: {
+  note?: React.ReactNode
   email: string
   onEmail: (email: string) => void
   busy: boolean
@@ -76,7 +78,7 @@ export function EmailStep({
             placeholder={t`you@company.com`}
           />
         </Field>
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" size="lg" disabled={busy}>
           <Trans>Send me a code</Trans>
         </Button>
         <FieldSeparator className="[&>[data-slot=field-separator-content]]:bg-card">
@@ -91,6 +93,7 @@ export function EmailStep({
             </p>
           )}
         </div>
+        {note && <p className="text-[13px] text-ink-quiet">{note}</p>}
       </FieldGroup>
     </form>
   )

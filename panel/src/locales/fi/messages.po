@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Luo sähköpostikanava"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Luo työtila"
 
@@ -7505,6 +7506,10 @@ msgstr "Tumma ulkoasu"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "Logon URL tummassa tilassa"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Tumma teema"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Vaalea"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Vaalea ulkoasu"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Vaalea teema"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Saat täällä ilmoituksen, kun joku mainitsee sinut tai osoittaa sen si
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Saat ilmoituksen jokaisesta vastauksesta täällä, koska se on osoitettu sinulle."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Olet kirjautunut nimellä {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

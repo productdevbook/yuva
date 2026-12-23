@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "மின்னஞ்சல் சேனலை உருவாக்கு"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "பணியிடத்தை உருவாக்கு"
 
@@ -7505,6 +7506,10 @@ msgstr "இருண்ட தோற்றம்"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "இருண்ட பயன்முறை லோகோ URL"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "இருண்ட தீம்"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "ஒளிரும்"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "ஒளிரும் தோற்றம்"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "ஒளி தீம்"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "யாராவது உங்களைக் குறிப்பி�
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "இது உங்களுக்கு ஒதுக்கப்பட்டுள்ளதால் இங்குள்ள ஒவ்வொரு பதிலும் உங்களுக்கு அறிவிக்கப்படும்."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "நீங்கள் {email} ஆக உள்நுழைந்துள்ளீர்கள்."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

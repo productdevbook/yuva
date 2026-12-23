@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "ਈ-ਮੇਲ ਚੈਨਲ ਬਣਾਓ"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "ਵਰਕਸਪੇਸ ਬਣਾਓ"
 
@@ -7505,6 +7506,10 @@ msgstr "ਡਾਰਕ ਦਿੱਖ"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "ਡਾਰਕ ਮੋਡ ਲਈ ਲੋਗੋ ਦਾ URL"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "ਡਾਰਕ ਥੀਮ"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "ਲਾਈਟ"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "ਲਾਈਟ ਦਿੱਖ"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "ਲਾਈਟ ਥੀਮ"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "ਜਦੋਂ ਕੋਈ ਤੁਹਾਡਾ ਜ਼ਿਕਰ ਕਰਦਾ �
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "ਇਹ ਤੁਹਾਨੂੰ ਸੌਂਪੀ ਹੋਣ ਕਰਕੇ ਤੁਹਾਨੂੰ ਇੱਥੇ ਹਰ ਜਵਾਬ ਦੀ ਸੂਚਨਾ ਮਿਲਦੀ ਹੈ।"
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "ਤੁਸੀਂ {email} ਵਜੋਂ ਸਾਈਨ ਇਨ ਹੋ।"
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

@@ -25,9 +25,12 @@ export function AuthBar({ context }: { context?: React.ReactNode }) {
           align="end"
           className="max-h-80 w-48 overflow-y-auto"
           button={
-            <Button variant="ghost" size="sm" aria-label={t`Language`}>
-              <GlobeIcon data-icon="inline-start" />
-              <span className="max-sm:sr-only">{locales[i18n.locale as Locale] ?? i18n.locale}</span>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={`${t`Language`}: ${locales[i18n.locale as Locale] ?? i18n.locale}`}
+            >
+              <GlobeIcon />
             </Button>
           }
         >
@@ -35,11 +38,12 @@ export function AuthBar({ context }: { context?: React.ReactNode }) {
         </MenuButton>
         <Button
           variant="ghost"
-          size="icon-sm"
-          aria-label={dark ? t`Use the light theme` : t`Use the dark theme`}
+          size="sm"
+          title={dark ? t`Use the light theme` : t`Use the dark theme`}
           onClick={() => setTheme(dark ? "light" : "dark")}
         >
-          {dark ? <MoonIcon /> : <SunIcon />}
+          {dark ? <SunIcon data-icon="inline-start" /> : <MoonIcon data-icon="inline-start" />}
+          {dark ? t`Light theme` : t`Dark theme`}
         </Button>
       </div>
     </header>

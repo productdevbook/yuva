@@ -44,7 +44,7 @@ export function AuthLayout({
           {band && <div className="mt-6 flex flex-col gap-3 rounded-xl border bg-card p-4">{band}</div>}
           {actions && <div className="mt-6 flex flex-wrap items-center justify-end gap-2">{actions}</div>}
           {footer && (
-            <footer className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t pt-3 text-[13px] text-ink-quiet [&>span]:px-2">
+            <footer className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[13px] text-ink-quiet">
               {footer}
             </footer>
           )}

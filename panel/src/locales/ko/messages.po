@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "이메일 채널 만들기"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "워크스페이스 만들기"
 
@@ -7505,6 +7506,10 @@ msgstr "어두운 모양"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "다크 모드 로고 URL"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "어두운 테마"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "밝게"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "밝은 모양"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "밝은 테마"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "누군가 나를 멘션하거나 나에게 배정하면 여기서 알려
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "나에게 배정되어 있으므로 여기의 모든 답장을 알림으로 받습니다."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "{email}(으)로 로그인했습니다."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

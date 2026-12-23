@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { AuthLayout } from "@/features/auth/AuthLayout"
 import { SignOutButton } from "@/features/auth/Entry"
-import { FocusField, HeaderPreview, type Focus } from "@/features/auth/FocusField"
+import { FocusField, type Focus } from "@/features/auth/FocusField"
 import { workspaceNameFromEmail } from "@/features/auth/workspaceName"
 import { api, ApiError, unwrap, useSignup, type Me } from "@/lib/api"
 import { meKey, useSession } from "@/lib/session"
@@ -20,10 +20,12 @@ import { meKey, useSession } from "@/lib/session"
 export function CreateWorkspace({
   me,
   back,
+  onCancel,
   onCreated,
 }: {
   me: Me
   back?: string
+  onCancel?: () => void
   onCreated: (workspaceId: string) => void
 }) {
   const { t } = useLingui()
@@ -56,20 +58,24 @@ export function CreateWorkspace({
   const ready = !!name.trim() && !(askName && !person.trim())
   return (
     <AuthLayout
-      wide
-      context={me.person.email}
       title={<Trans>Create your workspace</Trans>}
       description={
         <Trans>
           A workspace holds your team, inboxes and conversations. You are its owner and can invite others later.
         </Trans>
       }
-      band={<HeaderPreview name={name.trim()} person={person.trim() || me.person.name || me.person.email} />}
       actions={
-        <Button type="submit" form="new-workspace" disabled={create.isPending || !ready}>
-          {create.isPending && <Spinner data-icon="inline-start" />}
-          <Trans>Create workspace</Trans>
-        </Button>
+        <>
+          {(back || onCancel) && (
+            <Button variant="outline" size="lg" onClick={() => (onCancel ? onCancel() : void navigate(back ?? "/"))}>
+              <Trans>Cancel</Trans>
+            </Button>
+          )}
+          <Button type="submit" size="lg" form="new-workspace" disabled={create.isPending || !ready}>
+            {create.isPending && <Spinner data-icon="inline-start" />}
+            <Trans>Create workspace</Trans>
+          </Button>
+        </>
       }
       footer={
         <>
@@ -78,13 +84,7 @@ export function CreateWorkspace({
               Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace.
             </Trans>
           </span>
-          {back ? (
-            <Button variant="ghost" onClick={() => void navigate(back)}>
-              <Trans>Cancel</Trans>
-            </Button>
-          ) : (
-            <SignOutButton />
-          )}
+          {!back && !onCancel && <SignOutButton />}
         </>
       }
     >
@@ -96,26 +96,6 @@ export function CreateWorkspace({
         }}
       >
         <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="workspace">
-              <Trans>Workspace name</Trans>
-            </FieldLabel>
-            <Input
-              id="workspace"
-              autoComplete="organization"
-              required
-              autoFocus={!askName}
-              maxLength={200}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t`For example Acme`}
-            />
-            {suggested && (
-              <FieldDescription>
-                <Trans>We suggested it from the domain of your e-mail address; change it as you like.</Trans>
-              </FieldDescription>
-            )}
-          </Field>
           {askName && (
             <Field>
               <FieldLabel htmlFor="person">
@@ -136,6 +116,26 @@ export function CreateWorkspace({
               </FieldDescription>
             </Field>
           )}
+          <Field>
+            <FieldLabel htmlFor="workspace">
+              <Trans>Workspace name</Trans>
+            </FieldLabel>
+            <Input
+              id="workspace"
+              autoComplete="organization"
+              required
+              autoFocus={!askName}
+              maxLength={200}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={t`For example Acme`}
+            />
+            {suggested && (
+              <FieldDescription>
+                <Trans>We suggested it from the domain of your e-mail address; change it as you like.</Trans>
+              </FieldDescription>
+            )}
+          </Field>
           <FocusField value={focus} onChange={setFocus} />
           {reason ? (
             <div className="flex flex-col gap-3">

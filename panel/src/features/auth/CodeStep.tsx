@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Trans } from "@lingui/react/macro"
 import { useMutation } from "@tanstack/react-query"
 import { CheckIcon, LockIcon } from "lucide-react"
 import { useState } from "react"
@@ -7,12 +7,12 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
+import { Input } from "@/components/ui/input"
 import { PasskeyButton } from "@/features/auth/EmailStep"
 import { noteMethod } from "@/features/auth/lastMethod"
 import { api, ApiError, unwrap, type Me } from "@/lib/api"
 
-const SLOTS = [0, 1, 2, 3, 4, 5]
+const LENGTH = 6
 
 export function CodeStep({
   email,
@@ -25,7 +25,6 @@ export function CodeStep({
   error: unknown
   onSignedIn: (me: Me) => void
 }) {
-  const { t } = useLingui()
   const [code, setCode] = useState("")
   const verify = useMutation({
     mutationFn: (value: string) => unwrap(api.POST("/v1/auth/code/verify", { body: { email, code: value } })),
@@ -61,30 +60,22 @@ export function CodeStep({
           <FieldLabel htmlFor="code">
             <Trans>Code</Trans>
           </FieldLabel>
-          <InputOTP
+          <Input
             id="code"
-            maxLength={SLOTS.length}
-            containerClassName="w-full"
             inputMode="numeric"
+            autoComplete="one-time-code"
             autoFocus
-            aria-label={t`Code`}
+            maxLength={LENGTH}
+            placeholder="••••••"
+            aria-invalid={verify.isError || undefined}
+            className="h-12 text-center text-xl tracking-[.5em] md:text-xl"
             value={code}
-            onChange={(value) => {
+            onChange={(e) => {
+              const value = e.target.value.replace(/\D/g, "").slice(0, LENGTH)
               setCode(value)
-              if (value.length === SLOTS.length && !verify.isPending) verify.mutate(value)
+              if (value.length === LENGTH && !verify.isPending) verify.mutate(value)
             }}
-          >
-            <InputOTPGroup className="w-full gap-2 has-aria-invalid:ring-0">
-              {SLOTS.map((i) => (
-                <InputOTPSlot
-                  key={i}
-                  index={i}
-                  className="h-12! min-w-0 flex-1 rounded-md! border text-lg"
-                  aria-invalid={verify.isError || undefined}
-                />
-              ))}
-            </InputOTPGroup>
-          </InputOTP>
+          />
           {verify.error ? (
             <FieldError>
               <Trans>The code is wrong or has expired.</Trans>
@@ -104,7 +95,7 @@ export function CodeStep({
           )}
         </Field>
         <ErrorAlert error={error} />
-        <Button type="submit" disabled={verify.isPending || code.length !== SLOTS.length}>
+        <Button type="submit" size="lg" disabled={verify.isPending || code.length !== LENGTH}>
           <Trans>Sign in</Trans>
         </Button>
       </FieldGroup>

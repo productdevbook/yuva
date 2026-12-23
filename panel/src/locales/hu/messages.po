@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "E-mail-csatorna létrehozása"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Munkaterület létrehozása"
 
@@ -7505,6 +7506,10 @@ msgstr "Sötét megjelenés"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "A logó URL-je sötét módban"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Sötét téma"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Világos"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Világos megjelenés"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Világos téma"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Itt értesítést kapsz, ha valaki megemlít, vagy hozzád rendeli."
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Itt minden válaszról értesítést kapsz, mert hozzád van rendelve."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "{email} címmel jelentkezett be."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

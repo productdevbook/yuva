@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Создать почтовый канал"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Создать рабочее пространство"
 
@@ -7505,6 +7506,10 @@ msgstr "Тёмное оформление"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "URL логотипа для тёмной темы"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Тёмная тема"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Светлая"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Светлое оформление"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Светлая тема"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Вы получите уведомление здесь, когда ва
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Вы получаете уведомления о каждом ответе здесь, потому что диалог назначен вам."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Вы вошли как {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

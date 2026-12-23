@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Opprett e-postkanalen"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Opprett arbeidsområde"
 
@@ -7505,6 +7506,10 @@ msgstr "Mørkt utseende"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "Logoens URL i mørk modus"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Mørkt tema"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Lys"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Lyst utseende"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Lyst tema"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Du varsles her når noen nevner deg eller tildeler det til deg."
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Du varsles om hvert svar her fordi det er tildelt deg."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Du er logget på som {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

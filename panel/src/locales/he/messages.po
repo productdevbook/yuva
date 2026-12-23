@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "יצירת ערוץ האימייל"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "יצירת סביבת עבודה"
 
@@ -7505,6 +7506,10 @@ msgstr "מראה כהה"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "כתובת URL של הלוגו במצב כהה"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "ערכת נושא כהה"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "בהיר"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "מראה בהיר"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "ערכת נושא בהירה"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "תקבלו כאן התראה כשמישהו מתייג אתכם או מ�
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "אתם מקבלים התראה על כל תשובה כאן כי היא מוקצית לכם."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "התחברתם בתור {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

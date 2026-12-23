@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Crear el canal de correo"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Crear espacio de trabajo"
 
@@ -7505,6 +7506,10 @@ msgstr "Apariencia oscura"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "URL del logotipo en modo oscuro"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Tema oscuro"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Claro"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Apariencia clara"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Tema claro"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Aquí se te avisa cuando alguien te menciona o te lo asigna."
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Aquí se te avisa de cada respuesta porque está asignada a ti."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Iniciaste sesión como {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

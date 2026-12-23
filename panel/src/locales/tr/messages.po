@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "E-posta kanalını oluştur"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Çalışma alanı oluştur"
 
@@ -7505,6 +7506,10 @@ msgstr "Koyu tema"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "Koyu mod logo adresi"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Koyu tema"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12437,6 +12442,10 @@ msgstr "Açık"
 #: src/app/MemberItems.tsx
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
+msgstr "Açık tema"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
 msgstr "Açık tema"
 
 #: src/features/settings/connections/ConnectTracker.tsx
@@ -28876,6 +28885,10 @@ msgstr "Biri sizden bahsettiğinde ya da bu konuşmayı size atadığında bildi
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Bu konuşma size atandığı için her yanıtta bildirim alırsınız."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "{email} olarak giriş yaptınız."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

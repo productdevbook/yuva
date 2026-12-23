@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Ustvari e-poštni kanal"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Ustvari delovni prostor"
 
@@ -7505,6 +7506,10 @@ msgstr "Temen videz"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "URL logotipa za temni način"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Temna tema"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Svetlo"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Svetel videz"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Svetla tema"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Tu boste obveščeni, ko vas nekdo omeni ali vam to dodeli."
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Tu ste obveščeni o vsakem odgovoru, ker vam je dodeljen."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Prijavljeni ste kot {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

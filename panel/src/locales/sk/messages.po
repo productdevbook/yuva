@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Vytvoriť e-mailový kanál"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Vytvoriť pracovný priestor"
 
@@ -7505,6 +7506,10 @@ msgstr "Tmavý vzhľad"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "URL loga pre tmavý režim"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Tmavý motív"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Svetlý"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Svetlý vzhľad"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Svetlý motív"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Upozornenie dostanete tu, keď vás niekto spomenie alebo vám to prirad
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Na každú odpoveď tu dostanete upozornenie, pretože je vám priradená."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Ste prihlásení ako {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

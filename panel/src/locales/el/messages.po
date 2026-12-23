@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "Δημιουργία καναλιού e-mail"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "Δημιουργία χώρου εργασίας"
 
@@ -7505,6 +7506,10 @@ msgstr "Σκούρα εμφάνιση"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "URL λογοτύπου για σκούρα λειτουργία"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "Σκούρο θέμα"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "Φωτεινό"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Φωτεινή εμφάνιση"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "Ανοιχτό θέμα"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "Ειδοποιείστε εδώ όταν κάποιος σας αναφ�
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "Ειδοποιείστε για κάθε απάντηση εδώ επειδή σας έχει ανατεθεί."
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "Έχετε συνδεθεί ως {email}."
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

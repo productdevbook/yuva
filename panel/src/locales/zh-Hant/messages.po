@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "建立郵件頻道"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "建立工作區"
 
@@ -7505,6 +7506,10 @@ msgstr "深色外觀"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "深色模式 Logo 網址"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "深色主題"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "淺色"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "淺色外觀"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "淺色主題"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "有人提到你或將其指派給你時,會在這裡通知你。"
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "因為它已指派給你,所以這裡的每則回覆都會通知你。"
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "你已以 {email} 登入。"
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."

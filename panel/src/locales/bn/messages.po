@@ -7282,6 +7282,7 @@ msgid "Create the e-mail channel"
 msgstr "ই-মেইল চ্যানেল তৈরি করুন"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/auth/Entry.tsx
 msgid "Create workspace"
 msgstr "ওয়ার্কস্পেস তৈরি করুন"
 
@@ -7505,6 +7506,10 @@ msgstr "ডার্ক চেহারা"
 #: src/features/status/StatusSettings.tsx
 msgid "Dark mode logo URL"
 msgstr "ডার্ক মোডে লোগোর URL"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Dark theme"
+msgstr "ডার্ক থিম"
 
 #: src/features/conversation/messages/MessageItems.tsx
 msgid "Darken"
@@ -12438,6 +12443,10 @@ msgstr "লাইট"
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "লাইট চেহারা"
+
+#: src/features/auth/AuthBar.tsx
+msgid "Light theme"
+msgstr "লাইট থিম"
 
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Limit it to the repositories issues go to, with read and write access to Issues."
@@ -28876,6 +28885,10 @@ msgstr "কেউ আপনাকে উল্লেখ করলে বা এ�
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified of every reply here because it is assigned to you."
 msgstr "এটি আপনাকে অ্যাসাইন করা, তাই এখানে প্রতিটি উত্তরের বিজ্ঞপ্তি পান।"
+
+#: src/features/auth/Entry.tsx
+msgid "You are signed in as {email}."
+msgstr "আপনি {email} হিসেবে সাইন ইন করেছেন।"
 
 #: src/features/account/MemberAccount.tsx
 msgid "You are the only owner of {name}; first <0>make someone else an owner</0>."
