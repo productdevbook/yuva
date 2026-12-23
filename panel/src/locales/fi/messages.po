@@ -248,8 +248,6 @@ msgstr "{0, plural, one {# sivu} other {# sivua}}"
 
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
-#. placeholder {0}: m.member_count
-#: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
@@ -744,7 +742,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# tuote} other {# tuotetta}}"
@@ -1823,6 +1820,10 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 #: src/features/contact/Companies.tsx
 msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open conversation} other {# with an open conversation}}"
 msgstr "{waiting, plural, =0 {ei yhtään avointa keskustelua} one {# avoimella keskustelulla} other {# avoimella keskustelulla}}"
+
+#: src/app/WorkspaceItems.tsx
+msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
+msgstr "{waiting, plural, one {# keskustelu odottaa vastausta} other {# keskustelua odottaa vastausta}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
@@ -3709,7 +3710,7 @@ msgstr "Kaikki henkilöt"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
-#: src/app/ProductMenu.tsx
+#: src/app/WorkspaceItems.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -6141,6 +6142,7 @@ msgstr "Tyhjennä haku ja suodattimet"
 msgid "Clear the answer"
 msgstr "Tyhjennä vastaus"
 
+#: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
@@ -6217,6 +6219,8 @@ msgstr "Kellot siirtyvät {date}; ajat pysyvät {start}–{end} paikallista aika
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/BulkFailures.tsx
+#: src/components/ConfirmDialog.tsx
+#: src/components/PanelDialog.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
@@ -7117,7 +7121,6 @@ msgstr "Luo tiimi"
 msgid "Create the e-mail channel"
 msgstr "Luo sähköpostikanava"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Create workspace"
 msgstr "Luo työtila"
@@ -7325,7 +7328,6 @@ msgstr "Päivittäinen käytettävyys, 30 päivää"
 msgid "Danger zone"
 msgstr "Vaaravyöhyke"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -7334,6 +7336,8 @@ msgid "Dark"
 msgstr "Tumma"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "Tumma ulkoasu"
 
@@ -7899,6 +7903,7 @@ msgid "Deliver replies at once"
 msgstr "Toimita vastaukset heti"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -9402,6 +9407,7 @@ msgstr "Täytetty esimerkkiarvoilla."
 msgid "Fills the composer when the macro is picked; the agent can change it before sending."
 msgstr "Täyttää kirjoituskentän, kun makro valitaan; agentti voi muuttaa sitä ennen lähetystä."
 
+#: src/components/ListControls.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
@@ -11693,7 +11699,6 @@ msgid "Key set"
 msgstr "Avain asetettu"
 
 #: src/app/CommandMenu.tsx
-#: src/app/MemberItems.tsx
 #: src/app/ShortcutSheet.tsx
 msgid "Keyboard shortcuts"
 msgstr "Pikanäppäimet"
@@ -12211,13 +12216,14 @@ msgstr "Salli avainten ja avustajien ajoittaa joukkolähetyksiä"
 msgid "Let Yuva send the reply push to your app's users."
 msgstr "Anna Yuvan lähettää vastauksen push-ilmoitus sovelluksesi käyttäjille."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Light"
 msgstr "Vaalea"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Vaalea ulkoasu"
 
@@ -13971,6 +13977,7 @@ msgstr "Uusi päivitys"
 msgid "New value"
 msgstr "Uusi arvo"
 
+#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 msgid "New workspace"
 msgstr "Uusi työtila"
@@ -17838,6 +17845,7 @@ msgstr "Julkinen sivu"
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/public/usePageMenu.tsx
 msgid "Public pages"
 msgstr "Julkiset sivut"
 
@@ -20469,6 +20477,7 @@ msgid "Sender saved"
 msgstr "Lähettäjä tallennettu"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20856,7 +20865,6 @@ msgstr "Määritetään tenanttia …"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
@@ -21132,6 +21140,10 @@ msgstr "Näytetään keskustelun alussa; enintään 500 merkkiä. Chat-kanavalla
 #: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Näytetään ennen ensimmäistä viestiä. Tyhjänä tuotteen tervehdys."
+
+#: src/components/ListControls.tsx
+msgid "Shown columns"
+msgstr "Näytettävät sarakkeet"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Shown in the header of the chat window while you answer async."
@@ -22514,7 +22526,6 @@ msgstr "Synkronoidaan"
 msgid "Syncing stops and the access details are deleted."
 msgstr "Synkronointi pysähtyy ja käyttötiedot poistetaan."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -24698,7 +24709,6 @@ msgstr "Heidän viestinsä saapuvat sitten postilaatikkoosi."
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
 msgstr "Heidän raporttinsa ja vastaanottajaluettelonsa poistetaan. Vastauksista alkaneet keskustelut säilyvät."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Theme"
@@ -26320,10 +26330,6 @@ msgstr "Julkaisematon"
 msgid "Unpublished changes"
 msgstr "Julkaisemattomat muutokset"
 
-#: src/app/WorkspaceItems.tsx
-msgid "unread"
-msgstr "lukematon"
-
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Unread"
@@ -26734,7 +26740,6 @@ msgstr "Käytä origineja, kuten https://www.example.com, ilman polkua."
 msgid "Use the current list"
 msgstr "Käytä nykyistä listaa"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "Käytä tummaa teemaa"
@@ -26743,7 +26748,6 @@ msgstr "Käytä tummaa teemaa"
 msgid "Use the help center"
 msgstr "Käytä ohjekeskusta"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Käytä vaaleaa teemaa"
@@ -26909,6 +26913,11 @@ msgstr "Erittäin suuri postilaatikko? Aloita Google Takeout -tiedostolla"
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
 msgstr "kautta: {app}"
+
+#: src/components/ListControls.tsx
+msgctxt "shown columns"
+msgid "View"
+msgstr "Näkymä"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
@@ -28081,7 +28090,6 @@ msgstr "Työtilan asetukset"
 msgid "Workspace, last {days} days"
 msgstr "Työtila, viimeiset {days} päivää"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"
@@ -28818,6 +28826,10 @@ msgstr "Verkkosivustosi"
 
 #: src/features/auth/FocusField.tsx
 msgid "Your workspace"
+msgstr "Työtilasi"
+
+#: src/app/WorkspaceItems.tsx
+msgid "Your workspaces"
 msgstr "Työtilasi"
 
 #: src/features/account/AccountPage.tsx

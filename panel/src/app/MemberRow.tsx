@@ -9,7 +9,7 @@ import { useSession } from "@/lib/session"
 
 const MemberItems = lazy(() => import("@/app/MemberItems").then((m) => ({ default: m.MemberItems })))
 
-export function MemberRow({ onKeys }: { onKeys: () => void }) {
+export function MemberRow() {
   const { person } = useSession().me
   const { name, email, availability, avatar_url } = person
   const label = name || email
@@ -34,7 +34,7 @@ export function MemberRow({ onKeys }: { onKeys: () => void }) {
           </SidebarMenuButton>
         }
       >
-        <MemberItems onKeys={onKeys} />
+        <MemberItems />
       </MenuButton>
     </SidebarMenuItem>
   )

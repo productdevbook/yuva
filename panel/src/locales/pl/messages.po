@@ -248,8 +248,6 @@ msgstr "{0, plural, one {# strona} few {# strony} many {# stron} other {# strony
 
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
-#. placeholder {0}: m.member_count
-#: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
@@ -744,7 +742,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}"
@@ -1823,6 +1820,10 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 #: src/features/contact/Companies.tsx
 msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open conversation} other {# with an open conversation}}"
 msgstr "{waiting, plural, =0 {brak z otwartą rozmową} one {# z otwartą rozmową} few {# z otwartą rozmową} many {# z otwartą rozmową} other {# z otwartą rozmową}}"
+
+#: src/app/WorkspaceItems.tsx
+msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
+msgstr "{waiting, plural, one {# rozmowa czeka na odpowiedź} other {Rozmowy czekające na odpowiedź: #}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
@@ -3709,7 +3710,7 @@ msgstr "Wszystkie osoby"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
-#: src/app/ProductMenu.tsx
+#: src/app/WorkspaceItems.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -6141,6 +6142,7 @@ msgstr "Wyczyść wyszukiwanie i filtry"
 msgid "Clear the answer"
 msgstr "Wyczyść odpowiedź"
 
+#: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
@@ -6217,6 +6219,8 @@ msgstr "Zmiana czasu następuje {date}; godziny pozostają {start}–{end} czasu
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/BulkFailures.tsx
+#: src/components/ConfirmDialog.tsx
+#: src/components/PanelDialog.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
@@ -7117,7 +7121,6 @@ msgstr "Utwórz zespół"
 msgid "Create the e-mail channel"
 msgstr "Utwórz kanał e-mail"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Create workspace"
 msgstr "Utwórz obszar roboczy"
@@ -7325,7 +7328,6 @@ msgstr "Dzienna dostępność, 30 dni"
 msgid "Danger zone"
 msgstr "Strefa zagrożenia"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -7334,6 +7336,8 @@ msgid "Dark"
 msgstr "Ciemny"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "Ciemny wygląd"
 
@@ -7899,6 +7903,7 @@ msgid "Deliver replies at once"
 msgstr "Dostarczaj odpowiedzi od razu"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -9402,6 +9407,7 @@ msgstr "Wypełniono przykładowymi wartościami."
 msgid "Fills the composer when the macro is picked; the agent can change it before sending."
 msgstr "Wypełnia edytor po wybraniu makra; agent może je zmienić przed wysłaniem."
 
+#: src/components/ListControls.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
@@ -11693,7 +11699,6 @@ msgid "Key set"
 msgstr "Klucz ustawiony"
 
 #: src/app/CommandMenu.tsx
-#: src/app/MemberItems.tsx
 #: src/app/ShortcutSheet.tsx
 msgid "Keyboard shortcuts"
 msgstr "Skróty klawiszowe"
@@ -12211,13 +12216,14 @@ msgstr "Zezwolono kluczom i asystentom na planowanie wysyłek masowych"
 msgid "Let Yuva send the reply push to your app's users."
 msgstr "Pozwól Yuva wysyłać powiadomienia push o odpowiedziach do użytkowników Twojej aplikacji."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Light"
 msgstr "Jasny"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Jasny wygląd"
 
@@ -13971,6 +13977,7 @@ msgstr "Nowa aktualizacja"
 msgid "New value"
 msgstr "Nowa wartość"
 
+#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 msgid "New workspace"
 msgstr "Nowy obszar roboczy"
@@ -17838,6 +17845,7 @@ msgstr "Strona publiczna"
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/public/usePageMenu.tsx
 msgid "Public pages"
 msgstr "Strony publiczne"
 
@@ -20469,6 +20477,7 @@ msgid "Sender saved"
 msgstr "Zapisano nadawcę"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20856,7 +20865,6 @@ msgstr "Konfigurowanie tenanta…"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
@@ -21132,6 +21140,10 @@ msgstr "Pokazywane na początku rozmowy; najwyżej 500 znaków. Kanał czatu mo�
 #: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Pokazywane przed pierwszą wiadomością. Gdy puste, powitanie produktu."
+
+#: src/components/ListControls.tsx
+msgid "Shown columns"
+msgstr "Widoczne kolumny"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Shown in the header of the chat window while you answer async."
@@ -22514,7 +22526,6 @@ msgstr "Synchronizowanie"
 msgid "Syncing stops and the access details are deleted."
 msgstr "Synchronizacja się zatrzymuje, a dane dostępu są usuwane."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -24698,7 +24709,6 @@ msgstr "Ich wiadomości trafią wtedy do Twojej skrzynki."
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
 msgstr "Ich raporty i listy odbiorców zostaną usunięte. Rozmowy rozpoczęte odpowiedziami pozostaną."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Theme"
@@ -26320,10 +26330,6 @@ msgstr "Nieopublikowana"
 msgid "Unpublished changes"
 msgstr "Niepublikowane zmiany"
 
-#: src/app/WorkspaceItems.tsx
-msgid "unread"
-msgstr "nieprzeczytane"
-
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Unread"
@@ -26734,7 +26740,6 @@ msgstr "Użyj originów takich jak https://www.example.com, bez ścieżki."
 msgid "Use the current list"
 msgstr "Użyj bieżącej listy"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "Użyj ciemnego motywu"
@@ -26743,7 +26748,6 @@ msgstr "Użyj ciemnego motywu"
 msgid "Use the help center"
 msgstr "Używaj centrum pomocy"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Użyj jasnego motywu"
@@ -26909,6 +26913,11 @@ msgstr "Bardzo duża skrzynka? Zacznij od pliku Google Takeout"
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
 msgstr "przez {app}"
+
+#: src/components/ListControls.tsx
+msgctxt "shown columns"
+msgid "View"
+msgstr "Widok"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
@@ -28081,7 +28090,6 @@ msgstr "Ustawienia obszaru roboczego"
 msgid "Workspace, last {days} days"
 msgstr "Obszar roboczy, ostatnie {days} dni"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"
@@ -28819,6 +28827,10 @@ msgstr "Twoja witryna"
 #: src/features/auth/FocusField.tsx
 msgid "Your workspace"
 msgstr "Twój obszar roboczy"
+
+#: src/app/WorkspaceItems.tsx
+msgid "Your workspaces"
+msgstr "Twoje obszary robocze"
 
 #: src/features/account/AccountPage.tsx
 msgid "Your Yuva account"

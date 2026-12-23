@@ -323,6 +323,7 @@ export function ListTable<R>({
   cursorId,
   loading,
   bulk,
+  hidden,
 }: {
   label: string
   columns: ListColumn<R>[]
@@ -335,9 +336,10 @@ export function ListTable<R>({
   cursorId?: string | null
   loading?: boolean
   bulk?: React.ReactNode
+  hidden?: string[]
 }) {
   const { t } = useLingui()
-  const { box, phone, columns } = useShown(all, !!selection)
+  const { box, phone, columns } = useShown(hidden ? all.filter((c) => !hidden.includes(c.key)) : all, !!selection)
   const cols = template(columns, !!selection)
   const selecting = !!selection && selection.count > 0
   return (

@@ -248,8 +248,6 @@ msgstr "{0, plural, one {# ପୃଷ୍ଠା} other {# ପୃଷ୍ଠା}}"
 
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
-#. placeholder {0}: m.member_count
-#: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
@@ -744,7 +742,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# ଉତ୍ପାଦ} other {# ଉତ୍ପାଦ}}"
@@ -1823,6 +1820,10 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 #: src/features/contact/Companies.tsx
 msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open conversation} other {# with an open conversation}}"
 msgstr "{waiting, plural, =0 {ଖୋଲା ବାର୍ତ୍ତାଳାପ ଥିବା କେହି ନାହାଁନ୍ତି} one {ଖୋଲା ବାର୍ତ୍ତାଳାପ ଥିବା #} other {ଖୋଲା ବାର୍ତ୍ତାଳାପ ଥିବା #}}"
+
+#: src/app/WorkspaceItems.tsx
+msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
+msgstr "{waiting, plural, one {# ବାର୍ତ୍ତାଳାପ ଉତ୍ତର ପାଇଁ ଅପେକ୍ଷାରେ} other {# ବାର୍ତ୍ତାଳାପ ଉତ୍ତର ପାଇଁ ଅପେକ୍ଷାରେ}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
@@ -3709,7 +3710,7 @@ msgstr "ସମସ୍ତ ଲୋକ"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
-#: src/app/ProductMenu.tsx
+#: src/app/WorkspaceItems.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -6141,6 +6142,7 @@ msgstr "ସନ୍ଧାନ ଏବଂ ଫିଲ୍ଟର ସଫା କରନ୍�
 msgid "Clear the answer"
 msgstr "ଉତ୍ତର ସଫା କରନ୍ତୁ"
 
+#: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
@@ -6217,6 +6219,8 @@ msgstr "{date} ରେ ଘଣ୍ଟା ବଦଳେ; ସମୟ ସ୍ଥାନୀ
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/BulkFailures.tsx
+#: src/components/ConfirmDialog.tsx
+#: src/components/PanelDialog.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
@@ -7117,7 +7121,6 @@ msgstr "ଦଳ ତିଆରି କରନ୍ତୁ"
 msgid "Create the e-mail channel"
 msgstr "ଇମେଲ୍ ଚ୍ୟାନେଲ ତିଆରି କରନ୍ତୁ"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Create workspace"
 msgstr "ୱାର୍କସ୍ପେସ୍ ତିଆରି କରନ୍ତୁ"
@@ -7325,7 +7328,6 @@ msgstr "ଦୈନିକ ଅପ୍‌ଟାଇମ୍, 30 ଦିନ"
 msgid "Danger zone"
 msgstr "ବିପଦ କ୍ଷେତ୍ର"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -7334,6 +7336,8 @@ msgid "Dark"
 msgstr "ଗାଢ଼"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "ଗାଢ଼ ରୂପ"
 
@@ -7899,6 +7903,7 @@ msgid "Deliver replies at once"
 msgstr "ଉତ୍ତର ତୁରନ୍ତ ପହଞ୍ଚାନ୍ତୁ"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -9402,6 +9407,7 @@ msgstr "ନମୁନା ମୂଲ୍ୟରେ ଭରାଗଲା।"
 msgid "Fills the composer when the macro is picked; the agent can change it before sending."
 msgstr "ମାକ୍ରୋ ବଛାଗଲେ କମ୍ପୋଜର୍ ଭରେ; ପଠାଇବା ପୂର୍ବରୁ ଏଜେଣ୍ଟ ଏହାକୁ ବଦଳାଇପାରିବେ।"
 
+#: src/components/ListControls.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
@@ -11693,7 +11699,6 @@ msgid "Key set"
 msgstr "କି ସେଟ୍ ହୋଇଛି"
 
 #: src/app/CommandMenu.tsx
-#: src/app/MemberItems.tsx
 #: src/app/ShortcutSheet.tsx
 msgid "Keyboard shortcuts"
 msgstr "କୀବୋର୍ଡ୍ ସର୍ଟକଟ୍"
@@ -12211,13 +12216,14 @@ msgstr "କୀ ଓ ସହାୟକଙ୍କୁ ବ୍ରଡକାଷ୍ଟ ନ�
 msgid "Let Yuva send the reply push to your app's users."
 msgstr "Yuva ଆପଣଙ୍କ ଆପ୍‌ର ଉପଯୋଗକାରୀଙ୍କୁ ଉତ୍ତର ପୁଶ୍ ପଠାଉ।"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Light"
 msgstr "ହାଲୁକା"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "ହାଲୁକା ରୂପ"
 
@@ -13971,6 +13977,7 @@ msgstr "ନୂଆ ଅପଡେଟ୍"
 msgid "New value"
 msgstr "ନୂଆ ମୂଲ୍ୟ"
 
+#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 msgid "New workspace"
 msgstr "ନୂଆ ୱାର୍କସ୍ପେସ୍"
@@ -17838,6 +17845,7 @@ msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠା"
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/public/usePageMenu.tsx
 msgid "Public pages"
 msgstr "ସର୍ବସାଧାରଣ ପୃଷ୍ଠା"
 
@@ -20469,6 +20477,7 @@ msgid "Sender saved"
 msgstr "ପ୍ରେରକ ସେଭ୍ ହେଲା"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20856,7 +20865,6 @@ msgstr "ଟେନାଣ୍ଟ ସେଟ୍ ହେଉଛି…"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
@@ -21132,6 +21140,10 @@ msgstr "ବାର୍ତ୍ତାଳାପର ଆରମ୍ଭରେ ଦେଖା�
 #: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "ପ୍ରଥମ ବାର୍ତ୍ତା ପୂର୍ବରୁ ଦେଖାଯାଏ। ଖାଲି ଥିଲେ ଉତ୍ପାଦର ଅଭିବାଦନ।"
+
+#: src/components/ListControls.tsx
+msgid "Shown columns"
+msgstr "ଦେଖାଯାଉଥିବା ସ୍ତମ୍ଭ"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Shown in the header of the chat window while you answer async."
@@ -22514,7 +22526,6 @@ msgstr "ସିଙ୍କ୍ ହେଉଛି"
 msgid "Syncing stops and the access details are deleted."
 msgstr "ସିଙ୍କ୍ ବନ୍ଦ ହୁଏ ଏବଂ ଆକ୍ସେସ୍ ବିବରଣୀ ଲିଭାଯାଏ।"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -24698,7 +24709,6 @@ msgstr "ସେମାନଙ୍କ ମେସେଜ୍ ତା'ପରେ ଆପଣ�
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
 msgstr "ସେମାନଙ୍କ ରିପୋର୍ଟ ଓ ପ୍ରାପକ ତାଲିକା ଡିଲିଟ୍ ହୁଏ। ଉତ୍ତରରୁ ଖୋଲିଥିବା କଥାବାର୍ତ୍ତା ରହିଯାଏ।"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Theme"
@@ -26320,10 +26330,6 @@ msgstr "ଅପ୍ରକାଶିତ"
 msgid "Unpublished changes"
 msgstr "ଅପ୍ରକାଶିତ ପରିବର୍ତ୍ତନ"
 
-#: src/app/WorkspaceItems.tsx
-msgid "unread"
-msgstr "ଅପଠିତ"
-
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Unread"
@@ -26734,7 +26740,6 @@ msgstr "https://www.example.com ପରି ଓରିଜିନ୍ ବ୍ୟବହ�
 msgid "Use the current list"
 msgstr "ବର୍ତ୍ତମାନର ତାଲିକା ବ୍ୟବହାର କରନ୍ତୁ"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "ଡାର୍କ ଥିମ୍ ବ୍ୟବହାର କରନ୍ତୁ"
@@ -26743,7 +26748,6 @@ msgstr "ଡାର୍କ ଥିମ୍ ବ୍ୟବହାର କରନ୍ତୁ"
 msgid "Use the help center"
 msgstr "ସହାୟତା କେନ୍ଦ୍ର ବ୍ୟବହାର କରନ୍ତୁ"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "ଲାଇଟ୍ ଥିମ୍ ବ୍ୟବହାର କରନ୍ତୁ"
@@ -26909,6 +26913,11 @@ msgstr "ଅତି ବଡ଼ ମେଲବକ୍ସ? Google Takeout ଫାଇଲ�
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
 msgstr "{app} ମାଧ୍ୟମରେ"
+
+#: src/components/ListControls.tsx
+msgctxt "shown columns"
+msgid "View"
+msgstr "ଦୃଶ୍ୟ"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
@@ -28081,7 +28090,6 @@ msgstr "ୱାର୍କସ୍ପେସ୍ ସେଟିଂସ୍"
 msgid "Workspace, last {days} days"
 msgstr "ୱାର୍କସ୍ପେସ୍, ଗତ {days} ଦିନ"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"
@@ -28818,6 +28826,10 @@ msgstr "ଆପଣଙ୍କ ୱେବସାଇଟ୍"
 
 #: src/features/auth/FocusField.tsx
 msgid "Your workspace"
+msgstr "ଆପଣଙ୍କ ୱାର୍କସ୍ପେସ୍"
+
+#: src/app/WorkspaceItems.tsx
+msgid "Your workspaces"
 msgstr "ଆପଣଙ୍କ ୱାର୍କସ୍ପେସ୍"
 
 #: src/features/account/AccountPage.tsx

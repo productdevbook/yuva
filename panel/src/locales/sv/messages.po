@@ -248,8 +248,6 @@ msgstr "{0, plural, one {# sida} other {# sidor}}"
 
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
-#. placeholder {0}: m.member_count
-#: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
@@ -744,7 +742,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# produkt} other {# produkter}}"
@@ -1823,6 +1820,10 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 #: src/features/contact/Companies.tsx
 msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open conversation} other {# with an open conversation}}"
 msgstr "{waiting, plural, =0 {ingen med en öppen konversation} one {# med en öppen konversation} other {# med en öppen konversation}}"
+
+#: src/app/WorkspaceItems.tsx
+msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
+msgstr "{waiting, plural, one {# konversation väntar på svar} other {# konversationer väntar på svar}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
@@ -3709,7 +3710,7 @@ msgstr "Alla personer"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
-#: src/app/ProductMenu.tsx
+#: src/app/WorkspaceItems.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -6141,6 +6142,7 @@ msgstr "Rensa sökning och filter"
 msgid "Clear the answer"
 msgstr "Rensa svaret"
 
+#: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
@@ -6217,6 +6219,8 @@ msgstr "Klockorna ändras den {date}; tiderna förblir {start}–{end} lokal tid
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/BulkFailures.tsx
+#: src/components/ConfirmDialog.tsx
+#: src/components/PanelDialog.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
@@ -7117,7 +7121,6 @@ msgstr "Skapa team"
 msgid "Create the e-mail channel"
 msgstr "Skapa e-postkanalen"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Create workspace"
 msgstr "Skapa arbetsyta"
@@ -7325,7 +7328,6 @@ msgstr "Daglig drifttid, 30 dagar"
 msgid "Danger zone"
 msgstr "Farozon"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -7334,6 +7336,8 @@ msgid "Dark"
 msgstr "Mörkt"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "Mörkt utseende"
 
@@ -7899,6 +7903,7 @@ msgid "Deliver replies at once"
 msgstr "Leverera svar direkt"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -9402,6 +9407,7 @@ msgstr "Fyllt med exempelvärden."
 msgid "Fills the composer when the macro is picked; the agent can change it before sending."
 msgstr "Fyller i svarsfältet när makrot väljs; agenten kan ändra det före sändning."
 
+#: src/components/ListControls.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
@@ -11693,7 +11699,6 @@ msgid "Key set"
 msgstr "Nyckel angiven"
 
 #: src/app/CommandMenu.tsx
-#: src/app/MemberItems.tsx
 #: src/app/ShortcutSheet.tsx
 msgid "Keyboard shortcuts"
 msgstr "Kortkommandon"
@@ -12211,13 +12216,14 @@ msgstr "Tillät nycklar och assistenter att schemalägga utskick"
 msgid "Let Yuva send the reply push to your app's users."
 msgstr "Låt Yuva skicka svarsnotisen till din apps användare."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Light"
 msgstr "Ljust"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Ljust utseende"
 
@@ -13971,6 +13977,7 @@ msgstr "Ny uppdatering"
 msgid "New value"
 msgstr "Nytt värde"
 
+#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 msgid "New workspace"
 msgstr "Ny arbetsyta"
@@ -17838,6 +17845,7 @@ msgstr "Publik sida"
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/public/usePageMenu.tsx
 msgid "Public pages"
 msgstr "Offentliga sidor"
 
@@ -20469,6 +20477,7 @@ msgid "Sender saved"
 msgstr "Avsändare sparad"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20856,7 +20865,6 @@ msgstr "Ställer in tenanten…"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
@@ -21132,6 +21140,10 @@ msgstr "Visas i början av en konversation; högst 500 tecken. En chattkanal kan
 #: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Visas före det första meddelandet. Produktens hälsning när den är tom."
+
+#: src/components/ListControls.tsx
+msgid "Shown columns"
+msgstr "Visade kolumner"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Shown in the header of the chat window while you answer async."
@@ -22514,7 +22526,6 @@ msgstr "Synkroniserar"
 msgid "Syncing stops and the access details are deleted."
 msgstr "Synkningen stoppas och åtkomstuppgifterna raderas."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -24698,7 +24709,6 @@ msgstr "Deras meddelanden kommer då till din brevlåda."
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
 msgstr "Deras rapporter och mottagarlistor raderas. Konversationer som startats av svar finns kvar."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Theme"
@@ -26320,10 +26330,6 @@ msgstr "Opublicerad"
 msgid "Unpublished changes"
 msgstr "Opublicerade ändringar"
 
-#: src/app/WorkspaceItems.tsx
-msgid "unread"
-msgstr "oläst"
-
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Unread"
@@ -26734,7 +26740,6 @@ msgstr "Använd origins som https://www.example.com, utan sökväg."
 msgid "Use the current list"
 msgstr "Använd den aktuella listan"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "Använd det mörka temat"
@@ -26743,7 +26748,6 @@ msgstr "Använd det mörka temat"
 msgid "Use the help center"
 msgstr "Använd hjälpcentret"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Använd det ljusa temat"
@@ -26909,6 +26913,11 @@ msgstr "Mycket stor brevlåda? Börja med en Google Takeout-fil"
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
 msgstr "via {app}"
+
+#: src/components/ListControls.tsx
+msgctxt "shown columns"
+msgid "View"
+msgstr "Vy"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
@@ -28081,7 +28090,6 @@ msgstr "Arbetsytans inställningar"
 msgid "Workspace, last {days} days"
 msgstr "Arbetsyta, senaste {days} dagarna"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"
@@ -28819,6 +28827,10 @@ msgstr "Din webbplats"
 #: src/features/auth/FocusField.tsx
 msgid "Your workspace"
 msgstr "Din arbetsyta"
+
+#: src/app/WorkspaceItems.tsx
+msgid "Your workspaces"
+msgstr "Dina arbetsytor"
 
 #: src/features/account/AccountPage.tsx
 msgid "Your Yuva account"

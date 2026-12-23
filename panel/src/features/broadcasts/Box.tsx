@@ -1,51 +1,6 @@
+export { Box } from "@/components/Box"
+
 import { cn } from "@/lib/utils"
-
-const TONES = {
-  plain: "",
-  warn: "border-warn/40",
-  late: "border-late/40",
-}
-
-export function Box({
-  title,
-  note,
-  actions,
-  head,
-  foot,
-  tone = "plain",
-  id,
-  className,
-  children,
-}: {
-  title?: React.ReactNode
-  note?: React.ReactNode
-  actions?: React.ReactNode
-  head?: React.ReactNode
-  foot?: React.ReactNode
-  tone?: keyof typeof TONES
-  id?: string
-  className?: string
-  children?: React.ReactNode
-}) {
-  return (
-    <section id={id} className={cn("min-w-0 overflow-hidden rounded-xl border bg-card", TONES[tone], className)}>
-      {(title || head) && (
-        <header className="flex min-h-11 flex-wrap items-center gap-x-2 gap-y-2 border-b px-4 py-2">
-          {title && <h2 className="text-base leading-[22px] font-semibold">{title}</h2>}
-          {note && <span className="min-w-0 text-[13px] text-ink-quiet">{note}</span>}
-          {head}
-          {actions && <div className="ms-auto flex flex-wrap items-center gap-2">{actions}</div>}
-        </header>
-      )}
-      {children}
-      {foot && (
-        <footer className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-2 text-[13px] text-ink-quiet">
-          {foot}
-        </footer>
-      )}
-    </section>
-  )
-}
 
 export function BoxTable({ children }: { children: React.ReactNode }) {
   return (

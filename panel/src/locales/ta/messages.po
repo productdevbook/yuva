@@ -248,8 +248,6 @@ msgstr "{0, plural, one {# பக்கம்} other {# பக்கங்கள
 
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
-#. placeholder {0}: m.member_count
-#: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
@@ -744,7 +742,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# தயாரிப்பு} other {# தயாரிப்புகள்}}"
@@ -1823,6 +1820,10 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 #: src/features/contact/Companies.tsx
 msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open conversation} other {# with an open conversation}}"
 msgstr "{waiting, plural, =0 {திறந்த உரையாடல் உள்ளவர் யாரும் இல்லை} one {# பேருக்கு திறந்த உரையாடல் உள்ளது} other {# பேருக்கு திறந்த உரையாடல் உள்ளது}}"
+
+#: src/app/WorkspaceItems.tsx
+msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
+msgstr "{waiting, plural, one {# உரையாடல் பதிலுக்காகக் காத்திருக்கிறது} other {# உரையாடல்கள் பதிலுக்காகக் காத்திருக்கின்றன}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
@@ -3709,7 +3710,7 @@ msgstr "அனைத்து நபர்கள்"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
-#: src/app/ProductMenu.tsx
+#: src/app/WorkspaceItems.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -6141,6 +6142,7 @@ msgstr "தேடலையும் வடிகட்டிகளையும�
 msgid "Clear the answer"
 msgstr "பதிலை அழி"
 
+#: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
@@ -6217,6 +6219,8 @@ msgstr "{date} அன்று கடிகாரங்கள் மாறுக
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/BulkFailures.tsx
+#: src/components/ConfirmDialog.tsx
+#: src/components/PanelDialog.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
@@ -7117,7 +7121,6 @@ msgstr "குழுவை உருவாக்கு"
 msgid "Create the e-mail channel"
 msgstr "மின்னஞ்சல் சேனலை உருவாக்கு"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Create workspace"
 msgstr "பணியிடத்தை உருவாக்கு"
@@ -7325,7 +7328,6 @@ msgstr "தினசரி இயக்க நேரம், 30 நாட்க�
 msgid "Danger zone"
 msgstr "அபாயப் பகுதி"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -7334,6 +7336,8 @@ msgid "Dark"
 msgstr "இருண்ட"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "இருண்ட தோற்றம்"
 
@@ -7899,6 +7903,7 @@ msgid "Deliver replies at once"
 msgstr "பதில்களை உடனே வழங்கு"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -9402,6 +9407,7 @@ msgstr "மாதிரி மதிப்புகளால் நிரப்�
 msgid "Fills the composer when the macro is picked; the agent can change it before sending."
 msgstr "மேக்ரோ தேர்ந்தெடுக்கப்படும்போது எழுதும் பெட்டியை நிரப்பும்; அனுப்பும் முன் முகவர் மாற்றலாம்."
 
+#: src/components/ListControls.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
@@ -11693,7 +11699,6 @@ msgid "Key set"
 msgstr "விசை அமைக்கப்பட்டது"
 
 #: src/app/CommandMenu.tsx
-#: src/app/MemberItems.tsx
 #: src/app/ShortcutSheet.tsx
 msgid "Keyboard shortcuts"
 msgstr "விசைப்பலகைக் குறுக்குவழிகள்"
@@ -12211,13 +12216,14 @@ msgstr "விசைகளும் உதவியாளர்களும் �
 msgid "Let Yuva send the reply push to your app's users."
 msgstr "உங்கள் பயன்பாட்டின் பயனர்களுக்கு பதில் புஷ் அறிவிப்பை Yuva அனுப்ப அனுமதிக்கவும்."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Light"
 msgstr "ஒளிரும்"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "ஒளிரும் தோற்றம்"
 
@@ -13971,6 +13977,7 @@ msgstr "புதிய புதுப்பிப்பு"
 msgid "New value"
 msgstr "புதிய மதிப்பு"
 
+#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 msgid "New workspace"
 msgstr "புதிய பணியிடம்"
@@ -17838,6 +17845,7 @@ msgstr "பொதுப் பக்கம்"
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/public/usePageMenu.tsx
 msgid "Public pages"
 msgstr "பொதுப் பக்கங்கள்"
 
@@ -20469,6 +20477,7 @@ msgid "Sender saved"
 msgstr "அனுப்புநர் சேமிக்கப்பட்டது"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20856,7 +20865,6 @@ msgstr "டெனன்ட்டை அமைக்கிறது…"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
@@ -21132,6 +21140,10 @@ msgstr "உரையாடலின் தொடக்கத்தில் க�
 #: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "முதல் செய்திக்கு முன் காட்டப்படும். காலியாக இருந்தால் தயாரிப்பின் வாழ்த்து."
+
+#: src/components/ListControls.tsx
+msgid "Shown columns"
+msgstr "காட்டப்படும் நெடுவரிசைகள்"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Shown in the header of the chat window while you answer async."
@@ -22514,7 +22526,6 @@ msgstr "ஒத்திசைகிறது"
 msgid "Syncing stops and the access details are deleted."
 msgstr "ஒத்திசைவு நின்று அணுகல் விவரங்கள் நீக்கப்படும்."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -24698,7 +24709,6 @@ msgstr "அவர்களின் செய்திகள் பின்ன�
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
 msgstr "அவற்றின் அறிக்கைகளும் பெறுநர் பட்டியல்களும் நீக்கப்படும். பதில்களால் தொடங்கிய உரையாடல்கள் இருக்கும்."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Theme"
@@ -26320,10 +26330,6 @@ msgstr "வெளியிடப்படவில்லை"
 msgid "Unpublished changes"
 msgstr "வெளியிடப்படாத மாற்றங்கள்"
 
-#: src/app/WorkspaceItems.tsx
-msgid "unread"
-msgstr "படிக்கப்படாதவை"
-
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Unread"
@@ -26734,7 +26740,6 @@ msgstr "https://www.example.com போன்ற மூலங்களைப் �
 msgid "Use the current list"
 msgstr "தற்போதைய பட்டியலைப் பயன்படுத்து"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "இருண்ட தீமைப் பயன்படுத்து"
@@ -26743,7 +26748,6 @@ msgstr "இருண்ட தீமைப் பயன்படுத்து"
 msgid "Use the help center"
 msgstr "உதவி மையத்தைப் பயன்படுத்து"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "ஒளி தீமைப் பயன்படுத்து"
@@ -26909,6 +26913,11 @@ msgstr "மிகப் பெரிய அஞ்சல்பெட்டிய�
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
 msgstr "{app} வழியாக"
+
+#: src/components/ListControls.tsx
+msgctxt "shown columns"
+msgid "View"
+msgstr "காட்சி"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
@@ -28081,7 +28090,6 @@ msgstr "பணியிட அமைப்புகள்"
 msgid "Workspace, last {days} days"
 msgstr "பணியிடம், கடந்த {days} நாட்கள்"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"
@@ -28819,6 +28827,10 @@ msgstr "உங்கள் இணையதளம்"
 #: src/features/auth/FocusField.tsx
 msgid "Your workspace"
 msgstr "உங்கள் பணியிடம்"
+
+#: src/app/WorkspaceItems.tsx
+msgid "Your workspaces"
+msgstr "உங்கள் பணியிடங்கள்"
 
 #: src/features/account/AccountPage.tsx
 msgid "Your Yuva account"

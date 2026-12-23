@@ -146,6 +146,14 @@ export function BroadcastListPage<V extends string>({
       title={label}
       note={intro}
       scroller={scroller}
+      menu={
+        kind === "once"
+          ? [
+              { label: t`Deliverability`, onSelect: () => void navigate(at("/broadcasts/deliverability")) },
+              { label: t`Senders`, onSelect: () => void navigate(at("/broadcasts/senders")) },
+            ]
+          : undefined
+      }
       actions={
         !blank && (
           <>

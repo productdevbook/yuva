@@ -1,14 +1,17 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { EyeOffIcon, GlobeIcon } from "lucide-react"
 import { useState } from "react"
+import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { scoped } from "@/app/places"
 import { Side } from "@/components/Side"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { usePublicError } from "@/features/public/errors"
 import { useConfirm } from "@/lib/confirm"
+import { useProduct } from "@/lib/products"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
@@ -33,6 +36,8 @@ export function usePageMenu({
   const { t } = useLingui()
   const errorText = usePublicError()
   const { canManage } = useSession()
+  const { navigate } = useRouter()
+  const product = useProduct().id
   const [previewing, setPreviewing] = useState(false)
   const [confirm, dialog] = useConfirm()
   const { name, published, url } = page
@@ -58,6 +63,7 @@ export function usePageMenu({
         ]
       : []),
     ...(preview ? [{ id: "public-preview", label: t`Preview`, keys: "v", run: () => setPreviewing(true) }] : []),
+    { id: "public-summary", label: t`Public pages`, run: () => void navigate(scoped("/public", product)) },
   ]
   const state: PageAction[] = canManage
     ? [

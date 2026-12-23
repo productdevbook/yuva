@@ -4,8 +4,7 @@ import { ChevronDownIcon, CircleHelpIcon, MoonIcon, SearchIcon, SunIcon } from "
 import { BellLink } from "@/app/BellLink"
 import { MemberMenu } from "@/app/MemberMenu"
 import { NewMenu } from "@/app/NewMenu"
-import { ProductMenu } from "@/app/ProductMenu"
-import { SettingsLink, SideLinks, useNavLink } from "@/app/SideMenu"
+import { SettingsLink, SideLinks, slim, useNavLink, useSlim } from "@/app/SideMenu"
 import { WorkspaceMark } from "@/app/WorkspaceMenu"
 import { MenuButton } from "@/components/MenuButton"
 import { useEnumText } from "@/lib/enums"
@@ -20,9 +19,10 @@ const WorkspaceItems = lazy(() => import("@/app/WorkspaceItems").then((m) => ({ 
 export const tool =
   "relative flex h-9 min-w-9 items-center justify-center gap-2 rounded-lg border bg-card text-ink-quiet outline-none hover:border-line-strong focus-visible:ring-2 focus-visible:ring-ring aria-expanded:border-line-strong [&_svg]:size-4"
 
-function Switcher() {
+export function Switcher() {
   const { membership } = useSession()
   const { role } = useEnumText()
+  const thin = useSlim()
   const { name, logo_url } = membership.workspace
   return (
     <MenuButton
@@ -33,14 +33,17 @@ function Switcher() {
           type="button"
           aria-label={name}
           title={name}
-          className="flex h-11 w-full items-center gap-2 rounded-lg px-2 py-1 text-start outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-hover sm:max-lg:justify-center sm:max-lg:px-1"
+          className={cn(
+            "flex h-11 w-full items-center gap-2 rounded-lg px-2 py-1 text-start outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-hover",
+            slim(thin, "sm:max-lg:justify-center sm:max-lg:px-1")
+          )}
         >
           <WorkspaceMark name={name} logo={logo_url} className="size-8 text-sm" />
-          <span className="flex min-w-0 flex-1 flex-col sm:max-lg:hidden">
+          <span className={cn("flex min-w-0 flex-1 flex-col", slim(thin, "sm:max-lg:hidden"))}>
             <b className="truncate leading-[18px] font-semibold">{name}</b>
             <small className="truncate text-xs text-ink-quiet">{role[membership.role]}</small>
           </span>
-          <ChevronDownIcon aria-hidden className="size-4 text-ink-quiet sm:max-lg:hidden" />
+          <ChevronDownIcon aria-hidden className={cn("size-4 text-ink-quiet", slim(thin, "sm:max-lg:hidden"))} />
         </button>
       }
     >
@@ -52,7 +55,7 @@ function Switcher() {
 function ThemeToggle() {
   const { t } = useLingui()
   const dark = useDark()
-  const label = dark ? t`Use the light theme` : t`Use the dark theme`
+  const label = dark ? t`Light appearance` : t`Dark appearance`
   return (
     <button
       type="button"
@@ -95,7 +98,6 @@ export function Sidebar({ onSearch, onKeys }: { onSearch: () => void; onKeys: ()
           <NewMenu tool={tool} />
           <BellLink className={tool} />
         </div>
-        <ProductMenu wide />
       </div>
       <nav
         aria-label={t`Places`}
@@ -112,7 +114,7 @@ export function Sidebar({ onSearch, onKeys }: { onSearch: () => void; onKeys: ()
           </span>
         </button>
         <div className="flex items-center gap-1">
-          <MemberMenu onKeys={onKeys} row />
+          <MemberMenu row />
           <ThemeToggle />
         </div>
       </div>

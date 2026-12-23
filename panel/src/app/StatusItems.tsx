@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { BellOffIcon, CheckIcon } from "lucide-react"
+import { BellOffIcon, CheckIcon, ClockIcon } from "lucide-react"
 
 import {
   DropdownMenuGroup,
@@ -21,23 +21,6 @@ import {
 } from "@/lib/availability"
 import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
-import { cn } from "@/lib/utils"
-
-function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <DropdownMenuItem
-      role="menuitemradio"
-      aria-checked={on}
-      onClick={onClick}
-      className={cn(
-        "h-7 rounded-full border px-2.5 py-0 text-xs",
-        on && "border-primary bg-primary/10 text-primary focus:bg-primary/15 focus:text-primary"
-      )}
-    >
-      {children}
-    </DropdownMenuItem>
-  )
-}
 
 export function StatusItems() {
   const { t } = useLingui()
@@ -64,7 +47,7 @@ export function StatusItems() {
           {!away && <CheckIcon className="ms-auto text-primary" />}
         </DropdownMenuItem>
         <DropdownMenuItem aria-checked={away} role="menuitemradio" onClick={() => pick("away")} className="items-start">
-          <span aria-hidden className="mx-1 mt-1.5 size-2 rounded-full border border-muted-foreground" />
+          <span aria-hidden className="mx-1 mt-1.5 size-2 rounded-full bg-line-strong" />
           <span className="flex flex-col">
             <Trans>Away</Trans>
             <span className="text-xs text-muted-foreground">
@@ -77,23 +60,29 @@ export function StatusItems() {
           </span>
           {away && <CheckIcon className="ms-auto text-primary" />}
         </DropdownMenuItem>
-        <div className="flex flex-col gap-1.5 px-2 pt-0.5 pb-1.5 ps-7">
-          <span className="text-xs text-muted-foreground">
-            <Trans>How long?</Trans>
-          </span>
-          <div role="group" aria-label={t`How long?`} className="flex flex-wrap gap-1">
-            <Chip on={false} onClick={() => pick({ availability: "away", until: hoursFromNow(1).toISOString() })}>
-              <Trans>1 hour</Trans>
-            </Chip>
-            <Chip on={false} onClick={() => pick({ availability: "away", until: endOfToday().toISOString() })}>
-              <Trans>Today</Trans>
-            </Chip>
-            <Chip on={away && !until} onClick={() => pick({ availability: "away", until: null })}>
-              <Trans>Until I change it</Trans>
-            </Chip>
-          </div>
-        </div>
       </DropdownMenuGroup>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger>
+          <ClockIcon />
+          <Trans>How long?</Trans>
+        </DropdownMenuSubTrigger>
+        <DropdownMenuSubContent className="w-52">
+          <DropdownMenuItem onClick={() => pick({ availability: "away", until: hoursFromNow(1).toISOString() })}>
+            <Trans>1 hour</Trans>
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => pick({ availability: "away", until: endOfToday().toISOString() })}>
+            <Trans>Today</Trans>
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            role="menuitemradio"
+            aria-checked={away && !until}
+            onClick={() => pick({ availability: "away", until: null })}
+          >
+            <Trans>Until I change it</Trans>
+            {away && !until && <CheckIcon className="ms-auto text-primary" />}
+          </DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
       <DropdownMenuSub>
         <DropdownMenuSubTrigger className="items-start">
           <BellOffIcon className="mt-0.5" />

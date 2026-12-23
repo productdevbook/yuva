@@ -2,7 +2,8 @@ import { useLingui } from "@lingui/react/macro"
 import { createContext, use } from "react"
 import { Link, useRoute } from "@hamur/adapter-react"
 
-import { pageAt, placeAt, scoped, usePlaces, type Place } from "@/app/places"
+import { pageAt, placeAt, scoped, usePlaces, within, type Place } from "@/app/places"
+import { useDocsSites } from "@/features/docs/queries"
 import { useCounts } from "@/features/inbox/queries"
 import { useProduct } from "@/lib/products"
 import { cn } from "@/lib/utils"
@@ -80,6 +81,9 @@ export function SideLinks() {
   const thin = useSlim()
   const product = useProduct().id
   const waiting = useCounts(undefined, null).data?.all ?? 0
+  const docs = (useDocsSites("", 30).data ?? [])
+    .filter((s) => !product || s.inbox_id === product)
+    .reduce((n, s) => n + s.unanswered_threads + s.pending_posts, 0)
   return (
     <>
       {places
@@ -97,19 +101,33 @@ export function SideLinks() {
       {places
         .filter((p) => p.group)
         .map((p) => {
-          const pages = p.pages.filter((page) => page.side !== false)
-          const open = place?.key === p.key ? pageAt(pages, path)?.to : undefined
+          const listed = p.pages.filter((page) => page.side !== false)
+          const open = place?.key === p.key ? pageAt(listed, path)?.to : undefined
+          const near = listed.some((page) => page.side === "here" && page.to === open)
+          const pages = listed.filter((page) => page.side !== "here" || near)
+          const head = cn(
+            "block px-2 pt-4 pb-1 text-xs font-medium text-ink-quiet",
+            slim(thin, "sm:max-lg:h-3 sm:max-lg:overflow-hidden sm:max-lg:p-0 sm:max-lg:text-transparent")
+          )
+          const headHere = !!p.head && within(path, p.head)
           return (
             <div key={p.key} role="group" aria-label={p.label} className="flex flex-col">
-              <span
-                aria-hidden
-                className={cn(
-                  "block px-2 pt-4 pb-1 text-xs font-medium text-ink-quiet",
-                  slim(thin, "sm:max-lg:h-3 sm:max-lg:overflow-hidden sm:max-lg:p-0 sm:max-lg:text-transparent")
-                )}
-              >
-                {p.label}
-              </span>
+              {p.head ? (
+                <Link
+                  to={scoped(p.head, product)}
+                  aria-current={headHere ? "page" : undefined}
+                  className={cn(
+                    head,
+                    "rounded-lg outline-none hover:text-ink hover:underline focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-ink"
+                  )}
+                >
+                  {p.label}
+                </Link>
+              ) : (
+                <span aria-hidden className={head}>
+                  {p.label}
+                </span>
+              )}
               {pages.map((page) => (
                 <NavItem
                   key={page.to}
@@ -117,6 +135,7 @@ export function SideLinks() {
                   label={page.label}
                   icon={page.icon}
                   here={open === page.to}
+                  count={page.to === "/docs" ? docs : undefined}
                 />
               ))}
             </div>

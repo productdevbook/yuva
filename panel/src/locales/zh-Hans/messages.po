@@ -248,8 +248,6 @@ msgstr "{0, plural, other {# 个页面}}"
 
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
-#. placeholder {0}: m.member_count
-#: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
@@ -744,7 +742,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, other {# 个产品}}"
@@ -1823,6 +1820,10 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 #: src/features/contact/Companies.tsx
 msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open conversation} other {# with an open conversation}}"
 msgstr "{waiting, plural, =0 {没有未处理对话的人} other {# 人有未处理对话}}"
+
+#: src/app/WorkspaceItems.tsx
+msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
+msgstr "{waiting, plural, one {# 个对话等待回复} other {# 个对话等待回复}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
@@ -3709,7 +3710,7 @@ msgstr "所有人"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
-#: src/app/ProductMenu.tsx
+#: src/app/WorkspaceItems.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -6141,6 +6142,7 @@ msgstr "清除搜索和筛选"
 msgid "Clear the answer"
 msgstr "清除回答"
 
+#: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
@@ -6217,6 +6219,8 @@ msgstr "时钟将在 {date} 调整；发送时段仍为当地时间 {start}–{e
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/BulkFailures.tsx
+#: src/components/ConfirmDialog.tsx
+#: src/components/PanelDialog.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
@@ -7117,7 +7121,6 @@ msgstr "创建团队"
 msgid "Create the e-mail channel"
 msgstr "创建邮件渠道"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Create workspace"
 msgstr "创建工作区"
@@ -7325,7 +7328,6 @@ msgstr "每日正常运行时间，30 天"
 msgid "Danger zone"
 msgstr "危险区域"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -7334,6 +7336,8 @@ msgid "Dark"
 msgstr "深色"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "深色外观"
 
@@ -7899,6 +7903,7 @@ msgid "Deliver replies at once"
 msgstr "立即发送回复"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -9402,6 +9407,7 @@ msgstr "已用示例值填充。"
 msgid "Fills the composer when the macro is picked; the agent can change it before sending."
 msgstr "选择该宏时会填入编辑框；客服可在发送前修改。"
 
+#: src/components/ListControls.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
@@ -11693,7 +11699,6 @@ msgid "Key set"
 msgstr "密钥已设置"
 
 #: src/app/CommandMenu.tsx
-#: src/app/MemberItems.tsx
 #: src/app/ShortcutSheet.tsx
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
@@ -12211,13 +12216,14 @@ msgstr "允许密钥和助手安排群发"
 msgid "Let Yuva send the reply push to your app's users."
 msgstr "让 Yuva 向你应用的用户发送回复推送通知。"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Light"
 msgstr "浅色"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "浅色外观"
 
@@ -13971,6 +13977,7 @@ msgstr "新动态"
 msgid "New value"
 msgstr "新值"
 
+#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 msgid "New workspace"
 msgstr "新建工作区"
@@ -17838,6 +17845,7 @@ msgstr "公开页面"
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/public/usePageMenu.tsx
 msgid "Public pages"
 msgstr "公开页面"
 
@@ -20469,6 +20477,7 @@ msgid "Sender saved"
 msgstr "发件人已保存"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20856,7 +20865,6 @@ msgstr "正在设置租户…"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
@@ -21132,6 +21140,10 @@ msgstr "显示在对话开头；最多 500 个字符。聊天渠道可以有自�
 #: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "显示在第一条消息之前。留空则使用产品的问候语。"
+
+#: src/components/ListControls.tsx
+msgid "Shown columns"
+msgstr "显示的列"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Shown in the header of the chat window while you answer async."
@@ -22514,7 +22526,6 @@ msgstr "同步中"
 msgid "Syncing stops and the access details are deleted."
 msgstr "同步将停止，访问凭据将被删除。"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -24698,7 +24709,6 @@ msgstr "之后他们的消息会进入你的收件箱。"
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
 msgstr "它们的报告和收件人列表会被删除。由回复产生的对话会保留。"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Theme"
@@ -26320,10 +26330,6 @@ msgstr "未发布"
 msgid "Unpublished changes"
 msgstr "未发布的更改"
 
-#: src/app/WorkspaceItems.tsx
-msgid "unread"
-msgstr "未读"
-
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Unread"
@@ -26734,7 +26740,6 @@ msgstr "使用类似 https://www.example.com 的来源,不含路径。"
 msgid "Use the current list"
 msgstr "使用当前列表"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "使用深色主题"
@@ -26743,7 +26748,6 @@ msgstr "使用深色主题"
 msgid "Use the help center"
 msgstr "使用帮助中心"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "使用浅色主题"
@@ -26909,6 +26913,11 @@ msgstr "邮箱非常大?从 Google Takeout 文件开始"
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
 msgstr "通过 {app}"
+
+#: src/components/ListControls.tsx
+msgctxt "shown columns"
+msgid "View"
+msgstr "视图"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
@@ -28081,7 +28090,6 @@ msgstr "工作区设置"
 msgid "Workspace, last {days} days"
 msgstr "工作区，最近 {days} 天"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"
@@ -28818,6 +28826,10 @@ msgstr "你的网站"
 
 #: src/features/auth/FocusField.tsx
 msgid "Your workspace"
+msgstr "你的工作区"
+
+#: src/app/WorkspaceItems.tsx
+msgid "Your workspaces"
 msgstr "你的工作区"
 
 #: src/features/account/AccountPage.tsx

@@ -129,6 +129,7 @@ export function Page({
   sub,
   crumbs,
   actions,
+  menu,
   meta,
   nav,
   tabs,
@@ -148,6 +149,7 @@ export function Page({
   sub?: React.ReactNode
   crumbs?: { trail?: Crumb[]; name: React.ReactNode; badges?: React.ReactNode; menu?: BarMenuItem[] }
   actions?: React.ReactNode
+  menu?: BarMenuItem[]
   meta?: React.ReactNode
   nav?: React.ReactNode
   tabs?: React.ReactNode
@@ -192,7 +194,7 @@ export function Page({
         count={crumbs ? undefined : counted}
         badges={crumbs?.badges}
         trail={crumbs?.trail}
-        menu={crumbs?.menu}
+        menu={crumbs?.menu ?? menu}
         actions={actions}
         sub={line}
         hideTitleOnPhone={!titleOnPhone}

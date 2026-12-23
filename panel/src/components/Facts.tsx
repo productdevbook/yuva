@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils"
 
 export type FactRow = [label: string, value: React.ReactNode, key?: string]
 
-export function Facts({ rows, end }: { rows: FactRow[]; end?: boolean }) {
+export function Facts({ rows, end = true }: { rows: FactRow[]; end?: boolean }) {
   return (
     <dl className="grid w-full grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
       {rows.map(([label, value, key]) => (

@@ -27,7 +27,14 @@ import {
 import { useAiOff } from "@/features/settings/ai/useAi"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
-type Page = { to: string; label: string; keys?: string; icon?: LucideIcon; records?: string; side?: boolean }
+type Page = {
+  to: string
+  label: string
+  keys?: string
+  icon?: LucideIcon
+  records?: string
+  side?: boolean | "here"
+}
 
 export type Place = {
   key: string
@@ -37,6 +44,7 @@ export type Place = {
   pages: Page[]
   also?: string[]
   group?: boolean
+  head?: string
 }
 
 export function usePlaces(): Place[] {
@@ -75,8 +83,8 @@ export function usePlaces(): Place[] {
         { to: "/broadcasts/triggered", label: t`Triggered`, icon: ZapIcon },
         { to: "/broadcasts/lists", label: t`Lists`, icon: UsersIcon },
         { to: "/broadcasts/designs", label: t`Designs`, icon: LayoutTemplateIcon },
-        { to: "/broadcasts/deliverability", label: t`Deliverability`, icon: ShieldCheckIcon },
-        { to: "/broadcasts/senders", label: t`Senders`, icon: MailIcon },
+        { to: "/broadcasts/deliverability", label: t`Deliverability`, icon: ShieldCheckIcon, side: "here" },
+        { to: "/broadcasts/senders", label: t`Senders`, icon: MailIcon, side: "here" },
       ],
     },
     {
@@ -85,8 +93,9 @@ export function usePlaces(): Place[] {
       label: t`Public pages`,
       icon: GlobeIcon,
       group: true,
+      head: "/public",
       pages: [
-        { to: "/public", label: t`Summary`, icon: LayoutGridIcon },
+        { to: "/public", label: t`Summary`, icon: LayoutGridIcon, side: false },
         { to: "/knowledge", label: t`Help center`, keys: SHORTCUTS.helpCenter, icon: BookOpenIcon },
         { to: "/updates", label: t`Updates`, keys: SHORTCUTS.updates, icon: SparklesIcon },
         { to: "/board", label: t`Roadmap`, keys: SHORTCUTS.roadmap, icon: MapIcon },
@@ -135,7 +144,7 @@ export function useWorkspacePages(): Page[] {
   ]
 }
 
-function within(pathname: string, root: string) {
+export function within(pathname: string, root: string) {
   return pathname === root || pathname.startsWith(`${root}/`)
 }
 

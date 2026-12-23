@@ -248,8 +248,6 @@ msgstr "{0, plural, one {# pàgina} other {# pàgines}}"
 
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
-#. placeholder {0}: m.member_count
-#: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
@@ -744,7 +742,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# producte} other {# productes}}"
@@ -1823,6 +1820,10 @@ msgstr "{waiting, plural, =0 {Nobody is waiting.} one {# person is waiting and w
 #: src/features/contact/Companies.tsx
 msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open conversation} other {# with an open conversation}}"
 msgstr "{waiting, plural, =0 {cap amb una conversa oberta} one {# amb una conversa oberta} other {# amb una conversa oberta}}"
+
+#: src/app/WorkspaceItems.tsx
+msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
+msgstr "{waiting, plural, one {# conversa espera resposta} other {# converses esperen resposta}}"
 
 #: src/features/settings/team/MembersPage.tsx
 msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
@@ -3709,7 +3710,7 @@ msgstr "Totes les persones"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
-#: src/app/ProductMenu.tsx
+#: src/app/WorkspaceItems.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -6141,6 +6142,7 @@ msgstr "Esborra la cerca i els filtres"
 msgid "Clear the answer"
 msgstr "Esborra la resposta"
 
+#: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
@@ -6217,6 +6219,8 @@ msgstr "Els rellotges canvien el {date}; l’horari continua sent {start}–{end
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/BulkFailures.tsx
+#: src/components/ConfirmDialog.tsx
+#: src/components/PanelDialog.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
@@ -7117,7 +7121,6 @@ msgstr "Crea l'equip"
 msgid "Create the e-mail channel"
 msgstr "Crea el canal de correu"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/auth/CreateWorkspace.tsx
 msgid "Create workspace"
 msgstr "Crea l'espai de treball"
@@ -7325,7 +7328,6 @@ msgstr "Disponibilitat diària, 30 dies"
 msgid "Danger zone"
 msgstr "Zona de perill"
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -7334,6 +7336,8 @@ msgid "Dark"
 msgstr "Fosc"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "Aspecte fosc"
 
@@ -7899,6 +7903,7 @@ msgid "Deliver replies at once"
 msgstr "Lliura les respostes a l’instant"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -9402,6 +9407,7 @@ msgstr "Omplert amb valors d'exemple."
 msgid "Fills the composer when the macro is picked; the agent can change it before sending."
 msgstr "Omple l’editor en triar la macro; l’agent ho pot canviar abans d’enviar."
 
+#: src/components/ListControls.tsx
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
@@ -11693,7 +11699,6 @@ msgid "Key set"
 msgstr "Clau definida"
 
 #: src/app/CommandMenu.tsx
-#: src/app/MemberItems.tsx
 #: src/app/ShortcutSheet.tsx
 msgid "Keyboard shortcuts"
 msgstr "Dreceres de teclat"
@@ -12211,13 +12216,14 @@ msgstr "Ha permès que les claus i els assistents programin enviaments massius"
 msgid "Let Yuva send the reply push to your app's users."
 msgstr "Deixa que Yuva enviï la notificació push de resposta als usuaris de la teva app."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Light"
 msgstr "Clar"
 
 #: src/app/CommandMenu.tsx
+#: src/app/MemberItems.tsx
+#: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Aspecte clar"
 
@@ -13971,6 +13977,7 @@ msgstr "Actualització nova"
 msgid "New value"
 msgstr "Valor nou"
 
+#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 msgid "New workspace"
 msgstr "Espai de treball nou"
@@ -17838,6 +17845,7 @@ msgstr "Pàgina pública"
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/public/usePageMenu.tsx
 msgid "Public pages"
 msgstr "Pàgines públiques"
 
@@ -20469,6 +20477,7 @@ msgid "Sender saved"
 msgstr "Remitent desat"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20856,7 +20865,6 @@ msgstr "Configurant el tenant…"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
-#: src/app/WorkspaceItems.tsx
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
@@ -21132,6 +21140,10 @@ msgstr "Es mostra a l’inici d’una conversa; com a màxim 500 caràcters. Un 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Es mostra abans del primer missatge. La salutació del producte si és buit."
+
+#: src/components/ListControls.tsx
+msgid "Shown columns"
+msgstr "Columnes visibles"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "Shown in the header of the chat window while you answer async."
@@ -22514,7 +22526,6 @@ msgstr "Sincronitzant"
 msgid "Syncing stops and the access details are deleted."
 msgstr "La sincronització s’atura i les dades d’accés s’eliminen."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/contact/PersonDevice.tsx
 #: src/features/conversation/details/Device.tsx
@@ -24698,7 +24709,6 @@ msgstr "Aleshores els seus missatges arriben a la teva safata."
 msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
 msgstr "Se’n suprimeixen els informes i les llistes de destinataris. Les converses obertes per respostes es conserven."
 
-#: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Theme"
@@ -26320,10 +26330,6 @@ msgstr "Sense publicar"
 msgid "Unpublished changes"
 msgstr "Canvis sense publicar"
 
-#: src/app/WorkspaceItems.tsx
-msgid "unread"
-msgstr "sense llegir"
-
 #: src/features/inbox/Row.tsx
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Unread"
@@ -26734,7 +26740,6 @@ msgstr "Fes servir orígens com https://www.example.com, sense camí."
 msgid "Use the current list"
 msgstr "Utilitza la llista actual"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "Fes servir el tema fosc"
@@ -26743,7 +26748,6 @@ msgstr "Fes servir el tema fosc"
 msgid "Use the help center"
 msgstr "Utilitza el centre d’ajuda"
 
-#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Fes servir el tema clar"
@@ -26909,6 +26913,11 @@ msgstr "Bústia molt gran? Comença amb un fitxer de Google Takeout"
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "via {app}"
 msgstr "via {app}"
+
+#: src/components/ListControls.tsx
+msgctxt "shown columns"
+msgid "View"
+msgstr "Vista"
 
 #: src/features/inbox/ListHead.tsx
 msgid "View options"
@@ -28081,7 +28090,6 @@ msgstr "Configuració de l’espai de treball"
 msgid "Workspace, last {days} days"
 msgstr "Espai de treball, últims {days} dies"
 
-#: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"
@@ -28819,6 +28827,10 @@ msgstr "El teu lloc web"
 #: src/features/auth/FocusField.tsx
 msgid "Your workspace"
 msgstr "El teu espai de treball"
+
+#: src/app/WorkspaceItems.tsx
+msgid "Your workspaces"
+msgstr "Els teus espais de treball"
 
 #: src/features/account/AccountPage.tsx
 msgid "Your Yuva account"

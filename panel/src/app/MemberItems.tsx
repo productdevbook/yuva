@@ -1,24 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import {
-  BellIcon,
-  DownloadIcon,
-  KeyboardIcon,
-  LanguagesIcon,
-  LogOutIcon,
-  MonitorIcon,
-  MoonIcon,
-  SunIcon,
-  UserIcon,
-} from "lucide-react"
+import { BellIcon, DownloadIcon, LanguagesIcon, LogOutIcon, MoonIcon, SunIcon, UserIcon } from "lucide-react"
 import { useRouter } from "@hamur/adapter-react"
 import { usePwa } from "@hamur/pwa/react"
 
 import { StatusItems } from "@/app/StatusItems"
-import { PersonAvatar } from "@/components/PersonAvatar"
 import {
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -26,48 +14,10 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Kbd } from "@/components/ui/kbd"
 import { locales, type Locale } from "@/i18n"
-import { useEnumText } from "@/lib/enums"
-import { useSession, useSignOut } from "@/lib/session"
-import { setTheme, useTheme, type Theme } from "@/lib/theme"
+import { useSignOut } from "@/lib/session"
+import { setTheme, useDark } from "@/lib/theme"
 import { useChangeLocale } from "@/lib/useChangeLocale"
-import { cn } from "@/lib/utils"
-
-function Themes() {
-  const { t } = useLingui()
-  const theme = useTheme()
-  const themes: [Theme, string, typeof SunIcon][] = [
-    ["system", t`System`, MonitorIcon],
-    ["light", t`Light`, SunIcon],
-    ["dark", t`Dark`, MoonIcon],
-  ]
-  return (
-    <DropdownMenuGroup>
-      <DropdownMenuLabel>
-        <Trans>Theme</Trans>
-      </DropdownMenuLabel>
-      <div role="group" aria-label={t`Theme`} className="mx-1 mb-1 grid grid-cols-3 gap-0.5 rounded-md bg-muted p-0.5">
-        {themes.map(([value, label, Icon]) => (
-          <DropdownMenuItem
-            key={value}
-            closeOnClick={false}
-            aria-checked={theme === value}
-            role="menuitemradio"
-            onClick={() => setTheme(value)}
-            className={cn(
-              "justify-center gap-1.5 px-1 text-xs",
-              theme === value && "bg-background font-medium shadow-sm focus:bg-background"
-            )}
-          >
-            <Icon className="size-3.5" />
-            {label}
-          </DropdownMenuItem>
-        ))}
-      </div>
-    </DropdownMenuGroup>
-  )
-}
 
 function Language() {
   const { i18n } = useLingui()
@@ -94,30 +44,14 @@ function Language() {
   )
 }
 
-export function MemberItems({ onKeys }: { onKeys: () => void }) {
-  const { me, membership } = useSession()
-  const { role } = useEnumText()
+export function MemberItems() {
   const { navigate, replace } = useRouter()
   const signOut = useSignOut()
   const { installable, install } = usePwa()
-  const { availability, name, email, avatar_url } = me.person
-  const away = availability === "away"
+  const dark = useDark()
   const go = (to: string) => void navigate(to)
   return (
     <>
-      <DropdownMenuGroup>
-        <DropdownMenuLabel className="flex items-center gap-3 py-2 text-foreground">
-          <PersonAvatar name={name || email} online={!away} away={away} src={avatar_url} />
-          <span className="flex min-w-0 flex-col">
-            <span className="truncate text-sm font-medium">{name || email}</span>
-            <span className="truncate font-normal text-muted-foreground">
-              {name && <>{email} · </>}
-              {role[membership.role]}
-            </span>
-          </span>
-        </DropdownMenuLabel>
-      </DropdownMenuGroup>
-      <DropdownMenuSeparator />
       <StatusItems />
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
@@ -129,15 +63,10 @@ export function MemberItems({ onKeys }: { onKeys: () => void }) {
           <BellIcon />
           <Trans>Notification settings</Trans>
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={onKeys}>
-          <KeyboardIcon />
-          <Trans>Keyboard shortcuts</Trans>
-          <Kbd className="ms-auto">?</Kbd>
+        <DropdownMenuItem onClick={() => setTheme(dark ? "light" : "dark")}>
+          {dark ? <SunIcon /> : <MoonIcon />}
+          {dark ? <Trans>Light appearance</Trans> : <Trans>Dark appearance</Trans>}
         </DropdownMenuItem>
-      </DropdownMenuGroup>
-      <DropdownMenuSeparator />
-      <Themes />
-      <DropdownMenuGroup>
         <Language />
         {installable && (
           <DropdownMenuItem onClick={() => void install()}>

@@ -6,8 +6,8 @@ import { useRoute } from "@hamur/adapter-react"
 import { useIsPhone } from "@/app/frame"
 import { MemberMenu } from "@/app/MemberMenu"
 import { setNavSheet, useNavSheet } from "@/app/navSheetState"
-import { ProductMenu } from "@/app/ProductMenu"
 import { SettingsLink, SideLinks, SlimContext, useNavLink } from "@/app/SideMenu"
+import { Switcher } from "@/app/Sidebar"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 
 function useCloseOnNavigate() {
@@ -43,7 +43,7 @@ function Sheeted({ onKeys }: { onKeys: () => void }) {
         <SheetTitle className="sr-only">{t`Main menu`}</SheetTitle>
         <nav aria-label={t`Places`} className="flex flex-col">
           <div className="px-0.5 pb-1">
-            <ProductMenu wide />
+            <Switcher />
           </div>
           <SideLinks />
         </nav>
@@ -60,7 +60,7 @@ function Sheeted({ onKeys }: { onKeys: () => void }) {
             <CircleHelpIcon aria-hidden />
             <span className="truncate">{t`Help and shortcuts`}</span>
           </button>
-          <MemberMenu onKeys={onKeys} row />
+          <MemberMenu row />
         </div>
       </SheetContent>
     </Sheet>

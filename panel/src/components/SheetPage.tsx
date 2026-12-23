@@ -18,14 +18,18 @@ export function SheetPage({
   const opener = useOpener()
   return (
     <Sheet open onOpenChange={(open) => !open && onClose()}>
-      <SheetContent {...opener} showCloseButton={false} className="w-full!">
-        <SheetHeader className="flex-row items-center justify-between">
-          <SheetTitle>{title}</SheetTitle>
-          <SheetClose render={<Button variant="ghost" size="icon-sm" aria-label={t`Close`} />}>
+      <SheetContent
+        {...opener}
+        showCloseButton={false}
+        className="w-full! gap-0 data-[side=right]:sm:max-w-[560px] data-[side=left]:sm:max-w-[560px]"
+      >
+        <SheetHeader className="min-h-14 shrink-0 flex-row items-center gap-2 border-b py-2 ps-4 pe-2">
+          <SheetTitle className="min-w-0 flex-1 text-base leading-[22px] font-semibold">{title}</SheetTitle>
+          <SheetClose render={<Button variant="ghost" size="icon" aria-label={t`Close`} />}>
             <XIcon />
           </SheetClose>
         </SheetHeader>
-        <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6 pb-6">{children}</div>
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">{children}</div>
       </SheetContent>
     </Sheet>
   )
