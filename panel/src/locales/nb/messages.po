@@ -1532,6 +1532,10 @@ msgstr "{pending, plural, one {# innlegg venter på godkjenningen din} other {# 
 msgid "{pending} waiting for approval"
 msgstr "{pending} venter på godkjenning"
 
+#: src/features/broadcasts/BroadcastLine.tsx
+msgid "{people, plural, one {# person} other {# people}}"
+msgstr "{people, plural, one {# person} other {# personer}}"
+
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "{people, plural, one {# recipient} other {# recipients}}"
 msgstr "{people, plural, one {# mottaker} other {# mottakere}}"
@@ -8608,8 +8612,8 @@ msgid "Each person is checked once, when their mail is due: someone who left, bo
 msgstr "Each person is checked once, when their mail is due: someone who left, bounced or no longer matches gets nothing."
 
 #: src/features/settings/products/ProductsPage.tsx
-msgid "Each product writes from its own addresses, chat and app; everything lands in the one inbox."
-msgstr "Hvert produkt skriver fra egne adresser, chat og app; alt havner i den samme innboksen."
+msgid "Each product writes from its own address and chat window; everything lands in the one inbox."
+msgstr "Hvert produkt skriver fra sin egen adresse og sitt chattevindu; alt havner i den ene innboksen."
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Each product's broadcasts go from its own address with its own legal details. The law asks every marketing mail to say who sends it and how to reach them; Yuva puts this in the footer of every broadcast and sends none without it."

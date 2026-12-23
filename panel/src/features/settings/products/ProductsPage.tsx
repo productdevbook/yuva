@@ -158,7 +158,7 @@ export function ProductsPage() {
       part="products"
       wide
       intro={
-        <Trans>Each product writes from its own addresses, chat and app; everything lands in the one inbox.</Trans>
+        <Trans>Each product writes from its own address and chat window; everything lands in the one inbox.</Trans>
       }
       actions={total > 0 && add}
     >

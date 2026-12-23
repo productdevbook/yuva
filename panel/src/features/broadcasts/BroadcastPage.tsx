@@ -9,6 +9,7 @@ import { useBroadcastTrail } from "@/features/broadcasts/BackToList"
 import { Activity } from "@/features/broadcasts/Activity"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
 import { isActive, useBroadcastAction, type BroadcastAction } from "@/features/broadcasts/broadcastQueries"
+import { BroadcastLine } from "@/features/broadcasts/BroadcastLine"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { Details } from "@/features/broadcasts/Details"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
@@ -109,6 +110,9 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
           : [{ id: "broadcast-delete", label: t`Delete`, run: askDelete, destructive: true }],
       ]
   const tabKeys: Record<Tab, string> = { report: "r", recipients: "d", broadcast: "b" }
+  const sections: PageAction[] = scheduled
+    ? []
+    : tabs.filter(([v]) => v !== tab).map(([v, label]) => ({ id: `broadcast-open-${v}`, label, run: () => open(v) }))
   usePageActions({
     title: t`Broadcast`,
     actions: [
@@ -123,8 +127,12 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
     <Page
       title={name}
       crumbs={{ trail, name, badges: <BroadcastState b={b} /> }}
-      sub={<span dir="auto">{b.subject}</span>}
-      nav={!scheduled && tabs.length > 1 && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />}
+      sub={<BroadcastLine b={b} />}
+      nav={
+        !scheduled &&
+        tab !== "report" &&
+        tabs.length > 1 && <PageTabs label={t`Broadcast`} value={tab} tabs={tabs} onChange={open} />
+      }
       aside={<BroadcastAside b={b} all={!scheduled} />}
       actions={
         <>
@@ -138,7 +146,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
               {main.label}
             </Button>
           )}
-          {rest.length > 0 && <ActionMenu keys groups={rest} />}
+          {(rest.length > 0 || sections.length > 0) && <ActionMenu keys groups={[sections, ...rest]} />}
         </>
       }
     >
