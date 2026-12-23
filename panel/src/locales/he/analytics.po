@@ -551,6 +551,10 @@ msgstr "המרות"
 msgid "Conversions per 100 visitors."
 msgstr "המרות לכל 100 מבקרים."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "ספירה ללא עוגיות"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "העתק אותו עכשיו; הוא לא מוצג שוב. קישורים שאבדו אפשר רק לבטל וליצור מחדש."

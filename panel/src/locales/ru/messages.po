@@ -2147,12 +2147,14 @@ msgstr "3. Завершите"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 дней"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Командой"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Поступило"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Поступило по каналам"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Поступило по продуктам"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Насколько давно"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Как быстро каждый разговор должен получить ответ. Действует первая включённая подходящая политика; цели считаются в рабочие часы каждого ящика входящих."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Как быстро каждый разговор должен получить ответ. Действует первое правило, которое подходит разговору."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "На этом порту {host} никто не отвечает. Про
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Ничто не блокирует отправку; предупреждения её не останавливают."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Ничего не поступило."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "В {provider} ничего не изменилось; при желании оставьте аккаунт как архив."
@@ -16020,9 +16034,13 @@ msgstr "В тарифах Team и Enterprise владелец добавляет
 msgid "on the site now"
 msgstr "сейчас на сайте"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Вовремя"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Вовремя, последние 7 дней"
+msgid "On time, 7 days"
+msgstr "Вовремя, 7 дней"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Исходный текст"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Другое"
@@ -20475,6 +20494,10 @@ msgstr "Смотреть доставки"
 msgid "See every inbox and every contact"
 msgstr "Видеть все входящие и все контакты"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Открыть во входящих"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Показать на макете"
@@ -20491,10 +20514,6 @@ msgstr "Смотреть журнал"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Открыть отчёт"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Посмотреть во входящих"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA выполнен"
@@ -26188,6 +26206,10 @@ msgstr "Тикеты переносятся вместе с ответами, з
 msgid "Time"
 msgstr "Время"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Время вне рабочих часов не учитывается."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Ожидает {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Ждут ответа"
 

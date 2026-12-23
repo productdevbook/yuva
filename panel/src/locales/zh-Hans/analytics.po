@@ -551,6 +551,10 @@ msgstr "转化"
 msgid "Conversions per 100 visitors."
 msgstr "每 100 位访客的转化数。"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "无 Cookie 统计"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "请立即复制;之后不会再显示。丢失的链接只能撤销后重新创建。"

@@ -1,12 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ListFilterIcon } from "lucide-react"
+import { ChevronDownIcon, ListFilterIcon } from "lucide-react"
 import { useState } from "react"
 
 import { DatesDialog } from "@/components/DatesDialog"
+import { MenuButton } from "@/components/MenuButton"
 import { PickSelect } from "@/components/PickSelect"
 import { PopoverButton } from "@/components/PopoverButton"
 import { RemovableChip } from "@/components/RemovableChip"
+import { Seg } from "@/components/Seg"
 import { Button } from "@/components/ui/button"
+import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import {
   CHANNELS,
@@ -23,24 +26,54 @@ import { memberName, useLabels, useMembers, useTeams } from "@/lib/workspace"
 const ANY = "any"
 const PICK = "pick"
 
+const QUICK = ["7d", "30d", "month"] as const
+
 export function ReportPeriodPicker({ period }: { period: ReportPeriod }) {
   const { t, i18n } = useLingui()
   const names = usePresetNames()
   const [picking, setPicking] = useState(false)
   const { preset, range } = period
   const day = (d: string) => formatDate(`${d}T12:00:00Z`, i18n.locale)
+  const quick = (QUICK as readonly string[]).includes(preset)
+  const others = PRESETS.filter((p) => p !== "custom" && !(QUICK as readonly string[]).includes(p))
   return (
-    <div className="w-44">
-      <PickSelect
+    <div className="flex items-center gap-1">
+      <Seg
         label={t`Period`}
-        value={preset}
+        value={quick ? preset : ""}
         options={[
-          ...PRESETS.filter((p) => p !== "custom").map((p): [string, string] => [p, names[p]]),
-          ...(preset === "custom" ? [["custom", `${day(range.from)} – ${day(range.to)}`] as [string, string]] : []),
-          [PICK, t`Custom range…`],
+          ["7d", t`7 days`],
+          ["30d", t`30 days`],
+          ["month", names.month],
         ]}
-        onChange={(v) => (v === PICK ? setPicking(true) : v !== "custom" && period.setPreset(v as Preset))}
+        onChange={(v) => period.setPreset(v as Preset)}
       />
+      <MenuButton
+        align="end"
+        className="w-56"
+        button={
+          <Button variant={quick ? "ghost" : "outline"} size="sm" className="max-w-48 max-sm:h-10">
+            <span className="truncate">
+              {quick ? t`Other` : preset === "custom" ? `${day(range.from)} – ${day(range.to)}` : names[preset]}
+            </span>
+            <ChevronDownIcon data-icon="inline-end" />
+          </Button>
+        }
+      >
+        <DropdownMenuRadioGroup
+          value={quick ? "" : preset}
+          onValueChange={(v: string) => (v === PICK ? setPicking(true) : period.setPreset(v as Preset))}
+        >
+          {others.map((p) => (
+            <DropdownMenuRadioItem closeOnClick key={p} value={p}>
+              {names[p]}
+            </DropdownMenuRadioItem>
+          ))}
+          <DropdownMenuRadioItem closeOnClick value={PICK}>
+            {t`Custom range…`}
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </MenuButton>
       {picking && (
         <DatesDialog
           title={<Trans>Show the days</Trans>}

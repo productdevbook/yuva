@@ -2147,12 +2147,14 @@ msgstr "3. 完成"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 天"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "由團隊"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "新增"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "按管道統計的新對話"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "按產品統計的新對話"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "回溯多久"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "每個對話應多快得到回覆。適用第一個已開啟且符合的政策；目標依各收件匣的營業時間計算。"
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "每個對話應在多長時間內得到回覆。與對話相符的第一條政策生效。"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "{host} 的該埠沒有回應。請檢查埠,並確認已開啟 IMAP。"
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "沒有任何阻礙；警告不會阻止傳送。"
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "沒有新對話。"
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider} 沒有任何更改;如果你願意,可以把該帳號保留作歸檔。"
@@ -16020,9 +16034,13 @@ msgstr "在 Team 和 Enterprise 套餐中,由所有者在<0>組織設定 › 聯
 msgid "on the site now"
 msgstr "當前在站點上"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "準時"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "準時，最近 7 天"
+msgid "On time, 7 days"
+msgstr "準時，7 天"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "原文"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "其他"
@@ -20475,6 +20494,10 @@ msgstr "檢視投遞記錄"
 msgid "See every inbox and every contact"
 msgstr "查看所有收件匣和所有聯絡人"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "在收件匣中檢視"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "在設計中查看"
@@ -20491,10 +20514,6 @@ msgstr "檢視日誌"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "查看報告"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "在收件匣中查看"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA 已達成"
@@ -26188,6 +26206,10 @@ msgstr "工單會連同其回覆、備註、標籤、狀態和負責人一起匯
 msgid "Time"
 msgstr "時間"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "營業時間以外的時間不計入。"
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "已等待 {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "等待回覆"
 

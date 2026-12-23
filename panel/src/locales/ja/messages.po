@@ -2147,12 +2147,14 @@ msgstr "3. 完了"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 日間"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "チームによる"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "受信"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "チャネル別の受信"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "製品別の受信"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "どこまでさかのぼるか"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "各会話にどれだけ早く返信すべきかを決めます。有効で条件に合う最初のポリシーが適用され、目標は各受信トレイの営業時間内で計測されます。"
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "各会話にどれだけ早く返信すべきか。会話に最初に当てはまるポリシーが適用されます。"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "{host} のそのポートでは何も応答しません。ポートと�
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "ブロックされることはありません。警告があっても送信は止まりません。"
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "受信はありません。"
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider} には何も変更はありません。必要であればアカウントをアーカイブとして残しておいてください。"
@@ -16020,9 +16034,13 @@ msgstr "Team プランと Enterprise プランでは、オーナーが <0>組織
 msgid "on the site now"
 msgstr "現在サイトにいます"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "期限内"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "期限内、過去 7 日間"
+msgid "On time, 7 days"
+msgstr "期限内、7日間"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "原文"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "その他"
@@ -20475,6 +20494,10 @@ msgstr "配信を表示"
 msgid "See every inbox and every contact"
 msgstr "すべての受信トレイとすべての連絡先の閲覧"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "受信トレイで見る"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "デザインで見る"
@@ -20491,10 +20514,6 @@ msgstr "ログを見る"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "レポートを見る"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "受信トレイで見る"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA 達成"
@@ -26188,6 +26206,10 @@ msgstr "チケットは、返信、メモ、タグ、ステータス、担当者
 msgid "Time"
 msgstr "時刻"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "営業時間外の時間は数えません。"
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "{spoken} 待機"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "返信待ち"
 

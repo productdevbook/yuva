@@ -75,7 +75,7 @@ function useFigures() {
     const part = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 1 }).format(
       visitors ? asked / visitors : 0
     )
-    stats.push({
+    stats.splice(Math.min(3, stats.length), 0, {
       key: "conversations",
       label: t`Started a conversation`,
       value: formatMetric("conversations", asked, i18n.locale),
@@ -154,8 +154,8 @@ export function Overview() {
   const { view } = useView()
   const { stats, loading } = useFigures()
   const boxes: { group: Group; title: string; dims: React.ComponentProps<typeof Box>["dims"] }[] = [
-    { group: "pages", title: text.title.top, dims: ["page", "entry_page", "exit_page"] },
     { group: "sources", title: t`Sources`, dims: ["channel", "source", "utm_campaign"] },
+    { group: "pages", title: text.title.top, dims: ["page", "entry_page", "exit_page"] },
     { group: "locations", title: t`Locations`, dims: groupDimensions("locations", property) },
     { group: "devices", title: t`Devices`, dims: deviceCard(property) },
   ]
@@ -163,7 +163,6 @@ export function Overview() {
     <div className="flex flex-col gap-4">
       <Now />
       <FigureChart label={t`Figures`} stats={stats} loading={loading} metric={view.metric} />
-      {!share && <OverviewInsights property={property} view={view} />}
       <div className="grid items-start gap-4 md:grid-cols-2">
         {boxes
           .filter((b) => !share || share.views.includes(b.group))
@@ -172,6 +171,7 @@ export function Overview() {
           ))}
         {!share && offersPersistent(property) && <Returning />}
       </div>
+      {!share && <OverviewInsights property={property} view={view} />}
     </div>
   )
 }

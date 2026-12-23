@@ -551,6 +551,10 @@ msgstr "轉化"
 msgid "Conversions per 100 visitors."
 msgstr "每 100 位訪客的轉化數。"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "無 Cookie 統計"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "請立即複製;之後不會再顯示。丟失的連結只能撤銷後重新建立。"

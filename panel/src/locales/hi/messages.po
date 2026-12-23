@@ -2147,12 +2147,14 @@ msgstr "3. पूरा करें"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 दिन"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "टीम द्वारा"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "आए"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "चैनल के अनुसार आईं"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "उत्पाद के अनुसार आईं"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "कितना पीछे तक"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "हर बातचीत को कितनी जल्दी जवाब मिलना चाहिए। चालू और मेल खाने वाली पहली नीति लागू होती है; लक्ष्य हर इनबॉक्स के कामकाजी घंटों में गिने जाते हैं।"
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "हर बातचीत को कितनी जल्दी जवाब मिलना चाहिए। बातचीत से मेल खाने वाली पहली नीति लागू होती है।"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "{host} के उस पोर्ट पर कुछ जवाब न�
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "इसे कुछ नहीं रोकता; चेतावनियाँ भेजना नहीं रोकतीं।"
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "कुछ नहीं आया।"
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider} में कुछ नहीं बदला; चाहें तो खाते को आर्काइव के रूप में रखें।"
@@ -16020,9 +16034,13 @@ msgstr "Team और Enterprise प्लान पर ओनर इसे <0>Org
 msgid "on the site now"
 msgstr "अभी साइट पर"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "समय पर"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "समय पर, पिछले 7 दिन"
+msgid "On time, 7 days"
+msgstr "समय पर, 7 दिन"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "मूल पाठ"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "अन्य"
@@ -20475,6 +20494,10 @@ msgstr "डिलीवरी देखें"
 msgid "See every inbox and every contact"
 msgstr "हर इनबॉक्स और हर संपर्क देखना"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "इनबॉक्स में देखें"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "डिज़ाइन पर देखें"
@@ -20491,10 +20514,6 @@ msgstr "लॉग देखें"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "रिपोर्ट देखें"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "इनबॉक्स में देखें"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA पूरा हुआ"
@@ -26188,6 +26206,10 @@ msgstr "टिकट अपने जवाब, नोट, टैग, स्ट�
 msgid "Time"
 msgstr "समय"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "कामकाजी घंटों के बाहर का समय नहीं गिना जाता।"
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "{spoken} से प्रतीक्षा में"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "जवाब की प्रतीक्षा में"
 

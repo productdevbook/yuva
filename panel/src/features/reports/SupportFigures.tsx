@@ -13,7 +13,7 @@ import type { ReportValues } from "@/lib/api"
 import { formatDateTime, formatSpan } from "@/lib/format"
 import { openBucket } from "@/lib/openBucket"
 
-const KEYS = ["opened", "closed", "replies", "first", "resolution", "reopened", "sla", "rating"] as const
+const KEYS = ["opened", "closed", "first", "sla", "rating", "replies", "resolution", "reopened"] as const
 type Key = (typeof KEYS)[number]
 
 export function DataNote({ built, open }: { built?: string; open: boolean }) {
@@ -95,7 +95,7 @@ export function SupportFigures({ period }: { period: ReportPeriod }) {
     first: { label: t`First reply, median`, get: (v) => v?.first_reply_median_seconds, show: span, goodDown: true },
     resolution: { label: t`Resolved in`, get: (v) => v?.resolution_median_seconds, show: span, goodDown: true },
     reopened: { label: t`Reopened`, get: (v) => v && (v.reopened ?? 0), show: count, goodDown: true },
-    sla: { label: t`SLA met`, get: slaShare, show: share, points: true },
+    sla: { label: t`On time`, get: slaShare, show: share, points: true },
     rating: { label: t`Satisfied`, get: ratingShare, show: share, points: true },
   }
   const earlier = (k: Key) => {

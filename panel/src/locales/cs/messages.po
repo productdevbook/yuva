@@ -2147,12 +2147,14 @@ msgstr "3. Dokončit"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 dní"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Týmem"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Přišlo"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Přišlo podle kanálu"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Přišlo podle produktu"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Jak daleko zpět"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Jak rychle má každá konverzace dostat odpověď. Platí první zapnutá zásada, která sedí; cíle se počítají v pracovní době každé schránky."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Jak rychle má každá konverzace dostat odpověď. Platí první zásada, která konverzaci odpovídá."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "Na tomto portu {host} nic neodpovídá. Zkontrolujte port a že je IMAP 
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Nic ho neblokuje; varování odesílání nezastaví."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Nic nepřišlo."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "V {provider} se nic nezměnilo; účet si můžete ponechat jako archiv."
@@ -16020,9 +16034,13 @@ msgstr "V tarifech Team a Enterprise ho vlastník přidá jednou v <0>Organizati
 msgid "on the site now"
 msgstr "nyní na webu"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Včas"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Včas, posledních 7 dní"
+msgid "On time, 7 days"
+msgstr "Včas, 7 dní"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Původní text"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Ostatní"
@@ -20475,6 +20494,10 @@ msgstr "Zobrazit doručení"
 msgid "See every inbox and every contact"
 msgstr "Vidět každou schránku a každý kontakt"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Zobrazit ve schránce"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Zobrazit v návrhu"
@@ -20491,10 +20514,6 @@ msgstr "Zobrazit protokol"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Zobrazit přehled"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Zobrazit ve schránce"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA splněno"
@@ -26188,6 +26206,10 @@ msgstr "Tikety přijdou s odpověďmi, poznámkami, tagy, stavem a přiřazenou 
 msgid "Time"
 msgstr "Čas"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Čas mimo pracovní dobu se nepočítá."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Čeká {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Čekají na odpověď"
 

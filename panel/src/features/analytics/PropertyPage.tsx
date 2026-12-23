@@ -24,7 +24,7 @@ import { useSession } from "@/lib/session"
 const Filters = lazy(() => import("@/features/analytics/Filters").then((m) => ({ default: m.Filters })))
 const ViewMenu = lazy(() => import("@/features/analytics/ViewMenu").then((m) => ({ default: m.ViewMenu })))
 
-const TABS: ViewKey[] = ["overview", "realtime", "goals", "funnels", "events", "retention", "support"]
+const TABS: ViewKey[] = ["overview", "goals", "funnels", "events", "realtime", "retention", "support"]
 const NO_PERIOD: ViewKey[] = ["realtime", "retention", "settings"]
 const NO_FILTERS: ViewKey[] = [...NO_PERIOD, "funnels"]
 const COMPARED: ViewKey[] = ["overview", "sources", "locations", "devices", "support"]
@@ -45,6 +45,9 @@ function Meta({ p, view }: { p: AnalyticsProperty; view: ViewKey }) {
   const domain = p.domains[0]
   return (
     <>
+      <span>
+        <Trans>Cookieless count</Trans>
+      </span>
       <span className="font-medium text-foreground">{p.name}</span>
       {domain && <span dir="ltr">{domain}</span>}
       {view === "realtime" ? (

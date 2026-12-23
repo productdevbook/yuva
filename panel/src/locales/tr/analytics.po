@@ -551,6 +551,10 @@ msgstr "Dönüşümler"
 msgid "Conversions per 100 visitors."
 msgstr "100 ziyaretçi başına dönüşüm."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Çerezsiz sayım"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Şimdi kopyalayın; bir daha gösterilmez. Kaybolan bir bağlantı ancak iptal edilip yeniden oluşturulabilir."

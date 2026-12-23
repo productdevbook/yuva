@@ -551,6 +551,10 @@ msgstr "Conversii"
 msgid "Conversions per 100 visitors."
 msgstr "Conversii la 100 de vizitatori."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Numărare fără cookie-uri"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Copiază-l acum; nu mai este afișat. Linkurile pierdute pot fi doar revocate și refăcute."

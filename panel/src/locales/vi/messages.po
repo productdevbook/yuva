@@ -2147,12 +2147,14 @@ msgstr "3. Hoàn tất"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 ngày"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Bởi nhóm"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Đã đến"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Đến theo kênh"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Đến theo sản phẩm"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Lùi lại bao xa"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Mỗi cuộc hội thoại cần được trả lời nhanh đến mức nào. Chính sách đầu tiên đang bật và phù hợp sẽ áp dụng; mục tiêu tính theo giờ làm việc của từng hộp thư đến."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Mỗi cuộc trò chuyện cần được trả lời nhanh đến mức nào. Chính sách đầu tiên khớp với cuộc trò chuyện sẽ được áp dụng."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "Không có gì trả lời ở cổng đó của {host}. Hãy kiểm tra
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Không có gì chặn nó; cảnh báo không dừng việc gửi."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Không có gì đến."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "Không có gì thay đổi trong {provider}; hãy giữ tài khoản làm kho lưu trữ nếu bạn muốn."
@@ -16020,9 +16034,13 @@ msgstr "Với gói Team và Enterprise, chủ sở hữu thêm một lần trong
 msgid "on the site now"
 msgstr "đang trên trang web"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Đúng hạn"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Đúng hạn, 7 ngày qua"
+msgid "On time, 7 days"
+msgstr "Đúng hạn, 7 ngày"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Văn bản gốc"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Khác"
@@ -20475,6 +20494,10 @@ msgstr "Xem các lượt gửi"
 msgid "See every inbox and every contact"
 msgstr "Xem mọi hộp thư đến và mọi liên hệ"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Xem trong hộp thư"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Xem trên thiết kế"
@@ -20491,10 +20514,6 @@ msgstr "Xem nhật ký"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Xem báo cáo"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Xem trong hộp thư đến"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA đạt"
@@ -26188,6 +26206,10 @@ msgstr "Phiếu được chuyển sang cùng phản hồi, ghi chú, thẻ, tr�
 msgid "Time"
 msgstr "Thời gian"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Thời gian ngoài giờ làm việc không được tính."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Đang chờ {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Đang chờ trả lời"
 

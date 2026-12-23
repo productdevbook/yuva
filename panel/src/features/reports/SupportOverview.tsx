@@ -6,6 +6,7 @@ import { useReport } from "@/features/reports/data"
 import { hasActivity } from "@/features/reports/figures"
 import { GroupTable } from "@/features/reports/GroupTable"
 import { HoursCard } from "@/features/reports/HoursCard"
+import { RankCards } from "@/features/reports/RankCards"
 import type { ReportPeriod } from "@/features/reports/period"
 import { SupportFigures } from "@/features/reports/SupportFigures"
 import { TargetsCard } from "@/features/reports/targets/TargetsCard"
@@ -26,10 +27,11 @@ export function SupportOverview({ period }: { period: ReportPeriod }) {
   return (
     <>
       <SupportFigures period={period} />
+      <RankCards period={period} />
+      <GroupTable period={period} totals={data?.totals} targets={data?.targets} />
       <TargetsCard targets={data?.targets} totals={data?.totals} product={product} />
       {preset !== "today" && <WhyFirstReply period={period} />}
       <HoursCard period={period} />
-      <GroupTable period={period} totals={data?.totals} targets={data?.targets} />
     </>
   )
 }

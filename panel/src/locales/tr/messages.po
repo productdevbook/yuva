@@ -2147,12 +2147,14 @@ msgstr "3. Bitirin"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 gün"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Ekip tarafından"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Gelen"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Kanala göre gelen"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Ürüne göre gelen"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Ne kadar geriye"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Her konuşmanın ne kadar hızlı yanıt alması gerektiği. Açık olan ve eşleşen ilk politika uygulanır; hedefler her gelen kutusunun çalışma saatlerine göre sayılır."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Hangi konuşmaya ne kadar sürede yanıt verileceği. Bir konuşmaya ilk uyan politika geçerli olur."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "{host} üzerinde o bağlantı noktası yanıt vermiyor. Bağlantı nokta
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Engelleyen bir şey yok; uyarılar gönderimi durdurmaz."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Gelen olmadı."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider} tarafında hiçbir şey değişmedi; isterseniz hesabı arşiv olarak saklayın."
@@ -16020,9 +16034,13 @@ msgstr "Team ve Enterprise planlarında bir sahip bunu <0>Organization settings 
 msgid "on the site now"
 msgstr "şu an sitede"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Süresinde yanıt"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Zamanında, son 7 gün"
+msgid "On time, 7 days"
+msgstr "Süresinde yanıt, 7 gün"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Asıl metin"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Diğer"
@@ -16972,7 +16991,7 @@ msgstr "sınır aşıldı"
 
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "Over target now"
-msgstr "Şu an hedefi aşan"
+msgstr "Şu an süresi aşılan"
 
 #: src/features/broadcasts/Report.tsx
 msgid "Over time"
@@ -20475,6 +20494,10 @@ msgstr "Teslimatları gör"
 msgid "See every inbox and every contact"
 msgstr "Tüm gelen kutularını ve tüm kişileri görme"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Gelen kutusunda gör"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Tasarımda gör"
@@ -20491,10 +20514,6 @@ msgstr "Kaydı gör"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Raporu görün"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Gelen kutusunda görün"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA karşılanan"
@@ -26188,6 +26206,10 @@ msgstr "Talepler yanıtları, notları, etiketleri, durumu ve atanan kişiyle bi
 msgid "Time"
 msgstr "Zaman"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Çalışma saatleri dışında geçen süre sayılmaz."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "{spoken} bekliyor"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Yanıt bekleyenler"
 

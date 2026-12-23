@@ -2147,12 +2147,14 @@ msgstr "3. סיום"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 ימים"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "על ידי הצוות"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "נכנסו"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "נכנסו לפי ערוץ"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "נכנסו לפי מוצר"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "כמה רחוק אחורה"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "כמה מהר כל שיחה צריכה לקבל מענה. חלה המדיניות הפעילה הראשונה שמתאימה; היעדים נספרים בשעות הפעילות של כל תיבה."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "כמה מהר כל שיחה צריכה לקבל תשובה. חלה המדיניות הראשונה שמתאימה לשיחה."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "שום דבר לא עונה בפורט הזה של {host}. בדוק את
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "שום דבר לא חוסם אותו; אזהרות אינן עוצרות שליחה."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "לא נכנס דבר."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "דבר לא השתנה ב-{provider}; השאר את החשבון כארכיון אם תרצה."
@@ -16020,9 +16034,13 @@ msgstr "בתוכניות Team ו-Enterprise בעלים מוסיף אותו פע�
 msgid "on the site now"
 msgstr "באתר עכשיו"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "בזמן"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "בזמן, 7 הימים האחרונים"
+msgid "On time, 7 days"
+msgstr "בזמן, 7 ימים"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "הטקסט המקורי"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "אחר"
@@ -20475,6 +20494,10 @@ msgstr "הצגת מסירות"
 msgid "See every inbox and every contact"
 msgstr "צפייה בכל תיבה ובכל איש קשר"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "הצגה בתיבת הדואר"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "הצגה בעיצוב"
@@ -20491,10 +20514,6 @@ msgstr "הצגת היומן"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "הצגת הדוח"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "צפייה בתיבה"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA קוים"
@@ -26188,6 +26206,10 @@ msgstr "כרטיסים מגיעים עם התשובות, ההערות, התגי�
 msgid "Time"
 msgstr "שעה"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "זמן מחוץ לשעות הפעילות אינו נספר."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "ממתין {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "ממתינות לתשובה"
 

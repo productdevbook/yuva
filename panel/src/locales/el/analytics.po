@@ -551,6 +551,10 @@ msgstr "Μετατροπές"
 msgid "Conversions per 100 visitors."
 msgstr "Μετατροπές ανά 100 επισκέπτες."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Μέτρηση χωρίς cookies"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Αντιγράψτε το τώρα· δεν εμφανίζεται ξανά. Οι χαμένοι σύνδεσμοι μπορούν μόνο να ανακληθούν και να φτιαχτούν ξανά."

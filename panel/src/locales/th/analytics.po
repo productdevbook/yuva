@@ -551,6 +551,10 @@ msgstr "คอนเวอร์ชัน"
 msgid "Conversions per 100 visitors."
 msgstr "คอนเวอร์ชันต่อผู้เข้าชม 100 คน"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "การนับแบบไม่ใช้คุกกี้"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "คัดลอกตอนนี้ จะไม่แสดงอีก ลิงก์ที่หายไปทำได้เพียงเพิกถอนและสร้างใหม่"

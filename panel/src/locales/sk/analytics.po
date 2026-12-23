@@ -551,6 +551,10 @@ msgstr "Konverzie"
 msgid "Conversions per 100 visitors."
 msgstr "Konverzie na 100 návštevníkov."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Počítanie bez cookies"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Skopírujte ho hneď; znova sa nezobrazí. Stratené odkazy možno len odvolať a vytvoriť znova."

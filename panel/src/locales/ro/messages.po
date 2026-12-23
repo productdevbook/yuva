@@ -2147,12 +2147,14 @@ msgstr "3. Finalizează"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 de zile"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "De către echipă"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Primite"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Primite pe canal"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Primite pe produs"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Cât de departe în urmă"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Cât de repede trebuie să primească răspuns fiecare conversație. Se aplică prima politică activă care se potrivește; țintele se numără în programul de lucru al fiecărei căsuțe."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Cât de repede trebuie să primească răspuns fiecare conversație. Se aplică prima politică ce se potrivește conversației."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "Nimic nu răspunde pe acel port al {host}. Verifică portul și dacă IM
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Nimic nu îl blochează; avertismentele nu opresc trimiterea."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Nu a sosit nimic."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "Nimic nu s-a schimbat în {provider}; păstrează contul ca arhivă dacă vrei."
@@ -16020,9 +16034,13 @@ msgstr "În planurile Team și Enterprise, un proprietar o adaugă o dată în <
 msgid "on the site now"
 msgstr "pe site acum"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "La timp"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "La timp, ultimele 7 zile"
+msgid "On time, 7 days"
+msgstr "La timp, 7 zile"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Text original"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Altele"
@@ -20475,6 +20494,10 @@ msgstr "Vezi livrările"
 msgid "See every inbox and every contact"
 msgstr "Vizualizarea tuturor căsuțelor și contactelor"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Vezi în inbox"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Vezi pe design"
@@ -20491,10 +20514,6 @@ msgstr "Vezi jurnalul"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Vezi raportul"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Vedeți-le în căsuță"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA respectat"
@@ -26188,6 +26206,10 @@ msgstr "Tichetele vin cu răspunsurile, notele, tagurile, starea și persoana at
 msgid "Time"
 msgstr "Oră"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Timpul din afara programului nu se numără."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Așteaptă de {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Așteaptă răspuns"
 

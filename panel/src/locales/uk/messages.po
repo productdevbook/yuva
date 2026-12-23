@@ -2147,12 +2147,14 @@ msgstr "3. Завершіть"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 днів"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Командою"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Надійшло"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Надійшло за каналами"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Надійшло за продуктами"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Як давно"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Як швидко кожна розмова має отримати відповідь. Діє перша увімкнена відповідна політика; цілі рахуються в робочі години кожної скриньки вхідних."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Як швидко кожна розмова має отримати відповідь. Діє перше правило, що підходить розмові."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "На цьому порту {host} ніхто не відповідає. 
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Ніщо не блокує надсилання; попередження його не зупиняють."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Нічого не надійшло."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "У {provider} нічого не змінилося; за бажанням залиште обліковий запис як архів."
@@ -16020,9 +16034,13 @@ msgstr "У тарифах Team і Enterprise власник додає його 
 msgid "on the site now"
 msgstr "зараз на сайті"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Вчасно"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Вчасно, останні 7 днів"
+msgid "On time, 7 days"
+msgstr "Вчасно, 7 днів"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Оригінальний текст"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Інше"
@@ -20475,6 +20494,10 @@ msgstr "Дивитися доставки"
 msgid "See every inbox and every contact"
 msgstr "Бачити всі вхідні й усі контакти"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Переглянути у вхідних"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Показати на макеті"
@@ -20491,10 +20514,6 @@ msgstr "Дивитися журнал"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Переглянути звіт"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Переглянути у вхідних"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA виконано"
@@ -26188,6 +26206,10 @@ msgstr "Тікети переносяться разом із відповідя
 msgid "Time"
 msgstr "Час"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Час поза робочими годинами не враховується."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Очікує {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Чекають на відповідь"
 

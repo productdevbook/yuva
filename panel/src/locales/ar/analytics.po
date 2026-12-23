@@ -551,6 +551,10 @@ msgstr "التحويلات"
 msgid "Conversions per 100 visitors."
 msgstr "التحويلات لكل 100 زائر."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "عدّ بلا ملفات تعريف الارتباط"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "انسخه الآن؛ لا يُعرض مجددًا. الروابط الضائعة يمكن إلغاؤها وإعادة إنشائها فقط."

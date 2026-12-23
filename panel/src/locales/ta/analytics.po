@@ -551,6 +551,10 @@ msgstr "மாற்றங்கள்"
 msgid "Conversions per 100 visitors."
 msgstr "100 பார்வையாளர்களுக்கு மாற்றங்கள்."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "குக்கீ இல்லாத எண்ணிக்கை"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "இதை இப்போதே நகலெடுங்கள்; இது மீண்டும் காட்டப்படாது. தொலைந்த இணைப்புகளைத் திரும்பப் பெற்று மீண்டும் உருவாக்க மட்டுமே முடியும்."

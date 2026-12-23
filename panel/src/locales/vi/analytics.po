@@ -551,6 +551,10 @@ msgstr "Lượt chuyển đổi"
 msgid "Conversions per 100 visitors."
 msgstr "Lượt chuyển đổi trên 100 khách truy cập."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Đếm không dùng cookie"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Hãy sao chép ngay; nó sẽ không được hiện lại. Liên kết bị mất chỉ có thể thu hồi và tạo lại."

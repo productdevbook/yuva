@@ -2147,12 +2147,14 @@ msgstr "3. Abschließen"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 Tage"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Durch das Team"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Eingegangen"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Eingegangen nach Kanal"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Eingegangen nach Produkt"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Wie weit zurück"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Wie schnell jede Unterhaltung eine Antwort bekommen soll. Die erste aktive Richtlinie, die passt, gilt; Ziele zählen in den Geschäftszeiten des jeweiligen Postfachs."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Wie schnell jede Unterhaltung eine Antwort bekommen soll. Es gilt die erste Richtlinie, die auf die Unterhaltung passt."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "An diesem Port von {host} antwortet nichts. Prüfen Sie den Port und ob 
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Nichts blockiert es; Warnungen stoppen das Senden nicht."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Nichts ist eingegangen."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "An {provider} hat sich nichts geändert; behalten Sie das Konto gern als Archiv."
@@ -16020,9 +16034,13 @@ msgstr "In Team- und Enterprise-Tarifen fügt ein Eigentümer es einmal unter <0
 msgid "on the site now"
 msgstr "jetzt auf der Website"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Rechtzeitig"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Rechtzeitig, letzte 7 Tage"
+msgid "On time, 7 days"
+msgstr "Rechtzeitig, 7 Tage"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Originaltext"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Sonstiges"
@@ -20475,6 +20494,10 @@ msgstr "Zustellungen ansehen"
 msgid "See every inbox and every contact"
 msgstr "Jeden Postfach und jeden Kontakt sehen"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Im Posteingang ansehen"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Im Design ansehen"
@@ -20491,10 +20514,6 @@ msgstr "Protokoll ansehen"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Bericht ansehen"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Im Postfach ansehen"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA erfüllt"
@@ -26188,6 +26206,10 @@ msgstr "Tickets kommen mit ihren Antworten, Notizen, Tags, Status und Bearbeiter
 msgid "Time"
 msgstr "Zeit"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Zeit außerhalb der Geschäftszeiten zählt nicht."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Wartet auf {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Warten auf Antwort"
 

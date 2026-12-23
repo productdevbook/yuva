@@ -2147,12 +2147,14 @@ msgstr "3. Acaba"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 dies"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Per l'equip"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Entrades"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Entrants per canal"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Entrants per producte"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Fins a quan enrere"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Com de ràpid ha de rebre resposta cada conversa. S’aplica la primera política activa que coincideix; els objectius compten en l’horari laboral de cada bústia."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Amb quina rapidesa ha de rebre resposta cada conversa. S’aplica la primera política que coincideix amb la conversa."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "Res no respon en aquest port de {host}. Comprova el port i que IMAP esti
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Res no ho bloqueja; les advertències no aturen l’enviament."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "No ha entrat res."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "No ha canviat res a {provider}; conserva el compte com a arxiu si vols."
@@ -16020,9 +16034,13 @@ msgstr "Als plans Team i Enterprise un propietari l'afegeix una vegada a <0>Orga
 msgid "on the site now"
 msgstr "ara al lloc"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "A temps"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "A temps, últims 7 dies"
+msgid "On time, 7 days"
+msgstr "A temps, 7 dies"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Text original"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Altres"
@@ -20475,6 +20494,10 @@ msgstr "Mira els lliuraments"
 msgid "See every inbox and every contact"
 msgstr "Veure totes les bústies i tots els contactes"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Mostra a la safata"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Mostra al disseny"
@@ -20491,10 +20514,6 @@ msgstr "Mira el registre"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Mostra l’informe"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Vegeu-les a la bústia"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA complert"
@@ -26188,6 +26206,10 @@ msgstr "Els tiquets vénen amb les seves respostes, notes, etiquetes, estat i as
 msgid "Time"
 msgstr "Hora"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "No es compta el temps fora de l’horari laboral."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Esperant fa {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Esperant resposta"
 

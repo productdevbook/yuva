@@ -2147,12 +2147,14 @@ msgstr "3. إنهاء"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 يومًا"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "من الفريق"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "وارد"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "الواردة حسب القناة"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "الواردة حسب المنتج"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "إلى أي مدى للخلف"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "مدى سرعة حصول كل محادثة على رد. تُطبَّق أول سياسة مفعّلة ومطابقة؛ وتُحسب الأهداف ضمن ساعات عمل كل صندوق وارد."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "مدى سرعة الرد على كل محادثة. تُطبَّق أول سياسة تطابق المحادثة."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "لا شيء يجيب على هذا المنفذ في {host}. تحقق م
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "لا شيء يمنعه؛ والتحذيرات لا توقف الإرسال."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "لم يصل شيء."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "لم يتغير شيء في {provider}؛ أبقِ الحساب كأرشيف إن شئت."
@@ -16020,9 +16034,13 @@ msgstr "في خطتي Team وEnterprise يضيفه المالك مرة واحد�
 msgid "on the site now"
 msgstr "على الموقع الآن"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "في الوقت المحدد"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "في الوقت، آخر 7 أيام"
+msgid "On time, 7 days"
+msgstr "في الوقت المحدد، 7 أيام"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "النص الأصلي"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "أخرى"
@@ -20475,6 +20494,10 @@ msgstr "عرض عمليات التسليم"
 msgid "See every inbox and every contact"
 msgstr "رؤية كل صندوق وارد وكل جهة اتصال"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "عرض في صندوق الوارد"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "عرض على التصميم"
@@ -20491,10 +20514,6 @@ msgstr "عرض السجل"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "عرض التقرير"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "عرضها في صندوق الوارد"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA متحقق"
@@ -26188,6 +26206,10 @@ msgstr "تأتي التذاكر مع ردودها وملاحظاتها ووسو�
 msgid "Time"
 msgstr "الوقت"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "لا يُحتسب الوقت خارج ساعات العمل."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "بانتظار {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "بانتظار رد"
 

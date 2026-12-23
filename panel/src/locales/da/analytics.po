@@ -551,6 +551,10 @@ msgstr "Konverteringer"
 msgid "Conversions per 100 visitors."
 msgstr "Konverteringer pr. 100 besøgende."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Optælling uden cookies"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Kopiér det nu; det vises ikke igen. Mistede links kan kun tilbagekaldes og laves igen."

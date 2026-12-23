@@ -78,7 +78,7 @@ function Figures({ sla }: { sla?: Sla }) {
     <div className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card [&>*+*]:border-s">
       <div className="flex flex-col p-4">
         <span className="text-[13px] text-ink-quiet">
-          <Trans>On time, last 7 days</Trans>
+          <Trans>On time, 7 days</Trans>
         </span>
         <span className="text-2xl leading-8 font-semibold tabular-nums">
           {t7 && t7.met + t7.missed > 0
@@ -104,7 +104,7 @@ function Figures({ sla }: { sla?: Sla }) {
         </span>
         {!!over && (
           <Link to="/inbox?view=all&sla_state=breached" className="text-[13px] font-medium text-link hover:underline">
-            <Trans>See them in the inbox</Trans>
+            <Trans>See in the inbox</Trans>
           </Link>
         )}
       </div>
@@ -138,11 +138,9 @@ export function SlaPage() {
     <SettingsPage
       part="sla"
       wide
-      meta={policies.data && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(count)}</Badge>}
       intro={
         <Trans>
-          How fast each conversation should get a reply. The first policy that is on and matches applies; targets count
-          in each inbox's business hours.
+          How fast each conversation should get a reply. The first policy that matches a conversation applies.
         </Trans>
       }
       actions={add}
@@ -262,11 +260,12 @@ export function SlaPage() {
           )
         }}
       </Loaded>
-      {count > 1 && (
-        <p className="text-[13px] text-ink-quiet">
+      <p className="text-[13px] text-ink-quiet">
+        <Trans>Time outside business hours is not counted.</Trans>{" "}
+        {count > 1 && (
           <Trans>Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100.</Trans>
-        </p>
-      )}
+        )}
+      </p>
     </SettingsPage>
   )
 }

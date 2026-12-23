@@ -2147,12 +2147,14 @@ msgstr "3. Valmis"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 päivää"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Tiimin toimesta"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Saapui"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Saapuneet kanavittain"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Saapuneet tuotteittain"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Kuinka kauas taaksepäin"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Kuinka nopeasti kunkin keskustelun pitää saada vastaus. Ensimmäinen päällä oleva täsmäävä käytäntö pätee; tavoitteet lasketaan kunkin postilaatikon aukioloaikoina."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Kuinka nopeasti kunkin keskustelun pitäisi saada vastaus. Ensimmäinen keskusteluun sopiva käytäntö on voimassa."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "Mikään ei vastaa palvelimen {host} kyseisessä portissa. Tarkista port
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Mikään ei estä sitä; varoitukset eivät pysäytä lähetystä."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Mitään ei saapunut."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "Palvelussa {provider} ei muuttunut mikään; säilytä tili arkistona, jos haluat."
@@ -16020,9 +16034,13 @@ msgstr "Team- ja Enterprise-paketeissa omistaja lisää sen kerran kohdassa <0>O
 msgid "on the site now"
 msgstr "sivustolla nyt"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Ajallaan"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Ajallaan, viimeiset 7 päivää"
+msgid "On time, 7 days"
+msgstr "Ajallaan, 7 päivää"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Alkuperäinen teksti"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Muu"
@@ -20475,6 +20494,10 @@ msgstr "Näytä toimitukset"
 msgid "See every inbox and every contact"
 msgstr "Kaikkien postilaatikoiden ja yhteystietojen näkeminen"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Näytä saapuneissa"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Katso suunnitelmassa"
@@ -20491,10 +20514,6 @@ msgstr "Näytä loki"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Näytä raportti"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Katso postilaatikossa"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA täytetty"
@@ -26188,6 +26206,10 @@ msgstr "Tiketit tulevat mukaan vastauksineen, muistiinpanoineen, tunnisteineen, 
 msgid "Time"
 msgstr "Aika"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Aukioloaikojen ulkopuolista aikaa ei lasketa."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Odottaa: {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Odottavat vastausta"
 

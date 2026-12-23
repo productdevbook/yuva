@@ -4,6 +4,7 @@ import { Link } from "@hamur/adapter-react"
 import { DataTable } from "@/components/DataTable"
 import { LinkButton } from "@/components/LinkButton"
 import { ProductMark } from "@/components/ProductMark"
+import { useHome } from "@/features/overview/queries"
 import { Card, Flush } from "@/features/reports/Card"
 import { Delta } from "@/features/reports/Delta"
 import { ratingShare, slaCounts, slaShare } from "@/features/reports/figures"
@@ -30,6 +31,7 @@ function Two({ to, main, sub }: { to?: string; main: React.ReactNode; sub?: Reac
 
 export function ProductsTable({ s, query }: { s: Summary; query: string }) {
   const { t, i18n } = useLingui()
+  const home = useHome().data
   const { canManage } = useSession()
   const number = new Intl.NumberFormat(i18n.locale)
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent", maximumFractionDigits: 0 })
@@ -119,6 +121,22 @@ export function ProductsTable({ s, query }: { s: Summary; query: string }) {
                   sub={r !== total && <Delta now={r.now?.opened ?? 0} before={r.before?.opened} />}
                 />
               ),
+            },
+            {
+              key: "waiting",
+              head: t`Waiting for a reply`,
+              from: "sm",
+              cell: (r) => {
+                const n =
+                  r === total
+                    ? (home?.products ?? []).reduce((a, p) => a + p.waiting, 0)
+                    : home?.products.find((p) => p.inbox_id === r.product.id)?.waiting
+                return n === undefined ? (
+                  "—"
+                ) : (
+                  <Two to={r === total ? undefined : scoped("/inbox", r)} main={number.format(n)} />
+                )
+              },
             },
             {
               key: "first",

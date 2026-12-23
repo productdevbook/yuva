@@ -2147,12 +2147,14 @@ msgstr "3. പൂർത്തിയാക്കുക"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 ദിവസം"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "ടീം വഴി"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "എത്തിയത്"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "ചാനൽ തിരിച്ച് വന്നവ"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "ഉൽപ്പന്നം തിരിച്ച് വന്നവ"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "എത്ര പിന്നിലേക്ക്"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "ഓരോ സംഭാഷണത്തിനും എത്ര വേഗം മറുപടി ലഭിക്കണം. ഓണായതും പൊരുത്തപ്പെടുന്നതുമായ ആദ്യ നയം ബാധകമാകും; ലക്ഷ്യങ്ങൾ ഓരോ ഇൻബോക്സിന്റെയും പ്രവൃത്തി സമയത്തിൽ കണക്കാക്കുന്നു."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "ഓരോ സംഭാഷണത്തിനും എത്ര വേഗം മറുപടി ലഭിക്കണം. സംഭാഷണത്തിന് ആദ്യം ചേരുന്ന നയം ബാധകമാകും."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "{host}-ന്റെ ആ പോർട്ടിൽ ഒന്നും ഉ�
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "ഒന്നും തടയുന്നില്ല; മുന്നറിയിപ്പുകൾ അയയ്ക്കൽ നിർത്തില്ല."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "ഒന്നും വന്നില്ല."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider}-ൽ ഒന്നും മാറിയിട്ടില്ല; ആഗ്രഹമുണ്ടെങ്കിൽ അക്കൗണ്ട് ആർക്കൈവായി സൂക്ഷിക്കുക."
@@ -16020,9 +16034,13 @@ msgstr "Team, Enterprise പ്ലാനുകളിൽ ഉടമ ഇത് <0>O
 msgid "on the site now"
 msgstr "ഇപ്പോൾ സൈറ്റിൽ"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "സമയത്ത്"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "സമയത്ത്, കഴിഞ്ഞ 7 ദിവസം"
+msgid "On time, 7 days"
+msgstr "സമയത്ത്, 7 ദിവസം"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "മൂല വാചകം"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "മറ്റുള്ളവ"
@@ -20475,6 +20494,10 @@ msgstr "ഡെലിവറികൾ കാണുക"
 msgid "See every inbox and every contact"
 msgstr "എല്ലാ ഇൻബോക്സും എല്ലാ കോൺടാക്റ്റും കാണൽ"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "ഇൻബോക്സിൽ കാണുക"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "ഡിസൈനിൽ കാണുക"
@@ -20491,10 +20514,6 @@ msgstr "ലോഗ് കാണുക"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "റിപ്പോർട്ട് കാണുക"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "ഇൻബോക്സിൽ കാണുക"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA നിറവേറ്റി"
@@ -26188,6 +26206,10 @@ msgstr "ടിക്കറ്റുകൾ അവയുടെ മറുപടി�
 msgid "Time"
 msgstr "സമയം"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "പ്രവൃത്തി സമയത്തിന് പുറത്തുള്ള സമയം കണക്കാക്കില്ല."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "{spoken} കാത്തിരിക്കുന്നു"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "മറുപടിക്കായി കാത്തിരിക്കുന്നു"
 

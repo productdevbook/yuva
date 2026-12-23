@@ -2147,12 +2147,14 @@ msgstr "3. 마무리"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30일"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "팀이"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "들어옴"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "채널별 수신"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "제품별 수신"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "얼마나 이전까지"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "각 대화에 얼마나 빨리 답장해야 하는지 정합니다. 켜져 있고 조건에 맞는 첫 번째 정책이 적용되며, 목표는 각 받은 편지함의 영업시간 기준으로 계산됩니다."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "각 대화에 얼마나 빨리 답해야 하는지 정합니다. 대화에 처음 맞는 정책이 적용됩니다."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "{host}의 해당 포트에서 응답이 없습니다. 포트와 IMAP이 
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "막는 것은 없으며, 경고는 발송을 막지 않습니다."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "들어온 것이 없습니다."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider}에는 변경이 없습니다. 원하면 계정을 보관용으로 두세요."
@@ -16020,9 +16034,13 @@ msgstr "Team 및 Enterprise 요금제에서는 소유자가 <0>조직 설정 ›
 msgid "on the site now"
 msgstr "현재 사이트에 있음"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "제시간"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "기한 내, 최근 7일"
+msgid "On time, 7 days"
+msgstr "제시간, 7일"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "원문"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "기타"
@@ -20475,6 +20494,10 @@ msgstr "전달 내역 보기"
 msgid "See every inbox and every contact"
 msgstr "모든 받은 편지함과 모든 연락처 보기"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "받은편지함에서 보기"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "디자인에서 보기"
@@ -20491,10 +20514,6 @@ msgstr "로그 보기"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "보고서 보기"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "받은 편지함에서 보기"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA 충족"
@@ -26188,6 +26206,10 @@ msgstr "티켓은 답글, 메모, 태그, 상태, 담당자와 함께 가져옵�
 msgid "Time"
 msgstr "시간"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "업무 시간 외의 시간은 세지 않습니다."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "{spoken} 동안 대기"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "답장 대기 중"
 

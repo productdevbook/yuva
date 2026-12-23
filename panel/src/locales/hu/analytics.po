@@ -551,6 +551,10 @@ msgstr "Konverziók"
 msgid "Conversions per 100 visitors."
 msgstr "Konverziók 100 látogatóra."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Sütik nélküli számlálás"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Másold ki most; nem jelenik meg újra. Az elvesztett linkek csak visszavonhatók és újra létrehozhatók."

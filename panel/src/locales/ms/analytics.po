@@ -551,6 +551,10 @@ msgstr "Penukaran"
 msgid "Conversions per 100 visitors."
 msgstr "Penukaran setiap 100 pelawat."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Kiraan tanpa kuki"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Salin sekarang; ia tidak ditunjukkan lagi. Pautan yang hilang hanya boleh dibatalkan dan dibuat semula."

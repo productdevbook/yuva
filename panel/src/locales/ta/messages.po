@@ -2147,12 +2147,14 @@ msgstr "3. முடிக்கவும்"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 நாட்கள்"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "குழுவால்"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "வந்தவை"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "சேனல் வாரியாக வந்தவை"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "தயாரிப்பு வாரியாக வந்தவை"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "எவ்வளவு பின்னோக்கி"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "ஒவ்வொரு உரையாடலுக்கும் எவ்வளவு விரைவாகப் பதில் கிடைக்க வேண்டும். இயக்கத்தில் உள்ள, பொருந்தும் முதல் கொள்கை பொருந்தும்; இலக்குகள் ஒவ்வொரு இன்பாக்ஸின் வேலை நேரத்தில் கணக்கிடப்படும்."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "ஒவ்வொரு உரையாடலுக்கும் எவ்வளவு விரைவில் பதில் கிடைக்க வேண்டும். உரையாடலுக்குப் பொருந்தும் முதல் கொள்கை பொருந்தும்."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "{host}-இன் அந்தப் போர்ட்டில் எ�
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "எதுவும் தடுக்காது; எச்சரிக்கைகள் அனுப்புவதை நிறுத்தாது."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "எதுவும் வரவில்லை."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "{provider}-இல் எதுவும் மாறவில்லை; விரும்பினால் கணக்கைக் காப்பகமாக வைத்திருங்கள்."
@@ -16020,9 +16034,13 @@ msgstr "Team மற்றும் Enterprise திட்டங்களில�
 msgid "on the site now"
 msgstr "இப்போது தளத்தில்"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "சரியான நேரத்தில்"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "நேரத்தில், கடந்த 7 நாட்கள்"
+msgid "On time, 7 days"
+msgstr "சரியான நேரத்தில், 7 நாள்"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "மூல உரை"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "மற்றவை"
@@ -20475,6 +20494,10 @@ msgstr "டெலிவரிகளைக் காண்க"
 msgid "See every inbox and every contact"
 msgstr "ஒவ்வொரு இன்பாக்ஸையும் ஒவ்வொரு தொடர்பையும் பார்த்தல்"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "இன்பாக்ஸில் பார்க்கவும்"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "வடிவமைப்பில் காண்"
@@ -20491,10 +20514,6 @@ msgstr "பதிவைக் காண்க"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "அறிக்கையைப் பார்க்கவும்"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "இன்பாக்ஸில் பார்"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA நிறைவேறியது"
@@ -26188,6 +26206,10 @@ msgstr "டிக்கெட்டுகள் அவற்றின் பத�
 msgid "Time"
 msgstr "நேரம்"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "வேலை நேரத்துக்கு வெளியே உள்ள நேரம் கணக்கிடப்படாது."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "{spoken} க்காகக் காத்திருக்கிறது"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "பதிலுக்காகக் காத்திருப்பவை"
 

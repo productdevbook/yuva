@@ -551,6 +551,10 @@ msgstr "Konversiot"
 msgid "Conversions per 100 visitors."
 msgstr "Konversiot 100 kävijää kohden."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "Laskenta ilman evästeitä"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "Kopioi se nyt; sitä ei näytetä uudelleen. Kadonneet linkit voi vain perua ja tehdä uudelleen."

@@ -551,6 +551,10 @@ msgstr "కన్వర్షన్‌లు"
 msgid "Conversions per 100 visitors."
 msgstr "100 మంది సందర్శకులకు కన్వర్షన్‌లు."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "కుకీలు లేని లెక్కింపు"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "దీన్ని ఇప్పుడే కాపీ చేయండి; ఇది మళ్లీ చూపబడదు. పోయిన లింక్‌లను రద్దు చేసి మళ్లీ తయారు చేయడం మాత్రమే సాధ్యం."

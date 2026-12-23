@@ -2147,12 +2147,14 @@ msgstr "3. Dovrši"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 dana"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Od tima"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Stiglo"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Pristiglo po kanalu"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Pristiglo po proizvodu"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Koliko daleko unatrag"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Koliko brzo svaki razgovor treba dobiti odgovor. Vrijedi prvo uključeno pravilo koje odgovara; ciljevi se broje u radnom vremenu svakog pretinca."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Koliko brzo svaki razgovor treba dobiti odgovor. Vrijedi prvo pravilo koje odgovara razgovoru."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "Ništa ne odgovara na tom portu poslužitelja {host}. Provjerite port i 
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Ništa ne blokira slanje; upozorenja ga ne zaustavljaju."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Ništa nije stiglo."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "Ništa se nije promijenilo u {provider}; račun možete zadržati kao arhivu."
@@ -16020,9 +16034,13 @@ msgstr "U paketima Team i Enterprise vlasnik je dodaje jednom u <0>Organization 
 msgid "on the site now"
 msgstr "trenutno na web-mjestu"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Na vrijeme"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Na vrijeme, zadnjih 7 dana"
+msgid "On time, 7 days"
+msgstr "Na vrijeme, 7 dana"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Izvorni tekst"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Ostalo"
@@ -20475,6 +20494,10 @@ msgstr "Pogledaj isporuke"
 msgid "See every inbox and every contact"
 msgstr "Pregled svakog pretinca i svakog kontakta"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Prikaži u pristigloj pošti"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Prikaži na dizajnu"
@@ -20491,10 +20514,6 @@ msgstr "Pogledaj zapisnik"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Pogledaj izvješće"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Pogledaj u pretincu"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA ispunjen"
@@ -26188,6 +26206,10 @@ msgstr "Tiketi dolaze s odgovorima, bilješkama, tagovima, statusom i dodijeljen
 msgid "Time"
 msgstr "Vrijeme"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Vrijeme izvan radnog vremena ne računa se."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Čeka {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Čekaju odgovor"
 

@@ -551,6 +551,10 @@ msgstr "കൺവേർഷനുകൾ"
 msgid "Conversions per 100 visitors."
 msgstr "100 സന്ദർശകർക്ക് കൺവേർഷനുകൾ."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "കുക്കി ഇല്ലാത്ത എണ്ണൽ"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "ഇപ്പോൾ പകർത്തുക; ഇത് വീണ്ടും കാണിക്കില്ല. നഷ്ടപ്പെട്ട ലിങ്കുകൾ റദ്ദാക്കി പുതുതായി ഉണ്ടാക്കാൻ മാത്രമേ കഴിയൂ."

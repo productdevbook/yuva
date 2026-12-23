@@ -2147,12 +2147,14 @@ msgstr "3. Selesai"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 hari"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Oleh pasukan"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Masuk"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Masuk mengikut saluran"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Masuk mengikut produk"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Sejauh mana ke belakang"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Betapa cepat setiap perbualan harus dibalas. Kebijakan aktif pertama yang cocok berlaku; sasaran dihitung dalam waktu kerja tiap peti masuk."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Seberapa cepat setiap perbualan patut mendapat balasan. Dasar pertama yang sepadan dengan perbualan terpakai."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "Tiada apa menjawab pada port {host} itu. Semak port dan bahawa IMAP dihi
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Tiada apa yang menyekatnya; amaran tidak menghentikan penghantaran."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Tiada apa-apa masuk."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "Tiada apa berubah dalam {provider}; kekalkan akaun sebagai arkib jika anda mahu."
@@ -16020,9 +16034,13 @@ msgstr "Pada pelan Team dan Enterprise pemilik menambahnya sekali dalam <0>Organ
 msgid "on the site now"
 msgstr "di tapak sekarang"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "Tepat pada masanya"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "Tepat waktu, 7 hari terakhir"
+msgid "On time, 7 days"
+msgstr "Tepat pada masanya, 7 hari"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Teks asal"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Lain-lain"
@@ -20475,6 +20494,10 @@ msgstr "Lihat penghantaran"
 msgid "See every inbox and every contact"
 msgstr "Melihat semua peti masuk dan semua kontak"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Lihat dalam peti masuk"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Lihat pada reka bentuk"
@@ -20491,10 +20514,6 @@ msgstr "Lihat log"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Lihat laporan"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Lihat di peti masuk"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA dipenuhi"
@@ -26188,6 +26206,10 @@ msgstr "Tiket datang bersama balasan, nota, teg, status dan penerima tugasannya.
 msgid "Time"
 msgstr "Masa"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Masa di luar waktu bekerja tidak dikira."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Menunggu selama {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Menunggu balasan"
 

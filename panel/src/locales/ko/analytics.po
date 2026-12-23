@@ -551,6 +551,10 @@ msgstr "전환"
 msgid "Conversions per 100 visitors."
 msgstr "방문자 100명당 전환."
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "쿠키 없는 집계"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "지금 복사하세요. 다시 표시되지 않습니다. 잃어버린 링크는 폐기하고 다시 만드는 수밖에 없습니다."

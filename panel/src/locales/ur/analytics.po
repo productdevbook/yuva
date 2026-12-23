@@ -551,6 +551,10 @@ msgstr "کنورژنز"
 msgid "Conversions per 100 visitors."
 msgstr "فی 100 وزیٹرز کنورژنز۔"
 
+#: src/features/analytics/PropertyPage.tsx
+msgid "Cookieless count"
+msgstr "کوکی کے بغیر گنتی"
+
 #: src/features/analytics/settings/Sharing.tsx
 msgid "Copy it now; it is not shown again. Lost links can only be revoked and made anew."
 msgstr "اسے ابھی کاپی کریں؛ یہ دوبارہ نہیں دکھایا جاتا۔ کھوئے ہوئے لنکس صرف منسوخ ہو کر دوبارہ بن سکتے ہیں۔"

@@ -2147,12 +2147,14 @@ msgstr "3. Slutför"
 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "30 days"
 msgstr "30 dagar"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
@@ -5636,6 +5638,14 @@ msgstr "Av teamet"
 #: src/features/reports/SupportFigures.tsx
 msgid "Came in"
 msgstr "Kom in"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by channel"
+msgstr "Inkommet per kanal"
+
+#: src/features/reports/RankCards.tsx
+msgid "Came in by product"
+msgstr "Inkommet per produkt"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "Came out now"
@@ -10722,8 +10732,8 @@ msgid "How far back"
 msgstr "Hur långt tillbaka"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
-msgstr "Hur snabbt varje konversation ska få svar. Den första aktiva policyn som matchar gäller; målen räknas inom varje inkorgs öppettider."
+msgid "How fast each conversation should get a reply. The first policy that matches a conversation applies."
+msgstr "Hur snabbt varje konversation ska få svar. Den första policyn som passar konversationen gäller."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -15531,6 +15541,10 @@ msgstr "Ingenting svarar på den porten hos {host}. Kontrollera porten och att I
 msgid "Nothing blocks it; warnings do not stop sending."
 msgstr "Inget blockerar det; varningar stoppar inte sändningen."
 
+#: src/features/reports/RankCards.tsx
+msgid "Nothing came in."
+msgstr "Inget har kommit in."
+
 #: src/features/migrations/Access.tsx
 msgid "Nothing changed in {provider}; keep the account as an archive if you like."
 msgstr "Inget ändrades i {provider}; behåll kontot som arkiv om du vill."
@@ -16020,9 +16034,13 @@ msgstr "I Team- och Enterprise-planer lägger en ägare till den en gång i <0>O
 msgid "on the site now"
 msgstr "på webbplatsen nu"
 
+#: src/features/reports/SupportFigures.tsx
+msgid "On time"
+msgstr "I tid"
+
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "On time, last 7 days"
-msgstr "I tid, senaste 7 dagarna"
+msgid "On time, 7 days"
+msgstr "I tid, 7 dagar"
 
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
@@ -16876,6 +16894,7 @@ msgid "Original text"
 msgstr "Originaltext"
 
 #: src/features/inbox/StatusTabs.tsx
+#: src/features/reports/ReportFilters.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Övrigt"
@@ -20475,6 +20494,10 @@ msgstr "Se leveranser"
 msgid "See every inbox and every contact"
 msgstr "Se alla inkorgar och alla kontakter"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See in the inbox"
+msgstr "Visa i inkorgen"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Se på designen"
@@ -20491,10 +20514,6 @@ msgstr "Se loggen"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Visa rapporten"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "See them in the inbox"
-msgstr "Se dem i inkorgen"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -22043,7 +22062,6 @@ msgstr "SLA"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/summary/ProductsTable.tsx
-#: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA uppfyllt"
@@ -26188,6 +26206,10 @@ msgstr "Ärenden följer med sina svar, anteckningar, taggar, status och ansvari
 msgid "Time"
 msgstr "Tid"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Time outside business hours is not counted."
+msgstr "Tid utanför öppettiderna räknas inte."
+
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/BroadcastFacts.tsx
 #: src/features/broadcasts/HoursFields.tsx
@@ -27621,6 +27643,7 @@ msgid "Waiting for {spoken}"
 msgstr "Väntar på {spoken}"
 
 #: src/features/overview/WaitingList.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "Waiting for a reply"
 msgstr "Väntar på svar"
 
