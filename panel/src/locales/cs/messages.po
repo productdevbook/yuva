@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {Zatím nemá žádné kanály.} one {Zákazníci 
 msgid "{clickShare} of those sent"
 msgstr "{clickShare} odeslaných"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {Dnes tým uzavřel # konverzaci.} few {Dnes tým uzavřel # konverzace.} many {Dnes tým uzavřel # konverzace.} other {Dnes tým uzavřel # konverzací.}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} chce, abyste se jednou přihlásili v prohlížeči. Přihlas
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "Štítky z {provider} se stanou štítky Yuvy u jejich konverzací."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "{queued} čeká na přiřazení"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {žádný s otevřenou konverzací} one {# s otevřenou konverzací} few {# s otevřenou konverzací} many {# s otevřenou konverzací} other {# s otevřenou konverzací}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# konverzace čeká na odpověď} other {Konverzace čekající na odpověď: #}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "Přidat monitor"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "Přidat poznámku"
@@ -3746,6 +3745,11 @@ msgstr "Všechny kanály"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "Všechny komponenty"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "Všechny konverzace"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "Přiřazeno uživateli {assignee}, zachováno podle jména"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "Přiřazeno: {name}"
 
@@ -4895,6 +4898,8 @@ msgstr "Přiřazeno mně"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "Zavřít hledání"
 msgid "Close the window"
 msgstr "Zavřít okno"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "Nejdřív nejbližší termín"
 msgid "due soon"
 msgstr "brzy končí"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "Brzy vyprší"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "Brzy končí, nejbližší za {left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "Po výběru makra vyplní editor; agent ho může před odesláním změ
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "V Zoho Mail otevřete Settings › Mail accounts › IMAP access a zapn�
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "Logo"
 msgid "Logo URL"
 msgstr "URL loga"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "nejdelší čekání"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "nejdéle čeká"
@@ -14030,7 +14027,6 @@ msgstr "Nové kontakty vytvořeny"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "Nová konverzace"
 
@@ -14084,6 +14080,7 @@ msgstr "Nové diskuse"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Nový e-mail"
 
@@ -15104,6 +15101,10 @@ msgstr "Zatím nikdo není odběratelem: každá nová adresa dostane potvrzovac
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "Nikdo není upozorněn na nové příspěvky."
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "Nikdo nečeká na odpověď"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "otevřeno"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "Originál v jazyce {language}"
 msgid "Original text"
 msgstr "Původní text"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Ostatní"
@@ -17151,10 +17154,6 @@ msgstr "Minulé"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Po půlnoci končí následující ráno; časy jsou v {zoneName}."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "Po termínu SLA"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "Pozastaveno. Ze zdroje {from} se nic nečte, dokud nepokračujete."
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, text nebo HTML, nejvýše {max}."
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "Údaje o osobě"
 msgid "Person fields"
 msgstr "Pole osoby"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "Osoba, předmět nebo text"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "Osobní"
@@ -17512,6 +17516,10 @@ msgstr "Vyberte připravenou odpověď"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "Vybrat barvu"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "Vyberte konverzaci ze seznamu."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "Proaktivní zprávy"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "Uložit jako koncept"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "Uložit koncept"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "Uložte ji a zkopírujte její identifikátor a tajný klíč, které Zendesk zobrazí jen jednou."
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "Uložit poznámku"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "Hledat připojení"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "Hledat makra"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Hledat osoby"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "Hledat osoby nebo předměty"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "Zobrazit přehled"
 msgid "Show the people of {0}"
 msgstr "Zobrazit osoby z {0}"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "Zobrazit boční menu"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "Zobrazte tuto stránku na vlastní adrese místo adresy tohoto serveru."
@@ -22151,6 +22146,7 @@ msgstr "Odložit do"
 msgid "Snoozed"
 msgstr "Odloženo"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "Stará schránka si ponechává svou kopii."
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "Stará schránka přestane pro tuto doménu přijímat poštu."
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "nejstarší {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "nepřiřazeno"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "Zobrazení"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "Možnosti zobrazení"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "Zobrazení uloženo"
@@ -27424,6 +27421,10 @@ msgstr "Zobrazení uloženo"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "Zobrazit veřejnou stránku"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "Zobrazení: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "Čeká na vás"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "Čekají nejdéle"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "Čeká nejdéle: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

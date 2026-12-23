@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {Δεν έχει κανάλια ακόμη.} one {
 msgid "{clickShare} of those sent"
 msgstr "{clickShare} των απεσταλμένων"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {Σήμερα η ομάδα έκλεισε # συνομιλία.} other {Σήμερα η ομάδα έκλεισε # συνομιλίες.}}"
@@ -1689,10 +1690,6 @@ msgstr "Το {provider} θέλει να συνδεθείτε μία φορά σ�
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "Οι ετικέτες του {provider} γίνονται ετικέτες Yuva στις συνομιλίες τους."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "{queued} περιμένουν ανάθεση"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {κανένας με ανοιχτή συνομιλία} one {# με ανοιχτή συνομιλία} other {# με ανοιχτή συνομιλία}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# συνομιλία περιμένει απάντηση} other {# συνομιλίες περιμένουν απάντηση}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "Προσθήκη παρακολούθησης"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "Προσθήκη σημείωσης"
@@ -3746,6 +3745,11 @@ msgstr "Όλα τα κανάλια"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "Όλα τα στοιχεία"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "Όλες οι συνομιλίες"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "Ανατέθηκε σε {assignee}, διατηρήθηκε με όνομα"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "Ανατέθηκε σε {name}"
 
@@ -4895,6 +4898,8 @@ msgstr "Ανατεθειμένες σε εμένα"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "Κλείσιμο αναζήτησης"
 msgid "Close the window"
 msgstr "Κλείσιμο παραθύρου"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "Πρώτα η πλησιέστερη προθεσμία"
 msgid "due soon"
 msgstr "λήγει σύντομα"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "Λήγει σύντομα"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "Λήγει σύντομα, το πλησιέστερο σε {left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "Γεμίζει τον επεξεργαστή όταν επιλεγεί �
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "Στο Zoho Mail, ανοίξτε Ρυθμίσεις › Λογαριασ
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "Λογότυπο"
 msgid "Logo URL"
 msgstr "URL λογοτύπου"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "μεγαλύτερη αναμονή"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "περιμένει περισσότερο"
@@ -14030,7 +14027,6 @@ msgstr "Δημιουργήθηκαν νέες επαφές"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "Νέα συνομιλία"
 
@@ -14084,6 +14080,7 @@ msgstr "Νέες συζητήσεις"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Νέο email"
 
@@ -15104,6 +15101,10 @@ msgstr "Κανείς δεν είναι ακόμη εγγεγραμμένος: κ
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "Κανείς δεν ειδοποιείται για νέες αναρτήσεις."
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "Κανείς δεν περιμένει απάντηση"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "ανοιχτό"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "Πρωτότυπο στα {language}"
 msgid "Original text"
 msgstr "Αρχικό κείμενο"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Άλλο"
@@ -17151,10 +17154,6 @@ msgstr "Παλαιότερα"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Μετά τα μεσάνυχτα λήγουν το επόμενο πρωί· οι ώρες είναι σε {zoneName}."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "Εκτός SLA"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "Σε παύση. Τίποτα δεν διαβάζεται από το {f
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, κείμενο ή HTML, έως {max}."
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "Στοιχεία ατόμου"
 msgid "Person fields"
 msgstr "Πεδία ατόμου"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "Άτομο, θέμα ή κείμενο"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "Προσωπική"
@@ -17512,6 +17516,10 @@ msgstr "Επιλέξτε μια έτοιμη απάντηση"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "Επιλογή χρώματος"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "Επιλέξτε μια συνομιλία από τη λίστα."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "Προληπτικά μηνύματα"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "Αποθήκευση ως πρόχειρο"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "Αποθήκευση πρόχειρου"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "Αποθηκεύστε και αντιγράψτε το αναγνωριστικό και το μυστικό, που το Zendesk δείχνει μόνο μία φορά."
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "Αποθήκευση σημείωσης"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "Αναζήτηση συνδέσεων"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "Αναζήτηση μακροεντολών"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Αναζήτηση ατόμων"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "Αναζήτηση ατόμων ή θεμάτων"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "Εμφάνιση της επισκόπησης"
 msgid "Show the people of {0}"
 msgstr "Εμφάνιση των ατόμων του {0}"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "Εμφάνιση πλαϊνού μενού"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "Εμφανίστε αυτή τη σελίδα στη δική σας διεύθυνση αντί για τη διεύθυνση αυτού του διακομιστή."
@@ -22151,6 +22146,7 @@ msgstr "Αναβολή έως"
 msgid "Snoozed"
 msgstr "Σε αναβολή"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "Το παλιό γραμματοκιβώτιο κρατά το αντί�
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "Το παλιό γραμματοκιβώτιο σταματά να λαμβάνει αλληλογραφία για αυτόν τον τομέα."
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "η παλαιότερη {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "χωρίς ανάθεση"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "Προβολή"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "Επιλογές προβολής"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "Η προβολή αποθηκεύτηκε"
@@ -27424,6 +27421,10 @@ msgstr "Η προβολή αποθηκεύτηκε"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "Προβολή της δημόσιας σελίδας"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "Προβολή: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "Σε αναμονή για εσάς"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "Περιμένουν περισσότερο"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "Περιμένει περισσότερο: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

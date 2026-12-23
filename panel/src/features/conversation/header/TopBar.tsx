@@ -138,7 +138,7 @@ export function TopBar({
           variant="ghost"
           size="icon"
           to={back}
-          className="size-11 shrink-0 xl:hidden"
+          className="size-11 shrink-0 sm:hidden"
           aria-label={t`Back to the list`}
         >
           <ChevronLeftIcon className="size-5 rtl:rotate-180" />

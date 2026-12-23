@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {尚无渠道。} other {客户通过 # 个渠道�
 msgid "{clickShare} of those sent"
 msgstr "已发送的 {clickShare}"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {今天团队已关闭 # 个对话。}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} 要求你先在浏览器中登录一次。请在网页上登�
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "{provider} 的标签会成为这些对话上的 Yuva 标签。"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "{queued} 个等待分配"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {没有未处理对话的人} other {# 人有未处理对话}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# 个对话等待回复} other {# 个对话等待回复}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "添加监控"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "添加备注"
@@ -3746,6 +3745,11 @@ msgstr "所有渠道"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "所有组件"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "所有对话"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "已分配给 {assignee},按名称保留"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "已分配给{name}"
 
@@ -4895,6 +4898,8 @@ msgstr "分配给我"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "关闭搜索"
 msgid "Close the window"
 msgstr "关闭窗口"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "最先到期优先"
 msgid "due soon"
 msgstr "即将到期"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "即将到期"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "即将到期，最近的还有{left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "选择该宏时会填入编辑框；客服可在发送前修改。"
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "在 Zoho Mail 中,打开“设置 › 邮件账户 › IMAP 访问”并
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "徽标"
 msgid "Logo URL"
 msgstr "Logo 网址"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "最长等待"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "等待最久"
@@ -14030,7 +14027,6 @@ msgstr "已创建的新联系人"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "新对话"
 
@@ -14084,6 +14080,7 @@ msgstr "新讨论"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "新邮件"
 
@@ -15104,6 +15101,10 @@ msgstr "还没有人订阅:每个新地址会收到列表的确认邮件,按每�
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "不会通知任何人有新帖子。"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "没有人在等回复"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "未处理"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "{language}原文"
 msgid "Original text"
 msgstr "原文"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "其他"
@@ -17151,10 +17154,6 @@ msgstr "过往"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "跨过午夜的，会在次日早晨结束；时间采用{zoneName}。"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "已超过 SLA"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "已暂停。恢复之前不会从 {from} 读取任何内容。"
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF、Word (.docx)、Markdown、文本或 HTML，最大 {max}。"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "个人数据"
 msgid "Person fields"
 msgstr "联系人字段"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "联系人、主题或正文"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "个人"
@@ -17512,6 +17516,10 @@ msgstr "选择一条快捷回复"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "选择颜色"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "从列表中选择一个对话。"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "主动消息"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "保存为草稿"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "保存草稿"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "保存后复制其标识符和密钥,密钥在 Zendesk 中只显示一次。"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "保存备注"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "搜索连接"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "搜索宏"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "搜索人员"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "搜索人员或主题"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "显示概览"
 msgid "Show the people of {0}"
 msgstr "显示 {0} 的联系人"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "显示侧边菜单"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "用你自己的地址而不是此服务器的地址来显示此页面。"
@@ -22151,6 +22146,7 @@ msgstr "推迟到"
 msgid "Snoozed"
 msgstr "已推迟"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "旧邮箱保留其副本。"
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "旧邮箱不再接收该域名的邮件。"
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "最早的 {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "未分配"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "视图"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "视图选项"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "视图已保存"
@@ -27424,6 +27421,10 @@ msgstr "视图已保存"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "查看公开页面"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "视图：{label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "等待你处理"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "等待最久"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "等待最久：{who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

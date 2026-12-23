@@ -118,11 +118,11 @@ const row = (changes: object) => {
   return render(h(ConversationRow as never, props))
 }
 
-test("a handed-over row tells its reason in both layouts while it waits for the team", async () => {
+test("a handed-over row tells its reason while it waits for the team", async () => {
   const shown = />The customer asked for a person\.</g
-  assert.equal((await row({ ai: handed })).match(shown)?.length, 2)
+  assert.equal((await row({ ai: handed })).match(shown)?.length, 1)
   assert.doesNotMatch(await row({ ai: handed, status: "pending" }), shown)
-  assert.equal((await row({ ai: { state: "handling", since: at } })).match(/The AI agent is answering/g)?.length, 2)
+  assert.equal((await row({ ai: { state: "handling", since: at } })).match(/The AI agent is answering/g)?.length, 1)
 })
 
 test("an unsent reply does not hide why the conversation was handed over", async () => {
@@ -130,7 +130,7 @@ test("an unsent reply does not hide why the conversation was handed over", async
   const place = draftKey("mb_1", c.id)
   writeDraft(place, { ...empty, body: "Hello Alex" })
   try {
-    assert.equal((await row({ ai: handed })).match(/>The customer asked for a person\.</g)?.length, 2)
+    assert.equal((await row({ ai: handed })).match(/>The customer asked for a person\.</g)?.length, 1)
     assert.match(await row({}), /Hello Alex/)
   } finally {
     writeDraft(place, empty)

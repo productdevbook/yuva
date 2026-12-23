@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {ยังไม่มีช่องทาง} ot
 msgid "{clickShare} of those sent"
 msgstr "{clickShare} ของที่ส่งแล้ว"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {วันนี้ทีมปิดการสนทนาไปแล้ว # รายการ}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} ต้องการให้คุณลงชื่อเ�
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "แท็กของ {provider} จะกลายเป็นป้ายกำกับ Yuva บนการสนทนาของแท็กนั้น"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "รอมอบหมาย {queued}"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {ไม่มีผู้ที่มีการสนทนาที่เปิดอยู่} other {# คนมีการสนทนาที่เปิดอยู่}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {มีการสนทนา # รายการรอการตอบกลับ} other {มีการสนทนา # รายการรอการตอบกลับ}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "เพิ่มมอนิเตอร์"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "เพิ่มหมายเหตุ"
@@ -3746,6 +3745,11 @@ msgstr "ทุกช่องทาง"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "ทุกส่วนประกอบ"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "การสนทนาทั้งหมด"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "มอบหมายให้ {assignee} เก็บตามชื่อ"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "มอบหมายให้ {name}"
 
@@ -4895,6 +4898,8 @@ msgstr "มอบหมายให้ฉัน"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "ปิดการค้นหา"
 msgid "Close the window"
 msgstr "ปิดหน้าต่าง"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "ครบกำหนดเร็วที่สุดก่อน"
 msgid "due soon"
 msgstr "ใกล้ครบกำหนด"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "ใกล้ครบกำหนด"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "ใกล้ครบกำหนด ใกล้สุดใน {left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "เติมในช่องเขียนเมื่อเลือ
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "ใน Zoho Mail เปิด Settings › Mail accounts › IMAP access
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "โลโก้"
 msgid "Logo URL"
 msgstr "URL ของโลโก้"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "รอนานที่สุด"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "รอนานที่สุด"
@@ -14030,7 +14027,6 @@ msgstr "สร้างผู้ติดต่อใหม่แล้ว"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "การสนทนาใหม่"
 
@@ -14084,6 +14080,7 @@ msgstr "การสนทนาใหม่"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "อีเมลใหม่"
 
@@ -15104,6 +15101,10 @@ msgstr "ยังไม่มีใครสมัครรับ แต่ล�
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "ไม่มีใครได้รับแจ้งเรื่องโพสต์ใหม่"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "ไม่มีใครรอคำตอบ"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "เปิดอยู่"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "ต้นฉบับภาษา{language}"
 msgid "Original text"
 msgstr "ข้อความต้นฉบับ"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "อื่นๆ"
@@ -17151,10 +17154,6 @@ msgstr "ที่ผ่านมา"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "หลังเที่ยงคืน จะสิ้นสุดในเช้าวันถัดไป เวลาเป็น{zoneName}"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "เกิน SLA"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "หยุดชั่วคราว จะไม่อ่านอะ�
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, ข้อความ หรือ HTML ไม่เกิน {max}"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "ข้อมูลบุคคล"
 msgid "Person fields"
 msgstr "ฟิลด์บุคคล"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "บุคคล หัวข้อ หรือข้อความ"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "ส่วนตัว"
@@ -17512,6 +17516,10 @@ msgstr "เลือกคำตอบสำเร็จรูป"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "เลือกสี"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "เลือกการสนทนาจากรายการ"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "ข้อความเชิงรุก"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "บันทึกเป็นฉบับร่าง"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "บันทึกฉบับร่าง"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "บันทึกแล้วคัดลอกตัวระบุและ secret ซึ่ง Zendesk แสดงเพียงครั้งเดียว"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "บันทึกโน้ต"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "ค้นหาการเชื่อมต่อ"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "ค้นหามาโคร"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "ค้นหาบุคคล"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "ค้นหาบุคคลหรือหัวเรื่อง"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "แสดงภาพรวม"
 msgid "Show the people of {0}"
 msgstr "แสดงผู้คนของ {0}"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "แสดงเมนูด้านข้าง"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "แสดงหน้านี้บนที่อยู่ของคุณเองแทนที่อยู่ของเซิร์ฟเวอร์นี้"
@@ -22151,6 +22146,7 @@ msgstr "เลื่อนไปจนถึง"
 msgid "Snoozed"
 msgstr "เลื่อนไว้แล้ว"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "กล่องจดหมายเดิมเก็บสำเนา
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "กล่องจดหมายเดิมหยุดรับอีเมลของโดเมนนั้น"
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "เก่าที่สุด {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "ยังไม่ได้มอบหมาย"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "มุมมอง"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "ตัวเลือกการแสดงผล"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "บันทึกมุมมองแล้ว"
@@ -27424,6 +27421,10 @@ msgstr "บันทึกมุมมองแล้ว"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "ดูหน้าสาธารณะ"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "มุมมอง: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "รอคุณ"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "รอนานที่สุด"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "รอนานที่สุด: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

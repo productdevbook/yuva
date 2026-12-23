@@ -450,7 +450,7 @@ export function ReplyForm({
         ) : note ? (
           <Button onClick={() => submit(false)}>
             <SendIcon data-icon="inline-start" />
-            <Trans>Save note</Trans>
+            <Trans>Add note</Trans>
           </Button>
         ) : (
           <>

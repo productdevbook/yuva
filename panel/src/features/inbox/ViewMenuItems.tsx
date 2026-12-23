@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useRouter } from "@hamur/adapter-react"
 
 import {
@@ -28,6 +28,7 @@ export function ViewMenuItems({
   views: ViewActions
   onSelect?: () => void
 }) {
+  const { t } = useLingui()
   const { navigate } = useRouter()
   const names = useViewNames()
   const counts = useCounts(undefined, null, address.product).data
@@ -40,6 +41,13 @@ export function ViewMenuItems({
   }
   const ai = useAiView(address)
   const mail = useInboxes().data?.some((i) => i.purpose === "mail")
+  const status = (STATUS_VIEWS as readonly string[]).includes(address.view) && !address.saved
+  const people: [string, string, number | undefined][] = [
+    ["me", t`Assigned to you`, counts?.mine],
+    ["unassigned", t`Unassigned`, counts?.unassigned],
+    ["", t`All conversations`, counts?.all],
+  ]
+  const value = address.saved?.id ?? (status ? `assignee:${address.assignee ?? ""}` : address.view)
   const items = (list: readonly InboxView[]) =>
     list.map((v) => (
       <DropdownMenuRadioItem closeOnClick key={v} value={v}>
@@ -47,18 +55,26 @@ export function ViewMenuItems({
         {!!count[v] && <DropdownMenuShortcut>{count[v]}</DropdownMenuShortcut>}
       </DropdownMenuRadioItem>
     ))
+  const pick = (v: string) => {
+    if (v.startsWith("assignee:")) {
+      const assignee = v.slice("assignee:".length) || undefined
+      void navigate(address.href({ view: status ? address.view : undefined, assignee }))
+    } else void navigate(address.href(v === "automatic" ? toAutomatic() : { view: v }))
+  }
   return (
     <>
-      <DropdownMenuRadioGroup
-        value={address.saved?.id ?? address.view}
-        onValueChange={(view: string) => void navigate(address.href(view === "automatic" ? toAutomatic() : { view }))}
-      >
-        {items(STATUS_VIEWS)}
+      <DropdownMenuRadioGroup value={value} onValueChange={pick}>
+        {people.map(([key, label, n]) => (
+          <DropdownMenuRadioItem closeOnClick key={key} value={`assignee:${key}`}>
+            {label}
+            {!!n && <DropdownMenuShortcut>{n}</DropdownMenuShortcut>}
+          </DropdownMenuRadioItem>
+        ))}
         <DropdownMenuSeparator />
         {items(["all", ...(ai ? (["ai"] as const) : []), ...(mail ? (["automatic"] as const) : []), ...OTHERS])}
+        <DropdownMenuSeparator />
         {views.list.length > 0 && (
           <DropdownMenuGroup>
-            <DropdownMenuSeparator />
             <DropdownMenuLabel>
               <Trans>Saved views</Trans>
             </DropdownMenuLabel>
@@ -70,13 +86,7 @@ export function ViewMenuItems({
           </DropdownMenuGroup>
         )}
       </DropdownMenuRadioGroup>
-      <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        {onSelect && (
-          <DropdownMenuItem onClick={onSelect}>
-            <Trans>Select conversations</Trans>
-          </DropdownMenuItem>
-        )}
         <DropdownMenuItem onClick={views.add}>
           <Trans>Save as view</Trans>
         </DropdownMenuItem>
@@ -91,6 +101,14 @@ export function ViewMenuItems({
           </>
         )}
       </DropdownMenuGroup>
+      {onSelect && (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={onSelect}>
+            <Trans>Select conversations</Trans>
+          </DropdownMenuItem>
+        </>
+      )}
     </>
   )
 }

@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {Chưa có kênh nào.} other {Khách hàng nhắn
 msgid "{clickShare} of those sent"
 msgstr "{clickShare} số đã gửi"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {Hôm nay nhóm đã đóng # cuộc trò chuyện.}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} yêu cầu bạn đăng nhập một lần trên trình duy�
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "Các thẻ của {provider} trở thành nhãn Yuva trên các cuộc trò chuyện của chúng."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "{queued} đang chờ giao"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {không ai có cuộc trò chuyện đang mở} other {# người có cuộc trò chuyện đang mở}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# cuộc trò chuyện đang chờ trả lời} other {# cuộc trò chuyện đang chờ trả lời}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "Thêm trình giám sát"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "Thêm ghi chú"
@@ -3746,6 +3745,11 @@ msgstr "Tất cả kênh"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "Tất cả thành phần"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "Tất cả cuộc trò chuyện"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "Đã giao cho {assignee}, giữ theo tên"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "Đã giao cho {name}"
 
@@ -4895,6 +4898,8 @@ msgstr "Giao cho tôi"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "Đóng tìm kiếm"
 msgid "Close the window"
 msgstr "Đóng cửa sổ"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "Hạn gần nhất trước"
 msgid "due soon"
 msgstr "sắp đến hạn"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "Sắp đến hạn"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "Sắp đến hạn, sớm nhất trong {left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "Điền vào ô soạn thảo khi chọn macro; nhân viên hỗ trợ c
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "Trong Zoho Mail, mở Settings › Mail accounts › IMAP access và b�
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "Logo"
 msgid "Logo URL"
 msgstr "URL logo"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "chờ lâu nhất"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "chờ lâu nhất"
@@ -14030,7 +14027,6 @@ msgstr "Đã tạo liên hệ mới"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "Cuộc trò chuyện mới"
 
@@ -14084,6 +14080,7 @@ msgstr "Thảo luận mới"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "E-mail mới"
 
@@ -15104,6 +15101,10 @@ msgstr "Chưa có ai đăng ký: mỗi địa chỉ mới nhận thư xác nhậ
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "Không ai được thông báo về bài đăng mới."
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "Không ai đang chờ trả lời"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "đang mở"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "Bản gốc bằng {language}"
 msgid "Original text"
 msgstr "Văn bản gốc"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Khác"
@@ -17151,10 +17154,6 @@ msgstr "Đã qua"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Qua nửa đêm, chúng kết thúc vào sáng hôm sau; giờ theo {zoneName}."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "Quá SLA"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "Đã tạm dừng. Không đọc gì từ {from} cho đến khi bạn ti
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, văn bản hoặc HTML, tối đa {max}."
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "Dữ liệu người"
 msgid "Person fields"
 msgstr "Trường của người"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "Người, chủ đề hoặc nội dung"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "Cá nhân"
@@ -17512,6 +17516,10 @@ msgstr "Chọn một câu trả lời soạn sẵn"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "Chọn màu"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "Chọn một cuộc trò chuyện trong danh sách."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "Tin nhắn chủ động"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "Lưu làm bản nháp"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "Lưu bản nháp"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "Lưu lại và sao chép định danh cùng secret, mà Zendesk chỉ hiện một lần."
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "Lưu ghi chú"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "Tìm kết nối"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "Tìm macro"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Tìm người"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "Tìm người hoặc chủ đề"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "Hiện tổng quan"
 msgid "Show the people of {0}"
 msgstr "Hiện những người của {0}"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "Hiện menu bên"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "Hiển thị trang này trên địa chỉ của riêng bạn thay vì địa chỉ của máy chủ này."
@@ -22151,6 +22146,7 @@ msgstr "Hoãn đến"
 msgid "Snoozed"
 msgstr "Đã tạm hoãn"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "Hộp thư cũ giữ bản sao của nó."
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "Hộp thư cũ ngừng nhận thư cho tên miền đó."
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "lâu nhất {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "chưa giao"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "Chế độ xem"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "Tùy chọn hiển thị"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "Đã lưu chế độ xem"
@@ -27424,6 +27421,10 @@ msgstr "Đã lưu chế độ xem"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "Xem trang công khai"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "Chế độ xem: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "Đang chờ bạn"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "Chờ lâu nhất"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "Chờ lâu nhất: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

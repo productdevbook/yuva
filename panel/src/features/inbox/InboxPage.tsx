@@ -1,22 +1,22 @@
-import { useLingui } from "@lingui/react/macro"
-import { PanelLeftIcon } from "lucide-react"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { CircleCheckIcon, InboxIcon } from "lucide-react"
 import { Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { IconButton } from "@/components/IconButton"
-import { useInboxAddress } from "@/features/inbox/address"
+import { useIsPhone } from "@/app/frame"
+import { EmptyPage } from "@/components/EmptyPage"
+import { useInboxAddress, type InboxAddress } from "@/features/inbox/address"
 import { AwayNotices } from "@/features/inbox/AwayNotices"
 import { ConversationList } from "@/features/inbox/ConversationList"
-import { InboxNav } from "@/features/inbox/InboxNav"
-import { useNavFolded } from "@/features/inbox/useNavFolded"
 import { useListName } from "@/features/inbox/viewNames"
 import { useViewActions } from "@/features/inbox/views/useViewActions"
+import { useHome } from "@/features/overview/queries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
-import { useMediaQuery } from "@/hooks/use-media-query"
 import { autoOpen, useAutoOpened } from "@/lib/autoOpen"
 import { lazy } from "@/lib/lazy"
 import { useViewing } from "@/lib/realtime"
+import { cn } from "@/lib/utils"
 
 const DraftList = lazy(() => import("@/features/inbox/DraftList").then((m) => ({ default: m.DraftList })))
 const SuggestedDrafts = lazy(() =>
@@ -28,14 +28,35 @@ const ConversationView = lazy(() =>
   import("@/features/conversation/ConversationView").then((m) => ({ default: m.ConversationView }))
 )
 
+function Idle({ address, rows }: { address: InboxAddress; rows: number }) {
+  const closed = useHome(address.product).data?.activity.days.at(-1)?.closed ?? 0
+  const queue = address.view === "todo" && !address.saved && !address.q && !address.narrowed
+  if (rows > 0) return <EmptyPage icon={<InboxIcon />} title={<Trans>Pick a conversation from the list.</Trans>} />
+  if (!queue) return null
+  return (
+    <EmptyPage
+      icon={<CircleCheckIcon />}
+      title={<Trans>Nobody is waiting for a reply</Trans>}
+      text={
+        closed > 0 && (
+          <Plural
+            value={closed}
+            one="Today the team closed # conversation."
+            other="Today the team closed # conversations."
+          />
+        )
+      }
+    />
+  )
+}
+
 export function InboxPage() {
   const { t } = useLingui()
   const { navigate } = useRouter()
   const address = useInboxAddress()
   const { id, view, href, params } = address
   const views = useViewActions(address)
-  const [folded, setFolded] = useNavFolded()
-  const wide = useMediaQuery("(min-width: 1280px)")
+  const phone = useIsPhone()
   const [selecting, setSelecting] = useState(false)
   const rows = useRef<string[]>([])
   const [ids, setIds] = useState<string[]>([])
@@ -89,73 +110,46 @@ export function InboxPage() {
         : view === "suggested"
           ? SuggestedDrafts
           : ConversationList
-  const pane = wide && !!id && !composing
-  if (opened)
-    return (
-      <div className="flex min-h-0 min-w-0 flex-1">
-        {pane && (
-          <section
-            aria-label={t`Conversations`}
-            className="@container flex w-[380px] shrink-0 flex-col gap-4 overflow-y-auto border-e bg-ground p-4"
-          >
-            <Suspense fallback={null}>
-              <List key={view} address={address} views={views} split onRows={onRows} onSelecting={setSelecting} />
-            </Suspense>
-          </section>
+  return (
+    <div className="flex min-h-0 min-w-0 flex-1">
+      <section
+        aria-label={t`Conversations`}
+        className={cn(
+          "@container flex w-full min-w-0 shrink-0 flex-col bg-card sm:w-[300px] sm:border-e lg:w-[340px] xl:w-[360px]",
+          opened && "max-sm:hidden",
+          "max-sm:pb-28"
         )}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+      >
+        <div className="flex flex-col gap-2 px-4 pt-3 empty:hidden">
+          <AwayNotices address={address} />
+        </div>
+        <Suspense fallback={null}>
+          <List key={view} address={address} views={views} split={false} onRows={onRows} onSelecting={setSelecting} />
+        </Suspense>
+      </section>
+      {(opened || !phone) && (
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-ground">
           <Suspense fallback={null}>
             {composing ? (
               <NewMail key={params.get("draft") ?? "new"} address={address} onClose={toList} />
+            ) : id ? (
+              <ConversationView
+                key={id}
+                id={id}
+                active={!selecting}
+                back={href()}
+                place={listName}
+                list={listPlace}
+                onNext={next}
+                onReturn={() => here.current && void navigate(href({}, id))}
+                onLeave={toList}
+              />
             ) : (
-              id && (
-                <ConversationView
-                  key={id}
-                  id={id}
-                  active={!selecting}
-                  back={href()}
-                  place={listName}
-                  list={listPlace}
-                  onNext={next}
-                  onReturn={() => here.current && void navigate(href({}, id))}
-                  onLeave={toList}
-                />
-              )
+              <Idle address={address} rows={ids.length} />
             )}
           </Suspense>
         </div>
-        {pane && views.dialogs}
-      </div>
-    )
-  const unfold = folded && (
-    <IconButton label={t`Show the side menu`} size="icon" className="max-lg:hidden" onClick={() => setFolded(false)}>
-      <PanelLeftIcon />
-    </IconButton>
-  )
-  return (
-    <div className="flex min-w-0 flex-1">
-      {!folded && (
-        <aside className="w-64 shrink-0 border-e p-4 max-lg:hidden">
-          <InboxNav address={address} views={views} onCollapse={() => setFolded(true)} />
-        </aside>
       )}
-      <section
-        aria-label={t`Conversations`}
-        className="@container mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-4 p-4 pb-28 md:p-6 lg:pb-8"
-      >
-        <AwayNotices address={address} />
-        <Suspense fallback={null}>
-          <List
-            key={view}
-            address={address}
-            views={views}
-            split={false}
-            onRows={onRows}
-            onSelecting={setSelecting}
-            start={unfold}
-          />
-        </Suspense>
-      </section>
       {views.dialogs}
     </div>
   )

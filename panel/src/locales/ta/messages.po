@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {இதற்கு இன்னும் சே�
 msgid "{clickShare} of those sent"
 msgstr "அனுப்பியவற்றில் {clickShare}"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {இன்று குழு # உரையாடலை மூடியது.} other {இன்று குழு # உரையாடல்களை மூடியது.}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} நீங்கள் உலாவியில் ஒரு�
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "{provider}-இன் குறிச்சொற்கள் Yuva-வில் அவற்றின் உரையாடல்களில் லேபிள்களாகும்."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "{queued} ஒதுக்கீட்டுக்காகக் காத்திருக்கின்றன"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {திறந்த உரையாடல் உள்ளவர் யாரும் இல்லை} one {# பேருக்கு திறந்த உரையாடல் உள்ளது} other {# பேருக்கு திறந்த உரையாடல் உள்ளது}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# உரையாடல் பதிலுக்காகக் காத்திருக்கிறது} other {# உரையாடல்கள் பதிலுக்காகக் காத்திருக்கின்றன}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "கண்காணிப்பைச் சேர்"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "குறிப்பைச் சேர்"
@@ -3746,6 +3745,11 @@ msgstr "அனைத்துச் சேனல்கள்"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "அனைத்துக் கூறுகளும்"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "அனைத்து உரையாடல்களும்"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "{assignee}-க்கு ஒதுக்கப்பட்டது, பெயரால் வைக்கப்பட்டது"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "{name} க்கு ஒதுக்கப்பட்டது"
 
@@ -4895,6 +4898,8 @@ msgstr "எனக்கு ஒதுக்கப்பட்டவை"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "தேடலை மூடு"
 msgid "Close the window"
 msgstr "சாளரத்தை மூடு"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "முதலில் அருகிலுள்ள கெடு"
 msgid "due soon"
 msgstr "விரைவில் காலக்கெடு"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "விரைவில் கெடு"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "விரைவில் காலக்கெடு, அருகில் உள்ளது {left} இல்"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "மேக்ரோ தேர்ந்தெடுக்கப்பட�
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "Zoho Mail-இல் Settings › Mail accounts › IMAP access திற
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "லோகோ"
 msgid "Logo URL"
 msgstr "லோகோ URL"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "நீண்ட காத்திருப்பு"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "நீண்ட நேரம் காத்திருப்பவை"
@@ -14030,7 +14027,6 @@ msgstr "புதிய தொடர்புகள் உருவாக்க�
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "புதிய உரையாடல்"
 
@@ -14084,6 +14080,7 @@ msgstr "புதிய விவாதங்கள்"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "புதிய மின்னஞ்சல்"
 
@@ -15104,6 +15101,10 @@ msgstr "இன்னும் யாரும் சந்தா செய்ய
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "புதிய இடுகைகள் பற்றி யாருக்கும் தெரிவிக்கப்படாது."
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "யாரும் பதிலுக்காகக் காத்திருக்கவில்லை"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "திறந்தவை"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "{language} இல் மூலம்"
 msgid "Original text"
 msgstr "மூல உரை"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "மற்றவை"
@@ -17151,10 +17154,6 @@ msgstr "கடந்தவை"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "நள்ளிரவைத் தாண்டினால் அவை அடுத்த காலையில் முடியும்; நேரங்கள் {zoneName} இல்."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "SLA ஐத் தாண்டியவை"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "இடைநிறுத்தப்பட்டது. நீங்க�
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, உரை அல்லது HTML, {max} வரை."
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "நபர் தரவு"
 msgid "Person fields"
 msgstr "நபர் புலங்கள்"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "நபர், தலைப்பு அல்லது உரை"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "தனிப்பட்டது"
@@ -17512,6 +17516,10 @@ msgstr "ஒரு தயார் பதிலைத் தேர்ந்தெ
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "நிறத்தைத் தேர்ந்தெடு"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "பட்டியலிலிருந்து ஒரு உரையாடலைத் தேர்ந்தெடுக்கவும்."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "முன்முயற்சி செய்திகள்"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "வரைவாகச் சேமி"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "வரைவைச் சேமி"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "அதைச் சேமித்து, அதன் அடையாளங்காட்டியையும் ரகசியத்தையும் நகலெடுங்கள்; Zendesk அவற்றை ஒருமுறை மட்டுமே காட்டும்."
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "குறிப்பைச் சேமி"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "இணைப்புகளைத் தேடு"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "மேக்ரோக்களைத் தேடு"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "நபர்களைத் தேடு"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "நபர்கள் அல்லது பொருள்களைத் தேடு"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "மேலோட்டத்தைக் காட்டு"
 msgid "Show the people of {0}"
 msgstr "{0} இன் நபர்களைக் காட்டு"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "பக்க மெனுவைக் காட்டு"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "இந்தப் பக்கத்தை இந்தச் சேவையகத்தின் முகவரிக்குப் பதிலாக உங்கள் சொந்த முகவரியில் காட்டுங்கள்."
@@ -22151,6 +22146,7 @@ msgstr "உறக்கநிலை வரை"
 msgid "Snoozed"
 msgstr "உறக்கநிலையில்"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "பழைய அஞ்சல்பெட்டி தன் நகலை
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "பழைய அஞ்சல்பெட்டி அந்த டொமைனின் அஞ்சலைப் பெறுவதை நிறுத்தும்."
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "மிகப் பழையது {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "ஒதுக்கப்படாதது"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "காட்சி"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "பார்வை விருப்பங்கள்"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "காட்சி சேமிக்கப்பட்டது"
@@ -27424,6 +27421,10 @@ msgstr "காட்சி சேமிக்கப்பட்டது"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "பொதுப் பக்கத்தைப் பார்"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "பார்வை: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "உங்களுக்காகக் காத்திருக்�
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "அதிக நேரம் காத்திருப்பவை"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "அதிக நேரம் காத்திருப்பவர்: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

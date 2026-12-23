@@ -57,11 +57,11 @@ async function rowHtml(changes: object = {}) {
   return html.replace(/<!-- -->/g, "")
 }
 
-test("a row shows the conversation's number in the wide and in the phone layout", async () => {
-  assert.equal((await rowHtml()).match(/#1234/g)?.length, 2)
+test("a row shows the conversation's number", async () => {
+  assert.equal((await rowHtml()).match(/#1234/g)?.length, 1)
 })
 
-test("a row says it is back from snooze in both layouts, only while the conversation carries the mark", async () => {
-  assert.equal((await rowHtml({ snooze_returned_at: at })).match(/Back from snooze/g)?.length, 2)
+test("a row says it is back from snooze, only while the conversation carries the mark", async () => {
+  assert.equal((await rowHtml({ snooze_returned_at: at })).match(/Back from snooze/g)?.length, 1)
   assert.doesNotMatch(await rowHtml(), /Back from snooze/)
 })

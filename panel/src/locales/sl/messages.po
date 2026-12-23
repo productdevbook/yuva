@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {Še nima kanalov.} one {Stranke mu pišejo prek #
 msgid "{clickShare} of those sent"
 msgstr "{clickShare} poslanih"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {Danes je ekipa zaprla # pogovor.} two {Danes je ekipa zaprla # pogovora.} few {Danes je ekipa zaprla # pogovore.} other {Danes je ekipa zaprla # pogovorov.}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} želi, da se enkrat prijavite v brskalniku. Prijavite se v sv
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "Oznake iz {provider} postanejo oznake Yuve pri njihovih pogovorih."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "Čaka na dodelitev: {queued}"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {nihče nima odprtega pogovora} one {# z odprtim pogovorom} two {# z odprtim pogovorom} few {# z odprtim pogovorom} other {# z odprtim pogovorom}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# pogovor čaka na odgovor} other {Pogovori, ki čakajo na odgovor: #}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "Dodaj monitor"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "Dodaj opombo"
@@ -3746,6 +3745,11 @@ msgstr "Vsi kanali"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "Vse komponente"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "Vsi pogovori"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "Dodeljeno uporabniku {assignee}, ohranjeno po imenu"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "Dodeljeno: {name}"
 
@@ -4895,6 +4898,8 @@ msgstr "Dodeljeno meni"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "Zapri iskanje"
 msgid "Close the window"
 msgstr "Zapri okno"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "Najprej najbližji rok"
 msgid "due soon"
 msgstr "kmalu zapade"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "Kmalu poteče"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "Kmalu zapade, najbližje čez {left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "Izpolni urejevalnik, ko je makro izbran; agent ga lahko spremeni pred po
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "V Zoho Mail odprite Settings › Mail accounts › IMAP access in vklopi
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "Logotip"
 msgid "Logo URL"
 msgstr "URL logotipa"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "najdaljše čakanje"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "najdlje čaka"
@@ -14030,7 +14027,6 @@ msgstr "Novi stiki ustvarjeni"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "Nov pogovor"
 
@@ -14084,6 +14080,7 @@ msgstr "Nove razprave"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Nova e-pošta"
 
@@ -15104,6 +15101,10 @@ msgstr "Nihče še ni naročnik: vsak nov naslov dobi potrditveno sporočilo sez
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "Nihče ni obveščen o novih objavah."
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "Nihče ne čaka na odgovor"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "odprto"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "Izvirnik v jeziku: {language}"
 msgid "Original text"
 msgstr "Izvirno besedilo"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Drugo"
@@ -17151,10 +17154,6 @@ msgstr "Pretekli"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Po polnoči se končajo naslednje jutro; časi so v {zoneName}."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "Po izteku SLA"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "Zaustavljeno. Iz {from} se nič ne bere, dokler ne nadaljujete."
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, besedilo ali HTML, do {max}."
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "Podatki o osebi"
 msgid "Person fields"
 msgstr "Polja osebe"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "Oseba, zadeva ali besedilo"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "Osebno"
@@ -17512,6 +17516,10 @@ msgstr "Izberite pripravljen odgovor"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "Izberi barvo"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "Izberite pogovor s seznama."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "Proaktivna sporočila"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "Shrani kot osnutek"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "Shrani osnutek"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "Shranite jo in kopirajte njen identifikator in skrivnost, ki ju Zendesk pokaže samo enkrat."
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "Shrani opombo"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "Iskanje povezav"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "Iskanje makrov"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Išči osebe"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "Išči osebe ali zadeve"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "Pokaži pregled"
 msgid "Show the people of {0}"
 msgstr "Pokaži osebe iz {0}"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "Pokaži stranski meni"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "Prikažite to stran na svojem naslovu namesto na naslovu tega strežnika."
@@ -22151,6 +22146,7 @@ msgstr "Odloži do"
 msgid "Snoozed"
 msgstr "Odloženo"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "Stari nabiralnik obdrži svojo kopijo."
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "Stari nabiralnik preneha prejemati pošto za to domeno."
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "najstarejši {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "nedodeljeno"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "Pogled"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "Možnosti pogleda"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "Pogled shranjen"
@@ -27424,6 +27421,10 @@ msgstr "Pogled shranjen"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "Poglej javno stran"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "Pogled: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "Čaka na vas"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "Čakajo najdlje"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "Najdlje čaka: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

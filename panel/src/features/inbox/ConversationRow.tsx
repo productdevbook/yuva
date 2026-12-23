@@ -1,19 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import {
-  BotIcon,
-  FlagIcon,
-  MegaphoneIcon,
-  PaperclipIcon,
-  PinIcon,
-  SparklesIcon,
-  StarIcon,
-  UserRoundIcon,
-} from "lucide-react"
+import { BotIcon, FlagIcon, MegaphoneIcon, PaperclipIcon, PinIcon, SparklesIcon, StarIcon } from "lucide-react"
 import { Suspense } from "react"
 
 import { useIsPhone } from "@/app/frame"
 import { LabelPill } from "@/components/LabelPill"
 import { PersonAvatar } from "@/components/PersonAvatar"
+import { ProductMark } from "@/components/ProductMark"
 import { ReturnedMark } from "@/components/ReturnedMark"
 import { SlaBadge } from "@/components/SlaBadge"
 import { Wait } from "@/components/Wait"
@@ -22,11 +14,10 @@ import { useDraftText } from "@/features/conversation/drafts"
 import { firstName } from "@/features/conversation/firstName"
 import { useWatchers } from "@/features/conversation/header/useWatchers"
 import { useTrashFacts } from "@/features/conversation/trashFacts"
-import { Dot, MessageCount, Row, RowNumber, RowProduct, RowTime, type RowPick } from "@/features/inbox/Row"
+import { Dot, MessageCount, Row, RowNumber, RowTime, useRowInbox, type RowPick } from "@/features/inbox/Row"
 import { useReasonText } from "@/features/settings/ai/reasons"
 import type { ConversationListItem } from "@/lib/api"
 import { useFeedbackCategories } from "@/lib/categories"
-import { useDensity } from "@/lib/density"
 import { useEnumText, usePreviewText } from "@/lib/enums"
 import { formatWait } from "@/lib/format"
 import { lazy } from "@/lib/lazy"
@@ -133,26 +124,13 @@ function AssignWait({ since }: { since: string }) {
   )
 }
 
-function Assignee({ c }: { c: ConversationListItem }) {
-  const { t } = useLingui()
-  const member = useMemberMap().get(c.assignee_id ?? "")
-  if (member) {
-    const name = memberName(member)
-    return (
-      <span title={t`Assigned to ${name}`} className="flex">
-        <PersonAvatar name={name} size="sm" />
-      </span>
-    )
-  }
-  if (c.status !== "open" || c.inbox_purpose === "mail") return null
+function RowProductMeta({ inboxId }: { inboxId: string }) {
+  const inbox = useRowInbox(inboxId)
+  if (!inbox) return null
   return (
-    <span
-      role="img"
-      aria-label={t`Unassigned`}
-      title={t`Unassigned`}
-      className="grid size-6 shrink-0 place-items-center rounded-full border border-dashed border-muted-foreground/40 text-muted-foreground"
-    >
-      <UserRoundIcon className="size-3" />
+    <span className="flex min-w-0 items-center gap-1.5">
+      <ProductMark inbox={inbox} size="xs" />
+      <span className="truncate">{inbox.name}</span>
     </span>
   )
 }
@@ -160,7 +138,6 @@ function Assignee({ c }: { c: ConversationListItem }) {
 export function ConversationRow({
   c,
   to,
-  waiting,
   current,
   cursor,
   pick,
@@ -173,7 +150,6 @@ export function ConversationRow({
   pick: RowPick
 }) {
   const { t } = useLingui()
-  const compact = useDensity() === "compact"
   const phone = useIsPhone()
   const text = useEnumText()
   const previewText = usePreviewText()
@@ -183,10 +159,15 @@ export function ConversationRow({
   const name = contactName(c, channel, c.contact.name, c.contact.email)
   const subject = c.kind === "feedback" ? "" : c.subject.trim()
   const title = subject || previewText(c.last_message) || t`No messages yet`
-  const time = waiting && c.waiting_since ? <Wait since={c.waiting_since} /> : <RowTime at={c.last_activity_at} />
+  const time =
+    c.status === "open" && c.waiting_since ? (
+      <Wait since={c.waiting_since} className="font-semibold" />
+    ) : (
+      <RowTime at={c.last_activity_at} />
+    )
   const mark = "size-3 shrink-0 text-muted-foreground"
-  const snippet = <Snippet c={c} current={current} title={!subject} />
   const handover = useHandover(c)
+  const assignee = useMemberMap().get(c.assignee_id ?? "")
   const answering = c.ai?.state === "handling" && !c.trashed_at && (
     <SparklesIcon role="img" className="size-3 shrink-0 text-primary" aria-label={t`The AI agent is answering`} />
   )
@@ -195,21 +176,16 @@ export function ConversationRow({
       id={c.id}
       to={to}
       label={title}
-      title={title}
+      title={name}
+      lead={<PersonAvatar name={name} />}
       unread={c.unread}
       tags={
         <>
           {c.pinned_at && <PinIcon className={mark} aria-label={t`Pinned`} />}
           {c.starred && <StarIcon className={mark} aria-label={t`Starred`} />}
           {answering}
-          {handover && <Handover reason={handover} />}
-          {c.snooze_returned_at && <ReturnedMark />}
+          {c.snooze_returned_at && <ReturnedMark icon={phone} />}
           {c.broadcast_id && <MegaphoneIcon className={mark} aria-label={t`Reply to a broadcast`} />}
-          {c.labels.map((id) => {
-            const l = labels.find((x) => x.id === id)
-            return l ? <LabelPill key={id} name={l.name} color={l.color} /> : null
-          })}
-          {c.kind === "feedback" && <Category c={c} />}
           {(c.priority === "urgent" || c.priority === "high") && (
             <span
               className={cn(
@@ -223,60 +199,49 @@ export function ConversationRow({
           )}
         </>
       }
+      end={
+        <>
+          <MessageCount n={c.message_count} />
+          {time}
+        </>
+      }
       sub={
         <>
-          <RowNumber n={c.number} />
-          <Dot />
-          <span className="shrink-0 truncate">{name}</span>
-          <RowProduct inboxId={c.inbox_id} />
+          <span className="min-w-0 truncate">{title}</span>
+          <Snippet c={c} current={current} title handover={handover} />
+        </>
+      }
+      meta={
+        <>
+          <RowProductMeta inboxId={c.inbox_id} />
           {channel && (
             <>
               <Dot />
-              <span className="shrink-0 truncate">{channel.name}</span>
+              <span className="truncate">{channel.name}</span>
             </>
           )}
-          {(compact ? c.trashed_at : subject || c.trashed_at) && (
-            <>
-              <Dot />
-              {snippet}
-            </>
+          <Dot />
+          <RowNumber n={c.number} />
+          {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
+          {assignee ? (
+            <span className="truncate">· {firstName(memberName(assignee))}</span>
+          ) : (
+            c.status === "open" &&
+            c.inbox_purpose !== "mail" && (
+              <Badge variant="outline">
+                <Trans>Unassigned</Trans>
+              </Badge>
+            )
           )}
-        </>
-      }
-      end={
-        <>
-          <Watching id={c.id} />
           {!c.assignee_id && c.assign_waiting_since && c.status === "open" && (
             <AssignWait since={c.assign_waiting_since} />
           )}
-          {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
-          <Assignee c={c} />
-          <MessageCount n={c.message_count} />
-          <span className="flex min-w-14 justify-end">{time}</span>
-        </>
-      }
-      top={
-        <>
-          <span className={cn("min-w-0 truncate", c.unread ? "font-medium" : "text-muted-foreground")}>{name}</span>
-          <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-            <RowProduct inboxId={c.inbox_id} />
-          </span>
-          <span className="ms-auto flex shrink-0 items-center gap-1.5 ps-2">
-            <MessageCount n={c.message_count} />
-            {time}
-          </span>
-        </>
-      }
-      phoneSub={
-        <>
-          {answering}
-          {c.snooze_returned_at && <ReturnedMark icon />}
-          {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
-          <RowNumber n={c.number} />
-          <span className="min-w-0 flex-1 truncate">
-            <Snippet c={c} current={current} title={!subject} handover={handover} />
-          </span>
-          <Assignee c={c} />
+          <Watching id={c.id} />
+          {c.labels.map((id) => {
+            const l = labels.find((x) => x.id === id)
+            return l ? <LabelPill key={id} name={l.name} color={l.color} /> : null
+          })}
+          {c.kind === "feedback" && <Category c={c} />}
         </>
       }
       current={current}

@@ -29,7 +29,7 @@ function useTotal(inbox_id: string | undefined, author?: DraftAuthorKind) {
   return Number(useDrafts({ inbox_id, author }).data?.pages[0]?.total ?? 0)
 }
 
-export function SuggestedDrafts({ address, views, onRows, start }: ListProps) {
+export function SuggestedDrafts({ address, views, onRows }: ListProps) {
   const { t, i18n } = useLingui()
   const { navigate } = useRouter()
   const errorText = useErrorText()
@@ -104,7 +104,6 @@ export function SuggestedDrafts({ address, views, onRows, start }: ListProps) {
       <ListHead
         address={address}
         views={views}
-        start={start}
         search={false}
         action={
           <LinkButton variant="outline" to="/settings/connected-apps" className="max-md:hidden">
@@ -140,79 +139,77 @@ export function SuggestedDrafts({ address, views, onRows, start }: ListProps) {
           </>
         }
       />
-      <ListError error={list.error} onRetry={() => void list.refetch()} />
-      <section
-        ref={scroller}
-        aria-label={t`Drafts`}
-        className="overflow-hidden rounded-lg border bg-background max-md:-mx-4 max-md:rounded-none max-md:border-x-0"
-      >
-        <div className="flex min-h-11 flex-wrap items-center gap-3 border-b bg-band px-4 py-1.5 text-sm">
-          <span className="text-muted-foreground max-sm:hidden">
-            <Trans>Written by</Trans>
-          </span>
-          <nav aria-label={t`Written by`} className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
-            {tabs.map(([key, label, count]) => (
-              <Link
-                key={key}
-                to={href({ author: key || undefined })}
-                aria-current={(author ?? "") === key ? "page" : undefined}
-                className={cn(
-                  "flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring max-md:h-10",
-                  (author ?? "") === key
-                    ? "bg-background font-medium shadow-xs ring-1 ring-border"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {label}
-                {count > 0 && (
-                  <span className="rounded-full bg-foreground/5 px-1.5 text-xs leading-5 tabular-nums">{count}</span>
-                )}
-              </Link>
-            ))}
-          </nav>
-          <span className="ms-auto">
-            <BandMenu
-              name={t`Ordering`}
-              value={oldest ? "oldest" : "newest"}
-              options={[
-                ["newest", t`Newest first`],
-                ["oldest", t`Oldest first`],
-              ]}
-              onPick={(v) => void navigate(href({ order: v === "oldest" ? v : undefined }))}
-              strong
+      <div className="flex min-h-0 flex-1 flex-col gap-3 pb-4 sm:overflow-y-auto">
+        <ListError error={list.error} onRetry={() => void list.refetch()} />
+        <section ref={scroller} aria-label={t`Drafts`} className="border-y">
+          <div className="flex min-h-11 flex-wrap items-center gap-3 border-b bg-band px-4 py-1.5 text-sm">
+            <span className="text-muted-foreground max-sm:hidden">
+              <Trans>Written by</Trans>
+            </span>
+            <nav aria-label={t`Written by`} className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none]">
+              {tabs.map(([key, label, count]) => (
+                <Link
+                  key={key}
+                  to={href({ author: key || undefined })}
+                  aria-current={(author ?? "") === key ? "page" : undefined}
+                  className={cn(
+                    "flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring max-md:h-10",
+                    (author ?? "") === key
+                      ? "bg-background font-medium shadow-xs ring-1 ring-border"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {label}
+                  {count > 0 && (
+                    <span className="rounded-full bg-foreground/5 px-1.5 text-xs leading-5 tabular-nums">{count}</span>
+                  )}
+                </Link>
+              ))}
+            </nav>
+            <span className="ms-auto">
+              <BandMenu
+                name={t`Ordering`}
+                value={oldest ? "oldest" : "newest"}
+                options={[
+                  ["newest", t`Newest first`],
+                  ["oldest", t`Oldest first`],
+                ]}
+                onPick={(v) => void navigate(href({ order: v === "oldest" ? v : undefined }))}
+                strong
+              />
+            </span>
+          </div>
+          {list.isPending && <RowSkeletons />}
+          {list.data && items.length === 0 && !list.hasNextPage && (
+            <EmptyPage
+              icon={<SparklesIcon />}
+              title={<Trans>No drafts are waiting</Trans>}
+              text={
+                <Trans>
+                  Replies an assistant, a bot or a teammate drafts show up here until someone sends or discards them.
+                </Trans>
+              }
             />
-          </span>
-        </div>
-        {list.isPending && <RowSkeletons />}
-        {list.data && items.length === 0 && !list.hasNextPage && (
-          <EmptyPage
-            icon={<SparklesIcon />}
-            title={<Trans>No drafts are waiting</Trans>}
-            text={
-              <Trans>
-                Replies an assistant, a bot or a teammate drafts show up here until someone sends or discards them.
-              </Trans>
-            }
-          />
-        )}
-        {items.map((x) => (
-          <DraftCard
-            key={x.draft.id}
-            x={x}
-            to={linkOf(x)}
-            edit={editOf(x)}
-            current={x.draft.id === cursorId || (!!id && x.draft.id === currentDraft)}
-            onDiscard={onDiscard}
-          />
-        ))}
-      </section>
-      <MoreButton query={list} />
-      <p className="text-center text-[13px] text-muted-foreground max-md:hidden">
-        <Trans>
-          Everyone who sees the conversation sees a bot’s drafts; drafts you write in the panel or with a connected app
-          only you see.
-        </Trans>
-      </p>
+          )}
+          {items.map((x) => (
+            <DraftCard
+              key={x.draft.id}
+              x={x}
+              to={linkOf(x)}
+              edit={editOf(x)}
+              current={x.draft.id === cursorId || (!!id && x.draft.id === currentDraft)}
+              onDiscard={onDiscard}
+            />
+          ))}
+        </section>
+        <MoreButton query={list} />
+        <p className="px-4 text-center text-[13px] text-muted-foreground max-md:hidden">
+          <Trans>
+            Everyone who sees the conversation sees a bot’s drafts; drafts you write in the panel or with a connected
+            app only you see.
+          </Trans>
+        </p>
+      </div>
       {confirmDialog}
     </>
   )

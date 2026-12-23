@@ -15,7 +15,7 @@ import { MoreButton } from "@/features/inbox/MoreButton"
 import { useMarkAllMentionsSeen, useMarkMentionSeen, useMentions } from "@/features/inbox/queries"
 import { Dot, Row, RowProduct, RowTime } from "@/features/inbox/Row"
 
-export function MentionList({ address, views, onRows, start }: ListProps) {
+export function MentionList({ address, views, onRows }: ListProps) {
   const { t } = useLingui()
   const { navigate } = useRouter()
   const { id, scope, href, params } = address
@@ -49,8 +49,8 @@ export function MentionList({ address, views, onRows, start }: ListProps) {
   useEffect(() => onRows(ids), [onRows, ids])
   return (
     <>
-      <ListHead address={address} views={views} start={start} />
-      <div ref={scroller} className="flex flex-col gap-3">
+      <ListHead address={address} views={views} />
+      <div ref={scroller} className="flex min-h-0 flex-1 flex-col gap-3 px-4 pb-4 sm:overflow-y-auto">
         {items.some((m) => !m.seen) && (
           <Button variant="ghost" className="ms-auto" disabled={markAll.isPending} onClick={() => markAll.mutate()}>
             <Trans>Mark all as read</Trans>
@@ -65,11 +65,7 @@ export function MentionList({ address, views, onRows, start }: ListProps) {
             text={<Trans>When a teammate writes @ and your name in a note, the note shows up here.</Trans>}
           />
         )}
-        <div
-          role="list"
-          aria-label={t`Mentions`}
-          className="overflow-hidden rounded-lg border bg-background empty:hidden max-md:-mx-4 max-md:rounded-none max-md:border-x-0"
-        >
+        <div role="list" aria-label={t`Mentions`} className="-mx-4 border-y empty:hidden">
           {items.map((m) => (
             <Row
               key={m.note.id}

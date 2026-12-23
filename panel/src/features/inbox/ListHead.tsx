@@ -1,35 +1,78 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { EllipsisIcon, ListFilterIcon, PencilIcon, PlusIcon, SearchIcon } from "lucide-react"
-import { Suspense, useState } from "react"
+import { ChevronDownIcon, SquarePenIcon } from "lucide-react"
+import { Suspense } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { IconButton } from "@/components/IconButton"
 import { MenuButton } from "@/components/MenuButton"
+import { ProductMark } from "@/components/ProductMark"
 import { Button } from "@/components/ui/button"
-import { InputGroupButton } from "@/components/ui/input-group"
-import type { InboxAddress } from "@/features/inbox/address"
+import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
 import { FilterMenu } from "@/features/inbox/filters/FilterMenu"
-import { InboxChips } from "@/features/inbox/InboxChips"
-import { useListCounts } from "@/features/inbox/queries"
 import { Search } from "@/features/inbox/Search"
+import { StatusTabs } from "@/features/inbox/StatusTabs"
 import { useListName } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
+import { useHome } from "@/features/overview/queries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { lazy } from "@/lib/lazy"
+import { useProducts } from "@/lib/products"
 import { SHORTCUTS } from "@/lib/shortcuts"
-import { cn } from "@/lib/utils"
 
 const ActiveFilters = lazy(() =>
   import("@/features/inbox/filters/ActiveFilters").then((m) => ({ default: m.ActiveFilters }))
 )
 const ViewMenuItems = lazy(() => import("@/features/inbox/ViewMenuItems").then((m) => ({ default: m.ViewMenuItems })))
 
+function useViewLabel(address: InboxAddress) {
+  const { t } = useLingui()
+  const name = useListName(address)
+  if (address.saved || !(STATUS_VIEWS as readonly string[]).includes(address.view)) return name
+  if (address.assignee === "me") return t`Assigned to you`
+  if (address.assignee === "unassigned") return t`Unassigned`
+  return t`All conversations`
+}
+
+function ProductChips({ address }: { address: InboxAddress }) {
+  const { t, i18n } = useLingui()
+  const { navigate } = useRouter()
+  const products = useProducts() ?? []
+  const home = useHome().data
+  if (products.length < 2) return null
+  const number = new Intl.NumberFormat(i18n.locale)
+  return (
+    <div
+      role="group"
+      aria-label={t`Product`}
+      className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 [scrollbar-width:none]"
+    >
+      {products.map((p) => {
+        const on = address.product === p.id
+        const waiting = home?.products.find((x) => x.inbox_id === p.id)?.waiting ?? 0
+        return (
+          <Button
+            key={p.id}
+            variant="outline"
+            size="sm"
+            aria-pressed={on}
+            title={p.inbox.name}
+            aria-label={p.inbox.name}
+            className="shrink-0 gap-1.5 px-2 font-normal aria-pressed:border-brand aria-pressed:bg-brand-tint max-sm:h-10"
+            onClick={() => void navigate(address.href({ product: on ? undefined : p.id }))}
+          >
+            <ProductMark inbox={p.inbox} size="xs" />
+            <span className="text-xs text-ink-quiet tabular-nums">{number.format(waiting)}</span>
+          </Button>
+        )
+      })}
+    </div>
+  )
+}
+
 export function ListHead({
   address,
   views,
   onSelect,
-  stats,
-  start,
   text,
   action,
   search = true,
@@ -37,133 +80,53 @@ export function ListHead({
   address: InboxAddress
   views: ViewActions
   onSelect?: () => void
-  stats?: React.ReactNode
-  start?: React.ReactNode
   text?: React.ReactNode
   action?: React.ReactNode
   search?: boolean
 }) {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
   const { navigate } = useRouter()
-  const [searching, setSearching] = useState(false)
-  const todo = useListCounts(address).data?.all
   const write = () => void navigate(address.href({ new: "1" }))
   useHotkeys({ [SHORTCUTS.newMail]: write })
-  const title = useListName(address)
-  const count = address.view === "todo" && !address.saved && !address.assignee && todo ? todo : undefined
-  const open = searching || !!address.q
+  const label = useViewLabel(address)
+  const tabs = (STATUS_VIEWS as readonly string[]).includes(address.view) && !address.saved
   return (
-    <header className="flex flex-col gap-4">
-      <div className="flex min-h-9 items-center gap-2">
-        {start}
-        <h1 className="min-w-0 flex-1 truncate text-[22px] leading-tight font-medium">
-          {title}
-          {count !== undefined && (
-            <span className="ms-2 font-normal text-muted-foreground tabular-nums lg:hidden">
-              {new Intl.NumberFormat(i18n.locale).format(count)}
-            </span>
+    <header className="flex shrink-0 flex-col">
+      <div className="flex flex-col gap-2 px-4 pt-4 pb-2">
+        <div className="flex min-h-8 items-center gap-2">
+          <h1 className="min-w-0 flex-1 truncate text-xl leading-7 font-semibold">
+            <Trans>Inbox</Trans>
+          </h1>
+          <MenuButton
+            align="end"
+            className="w-72"
+            button={
+              <Button variant="outline" size="sm" className="min-w-0 max-sm:h-10" aria-label={t`View: ${label}`}>
+                <span className="max-w-36 truncate">{label}</span>
+                <ChevronDownIcon data-icon="inline-end" className="text-ink-quiet" />
+              </Button>
+            }
+          >
+            <Suspense fallback={null}>
+              <ViewMenuItems address={address} views={views} onSelect={onSelect} />
+            </Suspense>
+          </MenuButton>
+          {action ?? (
+            <IconButton label={t`New e-mail`} variant="outline" onClick={write}>
+              <SquarePenIcon />
+            </IconButton>
           )}
-        </h1>
-        {search && (
-          <IconButton
-            label={t`Search conversations`}
-            size="icon"
-            className="size-10 @3xl:hidden"
-            aria-pressed={open}
-            onClick={() => setSearching((s) => !s)}
-          >
-            <SearchIcon />
-          </IconButton>
-        )}
-        {search && (
-          <span className="@3xl:hidden">
-            <FilterMenu
-              address={address}
-              button={
-                <Button
-                  variant={address.narrowed ? "secondary" : "ghost"}
-                  size="icon"
-                  className="size-10"
-                  aria-label={t`Filter`}
-                  title={t`Filter`}
-                >
-                  <ListFilterIcon />
-                </Button>
-              }
-            />
-          </span>
-        )}
-        {!action && (
-          <IconButton
-            label={t`New conversation`}
-            size="icon"
-            className="size-10 max-md:hidden @3xl:hidden"
-            onClick={write}
-          >
-            <PlusIcon />
-          </IconButton>
-        )}
-        <MenuButton
-          align="end"
-          className="w-64"
-          button={
-            <Button
-              variant="ghost"
-              size="icon"
-              className="@max-3xl:size-10"
-              aria-label={t`View options`}
-              title={t`View options`}
-            >
-              <EllipsisIcon />
-            </Button>
-          }
-        >
+        </div>
+        {text && <div className="flex flex-col gap-2 text-[13px] text-ink-quiet">{text}</div>}
+        {search && <Search address={address} filter={<FilterMenu address={address} />} />}
+        {search && <ProductChips address={address} />}
+        {(address.narrowed || address.scope) && (
           <Suspense fallback={null}>
-            <ViewMenuItems address={address} views={views} onSelect={onSelect} />
+            <ActiveFilters address={address} />
           </Suspense>
-        </MenuButton>
-        {action ?? (
-          <Button onClick={write} className="@max-3xl:hidden">
-            <PlusIcon data-icon="inline-start" />
-            <Trans>New conversation</Trans>
-          </Button>
         )}
       </div>
-      {text && <div className="-mt-2 flex flex-col gap-2 text-[13px] text-muted-foreground">{text}</div>}
-      <InboxChips address={address} views={views} />
-      {stats}
-      {search && (
-        <div className={cn(!open && "@max-3xl:hidden")}>
-          <Search
-            address={address}
-            autoFocus={searching}
-            filter={
-              <>
-                <InputGroupButton size="xs" className="max-sm:hidden" onClick={views.add}>
-                  <ListFilterIcon data-icon="inline-start" />
-                  <Trans>Save as view</Trans>
-                </InputGroupButton>
-                <FilterMenu address={address} />
-              </>
-            }
-          />
-        </div>
-      )}
-      {(address.narrowed || address.scope) && (
-        <Suspense fallback={null}>
-          <ActiveFilters address={address} />
-        </Suspense>
-      )}
-      {!action && (
-        <Button
-          size="icon-lg"
-          className="fixed end-4 bottom-[calc(var(--tab-inset)+1.5rem)] z-20 size-14 rounded-2xl shadow-lg md:hidden"
-          aria-label={t`New conversation`}
-          onClick={write}
-        >
-          <PencilIcon />
-        </Button>
-      )}
+      {tabs && <StatusTabs address={address} />}
     </header>
   )
 }

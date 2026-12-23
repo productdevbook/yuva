@@ -79,6 +79,8 @@ export function Row({
   end,
   top,
   phoneSub,
+  lead,
+  meta,
   unread,
   current,
   cursor,
@@ -94,6 +96,8 @@ export function Row({
   end?: React.ReactNode
   top?: React.ReactNode
   phoneSub?: React.ReactNode
+  lead?: React.ReactNode
+  meta?: React.ReactNode
   unread?: boolean
   current?: boolean
   cursor?: boolean
@@ -103,10 +107,78 @@ export function Row({
   const { t } = useLingui()
   const phone = top !== undefined
   const compact = useDensity() === "compact"
+  if (lead !== undefined)
+    return (
+      <div
+        role="listitem"
+        className={cn("group/row relative border-b", pick?.checked && "bg-brand-tint")}
+        data-row-id={id}
+      >
+        <Link
+          to={to}
+          aria-current={current ? "true" : undefined}
+          onClick={(e) => {
+            if (pick && (pick.selecting || e.shiftKey)) {
+              e.preventDefault()
+              pick.onToggle(e.shiftKey)
+            } else onOpen?.()
+          }}
+          className={cn(
+            "relative grid grid-cols-[32px_minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-4 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current=true]:bg-brand-tint",
+            compact ? "py-2" : "min-h-16 py-3",
+            cursor && !current && "bg-muted"
+          )}
+        >
+          {current && <span aria-hidden className="absolute start-0 top-2 bottom-2 w-0.5 rounded-full bg-brand" />}
+          <span
+            className={cn(
+              "relative flex size-8",
+              pick && (pick.selecting || pick.checked ? "invisible" : "group-hover/row:invisible")
+            )}
+          >
+            {lead}
+            {unread && (
+              <span
+                role="img"
+                aria-label={t`Unread`}
+                className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-card bg-brand"
+              />
+            )}
+          </span>
+          <span className="flex min-w-0 items-center gap-2 text-sm leading-5">
+            <span className={cn("min-w-0 truncate font-semibold", !unread && "text-ink")}>{title}</span>
+            {tags}
+          </span>
+          <span className="flex shrink-0 items-center gap-1.5 text-xs leading-5">{end}</span>
+          <span className="col-span-2 col-start-2 flex min-w-0 items-center gap-1.5 text-[13px] leading-[18px] text-ink-quiet">
+            {sub}
+          </span>
+          {meta && (
+            <span className="col-span-2 col-start-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-4 text-ink-quiet">
+              {meta}
+            </span>
+          )}
+        </Link>
+        {pick && (
+          <div
+            className={cn(
+              "absolute start-4 top-3 grid size-8 place-items-center",
+              !(pick.selecting || pick.checked) && "opacity-0 group-hover/row:opacity-100 focus-within:opacity-100"
+            )}
+          >
+            <Checkbox
+              checked={pick.checked}
+              aria-label={t`Select ${label}`}
+              onCheckedChange={(_, { event }) => pick.onToggle(event instanceof MouseEvent && event.shiftKey)}
+            />
+          </div>
+        )}
+      </div>
+    )
   return (
     <div
       role="listitem"
-      className={cn("group/row relative border-t first:border-t-0", pick?.checked && "bg-team/60")}
+      className={cn("group/row relative border-b last:border-b-0", pick?.checked && "bg-brand-tint")}
       data-row-id={id}
     >
       <Link
@@ -122,9 +194,11 @@ export function Row({
           "flex items-start gap-2.5 pe-4 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           compact ? "py-1.5" : "py-3",
           pick ? (phone ? "ps-4 @3xl:ps-11" : "ps-11") : "ps-4",
-          (cursor || current) && "bg-muted/70"
+          cursor && !current && "bg-muted",
+          current && "bg-brand-tint"
         )}
       >
+        {current && <span aria-hidden className="absolute start-0 top-2 bottom-2 w-0.5 rounded-full bg-brand" />}
         <span
           role={unread ? "img" : undefined}
           aria-label={unread ? t`Unread` : undefined}

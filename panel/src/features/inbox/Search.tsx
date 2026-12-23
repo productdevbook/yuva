@@ -109,7 +109,7 @@ export function Search({
           if (e.key === "Escape") setText("")
           if (e.key === "Escape" || e.key === "Enter") input.current?.blur()
         }}
-        placeholder={t`Search people or subjects`}
+        placeholder={t`Person, subject or text`}
         aria-label={t`Search conversations`}
       />
       <InputGroupAddon align="inline-end" className="gap-0.5">

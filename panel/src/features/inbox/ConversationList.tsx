@@ -7,7 +7,6 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import type { InboxAddress } from "@/features/inbox/address"
 import { ConversationRow } from "@/features/inbox/ConversationRow"
 import { EmptyList } from "@/features/inbox/EmptyList"
-import { ListBand } from "@/features/inbox/ListBand"
 import { ListHead } from "@/features/inbox/ListHead"
 import { ListHint } from "@/features/inbox/ListHint"
 import { useListCursor } from "@/features/inbox/listCursor"
@@ -30,7 +29,6 @@ export type ListProps = {
   split: boolean
   onRows: (ids: string[]) => void
   onSelecting: (selecting: boolean) => void
-  start?: React.ReactNode
 }
 
 function useNearEnd(sentinel: React.RefObject<HTMLElement | null>) {
@@ -46,7 +44,7 @@ function useNearEnd(sentinel: React.RefObject<HTMLElement | null>) {
   return near
 }
 
-export function ConversationList({ address, views, split, onRows, onSelecting, start }: ListProps) {
+export function ConversationList({ address, views, split, onRows, onSelecting }: ListProps) {
   const { t } = useLingui()
   const { navigate, replace } = useRouter()
   const { canManage } = useSession()
@@ -97,29 +95,22 @@ export function ConversationList({ address, views, split, onRows, onSelecting, s
   const todo = view === "todo" && !address.saved && !address.q && !address.narrowed
   return (
     <>
-      <ListHead
-        address={address}
-        views={views}
-        start={start}
-        onSelect={rows.length > 0 ? sel.start : undefined}
-        stats={todo && list.data && !hasNextPage && <QueueStats address={address} rows={rows} />}
-      />
-      {view === "trash" && canManage && (
-        <Suspense fallback={null}>
-          <EmptyTrash />
-        </Suspense>
-      )}
-      <ListError error={list.error} onRetry={() => void (list.data ? fetchNextPage() : list.refetch())} />
-      <section
-        ref={scroller}
-        className="overflow-hidden rounded-lg border bg-background max-md:-mx-4 max-md:rounded-none max-md:border-x-0"
-      >
-        {selecting ? (
+      <ListHead address={address} views={views} onSelect={rows.length > 0 ? sel.start : undefined} />
+      <section ref={scroller} aria-label={t`Conversations`} className="flex min-h-0 flex-1 flex-col sm:overflow-y-auto">
+        {view === "trash" && canManage && (
           <Suspense fallback={null}>
-            <BulkBar rows={rows} sel={sel} place={filters.trashed ? "trash" : filters.spam ? "spam" : "list"} />
+            <EmptyTrash />
           </Suspense>
-        ) : (
-          <ListBand address={address} sel={sel} count={rows.length} />
+        )}
+        <div className="empty:hidden [&>*]:mx-4 [&>*]:my-2">
+          <ListError error={list.error} onRetry={() => void (list.data ? fetchNextPage() : list.refetch())} />
+        </div>
+        {selecting && (
+          <div className="sticky top-0 z-10 bg-card">
+            <Suspense fallback={null}>
+              <BulkBar rows={rows} sel={sel} place={filters.trashed ? "trash" : filters.spam ? "spam" : "list"} />
+            </Suspense>
+          </div>
         )}
         <div role="list" aria-label={t`Conversations`} aria-busy={list.isPending}>
           {list.isPending ? (
@@ -140,9 +131,14 @@ export function ConversationList({ address, views, split, onRows, onSelecting, s
         </div>
         {list.data && rows.length === 0 && !hasNextPage && <EmptyList address={address} />}
         {isFetchingNextPage && <RowSkeletons count={2} />}
+        {rows.length > 0 && (
+          <div className="px-4 py-3">
+            <ListHint selecting={selecting} waiting={filters.sort === "waiting"} />
+          </div>
+        )}
+        <div ref={sentinel} className="h-px shrink-0" />
       </section>
-      {rows.length > 0 && <ListHint selecting={selecting} waiting={filters.sort === "waiting"} />}
-      <div ref={sentinel} className="h-px shrink-0" />
+      {todo && list.data && !hasNextPage && <QueueStats address={address} rows={rows} />}
     </>
   )
 }

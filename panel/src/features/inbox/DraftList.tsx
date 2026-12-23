@@ -15,7 +15,7 @@ import { useDrafts } from "@/features/inbox/queries"
 import { Dot, Row, RowProduct, RowTime } from "@/features/inbox/Row"
 import type { DraftItem } from "@/lib/api"
 
-export function DraftList({ address, views, onRows, start }: ListProps) {
+export function DraftList({ address, views, onRows }: ListProps) {
   const { t } = useLingui()
   const { navigate } = useRouter()
   const scroller = useRef<HTMLDivElement>(null)
@@ -52,8 +52,8 @@ export function DraftList({ address, views, onRows, start }: ListProps) {
   useEffect(() => onRows(ids), [onRows, ids])
   return (
     <>
-      <ListHead address={address} views={views} start={start} />
-      <div ref={scroller} className="flex flex-col gap-3">
+      <ListHead address={address} views={views} />
+      <div ref={scroller} className="flex min-h-0 flex-1 flex-col gap-3 px-4 pb-4 sm:overflow-y-auto">
         <ListError error={list.error} onRetry={() => void list.refetch()} />
         {list.isPending && <RowSkeletons />}
         {list.data && items.length === 0 && !list.hasNextPage && (
@@ -62,11 +62,7 @@ export function DraftList({ address, views, onRows, start }: ListProps) {
             title={<Trans>You have no drafts. Mail you start writing is kept here.</Trans>}
           />
         )}
-        <div
-          role="list"
-          aria-label={t`Drafts`}
-          className="overflow-hidden rounded-lg border bg-background empty:hidden max-md:-mx-4 max-md:rounded-none max-md:border-x-0"
-        >
+        <div role="list" aria-label={t`Drafts`} className="-mx-4 border-y empty:hidden">
           {items.map((x) => {
             const d = x.draft
             const who = x.conversation.contact.name || x.conversation.contact.email || t`Unknown sender`

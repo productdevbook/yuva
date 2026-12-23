@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {ਇਸ ਦਾ ਹਾਲੇ ਕੋਈ ਚੈਨਲ
 msgid "{clickShare} of those sent"
 msgstr "ਭੇਜਿਆਂ ਵਿੱਚੋਂ {clickShare}"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {ਅੱਜ ਟੀਮ ਨੇ # ਗੱਲਬਾਤ ਬੰਦ ਕੀਤੀ।} other {ਅੱਜ ਟੀਮ ਨੇ # ਗੱਲਬਾਤਾਂ ਬੰਦ ਕੀਤੀਆਂ।}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} ਚਾਹੁੰਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਇੱਕ
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "{provider} ਦੇ ਟੈਗ ਉਹਨਾਂ ਦੀਆਂ ਗੱਲਬਾਤਾਂ ਉੱਤੇ Yuva ਲੇਬਲ ਬਣ ਜਾਂਦੇ ਹਨ।"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "{queued} ਸੌਂਪੇ ਜਾਣ ਦੀ ਉਡੀਕ ਵਿੱਚ"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {ਕਿਸੇ ਦੀ ਵੀ ਖੁੱਲ੍ਹੀ ਗੱਲਬਾਤ ਨਹੀਂ} one {# ਦੀ ਖੁੱਲ੍ਹੀ ਗੱਲਬਾਤ ਹੈ} other {# ਦੀ ਖੁੱਲ੍ਹੀ ਗੱਲਬਾਤ ਹੈ}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# ਗੱਲਬਾਤ ਜਵਾਬ ਦੀ ਉਡੀਕ ਵਿੱਚ} other {# ਗੱਲਬਾਤਾਂ ਜਵਾਬ ਦੀ ਉਡੀਕ ਵਿੱਚ}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "ਮਾਨੀਟਰ ਜੋੜੋ"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "ਨੋਟ ਜੋੜੋ"
@@ -3746,6 +3745,11 @@ msgstr "ਸਾਰੇ ਚੈਨਲ"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "ਸਾਰੇ ਕੰਪੋਨੈਂਟ"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "ਸਾਰੀਆਂ ਗੱਲਬਾਤਾਂ"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "{assignee} ਨੂੰ ਸੌਂਪਿਆ ਗਿਆ, ਨਾਮ ਨਾਲ ਰੱਖਿਆ ਗਿਆ"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "{name} ਨੂੰ ਸੌਂਪੀ ਗਈ"
 
@@ -4895,6 +4898,8 @@ msgstr "ਮੈਨੂੰ ਸੌਂਪੀਆਂ"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "ਖੋਜ ਬੰਦ ਕਰੋ"
 msgid "Close the window"
 msgstr "ਵਿੰਡੋ ਬੰਦ ਕਰੋ"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "ਪਹਿਲਾਂ ਨੇੜੇ ਦੀ ਮਿਆਦ"
 msgid "due soon"
 msgstr "ਜਲਦੀ ਮਿਆਦ"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "ਜਲਦੀ ਮਿਆਦ"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "ਜਲਦੀ ਮਿਆਦ, ਸਭ ਤੋਂ ਨੇੜੇ {left} ਵਿੱਚ"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "ਮੈਕਰੋ ਚੁਣਨ ’ਤੇ ਕੰਪੋਜ਼ਰ ਭਰਦ�
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "Zoho Mail ਵਿੱਚ Settings › Mail accounts › IMAP access ਖੋ
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "ਲੋਗੋ"
 msgid "Logo URL"
 msgstr "ਲੋਗੋ ਦਾ URL"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "ਸਭ ਤੋਂ ਲੰਮੀ ਉਡੀਕ"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "ਸਭ ਤੋਂ ਲੰਮੇ ਸਮੇਂ ਤੋਂ ਉਡੀਕ ਵਿੱਚ"
@@ -14030,7 +14027,6 @@ msgstr "ਨਵੇਂ ਸੰਪਰਕ ਬਣਾਏ ਗਏ"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "ਨਵੀਂ ਗੱਲਬਾਤ"
 
@@ -14084,6 +14080,7 @@ msgstr "ਨਵੀਆਂ ਚਰਚਾਵਾਂ"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "ਨਵੀਂ ਈਮੇਲ"
 
@@ -15104,6 +15101,10 @@ msgstr "ਅਜੇ ਕੋਈ ਸਬਸਕ੍ਰਾਈਬ ਨਹੀਂ: ਹਰ ਨ
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "ਨਵੀਆਂ ਪੋਸਟਾਂ ਬਾਰੇ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਦੱਸਿਆ ਜਾਂਦਾ।"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "ਕੋਈ ਜਵਾਬ ਦੀ ਉਡੀਕ ਨਹੀਂ ਕਰ ਰਿਹਾ"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "ਖੁੱਲ੍ਹਾ"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "{language} ਵਿੱਚ ਮੂਲ"
 msgid "Original text"
 msgstr "ਮੂਲ ਪਾਠ"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "ਹੋਰ"
@@ -17151,10 +17154,6 @@ msgstr "ਬੀਤੇ"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "ਅੱਧੀ ਰਾਤ ਤੋਂ ਬਾਅਦ, ਇਹ ਅਗਲੀ ਸਵੇਰ ਖਤਮ ਹੁੰਦੇ ਹਨ; ਸਮਾਂ {zoneName} ਵਿੱਚ ਹਨ।"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "ਆਪਣੀ SLA ਤੋਂ ਬਾਹਰ"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "ਰੋਕਿਆ ਗਿਆ। ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਤੱ�
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, ਟੈਕਸਟ ਜਾਂ HTML, {max} ਤੱਕ।"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "ਵਿਅਕਤੀ ਦਾ ਡੇਟਾ"
 msgid "Person fields"
 msgstr "ਵਿਅਕਤੀ ਦੇ ਖੇਤਰ"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "ਵਿਅਕਤੀ, ਵਿਸ਼ਾ ਜਾਂ ਲਿਖਤ"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "ਨਿੱਜੀ"
@@ -17512,6 +17516,10 @@ msgstr "ਤਿਆਰ ਜਵਾਬ ਚੁਣੋ"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "ਰੰਗ ਚੁਣੋ"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "ਸੂਚੀ ਵਿੱਚੋਂ ਇੱਕ ਗੱਲਬਾਤ ਚੁਣੋ।"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "ਪ੍ਰੋਐਕਟਿਵ ਸੁਨੇਹੇ"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "ਡਰਾਫ਼ਟ ਵਜੋਂ ਸੰਭਾਲੋ"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "ਡਰਾਫਟ ਸੇਵ ਕਰੋ"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "ਇਸਨੂੰ ਸੇਵ ਕਰੋ ਅਤੇ ਇਸਦਾ ਆਈਡੈਂਟੀਫਾਇਰ ਅਤੇ ਸੀਕ੍ਰੇਟ ਕਾਪੀ ਕਰੋ, ਜੋ Zendesk ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਦਿਖਾਉਂਦਾ ਹੈ।"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "ਨੋਟ ਸੰਭਾਲੋ"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "ਕਨੈਕਸ਼ਨ ਖੋਜੋ"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "ਮੈਕਰੋ ਖੋਜੋ"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "ਲੋਕਾਂ ਨੂੰ ਲੱਭੋ"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "ਲੋਕਾਂ ਜਾਂ ਵਿਸ਼ਿਆਂ ਨੂੰ ਲੱਭੋ"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "ਸੰਖੇਪ ਦਿਖਾਓ"
 msgid "Show the people of {0}"
 msgstr "{0} ਦੇ ਲੋਕ ਦਿਖਾਓ"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "ਸਾਈਡ ਮੀਨੂ ਦਿਖਾਓ"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "ਇਸ ਪੰਨੇ ਨੂੰ ਇਸ ਸਰਵਰ ਦੇ ਪਤੇ ਦੀ ਥਾਂ ਆਪਣੇ ਪਤੇ ਉੱਤੇ ਦਿਖਾਓ।"
@@ -22151,6 +22146,7 @@ msgstr "ਇਸ ਤੱਕ ਸਨੂਜ਼ ਕਰੋ"
 msgid "Snoozed"
 msgstr "ਸਨੂਜ਼ ਕੀਤਾ ਗਿਆ"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "ਪੁਰਾਣਾ ਮੇਲਬਾਕਸ ਆਪਣੀ ਕਾਪੀ ਰ�
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "ਪੁਰਾਣਾ ਮੇਲਬਾਕਸ ਉਸ ਡੋਮੇਨ ਦੀ ਮੇਲ ਪ੍ਰਾਪਤ ਕਰਨੀ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ।"
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "ਸਭ ਤੋਂ ਪੁਰਾਣੀ {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "ਬਿਨਾਂ ਸੌਂਪੀਆਂ"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "ਦ੍ਰਿਸ਼"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "ਵਿਊ ਵਿਕਲਪ"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "ਦ੍ਰਿਸ਼ ਸੰਭਾਲਿਆ ਗਿਆ"
@@ -27424,6 +27421,10 @@ msgstr "ਦ੍ਰਿਸ਼ ਸੰਭਾਲਿਆ ਗਿਆ"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "ਜਨਤਕ ਪੰਨਾ ਵੇਖੋ"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "ਦ੍ਰਿਸ਼: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "ਤੁਹਾਡੀ ਉਡੀਕ ਵਿੱਚ"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "ਸਭ ਤੋਂ ਲੰਮੇ ਸਮੇਂ ਤੋਂ ਉਡੀਕ ਵਿੱਚ"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "ਸਭ ਤੋਂ ਲੰਮੀ ਉਡੀਕ: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

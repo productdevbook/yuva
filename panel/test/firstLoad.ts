@@ -29,7 +29,7 @@ const routes = {
     heading: /^Overview/,
     parts: [`a[href="/inbox/${waiting[0].id}"]`, '[data-slot="chart"] svg', '[aria-label="Period"]'],
   },
-  "/inbox": { heading: /^To do/, parts: waiting.map((c) => `[data-row-id="${c.id}"]`) },
+  "/inbox": { heading: /^Inbox/, parts: waiting.map((c) => `[data-row-id="${c.id}"]`) },
 }
 const byInbox = (count: number) => products.map((p) => ({ id: p.id, count }))
 

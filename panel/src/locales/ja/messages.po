@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {まだチャンネルがありません。} other
 msgid "{clickShare} of those sent"
 msgstr "送信数の {clickShare}"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {本日、チームは # 件の会話をクローズしました。}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} では、ブラウザーで一度サインインする必要�
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "{provider} のタグは、その会話の Yuva ラベルになります。"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "割り当て待ち {queued} 件"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {未解決の会話がある人はいません} other {未解決の会話がある人 # 人}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {返信待ちの会話 # 件} other {返信待ちの会話 # 件}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "モニターを追加"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "メモを追加"
@@ -3746,6 +3745,11 @@ msgstr "すべてのチャンネル"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "すべてのコンポーネント"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "すべての会話"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "{assignee} に割り当て済み、名前のみ保持"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "{name} に割り当て済み"
 
@@ -4895,6 +4898,8 @@ msgstr "自分に割り当て済み"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "検索を閉じる"
 msgid "Close the window"
 msgstr "ウィンドウを閉じる"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "期限の近い順"
 msgid "due soon"
 msgstr "期限間近"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "まもなく期限"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "期限間近、最も近いもので {left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "マクロを選ぶと作成画面に入力されます。エージェン
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "Zoho Mail で、設定 › メールアカウント › IMAP アクセ�
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "ロゴ"
 msgid "Logo URL"
 msgstr "ロゴの URL"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "最長待機"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "最も長く待機中"
@@ -14030,7 +14027,6 @@ msgstr "新しい連絡先を作成"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "新しい会話"
 
@@ -14084,6 +14080,7 @@ msgstr "新しいディスカッション"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "新規メール"
 
@@ -15104,6 +15101,10 @@ msgstr "登録者はまだいません。新しいアドレスには、リスト
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "新しい投稿は誰にも通知されません。"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "返信を待っている人はいません"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "未解決"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "{language} の原文"
 msgid "Original text"
 msgstr "原文"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "その他"
@@ -17151,10 +17154,6 @@ msgstr "過去"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "午前 0 時を過ぎる場合は翌朝に終了します。時刻は {zoneName} です。"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "SLA 超過"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "一時停止中。再開するまで {from} から何も読み取りま�
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF、Word (.docx)、Markdown、テキスト、HTML。{max} まで。"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "人のデータ"
 msgid "Person fields"
 msgstr "人のフィールド"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "人、件名、本文"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "個人用"
@@ -17512,6 +17516,10 @@ msgstr "定型返信を選択"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "色を選ぶ"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "一覧から会話を選んでください。"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "プロアクティブメッセージ"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "下書きとして保存"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "ドラフトを保存"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "保存して、識別子とシークレットをコピーしてください。シークレットは Zendesk では一度しか表示されません。"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "メモを保存"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "接続を検索"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "マクロを検索"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "人を検索"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "人または件名を検索"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "概要を表示"
 msgid "Show the people of {0}"
 msgstr "{0} の人を表示"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "サイドメニューを表示"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "このページを、このサーバーのアドレスではなくご自身のアドレスで表示します。"
@@ -22151,6 +22146,7 @@ msgstr "スヌーズ期限"
 msgid "Snoozed"
 msgstr "スヌーズ中"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "旧メールボックスはコピーを保持します。"
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "旧メールボックスは、そのドメインのメールを受信しなくなります。"
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "最も古いもの {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "未割り当て"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "表示"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "表示オプション"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "ビューを保存しました"
@@ -27424,6 +27421,10 @@ msgstr "ビューを保存しました"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "公開ページを見る"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "ビュー: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "あなたの対応待ち"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "最も長く待機中"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "最も長く待機中：{who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

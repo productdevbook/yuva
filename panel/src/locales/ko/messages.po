@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {아직 채널이 없습니다.} other {고객이 
 msgid "{clickShare} of those sent"
 msgstr "발송 수의 {clickShare}"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {오늘 팀이 대화 #개를 종료했습니다.}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider}은(는) 브라우저에서 한 번 로그인하길 요구합�
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "{provider}의 태그는 해당 대화의 Yuva 레이블이 됩니다."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "배정 대기 중 {queued}건"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {열린 대화가 있는 사람 없음} other {열린 대화가 있는 사람 #명}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {답장을 기다리는 대화 #건} other {답장을 기다리는 대화 #건}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "모니터 추가"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "메모 추가"
@@ -3746,6 +3745,11 @@ msgstr "모든 채널"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "모든 구성 요소"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "모든 대화"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "{assignee}님에게 배정됨, 이름으로 유지"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "{name}에게 배정됨"
 
@@ -4895,6 +4898,8 @@ msgstr "내게 배정됨"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "검색 닫기"
 msgid "Close the window"
 msgstr "창 닫기"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "기한이 빠른 순"
 msgid "due soon"
 msgstr "곧 마감"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "곧 기한"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "곧 마감, 가장 가까운 것은 {left} 후"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "매크로를 선택하면 작성 창이 채워지며, 상담원이 발�
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "Zoho Mail에서 설정 › 메일 계정 › IMAP 접근을 열고 IMAP�
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "로고"
 msgid "Logo URL"
 msgstr "로고 URL"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "최장 대기"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "가장 오래 기다림"
@@ -14030,7 +14027,6 @@ msgstr "생성된 새 연락처"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "새 대화"
 
@@ -14084,6 +14080,7 @@ msgstr "새 토론"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "새 이메일"
 
@@ -15104,6 +15101,10 @@ msgstr "아직 구독자가 없습니다. 새 주소는 리스트의 확인 메�
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "새 게시물을 알려 주는 대상이 없습니다."
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "답장을 기다리는 사람이 없습니다"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "열림"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "{language} 원문"
 msgid "Original text"
 msgstr "원문"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "기타"
@@ -17151,10 +17154,6 @@ msgstr "지난 항목"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "자정이 지나면 다음 날 아침에 종료되며, 시간은 {zoneName} 기준입니다."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "SLA 초과"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "일시 중지됨. 다시 시작할 때까지 {from}에서 아무것도 �
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word(.docx), Markdown, 텍스트 또는 HTML, 최대 {max}."
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "사람 데이터"
 msgid "Person fields"
 msgstr "사람 필드"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "사람, 제목 또는 본문"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "개인"
@@ -17512,6 +17516,10 @@ msgstr "저장된 답장 선택"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "색상 선택"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "목록에서 대화를 고르세요."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "선제 메시지"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "초안으로 저장"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "초안 저장"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "저장한 다음 식별자와 시크릿을 복사하세요. 시크릿은 Zendesk에서 한 번만 표시됩니다."
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "메모 저장"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "연결 검색"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "매크로 검색"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "사람 검색"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "사람 또는 제목 검색"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "개요 표시"
 msgid "Show the people of {0}"
 msgstr "{0}의 사람 표시"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "사이드 메뉴 표시"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "이 페이지를 이 서버의 주소 대신 직접 보유한 주소로 표시합니다."
@@ -22151,6 +22146,7 @@ msgstr "다시 알림 시각"
 msgid "Snoozed"
 msgstr "다시 알림 설정됨"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "예전 메일함은 사본을 유지합니다."
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "예전 메일함은 그 도메인의 메일을 더 이상 받지 않습니다."
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "가장 오래된 것 {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "배정되지 않음"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "보기"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "보기 옵션"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "보기 저장됨"
@@ -27424,6 +27421,10 @@ msgstr "보기 저장됨"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "공개 페이지 보기"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "보기: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "내 응답 대기 중"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "가장 오래 대기 중"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "가장 오래 기다림: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

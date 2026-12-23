@@ -656,6 +656,7 @@ msgstr "{channels, plural, =0 {Belum ada saluran.} other {Pelanggan menulis kepa
 msgid "{clickShare} of those sent"
 msgstr "{clickShare} daripada yang dihantar"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, other {Hari ini pasukan menutup # perbualan.}}"
@@ -1689,10 +1690,6 @@ msgstr "{provider} mahu anda log masuk sekali dalam pelayar. Log masuk ke mel an
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "Teg {provider} menjadi label Yuva pada perbualan mereka."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "{queued} menunggu tugasan"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1912,6 +1909,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {tiada yang mempunyai perbualan terbuka} other {# yang mempunyai perbualan terbuka}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# perbualan menunggu balasan} other {# perbualan menunggu balasan}}"
 
@@ -3310,6 +3308,7 @@ msgid "Add monitor"
 msgstr "Tambah monitor"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "Tambah nota"
@@ -3746,6 +3745,11 @@ msgstr "Semua saluran"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "Semua komponen"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "Semua perbualan"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4881,7 +4885,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "Ditugaskan kepada {assignee}, disimpan mengikut nama"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "Ditugaskan kepada {name}"
 
@@ -4895,6 +4898,8 @@ msgstr "Ditugaskan kepada saya"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6419,6 +6424,7 @@ msgstr "Tutup carian"
 msgid "Close the window"
 msgstr "Tutup tetingkap"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8558,14 +8564,9 @@ msgstr "Tarikh akhir terdekat dahulu"
 msgid "due soon"
 msgstr "hampir tamat"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "Hampir tamat tempoh"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "Hampir tamat, yang terdekat dalam {left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9596,7 +9597,6 @@ msgstr "Mengisi penulis mesej apabila makro dipilih; ejen boleh mengubahnya sebe
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11256,6 +11256,7 @@ msgstr "Dalam Zoho Mail, buka Settings › Mail accounts › IMAP access dan hid
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12730,10 +12731,6 @@ msgstr "Logo"
 msgid "Logo URL"
 msgstr "URL logo"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "tunggu paling lama"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "menunggu paling lama"
@@ -14030,7 +14027,6 @@ msgstr "Kenalan baharu dicipta"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "Perbualan baharu"
 
@@ -14084,6 +14080,7 @@ msgstr "Perbincangan baharu"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "E-mel baharu"
 
@@ -15104,6 +15101,10 @@ msgstr "Belum ada sesiapa melanggan: setiap alamat baharu mendapat mel pengesaha
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "Tiada sesiapa dimaklumkan tentang siaran baharu."
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "Tiada siapa menunggu balasan"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16452,6 +16453,7 @@ msgstr "buka"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16855,6 +16857,7 @@ msgstr "Asal dalam {language}"
 msgid "Original text"
 msgstr "Teks asal"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Lain-lain"
@@ -17151,10 +17154,6 @@ msgstr "Lepas"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Melepasi tengah malam, ia berakhir pagi esok; waktu dalam {zoneName}."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "Melepasi SLA mereka"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17280,6 +17279,7 @@ msgstr "Dijeda. Tiada apa dibaca daripada {from} sehingga anda menyambung semula
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, teks atau HTML, sehingga {max}."
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17458,6 +17458,10 @@ msgstr "Data orang"
 msgid "Person fields"
 msgstr "Medan orang"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "Orang, subjek atau teks"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "Peribadi"
@@ -17512,6 +17516,10 @@ msgstr "Pilih balasan tersimpan"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "Pilih warna"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "Pilih perbualan daripada senarai."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18022,6 +18030,7 @@ msgstr "Mesej proaktif"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19970,7 +19979,6 @@ msgid "Save as draft"
 msgstr "Simpan sebagai draf"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19984,10 +19992,6 @@ msgstr "Simpan draf"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "Simpan dan salin pengecam serta rahsianya, yang ditunjukkan Zendesk sekali sahaja."
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "Simpan nota"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20266,7 +20270,6 @@ msgstr "Cari sambungan"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20355,10 +20358,6 @@ msgstr "Cari makro"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Cari orang"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "Cari orang atau subjek"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21530,10 +21529,6 @@ msgstr "Tunjukkan gambaran keseluruhan"
 msgid "Show the people of {0}"
 msgstr "Tunjukkan orang {0}"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "Tunjukkan menu sisi"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "Paparkan halaman ini pada alamat anda sendiri dan bukan alamat pelayan ini."
@@ -22151,6 +22146,7 @@ msgstr "Tangguh sehingga"
 msgid "Snoozed"
 msgstr "Ditangguhkan"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24415,6 +24411,10 @@ msgstr "Peti mel lama mengekalkan salinannya."
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "Peti mel lama berhenti menerima mel untuk domain itu."
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "yang paling lama {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26610,7 +26610,8 @@ msgstr "tanpa penerima tugasan"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27412,10 +27413,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "Paparan"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "Pilihan paparan"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "Paparan disimpan"
@@ -27424,6 +27421,10 @@ msgstr "Paparan disimpan"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "Lihat halaman awam"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "Paparan: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27718,10 +27719,6 @@ msgstr "Menunggu anda"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "Menunggu paling lama"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "Menunggu paling lama: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"

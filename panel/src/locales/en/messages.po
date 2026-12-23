@@ -650,6 +650,7 @@ msgstr "{channels, plural, =0 {It has no channels yet.} one {Customers write to 
 msgid "{clickShare} of those sent"
 msgstr "{clickShare} of those sent"
 
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/TodoDone.tsx
 msgid "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
 msgstr "{closed, plural, one {Today the team closed # conversation.} other {Today the team closed # conversations.}}"
@@ -1683,10 +1684,6 @@ msgstr "{provider} wants you to sign in once in the browser. Sign in to your mai
 msgid "{provider}'s tags become Yuva labels on their conversations."
 msgstr "{provider}'s tags become Yuva labels on their conversations."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "{queued} waiting for assignment"
-msgstr "{queued} waiting for assignment"
-
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
@@ -1906,6 +1903,7 @@ msgid "{waiting, plural, =0 {none with an open conversation} one {# with an open
 msgstr "{waiting, plural, =0 {none with an open conversation} one {# with an open conversation} other {# with an open conversation}}"
 
 #: src/app/WorkspaceItems.tsx
+#: src/features/inbox/QueueStats.tsx
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 
@@ -3304,6 +3302,7 @@ msgid "Add monitor"
 msgstr "Add monitor"
 
 #: src/features/contact/PersonNotes.tsx
+#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/details/Notes.tsx
 msgid "Add note"
 msgstr "Add note"
@@ -3740,6 +3739,11 @@ msgstr "All channels"
 #: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "All components"
 msgstr "All components"
+
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
+msgid "All conversations"
+msgstr "All conversations"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/inbox/TodoDone.tsx
@@ -4875,7 +4879,6 @@ msgid "Assigned to {assignee}, kept by name"
 msgstr "Assigned to {assignee}, kept by name"
 
 #: src/features/discussions/AssigneeSide.tsx
-#: src/features/inbox/ConversationRow.tsx
 msgid "Assigned to {name}"
 msgstr "Assigned to {name}"
 
@@ -4889,6 +4892,8 @@ msgstr "Assigned to me"
 
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
 #: src/features/overview/WaitingList.tsx
@@ -6413,6 +6418,7 @@ msgstr "Close the search"
 msgid "Close the window"
 msgstr "Close the window"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
 #: src/lib/enums.ts
@@ -8552,14 +8558,9 @@ msgstr "Due first"
 msgid "due soon"
 msgstr "due soon"
 
-#: src/features/inbox/QueueStats.tsx
 #: src/lib/useSla.ts
 msgid "Due soon"
 msgstr "Due soon"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Due soon, the nearest in {left}"
-msgstr "Due soon, the nearest in {left}"
 
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
@@ -9590,7 +9591,6 @@ msgstr "Fills the composer when the macro is picked; the agent can change it bef
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/public/ListFilter.tsx
 #: src/features/reports/ReportFilters.tsx
 msgid "Filter"
@@ -11250,6 +11250,7 @@ msgstr "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn I
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/migrations/text.ts
 #: src/features/notifications/FeedNav.tsx
@@ -12724,10 +12725,6 @@ msgstr "Logo"
 msgid "Logo URL"
 msgstr "Logo URL"
 
-#: src/features/inbox/QueueStats.tsx
-msgid "longest wait"
-msgstr "longest wait"
-
 #: src/features/inbox/Search.tsx
 msgid "longest waiting"
 msgstr "longest waiting"
@@ -14024,7 +14021,6 @@ msgstr "New contacts created"
 
 #: src/features/compose/NewConversation.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/inbox/ListHead.tsx
 msgid "New conversation"
 msgstr "New conversation"
 
@@ -14078,6 +14074,7 @@ msgstr "New discussions"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "New e-mail"
 
@@ -15098,6 +15095,10 @@ msgstr "Nobody is subscribed yet: each new address gets the list’s confirmatio
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Nobody is told about new posts."
 msgstr "Nobody is told about new posts."
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Nobody is waiting for a reply"
+msgstr "Nobody is waiting for a reply"
 
 #: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingList.tsx
@@ -16446,6 +16447,7 @@ msgstr "open"
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
@@ -16849,6 +16851,7 @@ msgstr "Original in {language}"
 msgid "Original text"
 msgstr "Original text"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/status/Components.tsx
 msgid "Other"
 msgstr "Other"
@@ -17145,10 +17148,6 @@ msgstr "Past"
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Past midnight, they end the next morning; times are in {zoneName}."
 
-#: src/features/inbox/QueueStats.tsx
-msgid "Past their SLA"
-msgstr "Past their SLA"
-
 #: src/features/settings/products/Install.tsx
 #: src/features/setup/InstallCode.tsx
 msgid "Paste it before the closing body tag of every page that should show the chat."
@@ -17274,6 +17273,7 @@ msgstr "Paused. Nothing is read from {from} until you resume."
 msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 msgstr "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -17452,6 +17452,10 @@ msgstr "Person data"
 msgid "Person fields"
 msgstr "Person fields"
 
+#: src/features/inbox/Search.tsx
+msgid "Person, subject or text"
+msgstr "Person, subject or text"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Personal"
 msgstr "Personal"
@@ -17506,6 +17510,10 @@ msgstr "Pick a canned reply"
 #: src/features/public/SettingsForm.tsx
 msgid "Pick a colour"
 msgstr "Pick a colour"
+
+#: src/features/inbox/InboxPage.tsx
+msgid "Pick a conversation from the list."
+msgstr "Pick a conversation from the list."
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 #: src/features/contact/import/ContactImports.tsx
@@ -18016,6 +18024,7 @@ msgstr "Proactive messages"
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
+#: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
 #: src/features/public/CreatePage.tsx
@@ -19964,7 +19973,6 @@ msgid "Save as draft"
 msgstr "Save as draft"
 
 #: src/features/inbox/InboxNav.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/ViewMenuItems.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 msgid "Save as view"
@@ -19978,10 +19986,6 @@ msgstr "Save draft"
 #: src/features/migrations/guides.ts
 msgid "Save it and copy its identifier and the secret, which Zendesk shows only once."
 msgstr "Save it and copy its identifier and the secret, which Zendesk shows only once."
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Save note"
-msgstr "Save note"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Save now"
@@ -20260,7 +20264,6 @@ msgstr "Search connections"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/docs/FromConversation.tsx
-#: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -20349,10 +20352,6 @@ msgstr "Search macros"
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Search people"
-
-#: src/features/inbox/Search.tsx
-msgid "Search people or subjects"
-msgstr "Search people or subjects"
 
 #: src/app/CommandMenu.tsx
 #: src/app/ShortcutSheet.tsx
@@ -21524,10 +21523,6 @@ msgstr "Show the overview"
 msgid "Show the people of {0}"
 msgstr "Show the people of {0}"
 
-#: src/features/inbox/InboxPage.tsx
-msgid "Show the side menu"
-msgstr "Show the side menu"
-
 #: src/features/public/OwnDomain.tsx
 msgid "Show this page on your own address instead of this server’s."
 msgstr "Show this page on your own address instead of this server’s."
@@ -22145,6 +22140,7 @@ msgstr "Snooze until"
 msgid "Snoozed"
 msgstr "Snoozed"
 
+#: src/features/inbox/StatusTabs.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -24409,6 +24405,10 @@ msgstr "The old mailbox keeps its copy."
 msgid "The old mailbox stops receiving mail for that domain."
 msgstr "The old mailbox stops receiving mail for that domain."
 
+#: src/features/inbox/QueueStats.tsx
+msgid "the oldest {wait}"
+msgstr "the oldest {wait}"
+
 #. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
 #. placeholder {1}: oldest.title
 #: src/features/docs/DocsTop.tsx
@@ -26604,7 +26604,8 @@ msgstr "unassigned"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
-#: src/features/inbox/QueueStats.tsx
+#: src/features/inbox/ListHead.tsx
+#: src/features/inbox/ViewMenuItems.tsx
 #: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
@@ -27406,10 +27407,6 @@ msgctxt "shown columns"
 msgid "View"
 msgstr "View"
 
-#: src/features/inbox/ListHead.tsx
-msgid "View options"
-msgstr "View options"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "View saved"
 msgstr "View saved"
@@ -27418,6 +27415,10 @@ msgstr "View saved"
 #: src/features/status/IncidentPage.tsx
 msgid "View the public page"
 msgstr "View the public page"
+
+#: src/features/inbox/ListHead.tsx
+msgid "View: {label}"
+msgstr "View: {label}"
 
 #: src/features/docs/Traffic.tsx
 msgid "Views"
@@ -27712,10 +27713,6 @@ msgstr "Waiting for you"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Waiting longest"
 msgstr "Waiting longest"
-
-#: src/features/inbox/QueueStats.tsx
-msgid "Waiting longest: {who}"
-msgstr "Waiting longest: {who}"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "Waiting the longest"
