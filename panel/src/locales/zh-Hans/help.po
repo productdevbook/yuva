@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: c.article_count
+#: src/features/help/Collections.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, other {# 篇文章}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,6 +59,11 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/SearchGaps.tsx
+msgid "{0, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{0, plural, one {# search, no result} other {# searches, no result}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -64,11 +74,10 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, other {读者在阅读此文章后开启了 # 个对话}}"
 
-#. placeholder {0}: s?.helpful_up ?? 0
-#. placeholder {1}: s?.helpful_down ?? 0
-#: src/features/help/ArticleDetails.tsx
-msgid "{0} yes, {1} no"
-msgstr "{0} 个有帮助，{1} 个没有帮助"
+#. placeholder {0}: w.code
+#: src/features/help/ArticleTable.tsx
+msgid "{0} out of date"
+msgstr "{0} out of date"
 
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
@@ -82,11 +91,18 @@ msgstr "{n, plural, other {# 篇文章}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
-#: src/features/help/SearchGaps.tsx
-msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
-msgstr "{searches, plural, other {# 次搜索，无结果}}"
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} published"
+msgstr "{who} published"
 
-#: src/features/help/ArticlePage.tsx
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} restored an earlier version"
+msgstr "{who} restored an earlier version"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} saved"
+msgstr "{who} saved"
+
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "前团队成员"
@@ -115,7 +131,6 @@ msgstr "地址"
 msgid "AI agent"
 msgstr "AI 智能体"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "全部"
@@ -125,7 +140,6 @@ msgid "An address, a link or a number"
 msgstr "地址、链接或数字"
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "API 密钥"
@@ -136,7 +150,6 @@ msgstr "一张 https 图片。"
 
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "文章"
 
@@ -148,26 +161,19 @@ msgstr "文章已删除"
 msgid "article reads"
 msgstr "文章阅读量"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Article settings"
+msgstr "Article settings"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
 msgstr "文章标题"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Article views"
-msgstr "文章浏览量"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Articles"
 msgstr "文章"
-
-#: src/features/help/Collections.tsx
-msgid "Articles in this collection"
-msgstr "此集合中的文章"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Articles that did not help"
-msgstr "没有帮助的文章"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
@@ -209,10 +215,6 @@ msgstr "Cancel import"
 msgid "Cancelled"
 msgstr "Cancelled"
 
-#: src/features/help/Articles.tsx
-msgid "Changed"
-msgstr "已更改"
-
 #: src/features/help/text.ts
 msgid "Chart"
 msgstr "图表"
@@ -224,10 +226,6 @@ msgstr "聊天"
 #: src/features/help/HelpSettings.tsx
 msgid "Chat channel"
 msgstr "聊天渠道"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Chats started"
-msgstr "已开始的聊天"
 
 #: src/features/help/importText.ts
 msgid "Checking the sign-in"
@@ -260,10 +258,9 @@ msgstr "集合"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "合集将文章分组,方便访客浏览。文章也可以不属于任何合集。"
 
-#: src/features/help/ArticleDetails.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Comments"
-msgstr "评论"
+#: src/features/help/ArticlePage.tsx
+msgid "Comments in the inbox"
+msgstr "Comments in the inbox"
 
 #: src/features/help/CommentsLink.tsx
 msgid "Comments: {shown}. Open them in the inbox"
@@ -273,15 +270,6 @@ msgstr "评论：{shown}。在收件箱中打开"
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
 msgstr "与已发布版本比较"
-
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-msgid "Conversations"
-msgstr "对话"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Conversations started"
-msgstr "已发起的对话"
 
 #: src/features/help/ArticleNotice.tsx
 msgid "Counted over the last 30 days."
@@ -397,11 +385,6 @@ msgstr "下载为 CSV"
 msgid "Draft"
 msgstr "草稿"
 
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Draft by {author}, saved {0}."
-msgstr "由{author}撰写的草稿，保存于{0}。"
-
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "草稿已提交。所有者或管理员可以发布它。"
@@ -409,6 +392,10 @@ msgstr "草稿已提交。所有者或管理员可以发布它。"
 #: src/features/help/Articles.tsx
 msgid "Drafts"
 msgstr "草稿"
+
+#: src/features/help/Collections.tsx
+msgid "Drag, or press Alt with the arrow keys, to move it."
+msgstr "Drag, or press Alt with the arrow keys, to move it."
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
@@ -429,6 +416,10 @@ msgstr "编辑文章"
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "空"
+
+#: src/features/help/Articles.tsx
+msgid "Every article"
+msgstr "Every article"
 
 #: src/features/help/Articles.tsx
 msgid "Every collection"
@@ -455,10 +446,6 @@ msgstr "任何给你写信的人都可能被告知这篇文章的内容。"
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Found it helpful"
-msgstr "认为有帮助"
-
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "从 Zendesk Guide 或 Help Scout Docs 站点导入,包含翻译和图片,作为草稿。"
@@ -471,6 +458,7 @@ msgstr "入门"
 msgid "Globe"
 msgstr "地球"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -490,11 +478,9 @@ msgstr "帮助中心已删除"
 msgid "Help center settings"
 msgstr "帮助中心设置"
 
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Helpful"
-msgstr "有帮助"
+#: src/features/help/ArticleDetails.tsx
+msgid "History"
+msgstr "历史"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -570,17 +556,8 @@ msgid "Languages"
 msgstr "语言"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Last {d} days"
-msgstr "最近 {d} 天"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Last 30 days"
-msgstr "最近 30 天"
-
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Last saved {0} by {author}."
-msgstr "{author}最后保存于{0}。"
+msgid "last {days} days"
+msgstr "last {days} days"
 
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
@@ -613,10 +590,6 @@ msgstr "管理合集"
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
 msgstr "{name} 的更多操作"
-
-#: src/features/help/Collections.tsx
-msgid "Move {name}. Drag, or press Alt with the arrow keys."
-msgstr "移动 {name}。拖动，或按 Alt 加方向键。"
 
 #: src/features/help/Collections.tsx
 msgid "Move down"
@@ -657,17 +630,9 @@ msgstr "新文章"
 msgid "New collection"
 msgstr "新集合"
 
-#: src/features/help/SearchGaps.tsx
-msgid "No article got a “no” in this period."
-msgstr "此期间没有文章收到“否”。"
-
 #: src/features/help/Articles.tsx
 msgid "No article matches."
 msgstr "没有匹配的文章。"
-
-#: src/features/help/SearchGaps.tsx
-msgid "No article was read in this period."
-msgstr "此期间没有文章被阅读。"
 
 #: src/features/help/Articles.tsx
 msgid "No articles in this tab"
@@ -778,7 +743,6 @@ msgid "Publish changes"
 msgstr "发布更改"
 
 #: src/features/help/ArticleBulk.tsx
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -786,18 +750,9 @@ msgstr "发布更改"
 msgid "Published"
 msgstr "已发布"
 
-#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Published {0}."
-msgstr "发布于{0}。"
-
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "问号"
-
-#: src/features/help/ArticlePage.tsx
-msgid "Readers see the published copy until you publish the changes."
-msgstr "在你发布更改之前，读者看到的是已发布的版本。"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
@@ -807,10 +762,6 @@ msgstr "回答“否”的读者可以写评论。评论会作为反馈进入收
 msgid "Readers wrote to you right after reading it."
 msgstr "读者在阅读后立即给你写了信。"
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Reads"
-msgstr "阅读量"
-
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "转化为对话的阅读"
@@ -819,24 +770,14 @@ msgstr "转化为对话的阅读"
 msgid "Reads, {days} days"
 msgstr "阅读量，{days} 天"
 
-#. placeholder {0}: report?.days ?? 30
-#: src/features/help/Articles.tsx
-msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
-msgstr "阅读量、有帮助和对话统计最近 {0} 天。对话指读者在阅读文章后立即发起的对话。"
-
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
 msgstr "Redirects"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Report period"
-msgstr "报告周期"
 
 #: src/features/help/Revisions.tsx
 msgid "Restore this version"
 msgstr "恢复此版本"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "已恢复"
@@ -845,11 +786,6 @@ msgstr "已恢复"
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
 msgstr "恢复某个版本会替换草稿。已发布的文本在你发布之前保持不变。"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Results opened"
-msgstr "已打开的结果"
-
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -871,7 +807,6 @@ msgstr "Running"
 msgid "Save"
 msgstr "保存"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "已保存"
@@ -889,8 +824,8 @@ msgid "Search words"
 msgstr "搜索词"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Searches"
-msgstr "搜索"
+msgid "Searches that found nothing"
+msgstr "Searches that found nothing"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
@@ -900,14 +835,6 @@ msgstr "无结果的搜索"
 #: src/features/help/HelpTop.tsx
 msgid "searches, {0} without a result"
 msgstr "次搜索，{0} 次没有结果"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Sent"
-msgstr "已发送"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Sent in a chat"
-msgstr "在聊天中发送"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -993,10 +920,6 @@ msgstr "这些页面将对访客停止工作。草稿会保留,你可以再次�
 msgid "The read-only sign-in of this migration is reused."
 msgstr "将复用此迁移的只读登录。"
 
-#: src/features/help/ArticleDetails.tsx
-msgid "This article"
-msgstr "此文章"
-
 #: src/features/help/ArticleReaders.tsx
 msgid "This article is published, so only members who may publish can change this."
 msgstr "这篇文章已发布，因此只有可以发布的成员才能更改此项。"
@@ -1021,10 +944,6 @@ msgstr "次在聊天中发送"
 msgid "Title"
 msgstr "标题"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Top articles"
-msgstr "热门文章"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Top level"
 msgstr "顶级"
@@ -1032,6 +951,10 @@ msgstr "顶级"
 #: src/features/help/ArticlePage.tsx
 msgid "Translation deleted"
 msgstr "翻译已删除"
+
+#: src/features/help/Articles.tsx
+msgid "Translations"
+msgstr "Translations"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -1051,11 +974,14 @@ msgstr "取消发布此翻译？"
 msgid "Unpublished"
 msgstr "未发布"
 
+#: src/features/help/Articles.tsx
+msgid "Unpublished changes"
+msgstr "未发布的更改"
+
 #: src/features/help/ArticleTable.tsx
 msgid "Untitled"
 msgstr "无标题"
 
-#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "已更新"
@@ -1080,21 +1006,18 @@ msgstr "在页面上查看"
 msgid "View the public page"
 msgstr "查看公开页面"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Views"
-msgstr "浏览量"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
+#: src/features/help/HelpPage.tsx
 #: src/features/help/HelpTop.tsx
 msgid "What readers did"
 msgstr "读者的行为"
 
-#: src/features/help/SearchGaps.tsx
-msgid "What visitors read"
-msgstr "访客阅读的内容"
+#: src/features/help/ArticleDetails.tsx
+msgid "Where"
+msgstr "Where"
 
 #: src/features/help/ArticleReaders.tsx
 #: src/features/help/Articles.tsx

@@ -306,10 +306,6 @@ msgstr "AI આસિસ્ટન્ટ"
 msgid "Alerts and reports"
 msgstr "ચેતવણીઓ અને અહેવાલ"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "બધા"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "બધી ઇવેન્ટ"
@@ -506,7 +502,6 @@ msgstr "સંમતિ આપનાર મુલાકાતીઓ કાયમ
 msgid "Consented visitors keep a persistent id."
 msgstr "સંમતિ આપનાર મુલાકાતીઓ કાયમી ID રાખે છે."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "ફક્ત સંમતિ આપનાર મુલાકાતીઓ"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "{key} = {value} સાથે ઇવેન્ટ {event}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "નવું {kind}: {value}, {count} સાથે, સરખાવે�
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "નવું {kind}: {value}. {metric}: {now}, સરખાવેલા દિવસોમાં કોઈ નહીં."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "નવા અને પાછા આવનાર"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "અહેવાલ"
 msgid "Report pages"
 msgstr "અહેવાલ પેજ"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "રિટેન્શન"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "અઠવાડિયા"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "શું બદલાયું"
 

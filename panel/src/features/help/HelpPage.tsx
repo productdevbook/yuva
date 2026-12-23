@@ -5,7 +5,8 @@ import { BookOpenIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Page } from "@/components/Page"
-import { UnderlineNav } from "@/components/UnderlineNav"
+import { PanelDialog } from "@/components/PanelDialog"
+import { PageTabs } from "@/components/PageTabs"
 import { Button } from "@/components/ui/button"
 import { Articles } from "@/features/help/Articles"
 import {
@@ -18,13 +19,13 @@ import {
 import { Collections } from "@/features/help/Collections"
 import { CreateCenter } from "@/features/help/CreateCenter"
 import { HelpImport } from "@/features/help/HelpImport"
-import { HelpTop } from "@/features/help/HelpTop"
 import { HelpSettings } from "@/features/help/HelpSettings"
+import { HelpTop } from "@/features/help/HelpTop"
 import { NewArticle } from "@/features/help/NewArticle"
 import { SearchGaps } from "@/features/help/SearchGaps"
 import { PageList } from "@/features/public/PageList"
-import { PagePreview } from "@/features/public/PagePreview"
 import { rangeOf } from "@/features/public/Tiles"
+import { PagePreview } from "@/features/public/PagePreview"
 import { PageSub } from "@/features/public/PageSub"
 import { useGo } from "@/features/public/useGo"
 import { usePageMenu } from "@/features/public/usePageMenu"
@@ -48,7 +49,7 @@ function Preview({ center, onClose }: { center: HelpCenter; onClose: () => void 
 }
 
 function Center({ center }: { center: HelpCenter }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { params, set } = useAddress()
   const { at } = useGo()
   const { canManage } = useSession()
@@ -58,6 +59,7 @@ function Center({ center }: { center: HelpCenter }) {
   const asked = params.get("new") === "article"
   const writing = chosen ?? (asked ? (params.get("title") ?? "") : null)
   const [grouping, setGrouping] = useState(false)
+  const [stats, setStats] = useState(false)
   const tab = params.get("tab")
   const part: Part = tab === "collections" || tab === "report" ? tab : "articles"
   const show = (tab: string) =>
@@ -73,6 +75,7 @@ function Center({ center }: { center: HelpCenter }) {
     save,
     preview: (onClose) => <Preview center={center} onClose={onClose} />,
     extra: [
+      { id: "help-stats", label: t`What readers did`, run: () => setStats(true) },
       { id: "help-collections", label: t`Manage collections`, run: () => show("collections") },
       { id: "help-import", label: t`Import articles`, run: () => show("import") },
       ...(canManage ? [{ id: "help-settings", label: t`Settings`, run: () => show("settings") }] : []),
@@ -91,7 +94,7 @@ function Center({ center }: { center: HelpCenter }) {
   })
   const button = (
     <Button title={`${create.label} (c)`} onClick={create.run}>
-      <PlusIcon data-icon="inline-start" />
+      <PlusIcon aria-hidden className="y-i" size={16} />
       {create.label}
     </Button>
   )
@@ -108,10 +111,10 @@ function Center({ center }: { center: HelpCenter }) {
         </PageSub>
       }
       nav={
-        <UnderlineNav
+        <PageTabs
           label={t`Help center`}
           current={part}
-          items={[
+          tabs={[
             { key: "articles", to: at("/knowledge"), label: t`Articles`, count: center.counts.articles },
             {
               key: "collections",
@@ -120,19 +123,23 @@ function Center({ center }: { center: HelpCenter }) {
               count: center.counts.collections,
             },
             { key: "report", to: at("/knowledge", { tab: "report" }), label: t`Search gaps`, count: gaps || undefined },
-          ]}
+          ].map((tab) => ({
+            ...tab,
+            count: tab.count !== undefined && <span className="y-bd">{i18n.number(tab.count)}</span>,
+          }))}
         />
       }
       actions={
         <>
-          {menu.menu}
           {!empty && button}
+          {menu.menu}
         </>
       }
+      page="HelpCenter"
     >
       {menu.rest}
       {part === "report" ? (
-        <SearchGaps center={center} onWrite={setWriting} />
+        <SearchGaps center={center} report={report} onWrite={setWriting} />
       ) : onCollections ? (
         <Collections
           center={center}
@@ -143,14 +150,20 @@ function Center({ center }: { center: HelpCenter }) {
       ) : (
         <Articles center={center} collections={collections} create={button} report={report.data} />
       )}
-      {part === "articles" && (
-        <HelpTop
-          center={center}
-          report={report.data}
-          loading={report.isPending}
-          days={days}
-          onDays={(d) => set({ days: d === 30 ? "" : String(d) })}
-        />
+      {stats && (
+        <PanelDialog
+          title={<Trans>What readers did</Trans>}
+          onClose={() => setStats(false)}
+          className="sm:max-w-[640px]"
+        >
+          <HelpTop
+            center={center}
+            report={report.data}
+            loading={report.isPending}
+            days={days}
+            onDays={(d) => set({ days: d === 30 ? "" : String(d) })}
+          />
+        </PanelDialog>
       )}
       {writing !== null && (
         <NewArticle

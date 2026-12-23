@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {받은편지함 #개}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, other {인시던트 #건}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {레이블 #개}}"
@@ -273,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, other {게시물 #개}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, other {제품 #개}}"
 
@@ -556,9 +553,9 @@ msgstr "{0}개 대기 중"
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
 #: src/components/ChartBlock.tsx
-#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/reports/Figs.tsx
 msgid "{0}, so far"
 msgstr "{0}, 지금까지"
 
@@ -1178,10 +1175,6 @@ msgstr "{n, plural, other {일괄 발송 #건을 삭제할까요?}}"
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, other {일괄 발송 #건 삭제}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, other {초안 #개를 삭제할까요?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, other {모니터 #개를 삭제할까요?}}"
@@ -1430,10 +1423,6 @@ msgstr "{name} 승인됨"
 msgid "{name} webhook"
 msgstr "{name} 웹훅"
 
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, 최근 {days}일"
-
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
 msgstr "{name}: {problem}"
@@ -1474,7 +1463,6 @@ msgstr "{open, plural, other {대화 #개가 열려 있습니다.}}"
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, other {대화 #개}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, other {답장을 기다리는 토론 #개}}"
@@ -1512,7 +1500,6 @@ msgstr "{passed, plural, other {검사 #개 통과}}"
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, other {로그인 코드는 이 주소로 옵니다. 패스키도 #개 있습니다.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, other {승인을 기다리는 게시물 #개}}"
@@ -1815,6 +1802,10 @@ msgstr "전체 리스트 구독자 {subscribers}명"
 msgid "{title} was closed"
 msgstr "{title}이(가) 종료되었습니다"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · 열림 {open}"
@@ -1968,6 +1959,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{who}님이 {contact}님에게 보낸 답장이 전달되지 않았습니다"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2893,7 +2888,7 @@ msgstr "이 사람에 대해 보관 중인 모든 내용을 담은 ZIP 파일입
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr "ZIP 파일입니다. 스팸, 휴지통, 개인 메일함, 초안은 제외되며 첨부 파일은 이름만 들어갑니다."
+msgstr ""
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
@@ -3114,6 +3109,10 @@ msgstr "구독자 추가"
 msgid "Add a subscriber to {listName}"
 msgstr "{listName}에 구독자 추가"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "값 추가"
@@ -3263,7 +3262,6 @@ msgid "Add member"
 msgstr "멤버 추가"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "모니터 추가"
@@ -3656,6 +3654,10 @@ msgstr "Alertmanager"
 msgid "Alerts"
 msgstr "알림"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Alerts and notes"
+
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
 msgstr "Alex"
@@ -3688,9 +3690,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "전체"
 
@@ -5178,6 +5177,10 @@ msgstr "팀으로 돌아가기"
 msgid "Back to To do"
 msgstr "할 일로 돌아가기"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "나쁜 평가"
@@ -5515,7 +5518,6 @@ msgstr "브라우저"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "글머리 기호 목록"
 
@@ -5782,10 +5784,6 @@ msgstr "참조"
 #: src/features/public/OwnDomain.tsx
 msgid "Certificate"
 msgstr "인증서"
-
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "인증서 만료: {date}"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -6423,10 +6421,6 @@ msgstr "CNAME 레코드"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "코드"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "코드 블록"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -7389,10 +7383,6 @@ msgstr "고객에게는 페이지에 즉시 표시됩니다."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "고객은 채팅, 앱, 이메일에서 제품의 이름과 색상을 보게 됩니다."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "고객은 페이지에서 이 상태를 보게 됩니다. 모니터는 구성 요소의 상태를 자동으로 변경합니다."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "고객은 채팅, 앱, 이메일에서 이 이름을 봅니다."
@@ -7435,7 +7425,6 @@ msgid "Daily uptime"
 msgstr "일일 가동률"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "일일 가동률, 30일"
 
@@ -7593,7 +7582,6 @@ msgstr "대리인"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7914,7 +7902,6 @@ msgstr "삭제…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "삭제됨"
@@ -8354,7 +8341,6 @@ msgstr "편집 마치기"
 msgid "Double opt-in"
 msgstr "이중 옵트인"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "다운"
@@ -8452,6 +8438,10 @@ msgstr "AI로 초안 작성"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "초안"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9101,10 +9091,6 @@ msgstr "{since}부터 모든 시도가 실패했습니다. 계속 실패하면 Y
 msgid "Every attempt is failing"
 msgstr "모든 시도가 실패하고 있습니다"
 
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "모든 구성 요소가 정상입니다."
-
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
 msgstr "모든 대화"
@@ -9116,6 +9102,10 @@ msgstr "삭제할 수 있는 휴지통의 모든 대화({n}개)가 메시지와 
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Every conversation since {since} is in Yuva."
 msgstr "{since} 이후의 모든 대화가 Yuva에 있습니다."
+
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
@@ -9552,7 +9542,7 @@ msgstr "매크로를 선택하면 작성 창이 채워지며, 상담원이 발�
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "필터"
 
@@ -10368,10 +10358,6 @@ msgstr "열린 대화 있음"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "첨부 파일 있음"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "확인하지 않음"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -11634,7 +11620,6 @@ msgstr "더 이상 알림을 받지 않습니다."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "기울임꼴"
 
@@ -11946,7 +11931,6 @@ msgstr "레이블은 결제나 버그 같은 주제별로 대화를 분류합니
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12852,11 +12836,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "메일은 {city} 시간 {start}~{end}({utcStart}~{utcEnd} UTC)에 발송되고 다음 날 이어집니다."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "기본"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "기본"
@@ -13024,6 +13003,10 @@ msgstr "이 게시물을 스팸으로 표시할까요?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "최신 상태로 표시"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -13531,22 +13514,6 @@ msgstr "추가 설정"
 #: src/features/conversation/composer/SendButtons.tsx
 msgid "More ways to send"
 msgstr "다른 보내기 방법"
-
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "가장 활발한 순"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "비추천이 많은 순"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "가장 도움이 된 순"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "추천이 많은 순"
 
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
@@ -14473,6 +14440,10 @@ msgstr "아직 토론이 없습니다. 독자가 문서 페이지 아래에서 �
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "통과한 DKIM 서명이 없어 일괄 발송을 보낼 수 없습니다. SMTP 제공업체에서 DKIM을 설정하거나 아래에서 Yuva DKIM을 켜세요."
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "대기 중인 초안이 없습니다"
@@ -14652,10 +14623,6 @@ msgstr "일치하는 멤버가 없습니다."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "이 필터와 일치하는 모니터가 없습니다."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15326,13 +15293,8 @@ msgid "Not used"
 msgstr "사용 안 함"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "작동하지 않음"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "작성되지 않음"
 
 #: src/features/public/writing/states.tsx
 msgid "Not written"
@@ -15433,10 +15395,6 @@ msgstr "아직 아무 일도 일어나지 않았습니다."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "아직 여기에 아무것도 없습니다."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "여기에 아무것도 없습니다."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -15707,10 +15665,6 @@ msgstr "답장 시간 목록의 {place}번째 · {when}에 변경됨"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "규칙 목록의 {place}번째 · {when}에 변경됨"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "번호 목록"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16347,7 +16301,6 @@ msgstr "열림"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "열림"
@@ -16439,7 +16392,6 @@ msgid "Open Enterprise applications"
 msgstr "엔터프라이즈 애플리케이션 열기"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "열린 의견"
 
@@ -16584,10 +16536,6 @@ msgstr "답글 열기"
 msgid "Open the settings"
 msgstr "설정 열기"
 
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "답변되지 않은 항목 열기"
-
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
 msgstr "전체 텍스트 열기"
@@ -16722,7 +16670,6 @@ msgstr "정렬"
 msgid "Origin"
 msgstr "출처"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16767,7 +16714,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "모니터 {monitor}이(가) {at}부터 문제를 감지했습니다. 조사 중입니다."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "오래됨"
 
@@ -17019,10 +16965,6 @@ msgstr "비밀번호를 설정했습니다"
 #: src/features/inbox/QueueStats.tsx
 msgid "past"
 msgstr "지남"
-
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "지난 항목"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
@@ -17294,6 +17236,10 @@ msgstr "월별(30일)"
 #: src/features/reports/ReportFilters.tsx
 msgid "Period"
 msgstr "기간"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Period and product"
 
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
@@ -17666,7 +17612,6 @@ msgstr "플랜"
 msgid "Plan maintenance"
 msgstr "점검 계획"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "계획됨"
@@ -17764,10 +17709,6 @@ msgstr "우편 주소"
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Posted by you and marked as the accepted answer."
 msgstr "내가 게시했으며 채택된 답변으로 표시되었습니다."
-
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "승인 대기 중인 게시물은 승인하면 독자에게 표시됩니다."
 
 #: src/lib/enums.ts
 msgid "Preference page"
@@ -18210,7 +18151,6 @@ msgstr "방해 금지 분"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "인용"
 
@@ -18242,7 +18182,6 @@ msgstr "일괄 발송별 비율"
 msgid "Rating"
 msgstr "평가"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "평가"
@@ -18494,6 +18433,7 @@ msgid "Recent checks"
 msgstr "최근 확인"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "최근 공지"
 
@@ -19398,10 +19338,6 @@ msgstr "응답 시간 목표를 {a}회 초과했습니다. 이전은 {b}회입�
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "응답 시간"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "응답, 24시간"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21109,6 +21045,7 @@ msgstr "테넌트를 설정하는 중…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21220,10 +21157,7 @@ msgstr "검색어를 줄이거나 필터를 하나 지우세요."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "보기"
 
@@ -21241,12 +21175,12 @@ msgid "Show all products, not only {name}"
 msgstr "{name}뿐 아니라 모든 제품 표시"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a chart"
 msgstr "차트로 보기"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a table"
 msgstr "표로 보기"
 
@@ -21279,6 +21213,7 @@ msgid "Show message text in the notification"
 msgstr "알림에 메시지 내용 표시"
 
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21806,6 +21741,10 @@ msgstr "허용되지 않은 사이트"
 msgid "Sites"
 msgstr "사이트"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "최근 90일 안에 채팅 창을 불러온 사이트이며 최신순입니다. 실시간으로 갱신됩니다."
@@ -22132,7 +22071,6 @@ msgid "sort"
 msgstr "정렬"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "정렬"
 
@@ -22373,8 +22311,6 @@ msgstr "STARTTLS(포트 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "상태"
@@ -22623,10 +22559,6 @@ msgstr "구독자가 직접 이 리스트에 가입하고 나갈 수 있습니�
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "구독자는 알림을 받기 전에 메일로 주소를 확인합니다."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "구독자는 먼저 메일로 주소를 확인합니다. 각자 선택한 구성 요소만 받습니다."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -22882,6 +22814,10 @@ msgstr "목표"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "목표를 저장했습니다"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"
@@ -24231,12 +24167,6 @@ msgstr "예전 메일함은 그 도메인의 메일을 더 이상 받지 않습�
 msgid "the oldest {wait}"
 msgstr "가장 오래된 것 {wait}"
 
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "가장 오래된 항목은 {0}부터 기다리고 있습니다: “{1}”."
-
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
 msgstr "이 번역이 작성된 뒤 원문이 변경되었습니다."
@@ -25124,10 +25054,6 @@ msgstr "우리 웹사이트에서 가입하고 주소를 확인했습니다."
 #: src/features/settings/products/Delegates.tsx
 msgid "They stop reading this mailbox at once."
 msgstr "이 메일함을 즉시 읽을 수 없게 됩니다."
-
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "페이지에 한 번도 표시되지 않았습니다."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
@@ -26671,7 +26597,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "선택한 구독자({n})의 구독을 해지할까요?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "구독 취소함"
 
@@ -26786,7 +26711,6 @@ msgstr "제목 없는 일괄 발송"
 msgid "Untitled conversation"
 msgstr "제목 없는 대화"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "업"
@@ -27214,6 +27138,10 @@ msgstr "매우 큰 메일함인가요? Google Takeout 파일로 시작하세요"
 msgid "via {app}"
 msgstr "{app}에서"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "보기"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -27362,7 +27290,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "발송 시작 이후 utm_campaign={campaign}이 붙은 내 사이트 방문으로, 분석이 쿠키 없이 집계합니다."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "투표"
 
@@ -27439,8 +27366,6 @@ msgstr "초대를 기다리고 있나요? 이메일의 링크를 여세요. 워�
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -27685,6 +27610,7 @@ msgid "What can the roles do?"
 msgstr "역할별로 무엇을 할 수 있나요?"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "변경된 내용"
 
@@ -27728,7 +27654,6 @@ msgstr "각 열에 들어 있는 것"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "일어난 일"
 
@@ -28423,10 +28348,6 @@ msgstr "워크스페이스"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "전 세계"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "작성"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

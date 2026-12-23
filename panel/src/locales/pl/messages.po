@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# skrzynka} few {# skrzynki} many {# skrzynek} other {# skrzynki}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# incydent} few {# incydenty} many {# incydentów} other {# incydentu}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# etykieta} few {# etykiety} many {# etykiet} other {# etykiety}}"
@@ -273,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# wpis} few {# wpisy} many {# wpisów} other {# wpisu}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}"
 
@@ -556,9 +553,9 @@ msgstr "Oczekuje: {0}"
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
 #: src/components/ChartBlock.tsx
-#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/reports/Figs.tsx
 msgid "{0}, so far"
 msgstr "{0}, do tej pory"
 
@@ -1178,10 +1175,6 @@ msgstr "{n, plural, one {Usunąć # wysyłkę masową?} few {Usunąć # wysyłki
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Usuń # wysyłkę masową} few {Usuń # wysyłki masowe} many {Usuń # wysyłek masowych} other {Usuń # wysyłki masowej}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Usunąć # szkic?} few {Usunąć # szkice?} many {Usunąć # szkiców?} other {Usunąć # szkicu?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Usunąć # monitor?} few {Usunąć # monitory?} many {Usunąć # monitorów?} other {Usunąć # monitora?}}"
@@ -1430,10 +1423,6 @@ msgstr "Zatwierdzono: {name}"
 msgid "{name} webhook"
 msgstr "Webhook {name}"
 
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, ostatnie {days} dni"
-
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
 msgstr "{name}: {problem}"
@@ -1474,7 +1463,6 @@ msgstr "{open, plural, one {# rozmowa jest otwarta.} few {# rozmowy są otwarte.
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# rozmowa} few {# rozmowy} many {# rozmów} other {# rozmowy}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# dyskusja czeka na odpowiedź} few {# dyskusje czekają na odpowiedź} many {# dyskusji czeka na odpowiedź} other {# dyskusji czeka na odpowiedź}}"
@@ -1512,7 +1500,6 @@ msgstr "{passed, plural, one {# kontrola zakończona powodzeniem} few {# kontrol
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Kody logowania przychodzą na ten adres; masz też # klucz dostępu.} few {Kody logowania przychodzą na ten adres; masz też # klucze dostępu.} many {Kody logowania przychodzą na ten adres; masz też # kluczy dostępu.} other {Kody logowania przychodzą na ten adres; masz też # klucza dostępu.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# wpis czeka na zatwierdzenie} few {# wpisy czekają na zatwierdzenie} many {# wpisów czeka na zatwierdzenie} other {# wpisu czeka na zatwierdzenie}}"
@@ -1815,6 +1802,10 @@ msgstr "{subscribers} subskrybentów na wszystkich listach"
 msgid "{title} was closed"
 msgstr "{title} zostało zamknięte"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} otwartych"
@@ -1968,6 +1959,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Odpowiedź do {contact}, którą napisał(a) {who}, nie została dostarczona"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2893,7 +2888,7 @@ msgstr "Plik ZIP ze wszystkim, co przechowujecie o tej osobie."
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr "Plik ZIP. Pomija spam, kosz, skrzynki osobiste i szkice; załączniki są tylko wymienione z nazwy."
+msgstr ""
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
@@ -3114,6 +3109,10 @@ msgstr "Dodaj subskrybenta"
 msgid "Add a subscriber to {listName}"
 msgstr "Dodaj subskrybenta do {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Dodaj wartość"
@@ -3263,7 +3262,6 @@ msgid "Add member"
 msgstr "Dodaj członka"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Dodaj monitor"
@@ -3656,6 +3654,10 @@ msgstr "Alertmanager"
 msgid "Alerts"
 msgstr "Alerty"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Alerts and notes"
+
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
 msgstr "Alex"
@@ -3688,9 +3690,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Wszystkie"
 
@@ -5178,6 +5177,10 @@ msgstr "Wróć do zespołu"
 msgid "Back to To do"
 msgstr "Wróć do Do zrobienia"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Złe oceny"
@@ -5515,7 +5518,6 @@ msgstr "Przeglądarka"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Lista punktowana"
 
@@ -5782,10 +5784,6 @@ msgstr "DW"
 #: src/features/public/OwnDomain.tsx
 msgid "Certificate"
 msgstr "Certyfikat"
-
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Certyfikat wygasa {date}"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -6423,10 +6421,6 @@ msgstr "Rekord CNAME"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Kod"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Blok kodu"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -7389,10 +7383,6 @@ msgstr "Klienci widzą to na stronie od razu."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Klienci widzą nazwę i kolor produktu na czacie, w Twoich aplikacjach i w e-mailach."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Klienci widzą te stany na stronie. Monitor zmienia stan swojego komponentu sam."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Klienci widzą tę nazwę na czacie, w Twoich aplikacjach i w e-mailach."
@@ -7435,7 +7425,6 @@ msgid "Daily uptime"
 msgstr "Dzienna dostępność"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Dzienna dostępność, 30 dni"
 
@@ -7593,7 +7582,6 @@ msgstr "Pełnomocnicy"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7914,7 +7902,6 @@ msgstr "Usuń…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Usunięto"
@@ -8354,7 +8341,6 @@ msgstr "Zakończ edycję"
 msgid "Double opt-in"
 msgstr "Podwójna zgoda"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Nie działa"
@@ -8452,6 +8438,10 @@ msgstr "Wersja robocza z AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Wersje robocze"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9101,10 +9091,6 @@ msgstr "Każda próba kończy się niepowodzeniem od {since}; jeśli to potrwa, 
 msgid "Every attempt is failing"
 msgstr "Każda próba kończy się niepowodzeniem"
 
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Każdy komponent działa."
-
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
 msgstr "Każda rozmowa"
@@ -9116,6 +9102,10 @@ msgstr "Każda rozmowa w koszu, którą możesz usunąć ({n}), zostanie od razu
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Każda rozmowa od {since} jest w Yuva."
+
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
@@ -9552,7 +9542,7 @@ msgstr "Wypełnia edytor po wybraniu makra; agent może je zmienić przed wysła
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "Filtr"
 
@@ -10368,10 +10358,6 @@ msgstr "Ma otwartą rozmowę"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Ma załączniki"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "nie potwierdzili"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -11634,7 +11620,6 @@ msgstr "Nie będzie już dostawać powiadomień."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Kursywa"
 
@@ -11946,7 +11931,6 @@ msgstr "Etykiety porządkują rozmowy według tematu, na przykład rozliczenia l
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12852,11 +12836,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "Wiadomości wychodzą między {start} a {end} czasu: {city} ({utcStart}–{utcEnd} UTC) i są kontynuowane następnego dnia."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "główny"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Główny"
@@ -13024,6 +13003,10 @@ msgstr "Oznaczyć ten wpis jako spam?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Oznacz jako aktualne"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -13531,22 +13514,6 @@ msgstr "Więcej ustawień"
 #: src/features/conversation/composer/SendButtons.tsx
 msgid "More ways to send"
 msgstr "Więcej sposobów wysyłania"
-
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Najaktywniejsze"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Najmniej lubiane"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Najbardziej pomocne"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Najbardziej lubiane"
 
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
@@ -14473,6 +14440,10 @@ msgstr "Brak dyskusji. Czytelnicy zaczynają je pod stronami Twojej dokumentacji
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "Żaden podpis DKIM nie przeszedł, więc nie można wysyłać wysyłek masowych. Skonfiguruj DKIM u dostawcy SMTP lub włącz poniżej Yuva DKIM."
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Brak oczekujących wersji roboczych"
@@ -14652,10 +14623,6 @@ msgstr "Żaden członek nie pasuje."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Brak wiadomości"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Żaden monitor nie pasuje do filtra."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15326,13 +15293,8 @@ msgid "Not used"
 msgstr "Nieużywany"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Nie działa"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "nie napisano"
 
 #: src/features/public/writing/states.tsx
 msgid "Not written"
@@ -15433,10 +15395,6 @@ msgstr "Nic się jeszcze nie wydarzyło."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Nic tu jeszcze nie ma."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Nic tu nie ma."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -15707,10 +15665,6 @@ msgstr "Pozycja {place} na liście czasów odpowiedzi · zmieniono {when}"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Pozycja {place} na liście reguł · zmieniono {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Lista numerowana"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16347,7 +16301,6 @@ msgstr "otwarte"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Otwarte"
@@ -16439,7 +16392,6 @@ msgid "Open Enterprise applications"
 msgstr "Otwórz Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Otwarte opinie"
 
@@ -16584,10 +16536,6 @@ msgstr "Otwórz odpowiedź"
 msgid "Open the settings"
 msgstr "Otwórz ustawienia"
 
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Otwórz bez odpowiedzi"
-
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
 msgstr "Otwórz cały tekst"
@@ -16722,7 +16670,6 @@ msgstr "Sortowanie"
 msgid "Origin"
 msgstr "Pochodzenie"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16767,7 +16714,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "Nasz monitor {monitor} wykrywa problem od {at}. Badamy sprawę."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Nieaktualne"
 
@@ -17019,10 +16965,6 @@ msgstr "Hasło ustawione"
 #: src/features/inbox/QueueStats.tsx
 msgid "past"
 msgstr "po terminie"
-
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Minione"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
@@ -17294,6 +17236,10 @@ msgstr "Miesięcznie (30 dni)"
 #: src/features/reports/ReportFilters.tsx
 msgid "Period"
 msgstr "Okres"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Period and product"
 
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
@@ -17666,7 +17612,6 @@ msgstr "Plan"
 msgid "Plan maintenance"
 msgstr "Zaplanuj konserwację"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Zaplanowane"
@@ -17764,10 +17709,6 @@ msgstr "Adres pocztowy"
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Opublikowana przez Ciebie i oznaczona jako zaakceptowana odpowiedź."
-
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Wpisy czekające na zatwierdzenie pojawią się czytelnikom po Twoim zatwierdzeniu."
 
 #: src/lib/enums.ts
 msgid "Preference page"
@@ -18210,7 +18151,6 @@ msgstr "minuty ciszy"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Cytat"
 
@@ -18242,7 +18182,6 @@ msgstr "Wskaźniki według wysyłki masowej"
 msgid "Rating"
 msgstr "Ocena"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Oceny"
@@ -18494,6 +18433,7 @@ msgid "Recent checks"
 msgstr "Ostatnie kontrole"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Ostatnie powiadomienia"
 
@@ -19398,10 +19338,6 @@ msgstr "Cele czasu odpowiedzi przekroczono {a} razy; wcześniej {b}."
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Czasy odpowiedzi"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Odpowiedź, 24 godziny"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21109,6 +21045,7 @@ msgstr "Konfigurowanie tenanta…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21220,10 +21157,7 @@ msgstr "Skróć wyszukiwanie lub usuń filtr."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Pokaż"
 
@@ -21241,12 +21175,12 @@ msgid "Show all products, not only {name}"
 msgstr "Pokaż wszystkie produkty, nie tylko {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a chart"
 msgstr "Pokaż jako wykres"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a table"
 msgstr "Pokaż jako tabelę"
 
@@ -21279,6 +21213,7 @@ msgid "Show message text in the notification"
 msgstr "Pokaż treść wiadomości w powiadomieniu"
 
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21806,6 +21741,10 @@ msgstr "Witryna niedozwolona"
 msgid "Sites"
 msgstr "Witryny"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Witryny, które załadowały okno czatu w ostatnich 90 dniach, najnowsze najpierw. Aktualizowane na żywo."
@@ -22132,7 +22071,6 @@ msgid "sort"
 msgstr "sortuj"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Sortuj"
 
@@ -22373,8 +22311,6 @@ msgstr "STARTTLS (port 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Stan"
@@ -22623,10 +22559,6 @@ msgstr "Subskrybenci mogą sami dołączać do tej listy i z niej odchodzić"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Subskrybenci potwierdzają adres e-mailem, zanim zaczną otrzymywać powiadomienia."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Subskrybenci najpierw potwierdzają adres e-mailem. Każdy dostaje tylko wybrane komponenty."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -22882,6 +22814,10 @@ msgstr "Cele"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "Zapisano cele"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"
@@ -24231,12 +24167,6 @@ msgstr "Stara skrzynka przestaje odbierać pocztę dla tej domeny."
 msgid "the oldest {wait}"
 msgstr "najstarsza {wait}"
 
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Najstarsza czeka od {0}: „{1}”."
-
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
 msgstr "Oryginał zmienił się po napisaniu tego tłumaczenia."
@@ -25124,10 +25054,6 @@ msgstr "Zapisali się w naszej witrynie i potwierdzili swój adres."
 #: src/features/settings/products/Delegates.tsx
 msgid "They stop reading this mailbox at once."
 msgstr "Natychmiast przestają czytać tę skrzynkę."
-
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Nigdy nie były pokazywane na stronie."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
@@ -26671,7 +26597,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Wypisać zaznaczonych subskrybentów ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "wypisano"
 
@@ -26786,7 +26711,6 @@ msgstr "Wysyłka bez tytułu"
 msgid "Untitled conversation"
 msgstr "Rozmowa bez tytułu"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Działa"
@@ -27214,6 +27138,10 @@ msgstr "Bardzo duża skrzynka? Zacznij od pliku Google Takeout"
 msgid "via {app}"
 msgstr "przez {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "Widok"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -27362,7 +27290,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Wizyty w Twoich witrynach z utm_campaign={campaign} od rozpoczęcia wysyłania, liczone przez Analitykę bez plików cookie."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Głosy"
 
@@ -27439,8 +27366,6 @@ msgstr "Czekasz na zaproszenie? Otwórz link z e-maila; nie musisz tworzyć obsz
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -27685,6 +27610,7 @@ msgid "What can the roles do?"
 msgstr "Co mogą role?"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "Co się zmieniło"
 
@@ -27728,7 +27654,6 @@ msgstr "Co zawiera każda kolumna"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Co się stało"
 
@@ -28423,10 +28348,6 @@ msgstr "Obszary robocze"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Cały świat"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Pisz"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

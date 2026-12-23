@@ -63,9 +63,7 @@ function Body({ idea, boards, onClose }: { idea: Discussion; boards: Board[]; on
         </>
       }
     >
-      <p className="text-[13px] text-ink-quiet">
-        {[product, formatDate(idea.created_at, i18n.locale)].filter(Boolean).join(" · ")}
-      </p>
+      <p className="y-s13 y-q">{[product, formatDate(idea.created_at, i18n.locale)].filter(Boolean).join(" · ")}</p>
       <Field>
         <FieldTitle>
           <Trans>Stage</Trans>
@@ -82,15 +80,15 @@ function Body({ idea, boards, onClose }: { idea: Discussion; boards: Board[]; on
           <Trans>Everyone who follows the idea hears when it moves.</Trans>
         </FieldDescription>
       </Field>
-      <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-sm">
-        <dt className="text-ink-quiet">
+      <dl className="y-fa px-0">
+        <dt>
           <Trans>Votes</Trans>
         </dt>
-        <dd className="text-end tabular-nums">{i18n.number(idea.votes)}</dd>
-        <dt className="text-ink-quiet">
+        <dd>{i18n.number(idea.votes)}</dd>
+        <dt>
           <Trans>Linked feedback</Trans>
         </dt>
-        <dd className="text-end tabular-nums">{i18n.number(linked)}</dd>
+        <dd>{i18n.number(linked)}</dd>
       </dl>
       <ErrorAlert error={move.error} />
     </SheetPage>

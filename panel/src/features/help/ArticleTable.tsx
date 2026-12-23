@@ -3,40 +3,41 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ListTable, type ListColumn } from "@/components/List"
 import { Pill } from "@/components/Pill"
 import { articleTitle, collectionName } from "@/features/help/text"
-import { Helpful } from "@/features/public/Helpful"
 import { TextState, useTextState } from "@/features/public/writing/states"
 import type { Rows } from "@/hooks/use-rows"
 import type { HelpArticleSummary, HelpCenter, HelpCollection, HelpReport } from "@/lib/api"
 import { formatRelative, useLanguageName } from "@/lib/format"
-import { cn } from "@/lib/utils"
 
 type Stat = HelpReport["top_articles"][number]
 
 function Languages({ a, locales }: { a: HelpArticleSummary; locales: string[] }) {
   const language = useLanguageName()
   const state = useTextState()
+  const written = locales.flatMap((l) => {
+    const text = a.translations.find((x) => x.locale === l)
+    return text ? [{ l, text, code: l.split("-")[0].toUpperCase(), label: `${language(l)}: ${state(text)}` }] : []
+  })
   return (
-    <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-      {locales.map((l, i) => {
-        const text = a.translations.find((x) => x.locale === l)
-        const label = `${language(l)}: ${state(text)}`
-        const code = l.split("-")[0].toUpperCase()
-        return (
-          <span key={l} title={label} aria-label={label} className="inline-flex items-center gap-1.5">
-            {i > 0 && (
-              <span aria-hidden className="text-ink-quiet">
-                ·
-              </span>
-            )}
-            {text?.outdated ? (
-              <Pill tone="warn">{code}</Pill>
-            ) : (
-              <span className={cn(!text && "text-ink-quiet line-through")}>{code}</span>
-            )}
+    <>
+      <span>
+        {written.map((w, i) => (
+          <span key={w.l} title={w.label} aria-label={w.label}>
+            {i > 0 && " · "}
+            {w.code}
           </span>
-        )
-      })}
-    </span>
+        ))}
+      </span>
+      {written
+        .filter((w) => w.text.outdated)
+        .map((w) => (
+          <span key={w.l}>
+            {" "}
+            <Pill tone="warn">
+              <Trans>{w.code} out of date</Trans>
+            </Pill>
+          </span>
+        ))}
+    </>
   )
 }
 
@@ -46,7 +47,6 @@ export function ArticleTable({
   list,
   stats,
   bulk,
-  hidden,
   days,
   sort,
 }: {
@@ -55,7 +55,6 @@ export function ArticleTable({
   list: Rows<HelpArticleSummary>
   stats: { get: (id: string) => Stat | undefined; complete: boolean }
   bulk?: React.ReactNode
-  hidden?: string[]
   days: number
   sort?: (key: "article" | "reads") => ListColumn<HelpArticleSummary>["sort"]
 }) {
@@ -70,15 +69,15 @@ export function ArticleTable({
     {
       key: "article",
       head: t`Article`,
-      width: "minmax(240px,2fr)",
+      width: "minmax(240px,2.4fr)",
       main: true,
       sort: sort?.("article"),
       cell: (a) => {
         const c = collections.find((x) => x.id === a.collection_id)
         return (
-          <span className="flex min-w-0 flex-col">
-            <span className="flex min-w-0 items-center gap-2">
-              <span dir="auto" className="truncate font-medium">
+          <span className="y-col">
+            <span className="y-row">
+              <span dir="auto" className="y-b5 y-el">
                 {titleOf(a)}
               </span>
               {a.visibility === "internal" && (
@@ -88,9 +87,9 @@ export function ArticleTable({
               )}
             </span>
             {c && (
-              <span dir="auto" className="truncate text-[13px] text-ink-quiet">
+              <small dir="auto" className="y-s13 y-q y-el">
                 {collectionName(c, ...prefer)}
-              </span>
+              </small>
             )}
           </span>
         )
@@ -101,9 +100,8 @@ export function ArticleTable({
           {
             key: "languages",
             head: t`Languages`,
-            width: "minmax(96px,0.8fr)",
+            width: "140px",
             from: "md" as const,
-            phone: false as const,
             cell: (a: HelpArticleSummary) => <Languages a={a} locales={center.locales} />,
           },
         ]
@@ -111,7 +109,7 @@ export function ArticleTable({
     {
       key: "state",
       head: t`Status`,
-      width: "minmax(110px,0.8fr)",
+      width: "110px",
       end: true,
       cell: (a) => {
         const text = own(a)
@@ -121,43 +119,19 @@ export function ArticleTable({
     {
       key: "reads",
       head: t`Reads, ${days} days`,
-      width: "minmax(96px,0.6fr)",
+      width: "130px",
       sort: sort?.("reads"),
       num: true,
       from: "md",
       phone: false,
-      cell: (a) => (counted(a) ? number.format(stats.get(a.id)?.views ?? 0) : "—"),
-    },
-    {
-      key: "helpful",
-      head: t`Helpful`,
-      width: "minmax(72px,0.5fr)",
-      num: true,
-      from: "xl",
-      phone: false,
-      cell: (a) => {
-        const s = stats.get(a.id)
-        return counted(a) ? <Helpful up={s?.helpful_up ?? 0} down={s?.helpful_down ?? 0} /> : "—"
-      },
-    },
-    {
-      key: "conversations",
-      head: t`Conversations`,
-      width: "minmax(96px,0.6fr)",
-      num: true,
-      from: "xl",
-      phone: false,
-      cell: (a) => {
-        const n = stats.get(a.id)?.conversations ?? 0
-        return counted(a) ? <span className={cn(n >= 10 && "font-medium text-late")}>{number.format(n)}</span> : "—"
-      },
+      cell: (a) => (counted(a) ? number.format(stats.get(a.id)?.views ?? 0) : "–"),
     },
     {
       key: "updated",
       head: t`Updated`,
-      width: "minmax(96px,0.7fr)",
+      width: "120px",
       phone: false,
-      cell: (a) => <span className="text-ink-quiet">{formatRelative(a.updated_at, i18n.locale)}</span>,
+      cell: (a) => formatRelative(a.updated_at, i18n.locale),
     },
   ]
   return (
@@ -171,7 +145,6 @@ export function ArticleTable({
       selection={list.selection}
       cursorId={list.cursorId}
       bulk={bulk}
-      hidden={hidden}
     />
   )
 }

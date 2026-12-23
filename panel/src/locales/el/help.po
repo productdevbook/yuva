@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: c.article_count
+#: src/features/help/Collections.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# άρθρο} other {# άρθρα}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,6 +59,11 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/SearchGaps.tsx
+msgid "{0, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{0, plural, one {# search, no result} other {# searches, no result}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -64,11 +74,10 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {Οι αναγνώστες άνοιξαν # συνομιλία μετά από αυτό το άρθρο} other {Οι αναγνώστες άνοιξαν # συνομιλίες μετά από αυτό το άρθρο}}"
 
-#. placeholder {0}: s?.helpful_up ?? 0
-#. placeholder {1}: s?.helpful_down ?? 0
-#: src/features/help/ArticleDetails.tsx
-msgid "{0} yes, {1} no"
-msgstr "{0} ναι, {1} όχι"
+#. placeholder {0}: w.code
+#: src/features/help/ArticleTable.tsx
+msgid "{0} out of date"
+msgstr "{0} out of date"
 
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
@@ -82,11 +91,18 @@ msgstr "{n, plural, one {# άρθρο} other {# άρθρα}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
-#: src/features/help/SearchGaps.tsx
-msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
-msgstr "{searches, plural, one {# αναζήτηση χωρίς αποτέλεσμα} other {# αναζητήσεις χωρίς αποτέλεσμα}}"
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} published"
+msgstr "{who} published"
 
-#: src/features/help/ArticlePage.tsx
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} restored an earlier version"
+msgstr "{who} restored an earlier version"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} saved"
+msgstr "{who} saved"
+
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "Πρώην μέλος της ομάδας"
@@ -115,7 +131,6 @@ msgstr "Διεύθυνση"
 msgid "AI agent"
 msgstr "Πράκτορας ΤΝ"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "Όλα"
@@ -125,7 +140,6 @@ msgid "An address, a link or a number"
 msgstr "Μια διεύθυνση, ένας σύνδεσμος ή ένας αριθμός"
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "Ένα κλειδί API"
@@ -136,7 +150,6 @@ msgstr "Μια εικόνα https."
 
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "Άρθρο"
 
@@ -148,26 +161,19 @@ msgstr "Το άρθρο διαγράφηκε"
 msgid "article reads"
 msgstr "αναγνώσεις άρθρων"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Article settings"
+msgstr "Article settings"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
 msgstr "Τίτλος άρθρου"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Article views"
-msgstr "Προβολές άρθρων"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Articles"
 msgstr "Άρθρα"
-
-#: src/features/help/Collections.tsx
-msgid "Articles in this collection"
-msgstr "Άρθρα σε αυτή τη συλλογή"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Articles that did not help"
-msgstr "Άρθρα που δεν βοήθησαν"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
@@ -209,10 +215,6 @@ msgstr "Cancel import"
 msgid "Cancelled"
 msgstr "Cancelled"
 
-#: src/features/help/Articles.tsx
-msgid "Changed"
-msgstr "Άλλαξε"
-
 #: src/features/help/text.ts
 msgid "Chart"
 msgstr "Γράφημα"
@@ -224,10 +226,6 @@ msgstr "Συνομιλία"
 #: src/features/help/HelpSettings.tsx
 msgid "Chat channel"
 msgstr "Κανάλι συνομιλίας"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Chats started"
-msgstr "Συνομιλίες που ξεκίνησαν"
 
 #: src/features/help/importText.ts
 msgid "Checking the sign-in"
@@ -260,10 +258,9 @@ msgstr "Συλλογές"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Οι συλλογές ομαδοποιούν τα άρθρα ώστε οι επισκέπτες να τα περιηγούνται. Τα άρθρα μπορούν να μένουν χωρίς συλλογή."
 
-#: src/features/help/ArticleDetails.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Comments"
-msgstr "Σχόλια αναγνωστών"
+#: src/features/help/ArticlePage.tsx
+msgid "Comments in the inbox"
+msgstr "Comments in the inbox"
 
 #: src/features/help/CommentsLink.tsx
 msgid "Comments: {shown}. Open them in the inbox"
@@ -273,15 +270,6 @@ msgstr "Σχόλια αναγνωστών: {shown}. Άνοιγμα στα εισ
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
 msgstr "Σύγκριση με το δημοσιευμένο"
-
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-msgid "Conversations"
-msgstr "Συνομιλίες"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Conversations started"
-msgstr "Συνομιλίες που ξεκίνησαν"
 
 #: src/features/help/ArticleNotice.tsx
 msgid "Counted over the last 30 days."
@@ -397,11 +385,6 @@ msgstr "Λήψη ως CSV"
 msgid "Draft"
 msgstr "Πρόχειρο"
 
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Draft by {author}, saved {0}."
-msgstr "Πρόχειρο από {author}, αποθηκεύτηκε {0}."
-
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Το πρόχειρο υποβλήθηκε. Ένας ιδιοκτήτης ή διαχειριστής μπορεί να το δημοσιεύσει."
@@ -409,6 +392,10 @@ msgstr "Το πρόχειρο υποβλήθηκε. Ένας ιδιοκτήτη�
 #: src/features/help/Articles.tsx
 msgid "Drafts"
 msgstr "Πρόχειρα"
+
+#: src/features/help/Collections.tsx
+msgid "Drag, or press Alt with the arrow keys, to move it."
+msgstr "Drag, or press Alt with the arrow keys, to move it."
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
@@ -429,6 +416,10 @@ msgstr "Επεξεργασία του άρθρου"
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "Κενό"
+
+#: src/features/help/Articles.tsx
+msgid "Every article"
+msgstr "Every article"
 
 #: src/features/help/Articles.tsx
 msgid "Every collection"
@@ -455,10 +446,6 @@ msgstr "Σε όποιον σας γράφει μπορεί να ειπωθεί �
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Found it helpful"
-msgstr "Το βρήκαν χρήσιμο"
-
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Από ιστότοπο Zendesk Guide ή Help Scout Docs, με μεταφράσεις και εικόνες, ως πρόχειρα."
@@ -471,6 +458,7 @@ msgstr "Ξεκινώντας"
 msgid "Globe"
 msgstr "Υδρόγειος"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -490,11 +478,9 @@ msgstr "Το κέντρο βοήθειας διαγράφηκε"
 msgid "Help center settings"
 msgstr "Ρυθμίσεις κέντρου βοήθειας"
 
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Helpful"
-msgstr "Χρήσιμο"
+#: src/features/help/ArticleDetails.tsx
+msgid "History"
+msgstr "Ιστορικό"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -570,17 +556,8 @@ msgid "Languages"
 msgstr "Γλώσσες"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Last {d} days"
-msgstr "Τελευταίες {d} ημέρες"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Last 30 days"
-msgstr "Τελευταίες 30 ημέρες"
-
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Last saved {0} by {author}."
-msgstr "Τελευταία αποθήκευση {0} από {author}."
+msgid "last {days} days"
+msgstr "last {days} days"
 
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
@@ -613,10 +590,6 @@ msgstr "Διαχείριση συλλογών"
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
 msgstr "Περισσότερα για {name}"
-
-#: src/features/help/Collections.tsx
-msgid "Move {name}. Drag, or press Alt with the arrow keys."
-msgstr "Μετακίνηση του {name}. Σύρετε ή πατήστε Alt με τα βέλη."
 
 #: src/features/help/Collections.tsx
 msgid "Move down"
@@ -657,17 +630,9 @@ msgstr "Νέο άρθρο"
 msgid "New collection"
 msgstr "Νέα συλλογή"
 
-#: src/features/help/SearchGaps.tsx
-msgid "No article got a “no” in this period."
-msgstr "Κανένα άρθρο δεν πήρε «όχι» σε αυτή την περίοδο."
-
 #: src/features/help/Articles.tsx
 msgid "No article matches."
 msgstr "Κανένα άρθρο δεν ταιριάζει."
-
-#: src/features/help/SearchGaps.tsx
-msgid "No article was read in this period."
-msgstr "Κανένα άρθρο δεν διαβάστηκε σε αυτή την περίοδο."
 
 #: src/features/help/Articles.tsx
 msgid "No articles in this tab"
@@ -778,7 +743,6 @@ msgid "Publish changes"
 msgstr "Δημοσίευση αλλαγών"
 
 #: src/features/help/ArticleBulk.tsx
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -786,18 +750,9 @@ msgstr "Δημοσίευση αλλαγών"
 msgid "Published"
 msgstr "Δημοσιευμένο"
 
-#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Published {0}."
-msgstr "Δημοσιεύτηκε {0}."
-
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "Ερωτηματικό"
-
-#: src/features/help/ArticlePage.tsx
-msgid "Readers see the published copy until you publish the changes."
-msgstr "Οι αναγνώστες βλέπουν το δημοσιευμένο αντίγραφο μέχρι να δημοσιεύσετε τις αλλαγές."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
@@ -807,10 +762,6 @@ msgstr "Όσοι απαντούν «όχι» μπορούν να γράψουν 
 msgid "Readers wrote to you right after reading it."
 msgstr "Οι αναγνώστες σας έγραψαν αμέσως αφού το διάβασαν."
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Reads"
-msgstr "Αναγνώσεις"
-
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "αναγνώσεις που έγιναν συνομιλία"
@@ -819,24 +770,14 @@ msgstr "αναγνώσεις που έγιναν συνομιλία"
 msgid "Reads, {days} days"
 msgstr "Αναγνώσεις, {days} ημέρες"
 
-#. placeholder {0}: report?.days ?? 30
-#: src/features/help/Articles.tsx
-msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
-msgstr "Οι αναγνώσεις, τα χρήσιμα και οι συνομιλίες μετρούν τις τελευταίες {0} ημέρες. Συνομιλίες είναι όσες ξεκίνησε ένας αναγνώστης αμέσως μετά την ανάγνωση του άρθρου."
-
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
 msgstr "Redirects"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Report period"
-msgstr "Περίοδος αναφοράς"
 
 #: src/features/help/Revisions.tsx
 msgid "Restore this version"
 msgstr "Επαναφορά αυτής της έκδοσης"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "Επαναφέρθηκε"
@@ -845,11 +786,6 @@ msgstr "Επαναφέρθηκε"
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
 msgstr "Η επαναφορά μιας έκδοσης αντικαθιστά το πρόχειρο. Το δημοσιευμένο κείμενο παραμένει μέχρι να δημοσιεύσετε."
 
-#: src/features/help/SearchGaps.tsx
-msgid "Results opened"
-msgstr "Ανοιγμένα αποτελέσματα"
-
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -871,7 +807,6 @@ msgstr "Running"
 msgid "Save"
 msgstr "Αποθήκευση"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "Αποθηκεύτηκε"
@@ -889,8 +824,8 @@ msgid "Search words"
 msgstr "Λέξεις αναζήτησης"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Searches"
-msgstr "Αναζητήσεις"
+msgid "Searches that found nothing"
+msgstr "Searches that found nothing"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
@@ -900,14 +835,6 @@ msgstr "Αναζητήσεις χωρίς αποτέλεσμα"
 #: src/features/help/HelpTop.tsx
 msgid "searches, {0} without a result"
 msgstr "αναζητήσεις, {0} χωρίς αποτέλεσμα"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Sent"
-msgstr "Απεστάλη"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Sent in a chat"
-msgstr "Στάλθηκε σε συνομιλία"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -993,10 +920,6 @@ msgstr "Οι σελίδες παύουν να λειτουργούν για το
 msgid "The read-only sign-in of this migration is reused."
 msgstr "Η σύνδεση μόνο για ανάγνωση αυτής της μετάβασης χρησιμοποιείται ξανά."
 
-#: src/features/help/ArticleDetails.tsx
-msgid "This article"
-msgstr "Αυτό το άρθρο"
-
 #: src/features/help/ArticleReaders.tsx
 msgid "This article is published, so only members who may publish can change this."
 msgstr "Το άρθρο είναι δημοσιευμένο, οπότε μόνο μέλη που μπορούν να δημοσιεύουν μπορούν να το αλλάξουν αυτό."
@@ -1021,10 +944,6 @@ msgstr "φορές που στάλθηκε σε συνομιλία"
 msgid "Title"
 msgstr "Τίτλος"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Top articles"
-msgstr "Κορυφαία άρθρα"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Top level"
 msgstr "Ανώτατο επίπεδο"
@@ -1032,6 +951,10 @@ msgstr "Ανώτατο επίπεδο"
 #: src/features/help/ArticlePage.tsx
 msgid "Translation deleted"
 msgstr "Η μετάφραση διαγράφηκε"
+
+#: src/features/help/Articles.tsx
+msgid "Translations"
+msgstr "Translations"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -1051,11 +974,14 @@ msgstr "Αποδημοσίευση αυτής της μετάφρασης;"
 msgid "Unpublished"
 msgstr "Αδημοσίευτο"
 
+#: src/features/help/Articles.tsx
+msgid "Unpublished changes"
+msgstr "Αδημοσίευτες αλλαγές"
+
 #: src/features/help/ArticleTable.tsx
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
-#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Ενημερώθηκε"
@@ -1080,21 +1006,18 @@ msgstr "Προβολή στη σελίδα"
 msgid "View the public page"
 msgstr "Προβολή της δημόσιας σελίδας"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Views"
-msgstr "Προβολές"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
+#: src/features/help/HelpPage.tsx
 #: src/features/help/HelpTop.tsx
 msgid "What readers did"
 msgstr "Τι έκαναν οι αναγνώστες"
 
-#: src/features/help/SearchGaps.tsx
-msgid "What visitors read"
-msgstr "Τι διαβάζουν οι επισκέπτες"
+#: src/features/help/ArticleDetails.tsx
+msgid "Where"
+msgstr "Where"
 
 #: src/features/help/ArticleReaders.tsx
 #: src/features/help/Articles.tsx

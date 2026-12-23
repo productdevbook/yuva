@@ -121,6 +121,10 @@ msgstr "ਇਸ ਵਿਚਾਰ ਨੂੰ ਫਾਲੋ ਕਰਨ ਵਾਲੇ ਸ
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "ਇਸ ਉਤਪਾਦ ਬਾਰੇ ਫੀਡਬੈਕ ਜੋ ਹਾਲੇ ਕਿਸੇ ਵਿਚਾਰ ਦਾ ਨਹੀਂ ਹੈ।"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Feedback and reach"
+msgstr "Feedback and reach"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback not linked to an idea"
 msgstr "ਵਿਚਾਰ ਨਾਲ ਲਿੰਕ ਨਾ ਕੀਤਾ ਫੀਡਬੈਕ"
@@ -216,10 +220,6 @@ msgstr "ਲੈ ਜਾਓ"
 msgid "Move “{title}”"
 msgstr "“{title}” ਲੈ ਜਾਓ"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move {title}"
-msgstr "{title} ਨੂੰ ਲਿਜਾਓ"
-
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
 msgstr "ਆਈਡੀਆ ਨੂੰ ਕਿਸੇ ਪੜਾਅ ਵਿੱਚ ਲਿਜਾਓ"
@@ -233,10 +233,6 @@ msgstr "ਆਈਡੀਆ ਨੂੰ ਅਗਲੇ ਪੜਾਅ ਵਿੱਚ ਲਿ�
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
 msgstr "ਆਈਡੀਆ ਨੂੰ ਪਿਛਲੇ ਪੜਾਅ ਵਿੱਚ ਲਿਜਾਓ"
-
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move to"
-msgstr "ਇੱਥੇ ਲਿਜਾਓ"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -270,6 +266,10 @@ msgstr "ਕੋਈ ਵਿਚਾਰ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।"
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
 msgstr "ਹਾਲੇ ਕੋਈ ਆਈਡੀਆ ਨਹੀਂ"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "No suggestion is waiting."
+msgstr "No suggestion is waiting."
 
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
@@ -344,6 +344,10 @@ msgstr "ਰੋਡਮੈਪ"
 msgid "Roadmap settings"
 msgstr "ਰੋਡਮੈਪ ਸੈਟਿੰਗਾਂ"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Search and filter ideas"
+msgstr "Search and filter ideas"
+
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/LinkIdea.tsx
 #: src/features/roadmap/MergeIdea.tsx
@@ -381,9 +385,14 @@ msgstr "ਪੜਾਵਾਂ ਦਾ ਇਤਿਹਾਸ"
 msgid "Suggestions from readers"
 msgstr "ਪਾਠਕਾਂ ਦੇ ਸੁਝਾਅ"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggestions waiting for approval"
 msgstr "ਮਨਜ਼ੂਰੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਸੁਝਾਅ"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Suggestions waiting for approval: {waiting}"
+msgstr "Suggestions waiting for approval: {waiting}"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"

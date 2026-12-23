@@ -13,7 +13,7 @@ import type { StatusPage } from "@/lib/api"
 import { useMinute } from "@/lib/sla"
 import { formatDate, formatShort } from "@/lib/format"
 
-export function Waiting({ page }: { page: StatusPage }) {
+export function Waiting({ page, empty }: { page: StatusPage; empty?: React.ReactNode }) {
   const { t, i18n } = useLingui()
   const { at } = useGo()
   const now = useMinute()
@@ -23,7 +23,7 @@ export function Waiting({ page }: { page: StatusPage }) {
     return expires ? [{ m, expires }] : []
   })
   const total = open.length + certs.length
-  if (total === 0) return null
+  if (total === 0) return empty ?? null
   return (
     <Box title={t`Waiting for you`} count={total}>
       <BoxRows label={t`Waiting for you`}>

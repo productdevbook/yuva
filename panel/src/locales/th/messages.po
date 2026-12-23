@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {กล่องข้อความ # กล่อง}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, other {# เหตุขัดข้อง}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {# ป้ายกำกับ}}"
@@ -273,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, other {# โพสต์}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, other {# ผลิตภัณฑ์}}"
 
@@ -556,9 +553,9 @@ msgstr "{0} กำลังรอ"
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
 #: src/components/ChartBlock.tsx
-#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/reports/Figs.tsx
 msgid "{0}, so far"
 msgstr "{0} จนถึงตอนนี้"
 
@@ -1178,10 +1175,6 @@ msgstr "{n, plural, other {ลบบรอดคาสต์ # รายกา�
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, other {ลบบรอดคาสต์ # รายการ}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, other {ลบฉบับร่าง # รายการหรือไม่}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, other {ลบมอนิเตอร์ # รายการหรือไม่}}"
@@ -1430,10 +1423,6 @@ msgstr "อนุมัติ {name} แล้ว"
 msgid "{name} webhook"
 msgstr "เว็บฮุก {name}"
 
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name} ใน {days} วันที่ผ่านมา"
-
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
 msgstr "{name}: {problem}"
@@ -1474,7 +1463,6 @@ msgstr "{open, plural, other {เปิดอยู่ # การสนทน�
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, other {# การสนทนา}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, other {# กระทู้รอการตอบกลับ}}"
@@ -1512,7 +1500,6 @@ msgstr "{passed, plural, other {ผ่านการตรวจสอบ # ร
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, other {รหัสเข้าสู่ระบบจะส่งมาที่ที่อยู่นี้ และคุณยังมีพาสคีย์ # รายการ}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, other {# โพสต์รอการอนุมัติ}}"
@@ -1815,6 +1802,10 @@ msgstr "ผู้สมัครรับ {subscribers} คนในทุกร
 msgid "{title} was closed"
 msgstr "ปิด {title} แล้ว"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · เปิดอยู่ {open}"
@@ -1968,6 +1959,10 @@ msgstr "{who}: {targets}"
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "การตอบกลับของ {who} ถึง {contact} ส่งไม่ถึง"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2893,7 +2888,7 @@ msgstr "ไฟล์ ZIP ที่มีทุกอย่างที่คุ�
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr "ไฟล์ ZIP ไม่รวมสแปม ถังขยะ กล่องจดหมายส่วนตัว และฉบับร่าง ส่วนไฟล์แนบมีเพียงชื่อ"
+msgstr ""
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
@@ -3114,6 +3109,10 @@ msgstr "เพิ่มผู้สมัครรับ"
 msgid "Add a subscriber to {listName}"
 msgstr "เพิ่มผู้สมัครรับใน {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "เพิ่มค่า"
@@ -3263,7 +3262,6 @@ msgid "Add member"
 msgstr "เพิ่มสมาชิก"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "เพิ่มมอนิเตอร์"
@@ -3656,6 +3654,10 @@ msgstr "Alertmanager"
 msgid "Alerts"
 msgstr "การแจ้งเตือน"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Alerts and notes"
+
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
 msgstr "Alex"
@@ -3688,9 +3690,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "ทั้งหมด"
 
@@ -5178,6 +5177,10 @@ msgstr "กลับไปที่ทีม"
 msgid "Back to To do"
 msgstr "กลับไปที่ต้องทำ"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "คะแนนแย่"
@@ -5515,7 +5518,6 @@ msgstr "เบราว์เซอร์"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "รายการแบบหัวข้อย่อย"
 
@@ -5782,10 +5784,6 @@ msgstr "สำเนา"
 #: src/features/public/OwnDomain.tsx
 msgid "Certificate"
 msgstr "ใบรับรอง"
-
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "ใบรับรองหมดอายุ {date}"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -6423,10 +6421,6 @@ msgstr "เรคคอร์ด CNAME"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "โค้ด"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "บล็อกโค้ด"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -7389,10 +7383,6 @@ msgstr "ลูกค้าเห็นบนหน้าทันที"
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "ลูกค้าเห็นชื่อและสีของผลิตภัณฑ์ในแชท ในแอปของคุณ และในอีเมล"
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "ลูกค้าเห็นสถานะเหล่านี้บนหน้า ตัวตรวจสอบเปลี่ยนสถานะของส่วนประกอบเองโดยอัตโนมัติ"
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "ลูกค้าจะเห็นชื่อนี้ในแชต ในแอปของคุณ และในอีเมล"
@@ -7435,7 +7425,6 @@ msgid "Daily uptime"
 msgstr "เวลาทำงานรายวัน"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "เวลาทำงานรายวัน 30 วัน"
 
@@ -7593,7 +7582,6 @@ msgstr "ผู้รับมอบสิทธิ์"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7914,7 +7902,6 @@ msgstr "ลบ…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "ลบแล้ว"
@@ -8354,7 +8341,6 @@ msgstr "แก้ไขเสร็จ"
 msgid "Double opt-in"
 msgstr "ยืนยันสองขั้น"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "ล่ม"
@@ -8452,6 +8438,10 @@ msgstr "ร่างด้วย AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "ฉบับร่าง"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9101,10 +9091,6 @@ msgstr "ทุกความพยายามล้มเหลวตั้ง
 msgid "Every attempt is failing"
 msgstr "ทุกความพยายามล้มเหลว"
 
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "ทุกส่วนประกอบทำงานปกติ"
-
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
 msgstr "ทุกการสนทนา"
@@ -9116,6 +9102,10 @@ msgstr "ทุกการสนทนาในถังขยะที่คุ
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Every conversation since {since} is in Yuva."
 msgstr "ทุกการสนทนาตั้งแต่ {since} อยู่ใน Yuva แล้ว"
+
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
@@ -9552,7 +9542,7 @@ msgstr "เติมในช่องเขียนเมื่อเลือ
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "ตัวกรอง"
 
@@ -10368,10 +10358,6 @@ msgstr "มีการสนทนาที่เปิดอยู่"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "มีไฟล์แนบ"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "ยังไม่ได้ยืนยัน"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -11634,7 +11620,6 @@ msgstr "จะไม่ได้รับการแจ้งเตือนอ
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "ตัวเอียง"
 
@@ -11946,7 +11931,6 @@ msgstr "ป้ายกำกับจัดเรียงการสนทน
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12852,11 +12836,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "อีเมลจะส่งระหว่าง {start} ถึง {end} ตามเวลา{city} ({utcStart}–{utcEnd} UTC) และส่งต่อในวันถัดไป"
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "หลัก"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "หลัก"
@@ -13024,6 +13003,10 @@ msgstr "ทำเครื่องหมายโพสต์นี้เป็
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "ทำเครื่องหมายว่าเป็นปัจจุบัน"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -13531,22 +13514,6 @@ msgstr "การตั้งค่าเพิ่มเติม"
 #: src/features/conversation/composer/SendButtons.tsx
 msgid "More ways to send"
 msgstr "วิธีส่งอื่นๆ"
-
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "ใช้งานมากที่สุด"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "ไม่ถูกใจมากที่สุด"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "เป็นประโยชน์มากที่สุด"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "ถูกใจมากที่สุด"
 
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
@@ -14473,6 +14440,10 @@ msgstr "ยังไม่มีกระทู้ ผู้อ่านเร�
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "ไม่มีลายเซ็น DKIM ที่ผ่าน จึงส่งบรอดคาสต์ไม่ได้ ตั้งค่า DKIM กับผู้ให้บริการ SMTP ของคุณ หรือเปิด Yuva DKIM ด้านล่าง"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "ไม่มีฉบับร่างที่รออยู่"
@@ -14652,10 +14623,6 @@ msgstr "ไม่มีสมาชิกที่ตรงกัน"
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "ยังไม่มีข้อความ"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "ไม่มีมอนิเตอร์ที่ตรงกับตัวกรองนี้"
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15326,13 +15293,8 @@ msgid "Not used"
 msgstr "ไม่ได้ใช้"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "ไม่ทำงาน"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "ยังไม่ได้เขียน"
 
 #: src/features/public/writing/states.tsx
 msgid "Not written"
@@ -15433,10 +15395,6 @@ msgstr "ยังไม่มีอะไรเกิดขึ้น"
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "ยังไม่มีอะไรที่นี่"
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "ไม่มีอะไรที่นี่"
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -15707,10 +15665,6 @@ msgstr "หมายเลข {place} ในรายการเวลาตอ
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "หมายเลข {place} ในรายการกฎ · เปลี่ยนเมื่อ {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "รายการแบบมีหมายเลข"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16347,7 +16301,6 @@ msgstr "เปิดอยู่"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "เปิด"
@@ -16439,7 +16392,6 @@ msgid "Open Enterprise applications"
 msgstr "เปิด Enterprise applications"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "ความคิดเห็นที่เปิดอยู่"
 
@@ -16584,10 +16536,6 @@ msgstr "เปิดการตอบกลับ"
 msgid "Open the settings"
 msgstr "เปิดการตั้งค่า"
 
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "เปิดรายการที่ยังไม่ได้ตอบ"
-
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
 msgstr "เปิดข้อความทั้งหมด"
@@ -16722,7 +16670,6 @@ msgstr "การเรียงลำดับ"
 msgid "Origin"
 msgstr "ที่มา"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16767,7 +16714,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "มอนิเตอร์ {monitor} ของเราพบปัญหาตั้งแต่ {at} เรากำลังตรวจสอบ"
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "ล้าสมัย"
 
@@ -17018,10 +16964,6 @@ msgstr "ตั้งรหัสผ่านแล้ว"
 
 #: src/features/inbox/QueueStats.tsx
 msgid "past"
-msgstr "ที่ผ่านมา"
-
-#: src/features/status/Incidents.tsx
-msgid "Past"
 msgstr "ที่ผ่านมา"
 
 #: src/features/settings/you/QuietHours.tsx
@@ -17294,6 +17236,10 @@ msgstr "ต่อเดือน (30 วัน)"
 #: src/features/reports/ReportFilters.tsx
 msgid "Period"
 msgstr "ช่วงเวลา"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Period and product"
 
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
@@ -17666,7 +17612,6 @@ msgstr "แพ็กเกจ"
 msgid "Plan maintenance"
 msgstr "วางแผนการบำรุงรักษา"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planned"
@@ -17764,10 +17709,6 @@ msgstr "ที่อยู่ไปรษณีย์"
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Posted by you and marked as the accepted answer."
 msgstr "โพสต์โดยคุณและทำเครื่องหมายเป็นคำตอบที่ยอมรับ"
-
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "โพสต์ที่รอการอนุมัติจะปรากฏต่อผู้อ่านเมื่อคุณอนุมัติ"
 
 #: src/lib/enums.ts
 msgid "Preference page"
@@ -18210,7 +18151,6 @@ msgstr "นาทีที่เงียบ"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "คำพูดอ้างอิง"
 
@@ -18242,7 +18182,6 @@ msgstr "อัตราต่อบรอดคาสต์"
 msgid "Rating"
 msgstr "คะแนน"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "คะแนน"
@@ -18494,6 +18433,7 @@ msgid "Recent checks"
 msgstr "การตรวจสอบล่าสุด"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "การแจ้งเตือนล่าสุด"
 
@@ -19398,10 +19338,6 @@ msgstr "เกินเป้าหมายเวลาตอบสนอง {a
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "เวลาตอบสนอง"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "การตอบสนอง 24 ชั่วโมง"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21109,6 +21045,7 @@ msgstr "กำลังตั้งค่า tenant…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21220,10 +21157,7 @@ msgstr "ทำให้คำค้นสั้นลงหรือเอาต
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "แสดง"
 
@@ -21241,12 +21175,12 @@ msgid "Show all products, not only {name}"
 msgstr "แสดงทุกผลิตภัณฑ์ ไม่เฉพาะ {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a chart"
 msgstr "แสดงเป็นแผนภูมิ"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a table"
 msgstr "แสดงเป็นตาราง"
 
@@ -21279,6 +21213,7 @@ msgid "Show message text in the notification"
 msgstr "แสดงข้อความในการแจ้งเตือน"
 
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21806,6 +21741,10 @@ msgstr "ไม่อนุญาตไซต์"
 msgid "Sites"
 msgstr "ไซต์"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "ไซต์ที่โหลดหน้าต่างแชทใน 90 วันที่ผ่านมา ใหม่สุดก่อน อัปเดตแบบสด"
@@ -22132,7 +22071,6 @@ msgid "sort"
 msgstr "เรียงลำดับ"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "เรียง"
 
@@ -22373,8 +22311,6 @@ msgstr "STARTTLS (พอร์ต 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "สถานะ"
@@ -22623,10 +22559,6 @@ msgstr "สมาชิกเข้าร่วมและออกจากร
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "ผู้สมัครรับต้องยืนยันที่อยู่อีเมลทางอีเมลก่อนจึงจะได้รับการแจ้งเตือน"
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "ผู้สมัครรับยืนยันที่อยู่ทางเมลก่อน ทุกคนได้รับเฉพาะส่วนที่เลือก"
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -22882,6 +22814,10 @@ msgstr "เป้าหมาย"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "บันทึกเป้าหมายแล้ว"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"
@@ -24231,12 +24167,6 @@ msgstr "กล่องจดหมายเดิมหยุดรับอี
 msgid "the oldest {wait}"
 msgstr "เก่าที่สุด {wait}"
 
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "รายการเก่าสุดรอมาตั้งแต่ {0}: “{1}”"
-
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
 msgstr "ต้นฉบับเปลี่ยนไปหลังจากเขียนคำแปลนี้"
@@ -25124,10 +25054,6 @@ msgstr "พวกเขาสมัครบนเว็บไซต์ของ
 #: src/features/settings/products/Delegates.tsx
 msgid "They stop reading this mailbox at once."
 msgstr "พวกเขาจะหยุดอ่านกล่องจดหมายนี้ทันที"
-
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "ไม่เคยแสดงบนหน้า"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
@@ -26671,7 +26597,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "ยกเลิกการสมัครรับของผู้สมัครรับที่เลือก ({n}) ไหม"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "ยกเลิกการสมัครรับแล้ว"
 
@@ -26786,7 +26711,6 @@ msgstr "บรอดคาสต์ที่ไม่มีชื่อ"
 msgid "Untitled conversation"
 msgstr "การสนทนาไม่มีชื่อ"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "ทำงานอยู่"
@@ -27214,6 +27138,10 @@ msgstr "กล่องจดหมายใหญ่มากใช่ไหม
 msgid "via {app}"
 msgstr "ผ่าน {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "ดู"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -27362,7 +27290,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "การเข้าชมไซต์ของคุณที่มี utm_campaign={campaign} ตั้งแต่เริ่มส่ง นับโดยการวิเคราะห์โดยไม่ใช้คุกกี้"
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "โหวต"
 
@@ -27439,8 +27366,6 @@ msgstr "รอคำเชิญอยู่ใช่ไหม เปิดล�
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -27685,6 +27610,7 @@ msgid "What can the roles do?"
 msgstr "แต่ละบทบาททำอะไรได้บ้าง"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "สิ่งที่เปลี่ยน"
 
@@ -27728,7 +27654,6 @@ msgstr "แต่ละคอลัมน์มีอะไร"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "เกิดอะไรขึ้น"
 
@@ -28423,10 +28348,6 @@ msgstr "พื้นที่ทำงาน"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "ทั่วโลก"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "เขียน"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

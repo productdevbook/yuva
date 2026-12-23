@@ -121,6 +121,10 @@ msgstr "アイデアをフォローしている人全員に、段階が変わる
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "この製品に関するフィードバックのうち、まだどのアイデアにも属していないもの。"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Feedback and reach"
+msgstr "Feedback and reach"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback not linked to an idea"
 msgstr "アイデアにリンクされていないフィードバック"
@@ -216,10 +220,6 @@ msgstr "移動"
 msgid "Move “{title}”"
 msgstr "「{title}」を移動"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move {title}"
-msgstr "{title} を移動"
-
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
 msgstr "アイデアをステージに移動"
@@ -233,10 +233,6 @@ msgstr "アイデアを次のステージに移動"
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
 msgstr "アイデアを前のステージに移動"
-
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move to"
-msgstr "移動先"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -270,6 +266,10 @@ msgstr "一致するアイデアはありません。"
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
 msgstr "アイデアはまだありません"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "No suggestion is waiting."
+msgstr "No suggestion is waiting."
 
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
@@ -344,6 +344,10 @@ msgstr "ロードマップ"
 msgid "Roadmap settings"
 msgstr "ロードマップの設定"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Search and filter ideas"
+msgstr "Search and filter ideas"
+
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/LinkIdea.tsx
 #: src/features/roadmap/MergeIdea.tsx
@@ -381,9 +385,14 @@ msgstr "ステージ履歴"
 msgid "Suggestions from readers"
 msgstr "読者からの提案"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggestions waiting for approval"
 msgstr "承認待ちの提案"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Suggestions waiting for approval: {waiting}"
+msgstr "Suggestions waiting for approval: {waiting}"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"

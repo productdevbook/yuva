@@ -1,22 +1,18 @@
 import { DndContext, PointerSensor, useDraggable, useDroppable, useSensor, useSensors } from "@dnd-kit/core"
-import { Trans, useLingui } from "@lingui/react/macro"
-import { EllipsisIcon, FoldersIcon, GripVerticalIcon } from "lucide-react"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { EllipsisIcon, FoldersIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { IconButton } from "@/components/IconButton"
-import { ListFrame } from "@/components/List"
 import { MenuButton } from "@/components/MenuButton"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { Badge } from "@/components/ui/badge"
+import { Pill } from "@/components/Pill"
 import { Button } from "@/components/ui/button"
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
-import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item"
 import { useCollectionMutations, useHelpCollections } from "@/features/help/centerQueries"
 import { CollectionForm } from "@/features/help/CollectionForm"
-import { ICON_COMPONENTS } from "@/features/help/icons"
 import { dropMoves, siblings, stepMoves, type Moves } from "@/features/help/order"
 import { collectionName } from "@/features/help/text"
 import { useGo } from "@/features/public/useGo"
@@ -49,54 +45,49 @@ function Row({
   const { t, i18n } = useLingui()
   const { at } = useGo()
   const language = useLanguageName()
-  const { setNodeRef: setDrag, listeners, attributes, isDragging } = useDraggable({ id: c.id })
+  const { setNodeRef: setDrag, listeners, isDragging } = useDraggable({ id: c.id })
   const { setNodeRef: setDrop, isOver } = useDroppable({ id: c.id })
-  const Icon = c.icon ? ICON_COMPONENTS[c.icon] : FoldersIcon
   const name = collectionName(c, i18n.locale, center.default_locale)
   const missing = center.locales.filter((l) => !c.translations[l]).map((l) => language(l))
-  const count = new Intl.NumberFormat(i18n.locale).format(c.article_count)
   return (
-    <Item
-      ref={setDrop}
+    <div
+      ref={(el) => {
+        setDrop(el)
+        setDrag(el)
+      }}
       role="listitem"
-      size="sm"
-      className={cn("relative rounded-none px-4", nested && "ps-12", isOver && "bg-muted", isDragging && "opacity-50")}
+      {...listeners}
+      className={cn("y-li relative touch-none", nested && "ps-12", isOver && "bg-(--noz)", isDragging && "opacity-50")}
     >
-      <ItemMedia>
-        <IconButton
-          ref={setDrag}
-          label={t`Move ${name}. Drag, or press Alt with the arrow keys.`}
-          className="relative z-1 cursor-grab touch-none"
-          {...attributes}
-          {...listeners}
+      <span className="y-grow">
+        <Link
+          to={at("/knowledge", { collection: c.id })}
+          aria-description={t`Drag, or press Alt with the arrow keys, to move it.`}
+          className="y-t after:absolute after:inset-0"
           onKeyDown={(e) => {
             if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return
             e.preventDefault()
             onMove(e.key === "ArrowUp" ? -1 : 1)
           }}
         >
-          <GripVerticalIcon />
-        </IconButton>
-      </ItemMedia>
-      <ItemMedia>
-        <Icon className="size-4 text-muted-foreground" />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>
-          <Link to={at("/knowledge", { collection: c.id })} className="after:absolute after:inset-0">
-            {name}
-          </Link>
-          {missing.length > 0 && (
-            <Badge variant="outline" title={missing.join(", ")}>
-              <Trans>Not named in every language</Trans>
-            </Badge>
-          )}
-        </ItemTitle>
-      </ItemContent>
-      <ItemActions className="relative z-1">
-        <span className="text-sm text-muted-foreground tabular-nums" title={t`Articles in this collection`}>
-          {count}
+          {name}
+        </Link>
+        {missing.length > 0 && (
+          <>
+            {" "}
+            <span title={missing.join(", ")}>
+              <Pill tone="warn">
+                <Trans>Not named in every language</Trans>
+              </Pill>
+            </span>
+          </>
+        )}
+        <br />
+        <span className="y-sub">
+          <Plural value={c.article_count} one="# article" other="# articles" />
         </span>
+      </span>
+      <span className="relative z-1">
         <MenuButton
           align="end"
           button={
@@ -128,8 +119,8 @@ function Row({
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </MenuButton>
-      </ItemActions>
-    </Item>
+      </span>
+    </div>
   )
 }
 
@@ -197,14 +188,12 @@ export function Collections({
           sensors={sensors}
           onDragEnd={({ active, over }) => over && reorder(dropMoves(all, String(active.id), String(over.id)))}
         >
-          <ListFrame>
-            <ItemGroup aria-label={t`Collections`} className="gap-0 divide-y">
-              {siblings(all, undefined).flatMap((top, i, tops) => [
-                row(top, i, tops),
-                ...siblings(all, top.id).map((sub, j, subs) => row(sub, j, subs)),
-              ])}
-            </ItemGroup>
-          </ListFrame>
+          <section role="list" aria-label={t`Collections`} className="y-cd">
+            {siblings(all, undefined).flatMap((top, i, tops) => [
+              row(top, i, tops),
+              ...siblings(all, top.id).map((sub, j, subs) => row(sub, j, subs)),
+            ])}
+          </section>
         </DndContext>
       )}
       {form && (

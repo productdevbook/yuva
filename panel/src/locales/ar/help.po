@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: c.article_count
+#: src/features/help/Collections.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {مقال واحد} two {مقالان} few {# مقالات} many {# مقالًا} other {# مقال}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,6 +59,11 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/SearchGaps.tsx
+msgid "{0, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{0, plural, one {# search, no result} other {# searches, no result}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -64,11 +74,10 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {فتح القرّاء محادثة واحدة بعد هذا المقال} two {فتح القرّاء محادثتين بعد هذا المقال} few {فتح القرّاء # محادثات بعد هذا المقال} many {فتح القرّاء # محادثة بعد هذا المقال} other {فتح القرّاء # محادثة بعد هذا المقال}}"
 
-#. placeholder {0}: s?.helpful_up ?? 0
-#. placeholder {1}: s?.helpful_down ?? 0
-#: src/features/help/ArticleDetails.tsx
-msgid "{0} yes, {1} no"
-msgstr "{0} نعم، {1} لا"
+#. placeholder {0}: w.code
+#: src/features/help/ArticleTable.tsx
+msgid "{0} out of date"
+msgstr "{0} out of date"
 
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
@@ -82,11 +91,18 @@ msgstr "{n, plural, one {مقال واحد} two {مقالان} few {# مقالا
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
-#: src/features/help/SearchGaps.tsx
-msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
-msgstr "{searches, plural, one {# بحث بلا نتيجة} two {# بحثان بلا نتيجة} few {# عمليات بحث بلا نتيجة} many {# عملية بحث بلا نتيجة} other {# عملية بحث بلا نتيجة}}"
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} published"
+msgstr "{who} published"
 
-#: src/features/help/ArticlePage.tsx
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} restored an earlier version"
+msgstr "{who} restored an earlier version"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} saved"
+msgstr "{who} saved"
+
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "عضو سابق في الفريق"
@@ -115,7 +131,6 @@ msgstr "العنوان"
 msgid "AI agent"
 msgstr "وكيل الذكاء الاصطناعي"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "الكل"
@@ -125,7 +140,6 @@ msgid "An address, a link or a number"
 msgstr "عنوان أو رابط أو رقم"
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "مفتاح API"
@@ -136,7 +150,6 @@ msgstr "صورة https."
 
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "مقالة"
 
@@ -148,26 +161,19 @@ msgstr "تم حذف المقالة"
 msgid "article reads"
 msgstr "قراءات المقال"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Article settings"
+msgstr "Article settings"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
 msgstr "عنوان المقالة"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Article views"
-msgstr "مشاهدات المقالات"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Articles"
 msgstr "المقالات"
-
-#: src/features/help/Collections.tsx
-msgid "Articles in this collection"
-msgstr "المقالات في هذه المجموعة"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Articles that did not help"
-msgstr "مقالات لم تفد"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
@@ -209,10 +215,6 @@ msgstr "Cancel import"
 msgid "Cancelled"
 msgstr "Cancelled"
 
-#: src/features/help/Articles.tsx
-msgid "Changed"
-msgstr "تغيّر"
-
 #: src/features/help/text.ts
 msgid "Chart"
 msgstr "مخطط"
@@ -224,10 +226,6 @@ msgstr "محادثة"
 #: src/features/help/HelpSettings.tsx
 msgid "Chat channel"
 msgstr "قناة محادثة"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Chats started"
-msgstr "محادثات بدأت"
 
 #: src/features/help/importText.ts
 msgid "Checking the sign-in"
@@ -260,10 +258,9 @@ msgstr "المجموعات"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "تجمع المجموعات المقالات ليتصفحها الزوار. يمكن أن تبقى المقالات بلا مجموعة."
 
-#: src/features/help/ArticleDetails.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Comments"
-msgstr "التعليقات"
+#: src/features/help/ArticlePage.tsx
+msgid "Comments in the inbox"
+msgstr "Comments in the inbox"
 
 #: src/features/help/CommentsLink.tsx
 msgid "Comments: {shown}. Open them in the inbox"
@@ -273,15 +270,6 @@ msgstr "التعليقات: {shown}. افتحها في صندوق الوارد"
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
 msgstr "مقارنة بالمنشور"
-
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-msgid "Conversations"
-msgstr "المحادثات"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Conversations started"
-msgstr "المحادثات التي بدأت"
 
 #: src/features/help/ArticleNotice.tsx
 msgid "Counted over the last 30 days."
@@ -397,11 +385,6 @@ msgstr "تنزيل بصيغة CSV"
 msgid "Draft"
 msgstr "مسودة"
 
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Draft by {author}, saved {0}."
-msgstr "مسودة بقلم {author}، حُفظت {0}."
-
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "تم إرسال المسودة. يمكن للمالك أو المسؤول نشرها."
@@ -409,6 +392,10 @@ msgstr "تم إرسال المسودة. يمكن للمالك أو المسؤو�
 #: src/features/help/Articles.tsx
 msgid "Drafts"
 msgstr "المسودات"
+
+#: src/features/help/Collections.tsx
+msgid "Drag, or press Alt with the arrow keys, to move it."
+msgstr "Drag, or press Alt with the arrow keys, to move it."
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
@@ -429,6 +416,10 @@ msgstr "تعديل المقال"
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "فارغ"
+
+#: src/features/help/Articles.tsx
+msgid "Every article"
+msgstr "Every article"
 
 #: src/features/help/Articles.tsx
 msgid "Every collection"
@@ -455,10 +446,6 @@ msgstr "يمكن إخبار كل من يراسلك بما ورد في هذه ا�
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Found it helpful"
-msgstr "وجدوه مفيدًا"
-
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "من موقع Zendesk Guide أو Help Scout Docs، مع الترجمات والصور، كمسودات."
@@ -471,6 +458,7 @@ msgstr "البدء"
 msgid "Globe"
 msgstr "كرة أرضية"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -490,11 +478,9 @@ msgstr "تم حذف مركز المساعدة"
 msgid "Help center settings"
 msgstr "إعدادات مركز المساعدة"
 
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Helpful"
-msgstr "مفيد"
+#: src/features/help/ArticleDetails.tsx
+msgid "History"
+msgstr "السجل"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -570,17 +556,8 @@ msgid "Languages"
 msgstr "اللغات"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Last {d} days"
-msgstr "آخر {d} يومًا"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Last 30 days"
-msgstr "آخر 30 يومًا"
-
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Last saved {0} by {author}."
-msgstr "آخر حفظ {0} بواسطة {author}."
+msgid "last {days} days"
+msgstr "last {days} days"
 
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
@@ -613,10 +590,6 @@ msgstr "إدارة المجموعات"
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
 msgstr "المزيد لـ {name}"
-
-#: src/features/help/Collections.tsx
-msgid "Move {name}. Drag, or press Alt with the arrow keys."
-msgstr "انقل {name}. اسحب أو اضغط Alt مع مفاتيح الأسهم."
 
 #: src/features/help/Collections.tsx
 msgid "Move down"
@@ -657,17 +630,9 @@ msgstr "مقالة جديدة"
 msgid "New collection"
 msgstr "مجموعة جديدة"
 
-#: src/features/help/SearchGaps.tsx
-msgid "No article got a “no” in this period."
-msgstr "لم تحصل أي مقالة على «لا» في هذه الفترة."
-
 #: src/features/help/Articles.tsx
 msgid "No article matches."
 msgstr "لا توجد مقالة مطابقة."
-
-#: src/features/help/SearchGaps.tsx
-msgid "No article was read in this period."
-msgstr "لم تُقرأ أي مقالة في هذه الفترة."
 
 #: src/features/help/Articles.tsx
 msgid "No articles in this tab"
@@ -778,7 +743,6 @@ msgid "Publish changes"
 msgstr "نشر التغييرات"
 
 #: src/features/help/ArticleBulk.tsx
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -786,18 +750,9 @@ msgstr "نشر التغييرات"
 msgid "Published"
 msgstr "منشورة"
 
-#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Published {0}."
-msgstr "نُشر {0}."
-
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "علامة استفهام"
-
-#: src/features/help/ArticlePage.tsx
-msgid "Readers see the published copy until you publish the changes."
-msgstr "يرى القرّاء النسخة المنشورة حتى تنشر التغييرات."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
@@ -807,10 +762,6 @@ msgstr "يمكن للقراء الذين يجيبون بـ«لا» كتابة ت
 msgid "Readers wrote to you right after reading it."
 msgstr "كتب لك القرّاء مباشرة بعد قراءته."
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Reads"
-msgstr "القراءات"
-
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "قراءات تحولت إلى محادثة"
@@ -819,24 +770,14 @@ msgstr "قراءات تحولت إلى محادثة"
 msgid "Reads, {days} days"
 msgstr "القراءات، {days} يومًا"
 
-#. placeholder {0}: report?.days ?? 30
-#: src/features/help/Articles.tsx
-msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
-msgstr "تُحتسب القراءات والمفيد والمحادثات لآخر {0} يومًا. المحادثات هي التي بدأها قارئ مباشرة بعد قراءة المقال."
-
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
 msgstr "Redirects"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Report period"
-msgstr "فترة التقرير"
 
 #: src/features/help/Revisions.tsx
 msgid "Restore this version"
 msgstr "استعادة هذا الإصدار"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "تمت الاستعادة"
@@ -845,11 +786,6 @@ msgstr "تمت الاستعادة"
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
 msgstr "استعادة نسخة تستبدل المسودة. يبقى النص المنشور حتى تنشر."
 
-#: src/features/help/SearchGaps.tsx
-msgid "Results opened"
-msgstr "نتائج مفتوحة"
-
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -871,7 +807,6 @@ msgstr "Running"
 msgid "Save"
 msgstr "حفظ"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "تم الحفظ"
@@ -889,8 +824,8 @@ msgid "Search words"
 msgstr "كلمات البحث"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Searches"
-msgstr "عمليات البحث"
+msgid "Searches that found nothing"
+msgstr "Searches that found nothing"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
@@ -900,14 +835,6 @@ msgstr "عمليات بحث بلا نتيجة"
 #: src/features/help/HelpTop.tsx
 msgid "searches, {0} without a result"
 msgstr "عمليات بحث، {0} بلا نتيجة"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Sent"
-msgstr "المُرسَل"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Sent in a chat"
-msgstr "أُرسل في دردشة"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -993,10 +920,6 @@ msgstr "تتوقف الصفحات عن العمل للزوار. تبقى الم�
 msgid "The read-only sign-in of this migration is reused."
 msgstr "يُعاد استخدام تسجيل الدخول للقراءة فقط لهذا الترحيل."
 
-#: src/features/help/ArticleDetails.tsx
-msgid "This article"
-msgstr "هذا المقال"
-
 #: src/features/help/ArticleReaders.tsx
 msgid "This article is published, so only members who may publish can change this."
 msgstr "هذا المقال منشور، لذلك لا يستطيع تغيير هذا الإعداد إلا من يحق له النشر."
@@ -1021,10 +944,6 @@ msgstr "مرات أُرسل فيها في دردشة"
 msgid "Title"
 msgstr "العنوان"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Top articles"
-msgstr "أكثر المقالات قراءة"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Top level"
 msgstr "المستوى الأعلى"
@@ -1032,6 +951,10 @@ msgstr "المستوى الأعلى"
 #: src/features/help/ArticlePage.tsx
 msgid "Translation deleted"
 msgstr "تم حذف الترجمة"
+
+#: src/features/help/Articles.tsx
+msgid "Translations"
+msgstr "Translations"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -1051,11 +974,14 @@ msgstr "إلغاء نشر هذه الترجمة؟"
 msgid "Unpublished"
 msgstr "غير منشورة"
 
+#: src/features/help/Articles.tsx
+msgid "Unpublished changes"
+msgstr "تغييرات غير منشورة"
+
 #: src/features/help/ArticleTable.tsx
 msgid "Untitled"
 msgstr "بلا عنوان"
 
-#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "تم التحديث"
@@ -1080,21 +1006,18 @@ msgstr "عرض في الصفحة"
 msgid "View the public page"
 msgstr "عرض الصفحة العامة"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Views"
-msgstr "المشاهدات"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
+#: src/features/help/HelpPage.tsx
 #: src/features/help/HelpTop.tsx
 msgid "What readers did"
 msgstr "ما فعله القرّاء"
 
-#: src/features/help/SearchGaps.tsx
-msgid "What visitors read"
-msgstr "ما يقرؤه الزوار"
+#: src/features/help/ArticleDetails.tsx
+msgid "Where"
+msgstr "Where"
 
 #: src/features/help/ArticleReaders.tsx
 #: src/features/help/Articles.tsx

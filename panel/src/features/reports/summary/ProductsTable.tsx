@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "@hamur/adapter-react"
 
 import { DataTable } from "@/components/DataTable"
@@ -55,6 +55,7 @@ export function ProductsTable({ s, query }: { s: Summary; query: string }) {
   return (
     <Card
       title={<Trans>Products</Trans>}
+      note={s.rows.length > 0 ? <Plural value={s.rows.length} one="# product" other="# products" /> : undefined}
       footer={
         <>
           <span className="min-w-0 flex-1">

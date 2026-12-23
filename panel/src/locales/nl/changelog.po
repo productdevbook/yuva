@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nl\n"
 
-#. placeholder {0}: titleOf(failed)
-#: src/features/changelog/Entries.tsx
-msgid "{0}: publishing on schedule failed"
-msgstr "{0}: geplande publicatie mislukt"
-
 #: src/features/changelog/Entries.tsx
 msgid "{n, plural, one {# post} other {# posts}}"
 msgstr "{n, plural, one {# bericht} other {# berichten}}"
@@ -86,7 +81,6 @@ msgstr "Changelog aanmaken"
 msgid "Create draft broadcast"
 msgstr "Concept van een mailing aanmaken"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Datum"
@@ -144,9 +138,7 @@ msgstr "Concept ingediend. Een eigenaar of beheerder kan het publiceren."
 msgid "Drafts"
 msgstr "Concepten"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -179,7 +171,6 @@ msgstr "Het verdwijnt van de openbare pagina, de feed en de widget. De concepten
 msgid "It had no text in the main language."
 msgstr "Het had geen tekst in de hoofdtaal."
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryNotices.tsx
 msgid "It is still a draft and nobody has seen it."
 msgstr "Het is nog een concept en niemand heeft het gezien."
@@ -209,10 +200,6 @@ msgstr "Laatste {days} dagen"
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Lijsten"
-
-#: src/features/changelog/Entries.tsx
-msgid "Look"
-msgstr "Uiterlijk"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -277,6 +264,10 @@ msgstr "Bericht"
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Bericht verwijderd"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Posts and reach"
+msgstr "Posts and reach"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "posts published"

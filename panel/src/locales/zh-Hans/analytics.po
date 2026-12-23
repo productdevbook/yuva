@@ -306,10 +306,6 @@ msgstr "AI 助手"
 msgid "Alerts and reports"
 msgstr "警报和报告"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "全部"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "所有事件"
@@ -506,7 +502,6 @@ msgstr "同意的访客会保留持久 ID,已登录用户会关联到其联系�
 msgid "Consented visitors keep a persistent id."
 msgstr "同意的访客会保留持久 ID。"
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "仅限已同意的访客"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "事件 {event},{key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "新的{kind}:{value},{count} 次,对比的日子里没有。"
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "新的{kind}:{value}。{metric}:{now},对比的日子里没有。"
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "新访客和回访访客"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "报告"
 msgid "Report pages"
 msgstr "报告页面"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "留存"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "周"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "变化了什么"
 

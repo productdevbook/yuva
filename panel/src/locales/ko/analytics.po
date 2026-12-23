@@ -306,10 +306,6 @@ msgstr "AI 어시스턴트"
 msgid "Alerts and reports"
 msgstr "경고와 보고서"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "전체"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "모든 이벤트"
@@ -506,7 +502,6 @@ msgstr "동의한 방문자는 영구 ID를 유지하며, 로그인한 사용자
 msgid "Consented visitors keep a persistent id."
 msgstr "동의한 방문자는 영구 ID를 유지합니다."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "동의한 방문자만"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "이벤트 {event}({key} = {value})"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "새 {kind}: {value}({count}건), 비교한 날에는 없습니다."
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "새 {kind}: {value}. {metric}: {now}, 비교한 날에는 없습니다."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "신규와 재방문"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "보고서"
 msgid "Report pages"
 msgstr "페이지 보고"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "리텐션"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "주"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "변경된 점"
 

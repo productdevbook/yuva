@@ -1,89 +1,27 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { GlobeIcon, MessagesSquareIcon } from "lucide-react"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { GlobeIcon } from "lucide-react"
 
 import { ProductMark } from "@/components/ProductMark"
-import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
-import { useDiscussions } from "@/features/discussions/queries"
 import { useDocsSites, type DocsScope } from "@/features/docs/queries"
 import { Box } from "@/features/public/Box"
-import { Callout } from "@/features/public/Callout"
 import { Helpful } from "@/features/public/Helpful"
 import { host } from "@/features/public/kinds"
 import { RangeChoice } from "@/features/public/Tiles"
 import { useAddress } from "@/hooks/use-address"
-import { formatRelative } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
-export function DocsTop({
-  scope,
-  part,
-  onView,
-}: {
-  scope: DocsScope
-  part: "waiting" | "sites"
-  onView: (view: "unanswered" | "pending") => void
-}) {
+export function DocsTop({ scope }: { scope: DocsScope }) {
   const { t, i18n } = useLingui()
   const { set } = useAddress()
   const products = useProducts()
   const sites = useDocsSites(scope.inboxId, scope.days).data ?? []
-  const open = sites.reduce((n, s) => n + s.unanswered_threads, 0)
-  const pending = sites.reduce((n, s) => n + s.pending_posts, 0)
-  const unanswered = useDiscussions(
-    {
-      inbox_id: scope.inboxId || undefined,
-      state: "published",
-      answered: false,
-      locked: false,
-      sort: "new",
-    },
-    open > 0
-  )
-  const oldest = unanswered.hasNextPage ? undefined : unanswered.data?.pages[0]?.items.at(-1)
   const number = new Intl.NumberFormat(i18n.locale)
   const hide = "max-lg:hidden"
   return (
     <>
-      {part === "waiting" && open + pending > 0 && (
-        <Callout
-          icon={<MessagesSquareIcon />}
-          title={
-            <>
-              <Plural value={open} one="# discussion waits for a reply" other="# discussions wait for a reply" />
-              {pending > 0 && (
-                <>
-                  {", "}
-                  <Plural value={pending} one="# post waits for approval" other="# posts wait for approval" />
-                </>
-              )}
-            </>
-          }
-          actions={
-            <>
-              {pending > 0 && (
-                <Button variant="outline" size="sm" onClick={() => onView("pending")}>
-                  <Trans>Waiting for approval</Trans>
-                </Button>
-              )}
-              {open > 0 && (
-                <Button size="sm" onClick={() => onView("unanswered")}>
-                  <Trans>Open the unanswered</Trans>
-                </Button>
-              )}
-            </>
-          }
-        >
-          {oldest && (
-            <Trans>
-              The oldest has waited since {formatRelative(oldest.created_at, i18n.locale)}: “{oldest.title}”.
-            </Trans>
-          )}{" "}
-          {pending > 0 && <Trans>Posts waiting for approval appear to readers once you approve them.</Trans>}
-        </Callout>
-      )}
-      {part === "sites" && sites.length > 0 && (
+      {sites.length > 0 && (
         <Box
           title={<Trans>Sites</Trans>}
           side={<RangeChoice value={scope.days} onChange={(d) => set({ days: d === 30 ? "" : String(d) })} />}

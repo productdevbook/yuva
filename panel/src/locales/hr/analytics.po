@@ -306,10 +306,6 @@ msgstr "AI asistenti"
 msgid "Alerts and reports"
 msgstr "Upozorenja i izvješća"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "Sve"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "Svi događaji"
@@ -506,7 +502,6 @@ msgstr "Posjetitelji koji su pristali zadržavaju trajni ID, a prijavljeni koris
 msgid "Consented visitors keep a persistent id."
 msgstr "Posjetitelji koji su pristali zadržavaju trajni ID."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "Samo posjetitelji koji su pristali"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Događaj {event} s {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "Novi {kind}: {value} s {count}, nijedan u uspoređenim danima."
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "Novi {kind}: {value}. {metric}: {now}, nijedan u uspoređenim danima."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "Novi i povratnici"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "Izvješće"
 msgid "Report pages"
 msgstr "Stranice izvješća"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "Zadržavanje"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "Tjedni"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "Što se promijenilo"
 

@@ -1,11 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { ChevronDownIcon, ListFilterIcon } from "lucide-react"
+import { ChevronDownIcon } from "lucide-react"
 import { useState } from "react"
 
 import { DatesDialog } from "@/components/DatesDialog"
 import { MenuButton } from "@/components/MenuButton"
 import { PickSelect } from "@/components/PickSelect"
-import { PopoverButton } from "@/components/PopoverButton"
 import { RemovableChip } from "@/components/RemovableChip"
 import { Seg } from "@/components/Seg"
 import { Button } from "@/components/ui/button"
@@ -111,49 +110,38 @@ function useFields() {
   return fields.filter((f) => f.options.length > 0)
 }
 
-export function ReportFilter({ period, split }: { period: ReportPeriod; split: boolean }) {
+export function ReportFilterFields({ period, split }: { period: ReportPeriod; split: boolean }) {
   const { t } = useLingui()
   const fields = useFields()
   const { get, set, query } = period
   const names = { day: t`Days`, week: t`Weeks`, month: t`Months` }
   return (
-    <PopoverButton
-      align="end"
-      className="w-72"
-      button={
-        <Button variant="outline">
-          <ListFilterIcon data-icon="inline-start" />
-          <Trans>Filter</Trans>
-        </Button>
-      }
-    >
-      <FieldGroup>
-        {split && (
-          <Field>
-            <FieldLabel htmlFor="report-by">
-              <Trans>Split by</Trans>
-            </FieldLabel>
-            <PickSelect
-              id="report-by"
-              value={query.granularity}
-              options={GRANULARITIES.map((g) => [g, names[g]])}
-              onChange={(by) => set({ by })}
-            />
-          </Field>
-        )}
-        {fields.map((f) => (
-          <Field key={f.key}>
-            <FieldLabel htmlFor={`report-${f.key}`}>{f.label}</FieldLabel>
-            <PickSelect
-              id={`report-${f.key}`}
-              value={get(f.key) || ANY}
-              options={[[ANY, t`All`], ...f.options]}
-              onChange={(v) => set({ [f.key]: v === ANY ? "" : v })}
-            />
-          </Field>
-        ))}
-      </FieldGroup>
-    </PopoverButton>
+    <FieldGroup>
+      {split && (
+        <Field>
+          <FieldLabel htmlFor="report-by">
+            <Trans>Split by</Trans>
+          </FieldLabel>
+          <PickSelect
+            id="report-by"
+            value={query.granularity}
+            options={GRANULARITIES.map((g) => [g, names[g]])}
+            onChange={(by) => set({ by })}
+          />
+        </Field>
+      )}
+      {fields.map((f) => (
+        <Field key={f.key}>
+          <FieldLabel htmlFor={`report-${f.key}`}>{f.label}</FieldLabel>
+          <PickSelect
+            id={`report-${f.key}`}
+            value={get(f.key) || ANY}
+            options={[[ANY, t`All`], ...f.options]}
+            onChange={(v) => set({ [f.key]: v === ANY ? "" : v })}
+          />
+        </Field>
+      ))}
+    </FieldGroup>
   )
 }
 

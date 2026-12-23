@@ -306,10 +306,6 @@ msgstr "مساعدو الذكاء الاصطناعي"
 msgid "Alerts and reports"
 msgstr "التنبيهات والتقارير"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "الكل"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "كل الأحداث"
@@ -506,7 +502,6 @@ msgstr "يحتفظ الزوار الموافقون بمعرّف دائم، وي�
 msgid "Consented visitors keep a persistent id."
 msgstr "يحتفظ الزوار الموافقون بمعرّف دائم."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "الزوار الموافقون فقط"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "الحدث {event} حيث {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "{kind} جديد: {value} مع {count}، ولا شيء في الأيام 
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "{kind} جديد: {value}. {metric}: {now}، ولا شيء في الأيام المقارَنة."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "الجدد والعائدون"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "إبلاغ"
 msgid "Report pages"
 msgstr "صفحات التقارير"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "الاحتفاظ"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "الأسابيع"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "ما تغيّر"
 

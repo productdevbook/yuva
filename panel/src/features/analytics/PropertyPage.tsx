@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Suspense } from "react"
+import { Suspense, useState } from "react"
 import { Navigate, Outlet, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { BackButton } from "@/components/BackButton"
@@ -7,11 +7,13 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { Page } from "@/components/Page"
 import { PageTabs } from "@/components/PageTabs"
+import { PanelDialog } from "@/components/PanelDialog"
 import { PickSelect } from "@/components/PickSelect"
 import { Skeleton } from "@/components/ui/skeleton"
 import { FirstEvent } from "@/features/analytics/FirstEvent"
+import { OverviewInsights } from "@/features/analytics/Insights"
 import { PeriodPicker } from "@/features/analytics/PeriodPicker"
-import { useProperty, useRealtime } from "@/features/analytics/queries"
+import { useProperty } from "@/features/analytics/queries"
 import { useView, useViewSearch } from "@/features/analytics/state"
 import { UsageNotice } from "@/features/analytics/UsageNotice"
 import { useAnalyticsText } from "@/features/analytics/text"
@@ -24,7 +26,7 @@ import { useSession } from "@/lib/session"
 const Filters = lazy(() => import("@/features/analytics/Filters").then((m) => ({ default: m.Filters })))
 const ViewMenu = lazy(() => import("@/features/analytics/ViewMenu").then((m) => ({ default: m.ViewMenu })))
 
-const TABS: ViewKey[] = ["overview", "goals", "funnels", "events", "realtime", "retention", "support"]
+const TABS: ViewKey[] = ["overview", "goals", "funnels", "events"]
 const NO_PERIOD: ViewKey[] = ["realtime", "retention", "settings"]
 const NO_FILTERS: ViewKey[] = [...NO_PERIOD, "funnels"]
 const COMPARED: ViewKey[] = ["overview", "sources", "locations", "devices", "support"]
@@ -61,7 +63,7 @@ function Meta({ p, view }: { p: AnalyticsProperty; view: ViewKey }) {
   )
 }
 
-function More({ id }: { id: string }) {
+function More({ id, onInsights }: { id: string; onInsights?: () => void }) {
   const { t } = useLingui()
   const text = useAnalyticsText()
   const search = useViewSearch(true)
@@ -74,10 +76,12 @@ function More({ id }: { id: string }) {
       keys
       groups={[
         [
+          go("property-live", t`Live`, `/analytics/${id}/realtime${search}`),
           go("property-pages", text.title.pages, `/analytics/${id}/pages${search}`),
-          go("property-events", t`Events`, `/analytics/${id}/events${search}`),
+          go("property-retention", t`Retention`, `/analytics/${id}/retention${search}`),
           go("property-questions", t`Questions`, `/analytics/${id}/support${search}`),
         ],
+        onInsights ? [{ id: "property-insights", label: t`What changed`, run: onInsights }] : [],
         [
           go("property-settings", t`Settings`, settings),
           go("property-share", t`Share`, `${settings}?tab=sharing`),
@@ -98,17 +102,13 @@ export function PropertyPage() {
   const { list, items, inScope, ready } = useScopedProperties()
   const property = useProperty(propertyId)
   const p = property.data
-  const filtered = useView().view.filters.length > 0
+  const { view } = useView()
+  const filtered = view.filters.length > 0
+  const [insights, setInsights] = useState(false)
   const current = VIEWS.find((v) => v === pathname.split("/")[3]) ?? "overview"
   const settings = current === "settings"
   const names = useViewNames()
-  const live = useRealtime(propertyId, !!p).data?.visitors
-  const tabs = TABS.map((v) => ({
-    key: v,
-    to: viewLink(propertyId, v, search),
-    label: v === "realtime" ? t`Live` : names[v],
-    count: v === "realtime" && live ? <LiveCount visitors={live} /> : undefined,
-  }))
+  const tabs = TABS.map((v) => ({ key: v, to: viewLink(propertyId, v, search), label: names[v] }))
   if (p && ready && !inScope(p))
     return (
       <Navigate
@@ -165,7 +165,7 @@ export function PropertyPage() {
               segments={!NO_FILTERS.includes(current)}
             />
           </Suspense>
-          <More id={propertyId} />
+          <More id={propertyId} onInsights={current === "overview" && p ? () => setInsights(true) : undefined} />
         </>
       }
     >
@@ -177,16 +177,15 @@ export function PropertyPage() {
       <UsageNotice usage={list.data?.usage} />
       {p && !p.first_event_at && <FirstEvent propertyId={p.id} />}
       {body}
+      {insights && p && (
+        <PanelDialog
+          title={<Trans>What changed</Trans>}
+          onClose={() => setInsights(false)}
+          className="sm:max-w-[640px]"
+        >
+          <OverviewInsights property={p} view={view} />
+        </PanelDialog>
+      )}
     </ReportPage>
-  )
-}
-
-function LiveCount({ visitors }: { visitors: number }) {
-  const { i18n } = useLingui()
-  return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-good tabular-nums">
-      <span aria-hidden className="size-1.5 rounded-full bg-good" />
-      {i18n.number(visitors)}
-    </span>
   )
 }

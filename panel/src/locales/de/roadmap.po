@@ -121,6 +121,10 @@ msgstr "Alle, die der Idee folgen, erfahren es, wenn sie verschoben wird."
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Feedback zu diesem Produkt, das noch zu keiner Idee gehört."
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Feedback and reach"
+msgstr "Feedback und Reichweite"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback not linked to an idea"
 msgstr "Feedback ohne Verknüpfung zu einer Idee"
@@ -216,10 +220,6 @@ msgstr "Verschieben"
 msgid "Move “{title}”"
 msgstr "„{title}“ verschieben"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move {title}"
-msgstr "{title} verschieben"
-
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
 msgstr "Idee in eine Phase verschieben"
@@ -233,10 +233,6 @@ msgstr "Idee in die nächste Phase verschieben"
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
 msgstr "Idee in die vorherige Phase verschieben"
-
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move to"
-msgstr "Verschieben nach"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -270,6 +266,10 @@ msgstr "Keine Idee passt."
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
 msgstr "Noch keine Ideen"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "No suggestion is waiting."
+msgstr "Kein Vorschlag wartet."
 
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
@@ -344,6 +344,10 @@ msgstr "Roadmap"
 msgid "Roadmap settings"
 msgstr "Roadmap-Einstellungen"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Search and filter ideas"
+msgstr "Ideen suchen und filtern"
+
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/LinkIdea.tsx
 #: src/features/roadmap/MergeIdea.tsx
@@ -381,9 +385,14 @@ msgstr "Phasenverlauf"
 msgid "Suggestions from readers"
 msgstr "Vorschläge von Lesern"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggestions waiting for approval"
 msgstr "Vorschläge, die auf Freigabe warten"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Suggestions waiting for approval: {waiting}"
+msgstr "Vorschläge, die auf Freigabe warten: {waiting}"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"

@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#. placeholder {0}: titleOf(failed)
-#: src/features/changelog/Entries.tsx
-msgid "{0}: publishing on schedule failed"
-msgstr "{0}: publishing on schedule failed"
-
 #: src/features/changelog/Entries.tsx
 msgid "{n, plural, one {# post} other {# posts}}"
 msgstr "{n, plural, one {# post} other {# posts}}"
@@ -86,7 +81,6 @@ msgstr "Create changelog"
 msgid "Create draft broadcast"
 msgstr "Create draft broadcast"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Date"
@@ -144,9 +138,7 @@ msgstr "Draft submitted. An owner or admin can publish it."
 msgid "Drafts"
 msgstr "Drafts"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -179,7 +171,6 @@ msgstr "It disappears from the public page, the feed and the widget. The drafts 
 msgid "It had no text in the main language."
 msgstr "It had no text in the main language."
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryNotices.tsx
 msgid "It is still a draft and nobody has seen it."
 msgstr "It is still a draft and nobody has seen it."
@@ -209,10 +200,6 @@ msgstr "Last {days} days"
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Lists"
-
-#: src/features/changelog/Entries.tsx
-msgid "Look"
-msgstr "Look"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -277,6 +264,10 @@ msgstr "Post"
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Post deleted"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Posts and reach"
+msgstr "Posts and reach"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "posts published"

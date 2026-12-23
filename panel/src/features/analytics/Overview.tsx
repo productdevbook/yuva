@@ -2,27 +2,16 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ActivityIcon } from "lucide-react"
 import { Link } from "@hamur/adapter-react"
 
-import { Bars } from "@/components/Bars"
-import { LinkButton } from "@/components/LinkButton"
 import type { Stat } from "@/components/Stats"
 import { Box } from "@/features/analytics/Box"
 import { FigureChart } from "@/features/analytics/FigureChart"
-import { offersPersistent, useCurrentProperty } from "@/features/analytics/current"
+import { useCurrentProperty } from "@/features/analytics/current"
 import { deviceCard, groupDimensions, type Group } from "@/features/analytics/dimensions"
-import { OverviewInsights } from "@/features/analytics/Insights"
 import { SUPPORT_FILTERS } from "@/features/analytics/insightText"
 import { useAnalytics, useRealtime, useShare } from "@/features/analytics/queries"
 import { scopeOf, useView } from "@/features/analytics/state"
-import {
-  formatCompact,
-  formatMetric,
-  lowerIsBetter,
-  num,
-  useAnalyticsText,
-  type NumMetric,
-} from "@/features/analytics/text"
+import { formatMetric, lowerIsBetter, num, useAnalyticsText, type NumMetric } from "@/features/analytics/text"
 import { change } from "@/features/overview/data"
-import { Card } from "@/features/reports/Card"
 import { openBucket } from "@/lib/openBucket"
 
 const METRICS: NumMetric[] = ["visitors", "visits", "pageviews", "views_per_visit", "bounce_rate", "visit_duration"]
@@ -96,53 +85,15 @@ function Now() {
   return (
     <Link
       to={share ? `/share/${share.token}/realtime` : `/analytics/${property.id}/realtime`}
-      className="flex items-center gap-3 rounded-xl bg-link-tint px-4 py-3 text-[13px] font-semibold text-link outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+      className="y-note y-in hover:underline"
     >
-      <ActivityIcon aria-hidden className="size-4 shrink-0" />
-      <Trans>{n} visitors in the last 30 minutes</Trans>
+      <ActivityIcon aria-hidden className="y-i" size={16} />
+      <p className="y-s13">
+        <b>
+          <Trans>{n} visitors in the last 30 minutes</Trans>
+        </b>
+      </p>
     </Link>
-  )
-}
-
-function Returning() {
-  const { t, i18n } = useLingui()
-  const text = useAnalyticsText()
-  const property = useCurrentProperty()
-  const { view, addFilter } = useView()
-  const q = useAnalytics(property.id, {
-    metrics: ["visitors"],
-    dimensions: ["visitor_type"],
-    range: view.range,
-    ...scopeOf(view),
-  })
-  const rows = (q.data?.rows ?? []).filter((r) => r.dimensions[0] === "new" || r.dimensions[0] === "returning")
-  if (rows.length === 0) return null
-  return (
-    <Card
-      title={<Trans>New and returning</Trans>}
-      actions={
-        <LinkButton variant="ghost" size="sm" to={`/analytics/${property.id}/retention`}>
-          <Trans>Retention</Trans>
-        </LinkButton>
-      }
-      footer={<Trans>Consented visitors only</Trans>}
-    >
-      <Bars
-        ruled
-        label={t`New and returning`}
-        rows={rows.map((r) => {
-          const value = r.dimensions[0] ?? ""
-          const visitors = num(r.metrics, "visitors") ?? 0
-          return {
-            key: value,
-            label: text.visitorType[value],
-            value: visitors,
-            shown: formatCompact(visitors, i18n.locale),
-            onPick: () => addFilter("visitor_type", value),
-          }
-        })}
-      />
-    </Card>
   )
 }
 
@@ -163,15 +114,13 @@ export function Overview() {
     <div className="flex flex-col gap-4">
       <Now />
       <FigureChart label={t`Figures`} stats={stats} loading={loading} metric={view.metric} />
-      <div className="grid items-start gap-4 md:grid-cols-2">
+      <div className="y-grid2 items-start">
         {boxes
           .filter((b) => !share || share.views.includes(b.group))
           .map((b) => (
             <Box key={b.group} {...b} />
           ))}
-        {!share && offersPersistent(property) && <Returning />}
       </div>
-      {!share && <OverviewInsights property={property} view={view} />}
     </div>
   )
 }

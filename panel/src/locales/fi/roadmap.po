@@ -121,6 +121,10 @@ msgstr "Kaikki ideaa seuraavat saavat tiedon, kun se siirtyy."
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Tätä tuotetta koskeva palaute, joka ei kuulu vielä mihinkään ideaan."
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Feedback and reach"
+msgstr "Feedback and reach"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback not linked to an idea"
 msgstr "Palaute, jota ei ole linkitetty ideaan"
@@ -216,10 +220,6 @@ msgstr "Siirrä"
 msgid "Move “{title}”"
 msgstr "Siirrä “{title}”"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move {title}"
-msgstr "Siirrä {title}"
-
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
 msgstr "Siirrä idea vaiheeseen"
@@ -233,10 +233,6 @@ msgstr "Siirrä idea seuraavaan vaiheeseen"
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
 msgstr "Siirrä idea edelliseen vaiheeseen"
-
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move to"
-msgstr "Siirrä kohteeseen"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -270,6 +266,10 @@ msgstr "Mikään idea ei täsmää."
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
 msgstr "Ei vielä ideoita"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "No suggestion is waiting."
+msgstr "No suggestion is waiting."
 
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
@@ -344,6 +344,10 @@ msgstr "Tiekartta"
 msgid "Roadmap settings"
 msgstr "Tiekartan asetukset"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Search and filter ideas"
+msgstr "Search and filter ideas"
+
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/LinkIdea.tsx
 #: src/features/roadmap/MergeIdea.tsx
@@ -381,9 +385,14 @@ msgstr "Vaiheiden historia"
 msgid "Suggestions from readers"
 msgstr "Lukijoiden ehdotukset"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggestions waiting for approval"
 msgstr "Hyväksyntää odottavat ehdotukset"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Suggestions waiting for approval: {waiting}"
+msgstr "Suggestions waiting for approval: {waiting}"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"

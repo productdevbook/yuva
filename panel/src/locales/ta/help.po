@@ -19,6 +19,11 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
+#. placeholder {0}: c.article_count
+#: src/features/help/Collections.tsx
+msgid "{0, plural, one {# article} other {# articles}}"
+msgstr "{0, plural, one {# கட்டுரை} other {# கட்டுரைகள்}}"
+
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -54,6 +59,11 @@ msgstr "{0, plural, one {# item could not be written} other {# items could not b
 msgid "{0, plural, one {# link rewritten} other {# links rewritten}}"
 msgstr "{0, plural, one {# link rewritten} other {# links rewritten}}"
 
+#. placeholder {0}: q.searches
+#: src/features/help/SearchGaps.tsx
+msgid "{0, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{0, plural, one {# search, no result} other {# searches, no result}}"
+
 #. placeholder {0}: c.translations_unchanged
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# translation unchanged} other {# translations unchanged}}"
@@ -64,11 +74,10 @@ msgstr "{0, plural, one {# translation unchanged} other {# translations unchange
 msgid "{0, plural, one {Readers opened # conversation after this article} other {Readers opened # conversations after this article}}"
 msgstr "{0, plural, one {இந்தக் கட்டுரைக்குப் பிறகு வாசகர்கள் # உரையாடலைத் திறந்தனர்} other {இந்தக் கட்டுரைக்குப் பிறகு வாசகர்கள் # உரையாடல்களைத் திறந்தனர்}}"
 
-#. placeholder {0}: s?.helpful_up ?? 0
-#. placeholder {1}: s?.helpful_down ?? 0
-#: src/features/help/ArticleDetails.tsx
-msgid "{0} yes, {1} no"
-msgstr "{0} ஆம், {1} இல்லை"
+#. placeholder {0}: w.code
+#: src/features/help/ArticleTable.tsx
+msgid "{0} out of date"
+msgstr "{0} out of date"
 
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
@@ -82,11 +91,18 @@ msgstr "{n, plural, one {# கட்டுரை} other {# கட்டுரை
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
-#: src/features/help/SearchGaps.tsx
-msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
-msgstr "{searches, plural, one {# தேடல், முடிவு இல்லை} other {# தேடல்கள், முடிவு இல்லை}}"
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} published"
+msgstr "{who} published"
 
-#: src/features/help/ArticlePage.tsx
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} restored an earlier version"
+msgstr "{who} restored an earlier version"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} saved"
+msgstr "{who} saved"
+
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "குழுவின் முன்னாள் உறுப்பினர்"
@@ -115,7 +131,6 @@ msgstr "முகவரி"
 msgid "AI agent"
 msgstr "AI ஏஜென்ட்"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "அனைத்தும்"
@@ -125,7 +140,6 @@ msgid "An address, a link or a number"
 msgstr "ஒரு முகவரி, இணைப்பு அல்லது எண்"
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "ஒரு API விசை"
@@ -136,7 +150,6 @@ msgstr "ஒரு https படம்."
 
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Article"
 msgstr "கட்டுரை"
 
@@ -148,26 +161,19 @@ msgstr "கட்டுரை நீக்கப்பட்டது"
 msgid "article reads"
 msgstr "கட்டுரை வாசிப்புகள்"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Article settings"
+msgstr "Article settings"
+
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
 msgstr "கட்டுரையின் தலைப்பு"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Article views"
-msgstr "கட்டுரைப் பார்வைகள்"
 
 #: src/features/help/Articles.tsx
 #: src/features/help/HelpPage.tsx
 msgid "Articles"
 msgstr "கட்டுரைகள்"
-
-#: src/features/help/Collections.tsx
-msgid "Articles in this collection"
-msgstr "இந்தத் தொகுப்பிலுள்ள கட்டுரைகள்"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Articles that did not help"
-msgstr "உதவாத கட்டுரைகள்"
 
 #: src/features/help/HelpPage.tsx
 msgid "Articles your customers read before they write to you."
@@ -209,10 +215,6 @@ msgstr "Cancel import"
 msgid "Cancelled"
 msgstr "Cancelled"
 
-#: src/features/help/Articles.tsx
-msgid "Changed"
-msgstr "மாற்றப்பட்டது"
-
 #: src/features/help/text.ts
 msgid "Chart"
 msgstr "வரைபடம்"
@@ -224,10 +226,6 @@ msgstr "அரட்டை"
 #: src/features/help/HelpSettings.tsx
 msgid "Chat channel"
 msgstr "அரட்டை சேனல்"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Chats started"
-msgstr "தொடங்கிய அரட்டைகள்"
 
 #: src/features/help/importText.ts
 msgid "Checking the sign-in"
@@ -260,10 +258,9 @@ msgstr "தொகுப்புகள்"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "தொகுப்புகள் பார்வையாளர்கள் உலாவ கட்டுரைகளைத் தொகுக்கின்றன. கட்டுரைகள் தொகுப்பு இல்லாமலும் இருக்கலாம்."
 
-#: src/features/help/ArticleDetails.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Comments"
-msgstr "கருத்துரைகள்"
+#: src/features/help/ArticlePage.tsx
+msgid "Comments in the inbox"
+msgstr "Comments in the inbox"
 
 #: src/features/help/CommentsLink.tsx
 msgid "Comments: {shown}. Open them in the inbox"
@@ -273,15 +270,6 @@ msgstr "கருத்துரைகள்: {shown}. இன்பாக்ஸ�
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
 msgstr "வெளியிடப்பட்டதுடன் ஒப்பிடு"
-
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-msgid "Conversations"
-msgstr "உரையாடல்கள்"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Conversations started"
-msgstr "தொடங்கிய உரையாடல்கள்"
 
 #: src/features/help/ArticleNotice.tsx
 msgid "Counted over the last 30 days."
@@ -397,11 +385,6 @@ msgstr "CSV ஆகப் பதிவிறக்கு"
 msgid "Draft"
 msgstr "வரைவு"
 
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Draft by {author}, saved {0}."
-msgstr "{author} எழுதிய வரைவு, சேமிக்கப்பட்டது {0}."
-
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "வரைவு சமர்ப்பிக்கப்பட்டது. உரிமையாளர் அல்லது நிர்வாகி அதை வெளியிடலாம்."
@@ -409,6 +392,10 @@ msgstr "வரைவு சமர்ப்பிக்கப்பட்டத�
 #: src/features/help/Articles.tsx
 msgid "Drafts"
 msgstr "வரைவுகள்"
+
+#: src/features/help/Collections.tsx
+msgid "Drag, or press Alt with the arrow keys, to move it."
+msgstr "Drag, or press Alt with the arrow keys, to move it."
 
 #: src/features/help/HelpImport.tsx
 msgid "Earlier imports"
@@ -429,6 +416,10 @@ msgstr "கட்டுரையைத் திருத்து"
 #: src/features/help/Revisions.tsx
 msgid "Empty"
 msgstr "காலி"
+
+#: src/features/help/Articles.tsx
+msgid "Every article"
+msgstr "Every article"
 
 #: src/features/help/Articles.tsx
 msgid "Every collection"
@@ -455,10 +446,6 @@ msgstr "உங்களுக்கு எழுதும் எவரிடம�
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Found it helpful"
-msgstr "உதவியாக இருந்தது"
-
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "Zendesk Guide அல்லது Help Scout Docs தளத்திலிருந்து, மொழிபெயர்ப்புகள் மற்றும் படங்களுடன், வரைவுகளாக."
@@ -471,6 +458,7 @@ msgstr "தொடங்குதல்"
 msgid "Globe"
 msgstr "உலகக் கோளம்"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -490,11 +478,9 @@ msgstr "உதவி மையம் நீக்கப்பட்டது"
 msgid "Help center settings"
 msgstr "உதவி மைய அமைப்புகள்"
 
-#: src/features/help/Articles.tsx
-#: src/features/help/ArticleTable.tsx
-#: src/features/help/SearchGaps.tsx
-msgid "Helpful"
-msgstr "பயனுள்ளது"
+#: src/features/help/ArticleDetails.tsx
+msgid "History"
+msgstr "வரலாறு"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -570,17 +556,8 @@ msgid "Languages"
 msgstr "மொழிகள்"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Last {d} days"
-msgstr "கடந்த {d} நாட்கள்"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Last 30 days"
-msgstr "கடந்த 30 நாட்கள்"
-
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Last saved {0} by {author}."
-msgstr "கடைசியாகச் சேமிக்கப்பட்டது {0}, {author} ஆல்."
+msgid "last {days} days"
+msgstr "last {days} days"
 
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
@@ -613,10 +590,6 @@ msgstr "தொகுப்புகளை நிர்வகி"
 #: src/features/help/Collections.tsx
 msgid "More for {name}"
 msgstr "{name}க்கு மேலும்"
-
-#: src/features/help/Collections.tsx
-msgid "Move {name}. Drag, or press Alt with the arrow keys."
-msgstr "{name} ஐ நகர்த்து. இழுக்கவும், அல்லது அம்புக்குறி விசைகளுடன் Alt அழுத்தவும்."
 
 #: src/features/help/Collections.tsx
 msgid "Move down"
@@ -657,17 +630,9 @@ msgstr "புதிய கட்டுரை"
 msgid "New collection"
 msgstr "புதிய தொகுப்பு"
 
-#: src/features/help/SearchGaps.tsx
-msgid "No article got a “no” in this period."
-msgstr "இந்தக் காலத்தில் எந்தக் கட்டுரைக்கும் “இல்லை” கிடைக்கவில்லை."
-
 #: src/features/help/Articles.tsx
 msgid "No article matches."
 msgstr "பொருந்தும் கட்டுரை இல்லை."
-
-#: src/features/help/SearchGaps.tsx
-msgid "No article was read in this period."
-msgstr "இந்தக் காலத்தில் எந்தக் கட்டுரையும் படிக்கப்படவில்லை."
 
 #: src/features/help/Articles.tsx
 msgid "No articles in this tab"
@@ -778,7 +743,6 @@ msgid "Publish changes"
 msgstr "மாற்றங்களை வெளியிடு"
 
 #: src/features/help/ArticleBulk.tsx
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -786,18 +750,9 @@ msgstr "மாற்றங்களை வெளியிடு"
 msgid "Published"
 msgstr "வெளியிடப்பட்டது"
 
-#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Published {0}."
-msgstr "வெளியிடப்பட்டது {0}."
-
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "கேள்விக்குறி"
-
-#: src/features/help/ArticlePage.tsx
-msgid "Readers see the published copy until you publish the changes."
-msgstr "மாற்றங்களை வெளியிடும் வரை வாசகர்கள் வெளியிடப்பட்ட நகலைக் காண்பர்."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
@@ -807,10 +762,6 @@ msgstr "“இல்லை” என்று பதிலளிக்கும�
 msgid "Readers wrote to you right after reading it."
 msgstr "இதைப் படித்த உடனே வாசகர்கள் உங்களுக்கு எழுதினர்."
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Reads"
-msgstr "வாசிப்புகள்"
-
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "உரையாடலாக மாறிய வாசிப்புகள்"
@@ -819,24 +770,14 @@ msgstr "உரையாடலாக மாறிய வாசிப்புக�
 msgid "Reads, {days} days"
 msgstr "வாசிப்புகள், {days} நாட்கள்"
 
-#. placeholder {0}: report?.days ?? 30
-#: src/features/help/Articles.tsx
-msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
-msgstr "வாசிப்புகள், உதவியாக இருந்தவை மற்றும் உரையாடல்கள் கடந்த {0} நாட்களைக் கணக்கிடும். உரையாடல்கள் என்பவை கட்டுரையைப் படித்த உடனே வாசகர் தொடங்கியவை."
-
 #: src/features/help/ImportDetail.tsx
 msgid "Redirects"
 msgstr "Redirects"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Report period"
-msgstr "அறிக்கைக் காலம்"
 
 #: src/features/help/Revisions.tsx
 msgid "Restore this version"
 msgstr "இந்தப் பதிப்பை மீட்டமை"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "மீட்டமைக்கப்பட்டது"
@@ -845,11 +786,6 @@ msgstr "மீட்டமைக்கப்பட்டது"
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
 msgstr "ஒரு பதிப்பை மீட்டெடுத்தால் வரைவு மாற்றப்படும். நீங்கள் வெளியிடும் வரை வெளியிடப்பட்ட உரை அப்படியே இருக்கும்."
 
-#: src/features/help/SearchGaps.tsx
-msgid "Results opened"
-msgstr "திறந்த முடிவுகள்"
-
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -871,7 +807,6 @@ msgstr "Running"
 msgid "Save"
 msgstr "சேமி"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "சேமிக்கப்பட்டது"
@@ -889,8 +824,8 @@ msgid "Search words"
 msgstr "தேடல் சொற்கள்"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Searches"
-msgstr "தேடல்கள்"
+msgid "Searches that found nothing"
+msgstr "Searches that found nothing"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
@@ -900,14 +835,6 @@ msgstr "முடிவில்லாத தேடல்கள்"
 #: src/features/help/HelpTop.tsx
 msgid "searches, {0} without a result"
 msgstr "தேடல்கள், {0} முடிவு இல்லாதவை"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Sent"
-msgstr "அனுப்பப்பட்டவை"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Sent in a chat"
-msgstr "அரட்டையில் அனுப்பப்பட்டது"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -993,10 +920,6 @@ msgstr "பக்கங்கள் பார்வையாளர்களு�
 msgid "The read-only sign-in of this migration is reused."
 msgstr "இந்த இடம்பெயர்வின் படிக்க மட்டும் உள்நுழைவு மீண்டும் பயன்படுத்தப்படும்."
 
-#: src/features/help/ArticleDetails.tsx
-msgid "This article"
-msgstr "இந்தக் கட்டுரை"
-
 #: src/features/help/ArticleReaders.tsx
 msgid "This article is published, so only members who may publish can change this."
 msgstr "இந்தக் கட்டுரை வெளியிடப்பட்டுள்ளது, எனவே வெளியிடும் உரிமை உள்ள உறுப்பினர்கள் மட்டுமே இதை மாற்ற முடியும்."
@@ -1021,10 +944,6 @@ msgstr "அரட்டையில் அனுப்பிய முறைக�
 msgid "Title"
 msgstr "தலைப்பு"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Top articles"
-msgstr "அதிகம் படிக்கப்பட்ட கட்டுரைகள்"
-
 #: src/features/help/CollectionForm.tsx
 msgid "Top level"
 msgstr "உயர்நிலை"
@@ -1032,6 +951,10 @@ msgstr "உயர்நிலை"
 #: src/features/help/ArticlePage.tsx
 msgid "Translation deleted"
 msgstr "மொழிபெயர்ப்பு நீக்கப்பட்டது"
+
+#: src/features/help/Articles.tsx
+msgid "Translations"
+msgstr "Translations"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticlePage.tsx
@@ -1051,11 +974,14 @@ msgstr "இந்த மொழிபெயர்ப்பின் வெளி�
 msgid "Unpublished"
 msgstr "வெளியிடப்படவில்லை"
 
+#: src/features/help/Articles.tsx
+msgid "Unpublished changes"
+msgstr "வெளியிடப்படாத மாற்றங்கள்"
+
 #: src/features/help/ArticleTable.tsx
 msgid "Untitled"
 msgstr "தலைப்பு இல்லை"
 
-#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "புதுப்பிக்கப்பட்டது"
@@ -1080,21 +1006,18 @@ msgstr "பக்கத்தில் காண்க"
 msgid "View the public page"
 msgstr "பொதுப் பக்கத்தைப் பார்"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Views"
-msgstr "பார்வைகள்"
-
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
 
+#: src/features/help/HelpPage.tsx
 #: src/features/help/HelpTop.tsx
 msgid "What readers did"
 msgstr "வாசகர்கள் செய்தவை"
 
-#: src/features/help/SearchGaps.tsx
-msgid "What visitors read"
-msgstr "பார்வையாளர்கள் படிப்பவை"
+#: src/features/help/ArticleDetails.tsx
+msgid "Where"
+msgstr "Where"
 
 #: src/features/help/ArticleReaders.tsx
 #: src/features/help/Articles.tsx

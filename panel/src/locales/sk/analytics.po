@@ -306,10 +306,6 @@ msgstr "Asistenti AI"
 msgid "Alerts and reports"
 msgstr "Upozornenia a správy"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "Všetko"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "Všetky udalosti"
@@ -506,7 +502,6 @@ msgstr "Návštevníci, ktorí súhlasili, si ponechajú trvalé ID a prihlásen
 msgid "Consented visitors keep a persistent id."
 msgstr "Návštevníci, ktorí súhlasili, si ponechajú trvalé ID."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "Iba návštevníci, ktorí súhlasili"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Udalosť {event} s {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "Nový {kind}: {value} s {count}, žiadne v porovnávaných dňoch."
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "Nový {kind}: {value}. {metric}: {now}, žiadne v porovnávaných dňoch."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "Noví a vracajúci sa"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "Správa"
 msgid "Report pages"
 msgstr "Stránky reportov"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "Retencia"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "Týždne"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "Čo sa zmenilo"
 

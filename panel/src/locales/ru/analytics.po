@@ -306,10 +306,6 @@ msgstr "ИИ-ассистенты"
 msgid "Alerts and reports"
 msgstr "Оповещения и отчёты"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "Все"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "Все события"
@@ -506,7 +502,6 @@ msgstr "Посетители, давшие согласие, сохраняют 
 msgid "Consented visitors keep a persistent id."
 msgstr "Посетители, давшие согласие, сохраняют постоянный ID."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "Только посетители, давшие согласие"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Событие {event} с {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "Новое {kind}: {value}, {count}, в сравниваемые дни 
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "Новое {kind}: {value}. {metric}: {now}, в сравниваемые дни нет."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "Новые и вернувшиеся"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "Отчёт"
 msgid "Report pages"
 msgstr "Страницы отчёта"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "Удержание"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "Недели"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "Что изменилось"
 

@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# indbakke} other {# indbakker}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# hændelse} other {# hændelser}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# etiket} other {# etiketter}}"
@@ -273,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# indlæg} other {# indlæg}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# produkt} other {# produkter}}"
 
@@ -556,9 +553,9 @@ msgstr "{0} venter"
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
 #: src/components/ChartBlock.tsx
-#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/reports/Figs.tsx
 msgid "{0}, so far"
 msgstr "{0}, indtil videre"
 
@@ -1178,10 +1175,6 @@ msgstr "{n, plural, one {Slet # udsendelse?} other {Slet # udsendelser?}}"
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Slet # udsendelse} other {Slet # udsendelser}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Slet # kladde?} other {Slet # kladder?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Slet # overvågning?} other {Slet # overvågninger?}}"
@@ -1430,10 +1423,6 @@ msgstr "{name} blev godkendt"
 msgid "{name} webhook"
 msgstr "{name}-webhook"
 
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, seneste {days} dage"
-
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
 msgstr "{name}: {problem}"
@@ -1474,7 +1463,6 @@ msgstr "{open, plural, one {# samtale er åben.} other {# samtaler er åbne.}}"
 msgid "{open, plural, one {# conversation} other {# conversations}}"
 msgstr "{open, plural, one {# samtale} other {# samtaler}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{open, plural, one {# discussion waits for a reply} other {# discussions wait for a reply}}"
 msgstr "{open, plural, one {# diskussion venter på et svar} other {# diskussioner venter på et svar}}"
@@ -1512,7 +1500,6 @@ msgstr "{passed, plural, one {# kontrol bestået} other {# kontroller bestået}}
 msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
 msgstr "{passkeys, plural, one {Loginkoder kommer til denne adresse; du har også # adgangsnøgle.} other {Loginkoder kommer til denne adresse; du har også # adgangsnøgler.}}"
 
-#: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
 msgid "{pending, plural, one {# post waits for approval} other {# posts wait for approval}}"
 msgstr "{pending, plural, one {# indlæg venter på godkendelse} other {# indlæg venter på godkendelse}}"
@@ -1815,6 +1802,10 @@ msgstr "{subscribers} abonnenter på alle lister"
 msgid "{title} was closed"
 msgstr "{title} blev lukket"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} åbne"
@@ -1968,6 +1959,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Svaret fra {who} til {contact} blev ikke leveret"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2893,7 +2888,7 @@ msgstr "En ZIP-fil med alt, hvad I har om denne person."
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr "En ZIP-fil. Spam, papirkurven, personlige postkasser og kladder er udeladt; vedhæftede filer er kun nævnt ved navn."
+msgstr ""
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
@@ -3114,6 +3109,10 @@ msgstr "Tilføj en abonnent"
 msgid "Add a subscriber to {listName}"
 msgstr "Tilføj en abonnent til {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Tilføj en værdi"
@@ -3263,7 +3262,6 @@ msgid "Add member"
 msgstr "Tilføj medlem"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Tilføj monitor"
@@ -3656,6 +3654,10 @@ msgstr "Alertmanager"
 msgid "Alerts"
 msgstr "Advarsler"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Alerts and notes"
+
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
 msgstr "Alex"
@@ -3688,9 +3690,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Alle"
 
@@ -5178,6 +5177,10 @@ msgstr "Tilbage til teamet"
 msgid "Back to To do"
 msgstr "Tilbage til Skal gøres"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Dårlige bedømmelser"
@@ -5515,7 +5518,6 @@ msgstr "Browser"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Punktliste"
 
@@ -5782,10 +5784,6 @@ msgstr "Cc"
 #: src/features/public/OwnDomain.tsx
 msgid "Certificate"
 msgstr "Certifikat"
-
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Certifikatet udløber {date}"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -6423,10 +6421,6 @@ msgstr "CNAME-post"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Kode"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Kodeblok"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -7389,10 +7383,6 @@ msgstr "Kunderne ser det med det samme på siden."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Kunder ser produktets navn og farve i chatten, i dine apps og i e-mails."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Kunder ser disse tilstande på siden. En monitor ændrer selv sin komponents tilstand."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Kunder ser dette navn i chatten, i dine apps og på e-mails."
@@ -7435,7 +7425,6 @@ msgid "Daily uptime"
 msgstr "Daglig oppetid"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Daglig oppetid, 30 dage"
 
@@ -7593,7 +7582,6 @@ msgstr "Stedfortrædere"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7914,7 +7902,6 @@ msgstr "Slet…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Slettet"
@@ -8354,7 +8341,6 @@ msgstr "Færdig med at redigere"
 msgid "Double opt-in"
 msgstr "Dobbelt opt-in"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Nede"
@@ -8452,6 +8438,10 @@ msgstr "Kladde med AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Kladder"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9101,10 +9091,6 @@ msgstr "Ethvert forsøg er mislykkedes siden {since}; hvis det bliver ved med at
 msgid "Every attempt is failing"
 msgstr "Ethvert forsøg fejler"
 
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Alle komponenter fungerer."
-
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
 msgstr "Hver samtale"
@@ -9116,6 +9102,10 @@ msgstr "Alle samtaler i papirkurven, som du må slette ({n}), slettes med det sa
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Every conversation since {since} is in Yuva."
 msgstr "Hver samtale siden {since} er i Yuva."
+
+#: src/features/docs/DocsPage.tsx
+msgid "Every discussion"
+msgstr "Every discussion"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Every imported conversation is closed."
@@ -9552,7 +9542,7 @@ msgstr "Udfylder editoren, når makroen vælges; agenten kan ændre den før afs
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "Filter"
 
@@ -10368,10 +10358,6 @@ msgstr "Har en åben samtale"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Har vedhæftede filer"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "har ikke bekræftet"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -11634,7 +11620,6 @@ msgstr "Den modtager ikke længere notifikationer."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Kursiv"
 
@@ -11946,7 +11931,6 @@ msgstr "Etiketter sorterer samtaler efter emne, fx fakturering eller fejl."
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12852,11 +12836,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "Mails sendes mellem {start} og {end} {city}-tid ({utcStart}–{utcEnd} UTC) og fortsætter næste dag."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "primær"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Primær"
@@ -13024,6 +13003,10 @@ msgstr "Markér dette indlæg som spam?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Markér som opdateret"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -13531,22 +13514,6 @@ msgstr "Flere indstillinger"
 #: src/features/conversation/composer/SendButtons.tsx
 msgid "More ways to send"
 msgstr "Flere måder at sende på"
-
-#: src/features/docs/Pages.tsx
-msgid "Most active"
-msgstr "Mest aktive"
-
-#: src/features/docs/Pages.tsx
-msgid "Most disliked"
-msgstr "Mest ilde set"
-
-#: src/features/docs/Pages.tsx
-msgid "Most helpful"
-msgstr "Mest nyttige"
-
-#: src/features/docs/Pages.tsx
-msgid "Most liked"
-msgstr "Mest kendte"
 
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/products/ProductMembers.tsx
@@ -14473,6 +14440,10 @@ msgstr "Ingen diskussioner endnu. Læsere starter dem under dine dokumentationss
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "Ingen DKIM-signatur blev bestået, så udsendelser kan ikke sendes. Opsæt DKIM hos din SMTP-udbyder, eller slå Yuva DKIM til nedenfor."
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Ingen kladder venter"
@@ -14652,10 +14623,6 @@ msgstr "Intet medlem matcher."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Ingen beskeder endnu"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Ingen monitor matcher filteret."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15326,13 +15293,8 @@ msgid "Not used"
 msgstr "Bruges ikke"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Virker ikke"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "ikke skrevet"
 
 #: src/features/public/writing/states.tsx
 msgid "Not written"
@@ -15433,10 +15395,6 @@ msgstr "Der er ikke sket noget endnu."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Der er intet her endnu."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Her er intet."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -15707,10 +15665,6 @@ msgstr "Nummer {place} på listen over svartider · ændret {when}"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Nummer {place} på listen over regler · ændret {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Nummereret liste"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16347,7 +16301,6 @@ msgstr "åben"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Åbne"
@@ -16439,7 +16392,6 @@ msgid "Open Enterprise applications"
 msgstr "Åbn Virksomhedsprogrammer"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/docs/Pages.tsx
 msgid "Open feedback"
 msgstr "Åben feedback"
 
@@ -16584,10 +16536,6 @@ msgstr "Åbn svaret"
 msgid "Open the settings"
 msgstr "Åbn indstillingerne"
 
-#: src/features/docs/DocsTop.tsx
-msgid "Open the unanswered"
-msgstr "Åbn de ubesvarede"
-
 #: src/features/settings/ai/TryIt.tsx
 msgid "Open the whole text"
 msgstr "Åbn hele teksten"
@@ -16722,7 +16670,6 @@ msgstr "Sortering"
 msgid "Origin"
 msgstr "Oprindelse"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16767,7 +16714,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "Vores monitor {monitor} har set et problem siden {at}. Vi undersøger det."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Forældet"
 
@@ -17019,10 +16965,6 @@ msgstr "Adgangskode angivet"
 #: src/features/inbox/QueueStats.tsx
 msgid "past"
 msgstr "forbi"
-
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Tidligere"
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
@@ -17294,6 +17236,10 @@ msgstr "Pr. måned (30 dage)"
 #: src/features/reports/ReportFilters.tsx
 msgid "Period"
 msgstr "Periode"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Period and product"
 
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
@@ -17666,7 +17612,6 @@ msgstr "Plan"
 msgid "Plan maintenance"
 msgstr "Planlæg vedligeholdelse"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planlagt"
@@ -17764,10 +17709,6 @@ msgstr "Postadresse"
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Posted by you and marked as the accepted answer."
 msgstr "Postet af dig og markeret som accepteret svar."
-
-#: src/features/docs/DocsTop.tsx
-msgid "Posts waiting for approval appear to readers once you approve them."
-msgstr "Indlæg, der venter på godkendelse, vises for læsere, når du godkender dem."
 
 #: src/lib/enums.ts
 msgid "Preference page"
@@ -18210,7 +18151,6 @@ msgstr "stille minutter"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Citat"
 
@@ -18242,7 +18182,6 @@ msgstr "Rater pr. udsendelse"
 msgid "Rating"
 msgstr "Vurdering"
 
-#: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Vurderinger"
@@ -18494,6 +18433,7 @@ msgid "Recent checks"
 msgstr "Seneste kontroller"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Seneste beskeder"
 
@@ -19398,10 +19338,6 @@ msgstr "Svartidsmålene blev overskredet {a} gange; før {b}."
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Svartider"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Svar, 24 timer"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21109,6 +21045,7 @@ msgstr "Opsætter tenanten…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21220,10 +21157,7 @@ msgstr "Gør søgningen kortere, eller fjern et filter."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Vis"
 
@@ -21241,12 +21175,12 @@ msgid "Show all products, not only {name}"
 msgstr "Vis alle produkter, ikke kun {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a chart"
 msgstr "Vis som diagram"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a table"
 msgstr "Vis som tabel"
 
@@ -21279,6 +21213,7 @@ msgid "Show message text in the notification"
 msgstr "Vis beskedens tekst i notifikationen"
 
 #: src/features/docs/Discussions.tsx
+#: src/features/docs/Pages.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
@@ -21806,6 +21741,10 @@ msgstr "Websted ikke tilladt"
 msgid "Sites"
 msgstr "Websteder"
 
+#: src/features/docs/DocsPage.tsx
+msgid "Sites and ratings"
+msgstr "Sites and ratings"
+
 #: src/features/settings/products/SeenOrigins.tsx
 msgid "Sites that loaded the chat window in the last 90 days, newest first. Updates live."
 msgstr "Websteder, der har indlæst chatvinduet de seneste 90 dage, nyeste først. Opdateres live."
@@ -22132,7 +22071,6 @@ msgid "sort"
 msgstr "sortér"
 
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/Pages.tsx
 msgid "Sort"
 msgstr "Sortér"
 
@@ -22373,8 +22311,6 @@ msgstr "STARTTLS (port 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Tilstand"
@@ -22623,10 +22559,6 @@ msgstr "Abonnenter kan selv tilmelde sig og forlade listen"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Abonnenter bekræfter deres adresse via mail, før de modtager underretninger."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Abonnenter bekræfter først deres adresse pr. mail. Alle får kun de komponenter, de valgte."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -22882,6 +22814,10 @@ msgstr "Mål"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "Mål gemt"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"
@@ -24231,12 +24167,6 @@ msgstr "Den gamle postkasse holder op med at modtage mail for det domæne."
 msgid "the oldest {wait}"
 msgstr "den ældste {wait}"
 
-#. placeholder {0}: formatRelative(oldest.created_at, i18n.locale)
-#. placeholder {1}: oldest.title
-#: src/features/docs/DocsTop.tsx
-msgid "The oldest has waited since {0}: “{1}”."
-msgstr "Den ældste har ventet siden {0}: “{1}”."
-
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
 msgstr "Originalen er ændret, efter at denne oversættelse blev skrevet."
@@ -25124,10 +25054,6 @@ msgstr "De tilmeldte sig på vores websted og bekræftede deres adresse."
 #: src/features/settings/products/Delegates.tsx
 msgid "They stop reading this mailbox at once."
 msgstr "De holder straks op med at læse denne postkasse."
-
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "De blev aldrig vist på siden."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
@@ -26671,7 +26597,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Afmeld de valgte abonnenter ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "afmeldt"
 
@@ -26786,7 +26711,6 @@ msgstr "Unavngivet udsendelse"
 msgid "Untitled conversation"
 msgstr "Samtale uden titel"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Oppe"
@@ -27214,6 +27138,10 @@ msgstr "Meget stor postkasse? Start med en Google Takeout-fil"
 msgid "via {app}"
 msgstr "via {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "Visning"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -27362,7 +27290,6 @@ msgid "Visits to your sites with utm_campaign={campaign} since sending started, 
 msgstr "Besøg på dine websteder med utm_campaign={campaign} siden afsendelsen startede, talt af Analytics uden cookies."
 
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/docs/Discussions.tsx
 msgid "Votes"
 msgstr "Stemmer"
 
@@ -27439,8 +27366,6 @@ msgstr "Venter du på en invitation? Åbn linket i e-mailen; du behøver ikke op
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/docs/DocsTop.tsx
-#: src/features/docs/Pages.tsx
 #: src/features/docs/Queue.tsx
 #: src/features/settings/AddressState.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -27685,6 +27610,7 @@ msgid "What can the roles do?"
 msgstr "Hvad kan rollerne?"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "Hvad der ændrede sig"
 
@@ -27728,7 +27654,6 @@ msgstr "Hvad hver kolonne indeholder"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Hvad der skete"
 
@@ -28423,10 +28348,6 @@ msgstr "Arbejdsområder"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Hele verden"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Skriv"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

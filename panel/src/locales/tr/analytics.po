@@ -306,10 +306,6 @@ msgstr "Yapay zekâ asistanları"
 msgid "Alerts and reports"
 msgstr "Uyarılar ve raporlar"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "Tümü"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "Tüm olaylar"
@@ -506,7 +502,6 @@ msgstr "İzin veren ziyaretçiler kalıcı bir kimlik tutar, oturum açan kullan
 msgid "Consented visitors keep a persistent id."
 msgstr "İzin veren ziyaretçiler kalıcı bir kimlik tutar."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "Yalnızca izin veren ziyaretçiler"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "{key} = {value} olan {event} olayı"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "Yeni {kind}: {value}, {count}; karşılaştırılan günlerde hiç yoktu
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "Yeni {kind}: {value}. {metric}: {now}; karşılaştırılan günlerde hiç yoktu."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "Yeni ve geri dönen"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "Rapor"
 msgid "Report pages"
 msgstr "Rapor sayfaları"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "Geri dönüş"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "Haftalar"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "Neler değişti"
 

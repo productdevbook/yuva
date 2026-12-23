@@ -1,9 +1,10 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { ActivityIcon, MegaphoneIcon } from "lucide-react"
+import { ActivityIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Page } from "@/components/Page"
-import { UnderlineNav } from "@/components/UnderlineNav"
+import { PageTabs } from "@/components/PageTabs"
+import { PanelDialog } from "@/components/PanelDialog"
 import { StatusBadge } from "@/components/StatusBadge"
 import { Button } from "@/components/ui/button"
 import { OpenButton } from "@/features/public/OpenButton"
@@ -20,13 +21,15 @@ import { IncidentForm } from "@/features/status/IncidentForm"
 import { Incidents } from "@/features/status/Incidents"
 import { MonitorForm } from "@/features/status/MonitorForm"
 import { Monitors } from "@/features/status/Monitors"
+import { useStatusMonitors } from "@/features/status/monitorQueries"
 import { MonitorToken } from "@/features/status/MonitorToken"
 import { Now } from "@/features/status/Now"
 import { RecentNotices } from "@/features/status/RecentNotices"
 import { Reach } from "@/features/status/Reach"
 import { Waiting } from "@/features/status/Waiting"
-import { usePatchStatusPage, useStatusPages, useStatusPreview } from "@/features/status/queries"
+import { useOpenIncidents, usePatchStatusPage, useStatusPages, useStatusPreview } from "@/features/status/queries"
 import { StatusSettings } from "@/features/status/StatusSettings"
+import { isClosed } from "@/features/status/text"
 import { useAddress } from "@/hooks/use-address"
 import type { StatusIncidentKind, StatusMonitorWithToken, StatusPage as Entity } from "@/lib/api"
 import { usePageActions } from "@/lib/pageActions"
@@ -46,7 +49,7 @@ function Preview({ page, onClose }: { page: Entity; onClose: () => void }) {
 }
 
 function Status({ page }: { page: Entity }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { params, set } = useAddress()
   const { go, at } = useGo()
   const { canManage } = useSession()
@@ -61,13 +64,16 @@ function Status({ page }: { page: Entity }) {
   const [draft, setDraft] = useState<ComponentDraft>()
   const [watching, setWatching] = useState(false)
   const [token, setToken] = useState<StatusMonitorWithToken>()
+  const [aside, setAside] = useState<"waiting" | "notices">()
+  const running = (useOpenIncidents(page.id).data?.items ?? []).filter((i) => !isClosed(i) && i.published_at).length
+  const monitors = useStatusMonitors(page.id).data?.length
   const asked = params.get("tab")
   const part: Part = asked === "incidents" || asked === "monitors" || asked === "subscribers" ? asked : "now"
   const show = (tab: string) => set({ tab: tab === "now" ? "" : tab, view: "", state: "" })
-  const parts: [Part, string][] = [
-    ["now", t`Now`],
+  const parts: [Part, string, number?][] = [
+    ["now", t`Now`, running || undefined],
     ["incidents", t`History`],
-    ["monitors", t`Monitors`],
+    ["monitors", t`Monitors`, monitors || undefined],
     ["subscribers", t`Subscribers`],
   ]
   const { list_id } = page.email_subscribers
@@ -82,8 +88,11 @@ function Status({ page }: { page: Entity }) {
     preview: (onClose) => <Preview page={page} onClose={onClose} />,
     extra: [
       { id: "status-plan", label: t`Plan maintenance`, keys: "M", run: () => setTelling("maintenance") },
+      { id: "status-waiting", label: t`Drafts and expiring certificates`, run: () => setAside("waiting") },
+      { id: "status-notices", label: t`Recent notices`, run: () => setAside("notices") },
       ...(canManage
         ? [
+            { id: "status-monitor-add", label: t`Add monitor`, run: () => setWatching(true) },
             { id: "status-component", label: t`Add component`, run: () => add({ kind: "component" }) },
             { id: "status-group", label: t`Add group`, run: () => add({ kind: "group" }) },
             {
@@ -98,7 +107,7 @@ function Status({ page }: { page: Entity }) {
   })
   const primary = {
     label: t`Report a problem`,
-    icon: <MegaphoneIcon data-icon="inline-start" />,
+    icon: <TriangleAlertIcon aria-hidden className="y-i" size={16} />,
     run: () => setTelling("incident"),
   }
   usePageActions({
@@ -133,10 +142,15 @@ function Status({ page }: { page: Entity }) {
         </PageSub>
       }
       nav={
-        <UnderlineNav
+        <PageTabs
           label={t`Status`}
           current={part}
-          items={parts.map(([key, label]) => ({ key, label, to: at("/status", key === "now" ? {} : { tab: key }) }))}
+          tabs={parts.map(([key, label, count]) => ({
+            key,
+            label,
+            to: at("/status", key === "now" ? {} : { tab: key }),
+            count: count !== undefined && <span className="y-bd">{i18n.number(count)}</span>,
+          }))}
         />
       }
       actions={
@@ -150,23 +164,45 @@ function Status({ page }: { page: Entity }) {
           {menu.menu}
         </>
       }
+      page="Status"
     >
       {menu.rest}
       {part === "incidents" ? (
         <Incidents page={page} />
       ) : part === "monitors" ? (
-        <Monitors page={page} onAdd={() => setWatching(true)} />
+        <Monitors page={page} />
       ) : part === "subscribers" ? (
-        <>
-          <Reach page={page} />
-          <RecentNotices page={page} />
-        </>
+        <Reach page={page} />
       ) : (
         <>
           <Now page={page} />
-          <Waiting page={page} />
           <Components page={page} draft={draft} onDraft={setDraft} />
         </>
+      )}
+      {aside === "waiting" && (
+        <PanelDialog
+          title={<Trans>Drafts and expiring certificates</Trans>}
+          onClose={() => setAside(undefined)}
+          className="sm:max-w-[640px]"
+        >
+          <Waiting
+            page={page}
+            empty={
+              <p className="y-q">
+                <Trans>No draft incident, and no certificate expires soon.</Trans>
+              </p>
+            }
+          />
+        </PanelDialog>
+      )}
+      {aside === "notices" && (
+        <PanelDialog
+          title={<Trans>Recent notices</Trans>}
+          onClose={() => setAside(undefined)}
+          className="sm:max-w-[640px]"
+        >
+          <RecentNotices page={page} />
+        </PanelDialog>
       )}
       {telling && (
         <IncidentForm

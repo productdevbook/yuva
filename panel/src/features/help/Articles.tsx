@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react"
 
 import { ListError } from "@/components/ListError"
 import { ListEmpty, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
-import { ListColumnsButton, ListPager, useHiddenColumns, usePager } from "@/components/ListControls"
+import { ListPager, usePager } from "@/components/ListControls"
 import { Button } from "@/components/ui/button"
 import { ArticleBulk, nameArticle } from "@/features/help/ArticleBulk"
 import { ArticleTable } from "@/features/help/ArticleTable"
@@ -85,7 +85,6 @@ export function Articles({
       ? loaded.toSorted((a, b) => rank(a) - rank(b) || a.position - b.position)
       : loaded
   const complete = !!report && report.top_articles.length < 20
-  const [hidden, setHidden] = useHiddenColumns("help-articles", ["helpful", "conversations"])
   const scope = `${center.id}|${needle}|${state}|${visibility}|${collection}|${sort.key}|${sort.desc}`
   const pager = usePager(items, {
     more: articles.hasNextPage,
@@ -105,11 +104,21 @@ export function Articles({
     title: t`Articles`,
     actions: [{ id: "help-search", label: search, run: () => input.current?.focus() }],
   })
-  const narrowed = !!q || !!visibility || !!collection
+  const narrowed = !!q || !!visibility || !!collection || state === "changed"
   const blank = !!articles.data && items.length === 0 && !narrowed
   const { articles: all, published_articles: published } = center.counts
   const pick = (v: string) => set({ state: v === ANY ? "" : v })
   const fields: FilterField[] = [
+    {
+      key: "changed",
+      label: t`Translations`,
+      value: state === "changed" ? "changed" : ANY,
+      options: [
+        [ANY, t`Every article`],
+        ["changed", t`Unpublished changes`],
+      ],
+      onChange: (v) => pick(v),
+    },
     {
       key: "readers",
       label: t`Who can read this`,
@@ -143,12 +152,11 @@ export function Articles({
       <ListFrame>
         <ListTabs
           label={t`Status`}
-          current={state ?? ANY}
+          current={state === "changed" ? ANY : (state ?? ANY)}
           tabs={[
             { key: ANY, label: t`All`, count: all, onPick: () => pick(ANY) },
             { key: "published", label: t`Published`, count: published, onPick: () => pick("published") },
             { key: "draft", label: t`Drafts`, count: all - published, onPick: () => pick("draft") },
-            { key: "changed", label: t`Changed`, onPick: () => pick("changed") },
           ]}
         />
         {!blank && (
@@ -156,15 +164,6 @@ export function Articles({
             <ListTools>
               <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
               <PickFilter fields={fields} />
-              <ListColumnsButton
-                columns={[
-                  { key: "helpful", label: t`Helpful` },
-                  { key: "conversations", label: t`Conversations` },
-                  { key: "updated", label: t`Updated` },
-                ]}
-                hidden={hidden}
-                onChange={setHidden}
-              />
             </ListTools>
             <PickChips fields={fields} onClear={clear} />
           </>
@@ -196,7 +195,6 @@ export function Articles({
             collections={collections}
             list={list}
             stats={{ get: (id) => stats.get(id), complete }}
-            hidden={hidden}
             days={report?.days ?? 30}
             sort={sort.head}
             bulk={
@@ -214,14 +212,6 @@ export function Articles({
           <ListPager pager={pager} count={(n) => <Plural value={n} one="# article" other="# articles" />} />
         )}
       </ListFrame>
-      {items.length > 0 && !hidden.includes("conversations") && (
-        <p className="text-[13px] text-ink-quiet">
-          <Trans>
-            Reads, helpful and conversations count the last {report?.days ?? 30} days. Conversations are the ones a
-            reader started right after reading the article.
-          </Trans>
-        </p>
-      )}
     </>
   )
 }

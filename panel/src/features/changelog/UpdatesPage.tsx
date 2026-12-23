@@ -5,6 +5,7 @@ import { MegaphoneIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Page } from "@/components/Page"
+import { PanelDialog } from "@/components/PanelDialog"
 import { Button } from "@/components/ui/button"
 import { ChangelogPreview } from "@/features/changelog/ChangelogPreview"
 import { ChangelogSettings } from "@/features/changelog/ChangelogSettings"
@@ -12,6 +13,8 @@ import { CreateChangelog } from "@/features/changelog/CreateChangelog"
 import { Entries } from "@/features/changelog/Entries"
 import { NewEntry } from "@/features/changelog/NewEntry"
 import { useChangelogs, useUpdateChangelog } from "@/features/changelog/queries"
+import { UpdatesStats } from "@/features/changelog/UpdatesStats"
+import { useMailed } from "@/features/changelog/useMailed"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { PageList } from "@/features/public/PageList"
 import { PageSub } from "@/features/public/PageSub"
@@ -20,17 +23,21 @@ import { usePageMenu } from "@/features/public/usePageMenu"
 import { usePublicPage } from "@/features/public/usePublicPage"
 import { useAddress } from "@/hooks/use-address"
 import type { Changelog, Inbox } from "@/lib/api"
-import { usePageActions } from "@/lib/pageActions"
+import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 
 function Updates({
   changelogs,
   menu,
   notice,
+  stats,
+  onStats,
 }: {
   changelogs: Changelog[]
   menu: React.ReactNode
   notice?: React.ReactNode
+  stats: boolean
+  onStats: (open: boolean) => void
 }) {
   const { t } = useLingui()
   const { params, set } = useAddress()
@@ -49,7 +56,7 @@ function Updates({
   })
   const button = (
     <Button title={`${label} (c)`} onClick={() => setWriting(true)}>
-      <PlusIcon data-icon="inline-start" />
+      <PlusIcon aria-hidden className="y-i" size={16} />
       {label}
     </Button>
   )
@@ -63,15 +70,31 @@ function Updates({
       }
       actions={
         <>
-          {menu}
           {changelogs.some((c) => c.counts.entries > 0) && button}
+          {menu}
         </>
       }
+      page="Updates"
     >
       {notice}
       <Entries changelogs={changelogs} create={button} />
+      {stats && <StatsDialog changelogs={changelogs} onClose={() => onStats(false)} />}
       {writing && <NewEntry changelogs={changelogs} onClose={() => setWriting(false)} />}
     </Page>
+  )
+}
+
+function useReachItem(open: (on: boolean) => void): PageAction {
+  const { t } = useLingui()
+  return { id: "updates-reach", label: t`Posts and reach`, run: () => open(true) }
+}
+
+function StatsDialog({ changelogs, onClose }: { changelogs: Changelog[]; onClose: () => void }) {
+  const mailed = useMailed(changelogs)
+  return (
+    <PanelDialog title={<Trans>Posts and reach</Trans>} onClose={onClose} className="sm:max-w-[640px]">
+      <UpdatesStats changelogs={changelogs} mailed={mailed} />
+    </PanelDialog>
   )
 }
 
@@ -81,35 +104,48 @@ function OneChangelog({ changelog }: { changelog: Changelog }) {
   const { set } = useAddress()
   const { canManage } = useSession()
   const save = useUpdateChangelog(changelog.id)
+  const [stats, setStats] = useState(false)
+  const reach = useReachItem(setStats)
   const menu = usePageMenu({
     title: t`Updates`,
     page: changelog,
     save,
     preview: (onClose) => <ChangelogPreview changelog={changelog} onClose={onClose} />,
-    extra: canManage
-      ? [
-          { id: "updates-lists", label: t`Subscribers`, run: () => go("/broadcasts/lists") },
-          { id: "updates-settings", label: t`Settings`, run: () => set({ tab: "settings" }) },
-        ]
-      : [],
+    extra: [
+      reach,
+      ...(canManage
+        ? [
+            { id: "updates-lists", label: t`Subscribers`, run: () => go("/broadcasts/lists") },
+            { id: "updates-settings", label: t`Settings`, run: () => set({ tab: "settings" }) },
+          ]
+        : []),
+    ],
   })
-  return <Updates changelogs={[changelog]} menu={menu.menu} notice={menu.rest} />
+  return <Updates changelogs={[changelog]} menu={menu.menu} notice={menu.rest} stats={stats} onStats={setStats} />
 }
 
 function ManyChangelogs({ changelogs, missing }: { changelogs: Changelog[]; missing: Inbox[] }) {
   const { t } = useLingui()
   const [creating, setCreating] = useState(false)
+  const [stats, setStats] = useState(false)
+  const reach = useReachItem(setStats)
+  usePageActions({ title: t`Updates`, actions: [reach] })
   return (
     <>
       <Updates
         changelogs={changelogs}
+        stats={stats}
+        onStats={setStats}
         menu={
-          missing.length > 0 && (
-            <ActionMenu
-              keys
-              groups={[[{ id: "updates-create", label: t`Create changelog`, run: () => setCreating(true) }]]}
-            />
-          )
+          <ActionMenu
+            keys
+            groups={[
+              [reach],
+              missing.length > 0
+                ? [{ id: "updates-create", label: t`Create changelog`, run: () => setCreating(true) }]
+                : [],
+            ]}
+          />
         }
       />
       {creating && <CreateChangelog inboxes={missing} onClose={() => setCreating(false)} />}

@@ -7,7 +7,6 @@ import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { ListEmpty, ListFrame, ListSearch } from "@/components/List"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { ItemGroup } from "@/components/ui/item"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { ANY, ListFilter, type FilterField } from "@/features/public/ListFilter"
 import { IdeaCard } from "@/features/roadmap/IdeaCard"
@@ -27,14 +26,12 @@ function Column({
   stage,
   count,
   list,
-  wide,
   empty,
   children,
 }: {
   stage: IdeaStage
   count: number
   list: Ideas
-  wide: boolean
   empty: boolean
   children: React.ReactNode
 }) {
@@ -45,31 +42,29 @@ function Column({
     <section
       ref={setNodeRef}
       aria-label={text.stage[stage]}
-      className={cn(
-        "flex min-w-0 flex-col gap-2 rounded-xl border bg-background p-2",
-        isOver && "border-brand bg-brand-tint",
-        wide && "max-w-2xl"
-      )}
+      className={cn("y-lane", isOver && "border-(--b) bg-(--acz)")}
     >
-      <h2 className="flex items-center justify-between gap-2 px-2 py-1 text-sm leading-5 font-semibold">
+      <h2>
         {text.stage[stage]}
-        <span className="font-normal text-ink-quiet tabular-nums">{i18n.number(count)}</span>
+        <span className="y-q">{i18n.number(count)}</span>
       </h2>
       {list.isPending ? (
         <RowSkeletons count={3} />
       ) : empty ? (
-        <p className="p-2 text-[13px] text-ink-quiet">
+        <p className="y-s13 y-q p-2">
           <Trans>None for this product.</Trans>
         </p>
       ) : (
-        <ItemGroup className="gap-2!">{children}</ItemGroup>
+        <div role="list" className="flex flex-col gap-2">
+          {children}
+        </div>
       )}
       <MoreButton query={list} />
     </section>
   )
 }
 
-export function Columns({ boards, create }: { boards: Board[]; create: React.ReactNode }) {
+export function Columns({ boards, create, tools }: { boards: Board[]; create: React.ReactNode; tools: boolean }) {
   const { t } = useLingui()
   const text = useEnumText()
   const { params, set } = useAddress()
@@ -149,10 +144,12 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
     )
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
-        <ListFilter fields={fields} />
-      </div>
+      {tools && (
+        <div className="y-row y-wrap mb-4">
+          <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
+          <ListFilter fields={fields} />
+        </div>
+      )}
       <ErrorAlert error={error} />
       {blank ? (
         <ListFrame>
@@ -167,19 +164,13 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
               if (idea && over && over.id !== idea.stage) move.start(idea, over.id as IdeaStage)
             }}
           >
-            <div
-              className={cn(
-                "grid items-start gap-4",
-                !only && "md:grid-cols-2 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none"
-              )}
-            >
+            <div className="y-board">
               {stages.map((s) => (
                 <Column
                   key={s}
                   stage={s}
                   count={total(s)}
                   list={lists[s]}
-                  wide={!!only}
                   empty={ideasIn(lists[s], boards).length === 0}
                 >
                   {ideasIn(lists[s], boards).map((d) => (
@@ -189,7 +180,6 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
                       to={to(d)}
                       cursor={list.cursorId === d.id}
                       inboxId={boards.length > 1 ? d.inbox_id : undefined}
-                      onMove={(stage) => move.start(d, stage)}
                     />
                   ))}
                 </Column>

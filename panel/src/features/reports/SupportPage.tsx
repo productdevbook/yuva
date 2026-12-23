@@ -1,16 +1,22 @@
 import "@/features/reports/i18n"
 
-import { useLingui } from "@lingui/react/macro"
-import { Suspense } from "react"
-import { Navigate, useRoute } from "@hamur/adapter-react"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { Suspense, useState } from "react"
+import { Navigate, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { PanelDialog } from "@/components/PanelDialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useReportPeriod, type ReportPeriod } from "@/features/reports/period"
-import { ReportChips, ReportFilter, ReportPeriodPicker } from "@/features/reports/ReportFilters"
+import { ActionMenu } from "@/features/conversation/header/ActionMenu"
+import { useReport } from "@/features/reports/data"
+import { HoursCard } from "@/features/reports/HoursCard"
+import { ReportChips, ReportFilterFields, ReportPeriodPicker } from "@/features/reports/ReportFilters"
 import { PeriodLine, ProductPick, ReportPage } from "@/features/reports/ReportPage"
 import { SupportOverview } from "@/features/reports/SupportOverview"
-import { SUPPORT_TABS, SupportTabs, type SupportTab } from "@/features/reports/SupportTabs"
+import { SUPPORT_TABS, useSupportPages, useSupportTitles, type SupportTab } from "@/features/reports/SupportTabs"
+import { TargetsCard } from "@/features/reports/targets/TargetsCard"
+import { WhyFirstReply } from "@/features/reports/WhyFirstReply"
 import { useQueryString } from "@/hooks/use-query"
 import { address } from "@/lib/address"
 import { lazy } from "@/lib/lazy"
@@ -47,8 +53,61 @@ function Body({ tab, period }: { tab: SupportTab; period: ReportPeriod }) {
   )
 }
 
+function MoreFigures({ period }: { period: ReportPeriod }) {
+  const data = useReport(period.query, period.valid).data
+  return (
+    <div className="flex flex-col gap-4">
+      <TargetsCard targets={data?.targets} totals={data?.totals} product={period.product} />
+      {period.preset !== "today" && <WhyFirstReply period={period} />}
+      <HoursCard period={period} />
+    </div>
+  )
+}
+
+function Menu({ tab, period }: { tab: SupportTab; period: ReportPeriod }) {
+  const { t } = useLingui()
+  const { navigate } = useRouter()
+  const pages = useSupportPages(tab)
+  const [open, setOpen] = useState<"filter" | "more">()
+  const close = () => setOpen(undefined)
+  return (
+    <>
+      <ActionMenu
+        keys
+        groups={[
+          pages.map((p) => ({ id: `reports-${p.key}`, label: p.label, run: () => void navigate(p.to) })),
+          [
+            ...(tab !== "ai" ? [{ id: "reports-filter", label: t`Filter`, run: () => setOpen("filter") }] : []),
+            ...(tab === "overview"
+              ? [{ id: "reports-more", label: t`Targets, first reply and busy hours`, run: () => setOpen("more") }]
+              : []),
+          ],
+        ]}
+      />
+      {open === "filter" && (
+        <PanelDialog title={<Trans>Filter</Trans>} onClose={close} className="sm:max-w-[560px]">
+          <div className="flex flex-col gap-4">
+            <ProductPick />
+            <ReportFilterFields period={period} split={tab === "overview"} />
+          </div>
+        </PanelDialog>
+      )}
+      {open === "more" && (
+        <PanelDialog
+          title={<Trans>Targets, first reply and busy hours</Trans>}
+          onClose={close}
+          className="sm:max-w-[640px]"
+        >
+          <MoreFigures period={period} />
+        </PanelDialog>
+      )}
+    </>
+  )
+}
+
 export function SupportPage() {
   const { t } = useLingui()
+  const titles = useSupportTitles()
   const part = useRoute("reports-part").params.part?.join("/") ?? ""
   const search = useQueryString()
   const period = useReportPeriod()
@@ -71,14 +130,12 @@ export function SupportPage() {
     ) : undefined
   return (
     <ReportPage
-      title={t`Support`}
+      title={tab === "overview" ? t`Support` : titles[tab]}
       meta={period.valid && <PeriodLine range={period.range} today={period.today} />}
-      tabs={<SupportTabs current={tab} />}
       actions={
         <>
           <ReportPeriodPicker period={period} />
-          <ProductPick />
-          {tab !== "ai" && <ReportFilter period={period} split={tab === "overview"} />}
+          <Menu tab={tab} period={period} />
         </>
       }
       aside={aside}
