@@ -7898,6 +7898,7 @@ msgstr "Видаляє її компоненти, інциденти, моніт
 msgid "Deliver replies at once"
 msgstr "Доставляти відповіді одразу"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Відправник не готовий: {name}, {problem}. Надси�
 msgid "Sender saved"
 msgstr "Відправника збережено"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

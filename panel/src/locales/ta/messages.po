@@ -7898,6 +7898,7 @@ msgstr "இதன் கூறுகள், சம்பவங்கள், க�
 msgid "Deliver replies at once"
 msgstr "பதில்களை உடனே வழங்கு"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "அனுப்புநர் தயாராகவில்லை: {na
 msgid "Sender saved"
 msgstr "அனுப்புநர் சேமிக்கப்பட்டது"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

@@ -7898,6 +7898,7 @@ msgstr "コンポーネント、インシデント、モニター、日ごとの
 msgid "Deliver replies at once"
 msgstr "返信をすぐに配信"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "送信者の準備ができていません：{name}、{problem}。修正
 msgid "Sender saved"
 msgstr "送信者を保存しました"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

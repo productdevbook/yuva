@@ -7898,6 +7898,7 @@ msgstr "ଏହାର କମ୍ପୋନେଣ୍ଟ, ଘଟଣା, ମନିଟ�
 msgid "Deliver replies at once"
 msgstr "ଉତ୍ତର ତୁରନ୍ତ ପହଞ୍ଚାନ୍ତୁ"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "ପ୍ରେରକ ପ୍ରସ୍ତୁତ ନୁହେଁ: {name}, {pr
 msgid "Sender saved"
 msgstr "ପ୍ରେରକ ସେଭ୍ ହେଲା"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

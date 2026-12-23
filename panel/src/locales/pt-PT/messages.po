@@ -7898,6 +7898,7 @@ msgstr "Elimina os seus componentes, incidentes, monitores e histórico diário.
 msgid "Deliver replies at once"
 msgstr "Entregar as respostas de imediato"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Remetente não está pronto: {name}, {problem}. O envio não pode começ
 msgid "Sender saved"
 msgstr "Remetente guardado"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

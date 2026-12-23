@@ -7898,6 +7898,7 @@ msgstr "Löscht Komponenten, Vorfälle, Monitore und den Tagesverlauf. Die öffe
 msgid "Deliver replies at once"
 msgstr "Antworten sofort zustellen"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Absender nicht bereit: {name}, {problem}. Das Senden kann erst starten, 
 msgid "Sender saved"
 msgstr "Absender gespeichert"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

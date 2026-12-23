@@ -7898,6 +7898,7 @@ msgstr "Smaže její komponenty, incidenty, monitory a historii dnů. Veřejná 
 msgid "Deliver replies at once"
 msgstr "Doručit odpovědi okamžitě"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Odesílatel není připraven: {name}, {problem}. Odesílání nelze zah�
 msgid "Sender saved"
 msgstr "Odesílatel uložen"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

@@ -7898,6 +7898,7 @@ msgstr "Elimina els components, incidents, monitors i l’historial per dies. L�
 msgid "Deliver replies at once"
 msgstr "Lliura les respostes a l’instant"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Remitent no a punt: {name}, {problem}. L’enviament no pot començar fi
 msgid "Sender saved"
 msgstr "Remitent desat"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

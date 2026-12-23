@@ -7898,6 +7898,7 @@ msgstr "Usuwa komponenty, incydenty, monitory i historię dni. Adres publiczny p
 msgid "Deliver replies at once"
 msgstr "Dostarczaj odpowiedzi od razu"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Nadawca nie jest gotowy: {name}, {problem}. Wysyłanie nie może się ro
 msgid "Sender saved"
 msgstr "Zapisano nadawcę"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

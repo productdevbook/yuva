@@ -7898,6 +7898,7 @@ msgstr "याचे घटक, घटना, मॉनिटर आणि द�
 msgid "Deliver replies at once"
 msgstr "उत्तरे लगेच पाठवा"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "प्रेषक तयार नाही: {name}, {problem}. दु�
 msgid "Sender saved"
 msgstr "प्रेषक जतन केला"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

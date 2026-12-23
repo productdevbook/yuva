@@ -7898,6 +7898,7 @@ msgstr "ลบคอมโพเนนต์ เหตุการณ์ มอ�
 msgid "Deliver replies at once"
 msgstr "ส่งการตอบกลับทันที"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "ผู้ส่งยังไม่พร้อม: {name}, {problem} �
 msgid "Sender saved"
 msgstr "บันทึกผู้ส่งแล้ว"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

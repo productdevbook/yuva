@@ -7898,6 +7898,7 @@ msgstr "Xóa các thành phần, sự cố, trình giám sát và lịch sử th
 msgid "Deliver replies at once"
 msgstr "Gửi câu trả lời ngay"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Người gửi chưa sẵn sàng: {name}, {problem}. Không thể bắt 
 msgid "Sender saved"
 msgstr "Đã lưu người gửi"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

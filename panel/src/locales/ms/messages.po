@@ -7898,6 +7898,7 @@ msgstr "Memadam komponen, insiden, monitor dan sejarah harian. Alamat awam berhe
 msgid "Deliver replies at once"
 msgstr "Hantar balasan serta-merta"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Penghantar belum sedia: {name}, {problem}. Penghantaran tidak dapat berm
 msgid "Sender saved"
 msgstr "Penghantar disimpan"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

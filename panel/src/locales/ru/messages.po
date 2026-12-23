@@ -7898,6 +7898,7 @@ msgstr "Удаляет компоненты, инциденты, монитор�
 msgid "Deliver replies at once"
 msgstr "Доставлять ответы сразу"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Отправитель не готов: {name}, {problem}. Отправ�
 msgid "Sender saved"
 msgstr "Отправитель сохранён"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

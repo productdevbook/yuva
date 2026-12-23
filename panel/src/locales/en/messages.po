@@ -7892,6 +7892,7 @@ msgstr "Deletes its components, incidents, monitors and day history. The public 
 msgid "Deliver replies at once"
 msgstr "Deliver replies at once"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20460,6 +20461,7 @@ msgstr "Sender not ready: {name}, {problem}. Sending cannot start until it is fi
 msgid "Sender saved"
 msgstr "Sender saved"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

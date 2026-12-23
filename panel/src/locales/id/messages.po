@@ -7898,6 +7898,7 @@ msgstr "Menghapus komponen, insiden, monitor, dan riwayat harian. Alamat publik 
 msgid "Deliver replies at once"
 msgstr "Kirim balasan seketika"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Pengirim belum siap: {name}, {problem}. Pengiriman tidak dapat dimulai s
 msgid "Sender saved"
 msgstr "Pengirim disimpan"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

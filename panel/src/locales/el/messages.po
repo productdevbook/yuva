@@ -7898,6 +7898,7 @@ msgstr "Διαγράφει τα στοιχεία, τα περιστατικά, �
 msgid "Deliver replies at once"
 msgstr "Άμεση παράδοση απαντήσεων"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Ο αποστολέας δεν είναι έτοιμος: {name}, {probl
 msgid "Sender saved"
 msgstr "Ο αποστολέας αποθηκεύτηκε"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

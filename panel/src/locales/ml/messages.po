@@ -7898,6 +7898,7 @@ msgstr "ഇതിലെ ഘടകങ്ങൾ, സംഭവങ്ങൾ, മോ�
 msgid "Deliver replies at once"
 msgstr "മറുപടികൾ ഉടൻ എത്തിക്കുക"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "അയയ്ക്കുന്നയാൾ തയ്യാറല്ല: 
 msgid "Sender saved"
 msgstr "അയയ്ക്കുന്നയാളെ സേവ് ചെയ്തു"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

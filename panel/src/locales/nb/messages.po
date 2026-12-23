@@ -7898,6 +7898,7 @@ msgstr "Sletter komponentene, hendelsene, overvÃ¥kerne og dagshistorikken. Den o
 msgid "Deliver replies at once"
 msgstr "Lever svar med en gang"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Avsenderen er ikke klar: {name}, {problem}. Sendingen kan ikke starte fÃ
 msgid "Sender saved"
 msgstr "Avsender lagret"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

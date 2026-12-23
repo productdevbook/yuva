@@ -7898,6 +7898,7 @@ msgstr "এর কম্পোনেন্ট, ঘটনা, মনিটর এ
 msgid "Deliver replies at once"
 msgstr "উত্তর সঙ্গে সঙ্গে পাঠান"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "প্রেরক প্রস্তুত নয়: {name}, {problem}
 msgid "Sender saved"
 msgstr "প্রেরক সংরক্ষিত"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

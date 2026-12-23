@@ -7898,6 +7898,7 @@ msgstr "Elimina i suoi componenti, incidenti, monitor e la cronologia giornalier
 msgid "Deliver replies at once"
 msgstr "Consegna subito le risposte"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Mittente non pronto: {name}, {problem}. L’invio non può partire finch
 msgid "Sender saved"
 msgstr "Mittente salvato"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

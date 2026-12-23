@@ -7898,6 +7898,7 @@ msgstr "Bileşenleri, olayları, monitörleri ve gün geçmişi silinir. Herkese
 msgid "Deliver replies at once"
 msgstr "Yanıtları hemen ilet"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Gönderen hazır değil: {name}, {problem}. Bu düzeltilene kadar gönde
 msgid "Sender saved"
 msgstr "Gönderen kaydedildi"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

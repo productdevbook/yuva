@@ -7898,6 +7898,7 @@ msgstr "מוחק את הרכיבים, האירועים, המוניטורים ו�
 msgid "Deliver replies at once"
 msgstr "מסירת תשובות מיד"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "השולח לא מוכן: {name}, {problem}. אי אפשר להתחיל 
 msgid "Sender saved"
 msgstr "השולח נשמר"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

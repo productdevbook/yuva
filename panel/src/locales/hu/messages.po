@@ -7898,6 +7898,7 @@ msgstr "Törli az összetevőit, incidenseit, figyelőit és a napi előzményei
 msgid "Deliver replies at once"
 msgstr "Válaszok azonnali kézbesítése"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "A feladó nem kész: {name}, {problem}. A küldés nem indulhat el, amí
 msgid "Sender saved"
 msgstr "Feladó mentve"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

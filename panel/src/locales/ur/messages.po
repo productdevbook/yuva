@@ -7898,6 +7898,7 @@ msgstr "اس کے اجزا، واقعات، مانیٹرز اور روزانہ �
 msgid "Deliver replies at once"
 msgstr "جوابات فوراً پہنچائیں"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "بھیجنے والا تیار نہیں: {name}، {problem}۔ جب تک 
 msgid "Sender saved"
 msgstr "بھیجنے والا محفوظ ہو گیا"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

@@ -7898,6 +7898,7 @@ msgstr "Șterge componentele, incidentele, monitoarele și istoricul zilelor. Ad
 msgid "Deliver replies at once"
 msgstr "Livrează răspunsurile imediat"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Expeditor nepregătit: {name}, {problem}. Trimiterea nu poate începe p�
 msgid "Sender saved"
 msgstr "Expeditor salvat"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

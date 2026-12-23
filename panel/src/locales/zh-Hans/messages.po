@@ -7898,6 +7898,7 @@ msgstr "将删除其组件、事件、监控和每日历史记录。公开地址
 msgid "Deliver replies at once"
 msgstr "立即发送回复"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "发件人未就绪：{name}，{problem}。问题修复前无法开始发
 msgid "Sender saved"
 msgstr "发件人已保存"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

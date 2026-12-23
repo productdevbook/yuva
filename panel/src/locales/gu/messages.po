@@ -7898,6 +7898,7 @@ msgstr "તેના ઘટકો, ઘટનાઓ, મૉનિટર અને
 msgid "Deliver replies at once"
 msgstr "જવાબ તરત પહોંચાડો"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "મોકલનાર તૈયાર નથી: {name}, {problem}. ત�
 msgid "Sender saved"
 msgstr "મોકલનાર સાચવ્યો"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

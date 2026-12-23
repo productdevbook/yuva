@@ -7898,6 +7898,7 @@ msgstr "इसके कॉम्पोनेंट, घटनाएँ, मॉ�
 msgid "Deliver replies at once"
 msgstr "जवाब तुरंत भेजें"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "भेजने वाला तैयार नहीं: {name}, {prob
 msgid "Sender saved"
 msgstr "भेजने वाला सहेजा गया"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

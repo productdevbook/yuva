@@ -7898,6 +7898,7 @@ msgstr "ਇਸ ਦੇ ਕੰਪੋਨੈਂਟ, ਘਟਨਾਵਾਂ, ਮਾਨ
 msgid "Deliver replies at once"
 msgstr "ਜਵਾਬ ਤੁਰੰਤ ਡਿਲੀਵਰ ਕਰੋ"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "ਭੇਜਣ ਵਾਲਾ ਤਿਆਰ ਨਹੀਂ: {name}, {problem}�
 msgid "Sender saved"
 msgstr "ਭੇਜਣ ਵਾਲਾ ਸੰਭਾਲਿਆ ਗਿਆ"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx

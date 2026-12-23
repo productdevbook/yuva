@@ -7898,6 +7898,7 @@ msgstr "Verwijdert de onderdelen, incidenten, monitors en dagelijkse historie. H
 msgid "Deliver replies at once"
 msgstr "Antwoorden direct bezorgen"
 
+#: src/app/places.ts
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20466,6 +20467,7 @@ msgstr "Afzender niet klaar: {name}, {problem}. Verzenden kan pas starten als di
 msgid "Sender saved"
 msgstr "Afzender opgeslagen"
 
+#: src/app/places.ts
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
