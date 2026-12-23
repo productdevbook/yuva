@@ -4,7 +4,8 @@ import { useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { ChangeButton, SettingCard, SettingRow } from "@/components/SettingRow"
-import { CheckLine, Dot, RadioList } from "@/components/SettingsBlocks"
+import { Pill } from "@/components/Pill"
+import { CheckLine, RadioList } from "@/components/SettingsBlocks"
 import { Input } from "@/components/ui/input"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { LinkForm } from "@/features/linking/LinkForm"
@@ -172,14 +173,23 @@ function BroadcastsDialog({ b, onClose }: { b: WorkspaceBroadcasts; onClose: () 
   )
 }
 
+function State({ tone, children }: { tone: "good" | "warn" | "bad"; children: React.ReactNode }) {
+  return (
+    <Pill tone={tone}>
+      <span aria-hidden className="y-dt" />
+      {children}
+    </Pill>
+  )
+}
+
 function BroadcastRows({ b, onEdit }: { b: WorkspaceBroadcasts; onEdit?: () => void }) {
   const { t, i18n } = useLingui()
   const num = new Intl.NumberFormat(i18n.locale)
   const state = {
-    allowed: <Dot tone="good">{t`Can send`}</Dot>,
-    approval_required: <Dot tone="warn">{t`Needs approval`}</Dot>,
-    approval_requested: <Dot tone="warn">{t`Waiting for approval`}</Dot>,
-    suspended: <Dot tone="late">{t`Suspended`}</Dot>,
+    allowed: <State tone="good">{t`Can send`}</State>,
+    approval_required: <State tone="warn">{t`Needs approval`}</State>,
+    approval_requested: <State tone="warn">{t`Waiting for approval`}</State>,
+    suspended: <State tone="bad">{t`Suspended`}</State>,
   }[b.status]
   const today =
     b.daily_limit === undefined ? (
@@ -198,11 +208,11 @@ function BroadcastRows({ b, onEdit }: { b: WorkspaceBroadcasts; onEdit?: () => v
     <SettingRow
       name={<Trans>Broadcast sending</Trans>}
       value={
-        <span className="flex flex-wrap items-center gap-2">
+        <span className="y-row y-wrap">
           {b.mode !== "off" && today}
-          {b.mode === "off" ? <Dot tone="late">{t`Turned off`}</Dot> : state}
+          {b.mode === "off" ? <State tone="bad">{t`Turned off`}</State> : state}
           {b.mode !== "off" && b.status_at && (
-            <span className="text-[13px] text-ink-quiet">
+            <span className="y-s13 y-q">
               <Trans>since {formatDate(b.status_at, i18n.locale)}</Trans>
             </span>
           )}

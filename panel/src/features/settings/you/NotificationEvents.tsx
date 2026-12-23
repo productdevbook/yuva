@@ -1,12 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useState } from "react"
+import { Fragment, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PickSelect } from "@/components/PickSelect"
 import { Button } from "@/components/ui/button"
-import { Switch } from "@/components/ui/switch"
 import { Card, SaveCard } from "@/components/SettingsCard"
-import { Segments } from "@/components/SettingsBlocks"
+import { Seg } from "@/components/Seg"
+import { SettingRow } from "@/components/SettingRow"
+import { Toggle } from "@/components/Toggle"
 import { MailPreview } from "@/features/settings/you/NotificationPreviews"
 import { PickField } from "@/features/settings/inputs"
 import {
@@ -39,8 +40,8 @@ function Scope({
   const own = (i: Inbox) => settings.inboxes.some((o) => o.inbox_id === i.id)
   if (inboxes.length < 2) return null
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Segments
+    <div className="y-row y-wrap">
+      <Seg
         label={t`Products`}
         value={id ? "one" : "all"}
         options={[
@@ -102,54 +103,57 @@ function AllEvents({ settings, scope }: { settings: NotificationSettings; scope:
         )
       }
       rows={
-        <div className="border-t">
-          <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 px-4 text-sm sm:gap-x-6 sm:px-[18px]">
-            <span className="py-2 text-xs font-medium text-muted-foreground">
+        <>
+          <div className="y-mtx border-t">
+            <span className="y-hd">
               <Trans>Event</Trans>
             </span>
-            <span className="w-12 py-2 text-center text-xs font-medium text-muted-foreground">
+            <span className="y-hd">
               <Trans>Push</Trans>
             </span>
-            <span className="w-12 py-2 text-center text-xs font-medium text-muted-foreground">
+            <span className="y-hd">
               <Trans>E-mail</Trans>
             </span>
             {EVENTS.map((e) => {
               const { label, hint } = text[e]
               return (
-                <div key={e} className="contents">
-                  <span className="flex min-w-0 flex-col border-t py-2.5">
+                <Fragment key={e}>
+                  <span className="y-col items-start">
                     <span>{label}</span>
-                    <span className="text-[13px] text-muted-foreground">{hint}</span>
+                    <span className="y-s13 y-q">{hint}</span>
                   </span>
                   {(["push", "email"] as const).map((way) => (
-                    <span key={way} className="flex h-full w-12 items-center justify-center border-t">
-                      <Switch
-                        aria-label={way === "push" ? t`Push: ${label}` : t`E-mail: ${label}`}
+                    <span key={way}>
+                      <Toggle
+                        label={way === "push" ? t`Push: ${label}` : t`E-mail: ${label}`}
                         checked={events[e][way]}
-                        onCheckedChange={(on) => setEvents({ ...events, [e]: { ...events[e], [way]: on } })}
+                        onChange={(on) => setEvents({ ...events, [e]: { ...events[e], [way]: on } })}
                       />
                     </span>
                   ))}
-                </div>
+                </Fragment>
               )
             })}
           </div>
-          <div className="flex flex-col gap-1 border-t px-4 py-3 sm:px-[18px]">
-            <PickField
-              id="email-delay"
-              label={<Trans>E-mail delay</Trans>}
-              hint={
-                <Trans>
-                  It goes out only if the conversation is still unread by then. Missed reply times, scheduled mail and
-                  mail filters do not wait.
-                </Trans>
-              }
-              value={String(delay)}
-              options={delays.map((m) => [String(m), formatDuration(m * 60, i18n.locale)] as const)}
-              onChange={(m) => setDelay(Number(m))}
-            />
-          </div>
-        </div>
+          <SettingRow
+            className="border-t"
+            name={<Trans>E-mail delay</Trans>}
+            value={
+              <PickSelect
+                label={t`E-mail delay`}
+                value={String(delay)}
+                options={delays.map((m) => [String(m), formatDuration(m * 60, i18n.locale)] as const)}
+                onChange={(m) => setDelay(Number(m))}
+              />
+            }
+            hint={
+              <Trans>
+                It goes out only if the conversation is still unread by then. Missed reply times, scheduled mail and
+                mail filters do not wait.
+              </Trans>
+            }
+          />
+        </>
       }
     >
       {scope}
