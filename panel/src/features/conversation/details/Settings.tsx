@@ -35,7 +35,7 @@ function useAssigneeRow(onOpen: (open: Open) => void): FactRow {
   const assignee = useMemberMap().get(c.assignee_id ?? "")
   const team = useTeams().data?.find((x) => x.id === c.team_id)?.name
   const who = [assignee && (assignee.id === me ? t`You` : memberName(assignee)), team].filter(Boolean).join(" · ")
-  const mayEdit = editable && takers.any
+  const mayEdit = editable && (takers.any || c.assignee_id !== me)
   const open = mayEdit ? () => onOpen("assign") : undefined
   return [
     t`Assignee`,

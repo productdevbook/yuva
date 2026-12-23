@@ -20,6 +20,7 @@ import type { Open } from "@/features/conversation/open"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import type { Conversation } from "@/lib/api"
 import type { PageAction } from "@/lib/pageActions"
+import { useSession } from "@/lib/session"
 import { keyLabel, SHORTCUTS } from "@/lib/shortcuts"
 
 export type ListPlace = { at: number; total: number; prev?: () => void; next?: () => void }
@@ -120,6 +121,7 @@ export function TopBar({
 }) {
   const { t } = useLingui()
   const { c, editable, actions } = useCurrent()
+  const me = useSession().membership.member_id
   const takers = useTakers(c.inbox_id)
   const closed = c.status === "closed"
   useHotkeys(
@@ -176,7 +178,9 @@ export function TopBar({
       >
         {editable && (
           <>
-            {takers.any && <AssignMenu open={open === "assign"} onOpenChange={(o) => onOpen(o ? "assign" : null)} />}
+            {(takers.any || c.assignee_id !== me) && (
+              <AssignMenu open={open === "assign"} onOpenChange={(o) => onOpen(o ? "assign" : null)} />
+            )}
             <SnoozeMenu open={open === "snooze"} onOpenChange={(o) => onOpen(o ? "snooze" : null)} />
             <Button
               variant="outline"
