@@ -32,7 +32,8 @@ import kotlinx.coroutines.delay
 /** The devices that get notifications and the apps signed in as the member. */
 @Composable
 fun DevicesPage(settings: MemberSettings, changes: Changes, onBack: () -> Unit, onOpen: (String) -> Unit) {
-    val openPage = rememberBrowser(changes)
+    var leaving by remember { mutableStateOf<MemberApp?>(null) }
+    var ending by remember { mutableStateOf(emptySet<String>()) }
     val load = suspend {
         coroutineScope {
             val apps = async { settings.loadApps() }
@@ -55,8 +56,13 @@ fun DevicesPage(settings: MemberSettings, changes: Changes, onBack: () -> Unit, 
         val failure = settings.apps.failure
         if (apps != null) {
             Tiles(
-                apps.map { Tile(it.deviceName.ifEmpty { it.clientName }, it.details()) } +
-                    Tile(stringResource(R.string.sign_out_others), trailing = Icons.Outside) { openPage(settings.appsPage) },
+                apps.map { app ->
+                    if (app.current) {
+                        Tile(app.shownName, app.details())
+                    } else {
+                        Tile(app.shownName, app.details(), trailing = Icons.SignOut, isEnabled = app.id !in ending) { leaving = app }
+                    }
+                },
                 stringResource(R.string.signed_in_apps), stringResource(R.string.signed_in_apps_text),
             )
         } else if (failure != null) {
@@ -64,7 +70,30 @@ fun DevicesPage(settings: MemberSettings, changes: Changes, onBack: () -> Unit, 
             StaleNote(failure, null)
         }
     }
+    leaving?.let { app ->
+        AlertDialog(
+            onDismissRequest = { leaving = null },
+            confirmButton = {
+                DangerButton(stringResource(R.string.sign_out)) {
+                    leaving = null
+                    ending += app.id
+                    changes.run {
+                        try {
+                            settings.signOut(app)
+                        } finally {
+                            ending -= app.id
+                        }
+                    }
+                }
+            },
+            dismissButton = { TextButton({ leaving = null }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.cancel)) } },
+            title = { Text(stringResource(R.string.sign_out_app_title, app.shownName)) },
+            text = { Text(stringResource(R.string.sign_out_app_text, "${app.clientName} · ${app.workspaceName}")) },
+        )
+    }
 }
+
+private val MemberApp.shownName get() = deviceName.ifEmpty { clientName }
 
 private val MemberDevice.shownName @Composable get() = name.ifEmpty { stringResource(R.string.unknown_device) }
 

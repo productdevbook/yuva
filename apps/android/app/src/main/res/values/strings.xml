@@ -421,8 +421,9 @@
     <string name="remove_title">Remove %1$s?</string>
     <string name="remove_device_text">It stops getting notifications until the app is opened again. To stop it for good, sign the app out.</string>
     <string name="signed_in_apps">Signed-in apps</string>
-    <string name="signed_in_apps_text">The apps signed in as you, in all your workspaces. This app can sign out only itself; you sign out the others in the panel.</string>
-    <string name="sign_out_others">Sign out other apps</string>
+    <string name="signed_in_apps_text">The apps signed in as you, in all your workspaces. Tap another app to sign it out. For this one, use “Sign out” in the settings.</string>
+    <string name="sign_out_app_title">Sign out %1$s?</string>
+    <string name="sign_out_app_text">%1$s is signed out there at once. To use it again, you have to sign in again.</string>
     <string name="this_app">This app</string>
     <string name="signed_in_at">Signed in %1$s</string>
     <string name="last_used">Last used %1$s</string>
