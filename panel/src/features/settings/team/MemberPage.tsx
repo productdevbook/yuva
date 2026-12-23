@@ -279,6 +279,14 @@ function MemberDetail({ m, editing, setEditing }: { m: Member; editing: Editing;
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 [&_dd]:text-end [&_dt]:text-ink-quiet">
             <dt>{t`Role`}</dt>
             <dd>{text.role[m.role]}</dd>
+            {m.title && (
+              <>
+                <dt>{t`Job title`}</dt>
+                <dd className="break-words">
+                  <bdi>{m.title}</bdi>
+                </dd>
+              </>
+            )}
             <dt>{t`Teams`}</dt>
             <dd className="break-words">{mine.length ? mine.map((x) => x.name).join(", ") : t`No team`}</dd>
             <dt>{t`Joined`}</dt>
