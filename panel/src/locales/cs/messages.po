@@ -689,10 +689,6 @@ msgstr "Konverzace kontaktu {contact} vám byla přiřazena"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "Konverzace kontaktu {contact} byla přiřazena vašemu týmu"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {Žádné konverzace.} one {# konverzace.} few {# konverzace.} many {# konverzace.} other {# konverzací.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} v termínu, {badN} zmeškáno"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# dřívější zpráva} few {# dřívější zprávy} many {# dřívější zprávy} other {# dřívějších zpráv}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {# další konverzace} few {# další konverzace} many {# další konverzace} other {# dalších konverzací}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# nezveřejněný} few {# nezveřejněné} many {# nezveřejněného} other {# nezveřejněných}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel} bude smazáno. Tuto akci nelze vrátit zpět."
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} adres se vrátilo"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# odběr seznamu.} few {# odběry seznamů.} many {# odběru seznamů.} other {# odběrů seznamů.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "Aktivní"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "Aktivita"
 
@@ -3292,7 +3282,6 @@ msgstr "Přidat poznámku"
 msgid "Add one so customers can write to {name}."
 msgstr "Přidejte jeden, aby mohli zákazníci psát do {name}."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "Přidat nebo odebrat štítky"
@@ -4748,14 +4737,6 @@ msgstr "Požádejte správce svého poštovního serveru, aby {address} přepos�
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "se zeptal(a)"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "Zeptáno, protože mají stejné jméno a stejné ID uživatele ve dvou produktech."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "Zeptáno, protože mají stejné jméno."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "Záznam o souhlasu"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "Záznamy o souhlasu"
 
@@ -9724,10 +9705,6 @@ msgstr "První odpověď je o {part} rychlejší: nyní {a}, předtím {b}."
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "První odpověď je o {part} pomalejší: nyní {a}, předtím {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "První odpověď po {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "První odpověď, 90. percentil"
@@ -10850,10 +10827,6 @@ msgstr "Poskytovatel identity: {provider}"
 msgid "Identity secret"
 msgstr "Tajný klíč identity"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "Identita ověřena"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "Neaktivní {idle} min"
@@ -11052,10 +11025,6 @@ msgstr "Importy v pracovním prostoru běží po jednom. Zkuste to znovu, až dr
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "v {0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "V {where} s {address}, od {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "Známé osoby, prázdná pole doplněna"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "Známý od"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "Známý od {since}."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "Sloučit s jiným"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "Sloučit…"
 
@@ -13339,10 +13303,6 @@ msgstr "Sloučeno {count} konverzací do „{subject}“"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "Sloučeno do „{subject}“"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "Sloučením se vše převede na jednu osobu a druhý záznam se smaže."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "Další člen"
 msgid "Next page"
 msgstr "Další stránka"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "Další příspěvek"
@@ -15166,7 +15130,6 @@ msgstr "Žádný nevybrán"
 msgid "None waiting"
 msgstr "Nic nečeká"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Zatím nic"
@@ -15307,6 +15270,10 @@ msgstr "Neměřeno"
 msgid "Not offered on this server"
 msgstr "Na tomto serveru není nabízeno"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "Nejde o totéž"
 
@@ -16357,6 +16323,7 @@ msgstr "Konverzace v této osobní schránce může sloučit jen její vlastník
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "Znovu se k odběru může přihlásit jen sama osoba potvrzením zprávy."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "Předchozí stránka"
 msgid "Previous period"
 msgstr "Předchozí období"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Předchozí příspěvek"
@@ -18322,10 +18292,6 @@ msgstr "Hodnoceno jako špatné"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "Hodnoceno jako dobré"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "Hodnoceno dobře {good} z {rated, plural, one {# hodnocení} few {# hodnocení} many {# hodnocení} other {# hodnocení}}."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "Pak"
 msgid "There is already a team with this name."
 msgstr "Tým s tímto názvem už existuje."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "Existuje další <0>{person}</0>. Je to stejná osoba?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Není žádná adresa, ze které by se tato konverzace odeslala. Zadejte adresu odesílatele z domény kanálu, nebo nastavte adresu odesílatele kanálu v nastavení schránky."
@@ -27313,10 +27275,6 @@ msgstr "ověřeno {when}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "Ověřil(a) doménu {domain} pro jednotné přihlašování"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "Ověřeno identifikačním tokenem při přihlášení"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

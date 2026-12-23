@@ -689,10 +689,6 @@ msgstr "{contact}-ന്റെ സംഭാഷണം നിങ്ങൾക്ക
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "{contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {സംഭാഷണങ്ങളില്ല.} one {# സംഭാഷണം.} other {# സംഭാഷണങ്ങൾ.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} ലക്ഷ്യത്തിൽ, {badN} നഷ്ടപ്പ�
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# മുമ്പത്തെ സന്ദേശം} other {# മുമ്പത്തെ സന്ദേശങ്ങൾ}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {# സംഭാഷണം കൂടി} other {# സംഭാഷണങ്ങൾ കൂടി}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# പ്രസിദ്ധീകരിച്ചിട്ടില്ല} other {# പ്രസിദ്ധീകരിച്ചിട്ടില്ല}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel} ഇല്ലാതാക്കും. ഇത് പഴയപ
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} വിലാസങ്ങൾ തിരിച്ചുവന്നു"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# ലിസ്റ്റ് സബ്സ്ക്രിപ്ഷൻ.} other {# ലിസ്റ്റ് സബ്സ്ക്രിപ്ഷനുകൾ.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "സജീവം"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "പ്രവർത്തനം"
 
@@ -3292,7 +3282,6 @@ msgstr "കുറിപ്പ് ചേർക്കുക"
 msgid "Add one so customers can write to {name}."
 msgstr "ഉപഭോക്താക്കൾക്ക് {name}-ന് എഴുതാൻ ഒന്ന് ചേർക്കുക."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "ടാഗുകൾ ചേർക്കുക അല്ലെങ്കിൽ നീക്കുക"
@@ -4748,14 +4737,6 @@ msgstr "{address} സെർവറിൽ താഴെയുള്ള വിലാ
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "ചോദിച്ചു"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "രണ്ട് ഉൽപ്പന്നങ്ങളിൽ ഒരേ പേരും ഒരേ ഉപയോക്തൃ ഐഡിയും ഉള്ളതിനാൽ ചോദിക്കുന്നു."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "ഒരേ പേര് ഉള്ളതിനാൽ ചോദിക്കുന്നു."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "സമ്മത രേഖ"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "സമ്മത രേഖകൾ"
 
@@ -9724,10 +9705,6 @@ msgstr "ആദ്യ മറുപടി {part} വേഗത്തിലായി
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "ആദ്യ മറുപടി {part} മന്ദഗതിയിലായി: ഇപ്പോൾ {a}, മുമ്പ് {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "{reply}-ന് ശേഷമുള്ള ആദ്യ മറുപടി."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "ആദ്യ മറുപടി, 90-ാം പെർസെന്റൈൽ"
@@ -10850,10 +10827,6 @@ msgstr "ഐഡന്റിറ്റി ദാതാവ്: {provider}"
 msgid "Identity secret"
 msgstr "ഐഡന്റിറ്റി സീക്രട്ട്"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "ഐഡന്റിറ്റി സ്ഥിരീകരിച്ചു"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "{idle} മിനിറ്റായി നിഷ്ക്രിയം"
@@ -11052,10 +11025,6 @@ msgstr "വർക്ക്സ്പേസിൽ ഇറക്കുമതിക�
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "{0}-ൽ"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "{where}-ൽ {address} ഉപയോഗിച്ച്, {since} മുതൽ."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "അറിയാവുന്ന ആളുകൾ, ശൂന്യമായ
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "അറിയപ്പെടുന്നത് മുതൽ"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "{since} മുതൽ അറിയാം."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "മറ്റൊന്നുമായി ലയിപ്പിക്ക�
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "ലയിപ്പിക്കുക…"
 
@@ -13339,10 +13303,6 @@ msgstr "{count} സംഭാഷണങ്ങൾ “{subject}”-ലേക്ക�
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "“{subject}”-ലേക്ക് ലയിപ്പിച്ചു"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "ലയിപ്പിക്കുമ്പോൾ എല്ലാം ഒരാളിലേക്ക് എത്തുകയും മറ്റേ എൻട്രി ഇല്ലാതാകുകയും ചെയ്യുന്നു."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "അടുത്ത അംഗം"
 msgid "Next page"
 msgstr "അടുത്ത പേജ്"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "അടുത്ത പോസ്റ്റ്"
@@ -15166,7 +15130,6 @@ msgstr "ഒന്നും തിരഞ്ഞെടുത്തിട്ടി�
 msgid "None waiting"
 msgstr "കാത്തിരിക്കുന്നത് ഒന്നുമില്ല"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "ഇതുവരെ ഒന്നുമില്ല"
@@ -15307,6 +15270,10 @@ msgstr "അളന്നിട്ടില്ല"
 msgid "Not offered on this server"
 msgstr "ഈ സെർവറിൽ ലഭ്യമല്ല"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "ഒരേ ആളല്ല"
 
@@ -16357,6 +16323,7 @@ msgstr "ഈ സ്വകാര്യ മെയിൽബോക്സിന്റ�
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "ഒരു മെയിൽ സ്ഥിരീകരിച്ച് വ്യക്തിക്ക് മാത്രമേ വീണ്ടും സബ്സ്ക്രൈബ് ചെയ്യാൻ കഴിയൂ."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "മുമ്പത്തെ പേജ്"
 msgid "Previous period"
 msgstr "മുൻ കാലയളവ്"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "മുമ്പത്തെ പോസ്റ്റ്"
@@ -18322,10 +18292,6 @@ msgstr "മോശമെന്ന് റേറ്റ് ചെയ്തു"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "നല്ലതെന്ന് റേറ്റ് ചെയ്തു"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "{rated, plural, one {# തവണ} other {# തവണ}} റേറ്റ് ചെയ്തതിൽ {good} തവണ നല്ലത് എന്ന് റേറ്റ് ചെയ്തു."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "എങ്കിൽ"
 msgid "There is already a team with this name."
 msgstr "ഈ പേരിൽ ഇതിനകം ഒരു ടീം ഉണ്ട്."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "മറ്റൊരു <0>{person}</0> ഉണ്ട്. അവർ ഒരേ വ്യക്തിയാണോ?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "ഈ സംഭാഷണം അയയ്ക്കാൻ വിലാസമില്ല. ചാനലിന്റെ ഡൊമെയ്‌നിലെ അയയ്ക്കുന്നയാളുടെ വിലാസം നൽകുക, അല്ലെങ്കിൽ ഇൻബോക്സ് ക്രമീകരണങ്ങളിൽ ചാനലിന്റെ അയയ്ക്കുന്നയാളുടെ വിലാസം സജ്ജമാക്കുക."
@@ -27313,10 +27275,6 @@ msgstr "{when} സ്ഥിരീകരിച്ചു"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "സിംഗിൾ സൈൻ-ഓണിനായി ഡൊമെയ്ൻ {domain} സ്ഥിരീകരിച്ചു"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "സൈൻ ഇൻ ചെയ്തപ്പോൾ ഐഡന്റിറ്റി ടോക്കൺ ഉപയോഗിച്ച് സ്ഥിരീകരിച്ചു"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

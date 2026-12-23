@@ -689,10 +689,6 @@ msgstr "Розмову {contact} призначено вам"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "Розмову {contact} призначено вашій команді"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {Розмов немає.} one {# розмова.} few {# розмови.} many {# розмов.} other {# розмови.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "За планом: {goodN}, пропущено: {badN}"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# раніше повідомлення} few {# ранніх повідомлення} many {# ранніх повідомлень} other {# раннього повідомлення}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {Ще # розмова} few {Ще # розмови} many {Ще # розмов} other {Ще # розмови}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# не опубліковано} few {# не опубліковано} many {# не опубліковано} other {# не опубліковано}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel} буде видалено. Цю дію не можна ск�
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} адрес повернулися"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# підписка на список.} few {# підписки на списки.} many {# підписок на списки.} other {# підписки на списки.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "Активно"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "Активність"
 
@@ -3292,7 +3282,6 @@ msgstr "Додати нотатку"
 msgid "Add one so customers can write to {name}."
 msgstr "Додайте один, щоб клієнти могли писати до {name}."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "Додати або прибрати теги"
@@ -4748,14 +4737,6 @@ msgstr "Попросіть адміністратора вашого пошто�
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "запитав(-ла)"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "Запитуємо, бо в них однакові ім’я та ідентифікатор користувача у двох продуктах."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "Запитуємо, бо в них однакове ім’я."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "Запис про згоду"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "Записи про згоду"
 
@@ -9724,10 +9705,6 @@ msgstr "Перша відповідь швидша на {part}: зараз {a}, 
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "Перша відповідь повільніша на {part}: зараз {a}, раніше {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "Перша відповідь через {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Перша відповідь, 90-й процентиль"
@@ -10850,10 +10827,6 @@ msgstr "Постачальник посвідчення: {provider}"
 msgid "Identity secret"
 msgstr "Секрет особи"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "Особу підтверджено"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "Неактивна {idle} хв"
@@ -11052,10 +11025,6 @@ msgstr "Імпорти в робочому просторі виконуютьс
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "у {0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "У {where} з {address}, з {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "Відомі люди, порожні поля заповнено"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "Відомий з"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "Відомий із {since}."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "Об’єднати з іншим"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "Об’єднати…"
 
@@ -13339,10 +13303,6 @@ msgstr "Об’єднано розмов: {count}, у «{subject}»"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "Об’єднано з «{subject}»"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "Об’єднання переносить усе до однієї людини та видаляє інший запис."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "Наступний учасник"
 msgid "Next page"
 msgstr "Наступна сторінка"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "Наступний допис"
@@ -15166,7 +15130,6 @@ msgstr "Не вибрано"
 msgid "None waiting"
 msgstr "Ніхто не чекає"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Поки що немає"
@@ -15307,6 +15270,10 @@ msgstr "Не вимірюється"
 msgid "Not offered on this server"
 msgstr "Не пропонується на цьому сервері"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "Не збігаються"
 
@@ -16357,6 +16323,7 @@ msgstr "Об’єднувати розмови в цій особистій по
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "Підписатися знову може лише сама людина, підтвердивши лист."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "Попередня сторінка"
 msgid "Previous period"
 msgstr "Попередній період"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Попередній допис"
@@ -18322,10 +18292,6 @@ msgstr "Оцінено погано"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "Оцінено добре"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "Оцінено позитивно {good} з {rated, plural, one {# разу} few {# разів} many {# разів} other {# разу}}."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "Тоді"
 msgid "There is already a team with this name."
 msgstr "Команда з такою назвою вже є."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "Є ще один <0>{person}</0>. Це та сама людина?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Немає адреси, з якої можна надіслати цю розмову. Введіть адресу відправника на домені каналу або задайте адресу відправника каналу в налаштуваннях скриньки."
@@ -27313,10 +27275,6 @@ msgstr "підтверджено {when}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "Підтвердив(ла) домен {domain} для єдиного входу"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "Підтверджений токеном посвідчення під час входу"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

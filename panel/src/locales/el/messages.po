@@ -689,10 +689,6 @@ msgstr "Η συνομιλία του/της {contact} σάς ανατέθηκε"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "Η συνομιλία του/της {contact} ανατέθηκε στην ομάδα σας"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {Καμία συνομιλία.} one {# συνομιλία.} other {# συνομιλίες.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} εντός στόχου, {badN} εκτός"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# προηγούμενο μήνυμα} other {# προηγούμενα μηνύματα}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {# ακόμη συνομιλία} other {# ακόμη συνομιλίες}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# δεν δημοσιεύθηκε} other {# δεν δημοσιεύθηκαν}}"
@@ -1076,10 +1068,6 @@ msgstr "Το {leftLabel} διαγράφεται. Αυτό δεν μπορεί ν
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} διευθύνσεις επέστρεψαν"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# συνδρομή σε λίστα.} other {# συνδρομές σε λίστες.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "Ενεργό"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "Δραστηριότητα"
 
@@ -3292,7 +3282,6 @@ msgstr "Προσθήκη σημείωσης"
 msgid "Add one so customers can write to {name}."
 msgstr "Προσθέστε ένα ώστε οι πελάτες να μπορούν να γράφουν στο {name}."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "Προσθήκη ή αφαίρεση ετικετών"
@@ -4748,14 +4737,6 @@ msgstr "Ζητήστε από τον διαχειριστή του διακομ�
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "ρώτησε"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "Ρωτήθηκε επειδή έχουν το ίδιο όνομα και το ίδιο αναγνωριστικό χρήστη σε δύο προϊόντα."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "Ρωτήθηκε επειδή έχουν το ίδιο όνομα."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "Καταγραφή συναίνεσης"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "Αρχεία συναίνεσης"
 
@@ -9724,10 +9705,6 @@ msgstr "Η πρώτη απάντηση είναι {part} ταχύτερη: τώ�
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "Η πρώτη απάντηση είναι {part} πιο αργή: τώρα {a}, πριν {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "Πρώτη απάντηση μετά από {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Πρώτη απάντηση, 90ό εκατοστημόριο"
@@ -10850,10 +10827,6 @@ msgstr "Πάροχος ταυτότητας: {provider}"
 msgid "Identity secret"
 msgstr "Μυστικό ταυτότητας"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "Η ταυτότητα επαληθεύτηκε"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "Ανενεργή για {idle} λεπτά"
@@ -11052,10 +11025,6 @@ msgstr "Οι εισαγωγές εκτελούνται μία τη φορά στ
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "σε {0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "Στο {where} με {address}, από {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "Γνωστά άτομα, κενά πεδία συμπληρωμένα"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "Γνωστός από"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "Γνωστός/ή από {since}."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "Συγχώνευση με άλλο"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "Συγχώνευση…"
 
@@ -13339,10 +13303,6 @@ msgstr "Συγχωνεύθηκαν {count} συνομιλίες στο «{subjec
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "Συγχωνεύθηκε στο «{subject}»"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "Η συγχώνευση φέρνει τα πάντα σε ένα άτομο και διαγράφει την άλλη καταχώριση."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "Επόμενο μέλος"
 msgid "Next page"
 msgstr "Επόμενη σελίδα"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "Επόμενη ανάρτηση"
@@ -15166,7 +15130,6 @@ msgstr "Καμία επιλογή"
 msgid "None waiting"
 msgstr "Κανείς σε αναμονή"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Καμία ακόμη"
@@ -15307,6 +15270,10 @@ msgstr "Δεν μετράται"
 msgid "Not offered on this server"
 msgstr "Δεν προσφέρεται σε αυτόν τον διακομιστή"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "Όχι το ίδιο"
 
@@ -16357,6 +16323,7 @@ msgstr "Τις συνομιλίες αυτού του προσωπικού γρ�
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "Μόνο το ίδιο το άτομο μπορεί να εγγραφεί ξανά, επιβεβαιώνοντας ένα e-mail."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "Προηγούμενη σελίδα"
 msgid "Previous period"
 msgstr "Προηγούμενη περίοδος"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Προηγούμενη ανάρτηση"
@@ -18322,10 +18292,6 @@ msgstr "Βαθμολογήθηκε άσχημα"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "Βαθμολογήθηκε καλά"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "Βαθμολογήθηκε θετικά {good} από {rated, plural, one {# φορά} other {# φορές}}."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "Τότε"
 msgid "There is already a team with this name."
 msgstr "Υπάρχει ήδη ομάδα με αυτό το όνομα."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "Υπάρχει και άλλος/η <0>{person}</0>. Είναι το ίδιο άτομο;"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Δεν υπάρχει διεύθυνση από την οποία να σταλεί αυτή η συνομιλία. Εισαγάγετε μια διεύθυνση αποστολέα στον τομέα του καναλιού ή ορίστε τη διεύθυνση αποστολέα του καναλιού στις ρυθμίσεις εισερχομένων."
@@ -27313,10 +27275,6 @@ msgstr "επαληθεύτηκε {when}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "Επαλήθευσε το domain {domain} για ενιαία σύνδεση"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "Επαληθεύτηκε με token ταυτότητας κατά τη σύνδεση"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

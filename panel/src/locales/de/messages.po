@@ -689,10 +689,6 @@ msgstr "Die Unterhaltung von {contact} wurde Ihnen zugewiesen"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "Die Unterhaltung von {contact} wurde Ihrem Team zugewiesen"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {Keine Unterhaltungen.} one {# Unterhaltung.} other {# Unterhaltungen.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} im Plan, {badN} verfehlt"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# frühere Nachricht} other {# frühere Nachrichten}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {# weitere Unterhaltung} other {# weitere Unterhaltungen}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# nicht veröffentlicht} other {# nicht veröffentlicht}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel} wird gelöscht. Das lässt sich nicht rückgängig machen."
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} Adressen unzustellbar"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# Listenabonnement.} other {# Listenabonnements.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "Aktiv"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "Aktivität"
 
@@ -3292,7 +3282,6 @@ msgstr "Notiz hinzufügen"
 msgid "Add one so customers can write to {name}."
 msgstr "Fügen Sie einen hinzu, damit Kunden an {name} schreiben können."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "Tags hinzufügen oder entfernen"
@@ -4748,14 +4737,6 @@ msgstr "Bitten Sie den Admin Ihres Mailservers, {address} auf dem Server an die 
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "hat gefragt"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "Gefragt, weil sie in zwei Produkten denselben Namen und dieselbe Benutzer-ID haben."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "Gefragt, weil sie denselben Namen haben."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "Einwilligungsnachweis"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "Einwilligungsnachweise"
 
@@ -9724,10 +9705,6 @@ msgstr "Erste Antwort {part} schneller: jetzt {a}, vorher {b}."
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "Erste Antwort {part} langsamer: jetzt {a}, vorher {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "Erste Antwort nach {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Erste Antwort, 90. Perzentil"
@@ -10850,10 +10827,6 @@ msgstr "Identitätsanbieter: {provider}"
 msgid "Identity secret"
 msgstr "Identity Secret"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "Identität verifiziert"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "{idle} Min. inaktiv"
@@ -11052,10 +11025,6 @@ msgstr "Importe laufen im Workspace nacheinander. Versuchen Sie es erneut, wenn 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "in {0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "In {where} mit {address}, seit {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "Bekannte Personen, leere Felder ausgefüllt"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "Bekannt seit"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "Bekannt seit {since}."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "Mit anderem zusammenführen"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "Zusammenführen …"
 
@@ -13339,10 +13303,6 @@ msgstr "{count} Unterhaltungen in „{subject}“ zusammengeführt"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "In „{subject}“ zusammengeführt"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "Beim Zusammenführen wird alles in einer Person vereint und der andere Eintrag gelöscht."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "Nächstes Mitglied"
 msgid "Next page"
 msgstr "Nächste Seite"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Nächste Person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "Nächster Beitrag"
@@ -15166,7 +15130,6 @@ msgstr "Keine gewählt"
 msgid "None waiting"
 msgstr "Keine wartend"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Noch keine"
@@ -15307,6 +15270,10 @@ msgstr "Nicht gemessen"
 msgid "Not offered on this server"
 msgstr "Auf diesem Server nicht angeboten"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Noch auf keiner Liste."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Nicht in den Listen angemeldet"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "Nicht dieselbe Person"
 
@@ -16357,6 +16323,7 @@ msgstr "Nur der Inhaber dieses persönlichen Postfachs kann seine Unterhaltungen
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "Nur die Person selbst kann sich wieder anmelden, indem sie eine Mail bestätigt."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "Alle melden sich wieder mit Code oder Passkey an, und Single Sign-on ist
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "Vorherige Seite"
 msgid "Previous period"
 msgstr "Vorheriger Zeitraum"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Vorherige Person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Vorheriger Beitrag"
@@ -18322,10 +18292,6 @@ msgstr "Als schlecht bewertet"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "Als gut bewertet"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "{good} von {rated, plural, one {# Bewertung} other {# Bewertungen}} waren gut."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "Dann"
 msgid "There is already a team with this name."
 msgstr "Es gibt bereits ein Team mit diesem Namen."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "Es gibt noch eine <0>{person}</0>. Sind sie dieselbe Person?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Es gibt keine Adresse, von der diese Unterhaltung gesendet werden kann. Geben Sie eine Absenderadresse der Domain des Kanals ein oder legen Sie die Absenderadresse des Kanals in den Postfach-Einstellungen fest."
@@ -27313,10 +27275,6 @@ msgstr "verifiziert {when}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "Die Domain {domain} für Single Sign-on bestätigt"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "Beim Anmelden mit einem Identitäts-Token verifiziert"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

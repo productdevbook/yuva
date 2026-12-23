@@ -689,10 +689,6 @@ msgstr "أُسندت إليك محادثة {contact}"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "أُسندت محادثة {contact} إلى فريقك"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {لا توجد محادثات.} one {محادثة واحدة.} two {محادثتان.} few {# محادثات.} many {# محادثة.} other {# محادثة.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} في الموعد، {badN} فائتة"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, zero {# رسالة سابقة} one {رسالة سابقة واحدة} two {رسالتان سابقتان} few {# رسائل سابقة} many {# رسالة سابقة} other {# رسالة سابقة}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {محادثة أخرى} two {محادثتان أخريان} few {# محادثات أخرى} many {# محادثة أخرى} other {# محادثة أخرى}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# غير منشور} two {# غير منشورين} few {# غير منشورة} many {# غير منشور} other {# غير منشور}}"
@@ -1076,10 +1068,6 @@ msgstr "سيُحذف {leftLabel}. لا يمكن التراجع عن هذا."
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} عناوين مرتدة"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {اشتراك واحد في قائمة.} two {اشتراكان في قائمتين.} few {# اشتراكات في قوائم.} many {# اشتراكًا في قوائم.} other {# اشتراك في قوائم.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "نشط"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "النشاط"
 
@@ -3292,7 +3282,6 @@ msgstr "إضافة ملاحظة"
 msgid "Add one so customers can write to {name}."
 msgstr "أضف واحدة ليتمكن العملاء من الكتابة إلى {name}."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "إضافة وسوم أو إزالتها"
@@ -4748,14 +4737,6 @@ msgstr "اطلب من مسؤول خادم بريدك تحويل {address} إلى
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "سأل"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "سُئل لأن لهما الاسم نفسه ومعرّف المستخدم نفسه في منتجين."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "سُئل لأن لهما الاسم نفسه."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "سجل الموافقة"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "سجلات الموافقة"
 
@@ -9724,10 +9705,6 @@ msgstr "الرد الأول أسرع بـ {part}: الآن {a}، وقبل {b}."
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "الرد الأول أبطأ بـ {part}: الآن {a}، وقبل {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "أول رد بعد {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "الرد الأول، المئين 90"
@@ -10850,10 +10827,6 @@ msgstr "مزوّد الهوية: {provider}"
 msgid "Identity secret"
 msgstr "سر الهوية"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "تم التحقق من الهوية"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "غير نشطة منذ {idle} دقيقة"
@@ -11052,10 +11025,6 @@ msgstr "تعمل عمليات الاستيراد واحدة تلو الأخرى 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "في {0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "في {where} بالعنوان {address}، منذ {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "أشخاص معروفون، مع تعبئة الحقول الفارغة"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "معروف منذ"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "معروف منذ {since}."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "دمج مع آخر"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "دمج…"
 
@@ -13339,10 +13303,6 @@ msgstr "دُمجت {count} محادثات في “{subject}”"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "دُمجت في “{subject}”"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "الدمج ينقل كل شيء إلى شخص واحد ويحذف الإدخال الآخر."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "العضو التالي"
 msgid "Next page"
 msgstr "الصفحة التالية"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "المنشور التالي"
@@ -15166,7 +15130,6 @@ msgstr "لم يُختر شيء"
 msgid "None waiting"
 msgstr "لا شيء في الانتظار"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "لا شيء بعد"
@@ -15307,6 +15270,10 @@ msgstr "غير مقيس"
 msgid "Not offered on this server"
 msgstr "غير متاح على هذا الخادم"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "ليسا الشخص نفسه"
 
@@ -16357,6 +16323,7 @@ msgstr "لا يستطيع دمج محادثات صندوق البريد الشخ
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "لا يستطيع الاشتراك مجددًا إلا الشخص نفسه، بتأكيد رسالة بريد."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "الصفحة السابقة"
 msgid "Previous period"
 msgstr "الفترة السابقة"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "المنشور السابق"
@@ -18322,10 +18292,6 @@ msgstr "قُيّمت سيئة"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "قُيّمت جيدة"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "قُيّم جيدًا {good} من {rated, plural, one {# مرة} two {مرتين} few {# مرات} many {# مرة} other {# مرة}}."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "إذن"
 msgid "There is already a team with this name."
 msgstr "يوجد فريق بهذا الاسم بالفعل."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "هناك <0>{person}</0> آخر. هل هما الشخص نفسه؟"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "لا يوجد عنوان لإرسال هذه المحادثة منه. أدخل عنوان مرسِل ضمن نطاق القناة، أو عيّن عنوان المرسِل للقناة في إعدادات صندوق الوارد."
@@ -27313,10 +27275,6 @@ msgstr "تم التوثيق {when}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "وثّق النطاق {domain} لتسجيل الدخول الموحّد"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "تم التحقق برمز هوية عند تسجيل الدخول"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

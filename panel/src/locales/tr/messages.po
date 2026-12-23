@@ -689,10 +689,6 @@ msgstr "{contact} ile konuşma size atandı"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "{contact} ile konuşma ekibinize atandı"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {Konuşma yok.} one {# konuşma.} other {# konuşma.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} hedef yolunda, {badN} hedef kaçırıldı"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# önceki mesaj} other {# önceki mesaj}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {# konuşma daha} other {# konuşma daha}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# sayfa yayında değil} other {# sayfa yayında değil}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel} silinir. Bu işlem geri alınamaz."
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} adres geri döndü"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# liste aboneliği.} other {# liste aboneliği.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "Etkin"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "Etkinlik"
 
@@ -3292,7 +3282,6 @@ msgstr "Not ekle"
 msgid "Add one so customers can write to {name}."
 msgstr "Müşterilerin {name} ürününe yazabilmesi için bir tane ekleyin."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "Etiket ekle ya da çıkar"
@@ -4748,14 +4737,6 @@ msgstr "E-posta sunucunuzun yöneticisinden {address} adresini, posta kutusuna t
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "sordu"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "İki üründe aynı ada ve aynı kullanıcı kimliğine sahip oldukları için soruluyor."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "Aynı ada sahip oldukları için soruluyor."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "İzin kaydı"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "İzin kayıtları"
 
@@ -9724,10 +9705,6 @@ msgstr "İlk yanıt {part} hızlandı: şimdi {a}, önceki dönem {b}."
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "İlk yanıt {part} yavaşladı: şimdi {a}, önceki dönem {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "İlk yanıt süresi: {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "İlk yanıt, 90. yüzdelik"
@@ -10850,10 +10827,6 @@ msgstr "Kimlik sağlayıcı: {provider}"
 msgid "Identity secret"
 msgstr "Kimlik anahtarı"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "Kimlik doğrulandı"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "{idle} dk hareketsiz"
@@ -11052,10 +11025,6 @@ msgstr "Çalışma alanında içe aktarmalar sırayla çalışır. Diğeri bitin
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "{0} gelen kutusundaki"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "{since} tarihinden beri {where} içinde, {address} adresiyle."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "Bilinen kişiler, boş alanları dolduruldu"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "İlk kayıt"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "{since} tarihinden beri biliniyor."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "Başka biriyle birleştir"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "Birleştir…"
 
@@ -13339,10 +13303,6 @@ msgstr "{count} konuşmayı “{subject}” konuşmasıyla birleştirdi"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "“{subject}” konuşmasıyla birleştirildi"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "Birleştirme her şeyi tek bir kişide toplar ve diğer kaydı siler."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "Sonraki üye"
 msgid "Next page"
 msgstr "Sonraki sayfa"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Sonraki kişi"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "Sonraki gönderi"
@@ -15166,7 +15130,6 @@ msgstr "Seçilmedi"
 msgid "None waiting"
 msgstr "Bekleyen yok"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Henüz yok"
@@ -15307,6 +15270,10 @@ msgstr "Ölçülmedi"
 msgid "Not offered on this server"
 msgstr "Bu sunucuda sunulmuyor"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Henüz hiçbir listede değil."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Listelere abone değil"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "Aynı değil"
 
@@ -16357,6 +16323,7 @@ msgstr "Bu kişisel posta kutusunun konuşmalarını yalnızca sahibi birleştir
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "Yalnızca kişinin kendisi, bir e-postayı onaylayarak yeniden abone olabilir."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "Kişiler yine kod veya geçiş anahtarıyla giriş yapar ve tek oturum a
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "Önceki sayfa"
 msgid "Previous period"
 msgstr "Önceki dönem"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Önceki kişi"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Önceki gönderi"
@@ -18322,10 +18292,6 @@ msgstr "Kötü değerlendirdi"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "İyi değerlendirdi"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "{rated, plural, one {# değerlendirmenin} other {# değerlendirmenin}} {good} tanesi iyi."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "Sonra"
 msgid "There is already a team with this name."
 msgstr "Bu adda bir ekip zaten var."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "Başka bir <0>{person}</0> daha var. Aynı kişi mi?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Bu konuşmayı göndermek için bir adres yok. Kanalın alan adında bir gönderen adresi girin ya da gelen kutusu ayarlarından kanalın gönderen adresini belirleyin."
@@ -27313,10 +27275,6 @@ msgstr "{when} tarihinde doğrulandı"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "{domain} alan adını tek oturum açma için doğruladı"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "Oturum açarken kimlik belirteciyle doğrulandı"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

@@ -689,10 +689,6 @@ msgstr "La conversa de {contact} t’ha estat assignada"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "La conversa de {contact} s’ha assignat al teu equip"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {Cap conversa.} one {# conversa.} other {# converses.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} dins del termini, {badN} incomplertes"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# missatge anterior} other {# missatges anteriors}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {# conversa més} other {# converses més}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# no publicat} other {# no publicats}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel} s’elimina. Aquesta acció no es pot desfer."
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} adreces retornades"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# subscripció a llistes.} other {# subscripcions a llistes.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "Actiu"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "Activitat"
 
@@ -3292,7 +3282,6 @@ msgstr "Afegeix una nota"
 msgid "Add one so customers can write to {name}."
 msgstr "Afegeix-ne un perquè els clients puguin escriure a {name}."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "Afegeix o treu etiquetes"
@@ -4748,14 +4737,6 @@ msgstr "Demana a l'administrador del teu servidor de correu que reenviï {addres
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "ha preguntat"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "Es pregunta perquè tenen el mateix nom i el mateix ID d’usuari en dos productes."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "Es pregunta perquè tenen el mateix nom."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "Registre de consentiment"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "Registres de consentiment"
 
@@ -9724,10 +9705,6 @@ msgstr "Primera resposta {part} més ràpida: ara {a}, abans {b}."
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "Primera resposta {part} més lenta: ara {a}, abans {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "Primera resposta al cap de {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Primera resposta, percentil 90"
@@ -10850,10 +10827,6 @@ msgstr "Proveïdor d’identitat: {provider}"
 msgid "Identity secret"
 msgstr "Secret d'identitat"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "Identitat verificada"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "Inactiva fa {idle} min"
@@ -11052,10 +11025,6 @@ msgstr "Les importacions s'executen una a una a l'espai de treball. Torna-ho a p
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "a {0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "A {where} amb {address}, des de {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "Persones conegudes, amb els camps buits omplerts"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "Conegut des de"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "Coneguda des de {since}."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "Fusiona amb un altre"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "Fusiona…"
 
@@ -13339,10 +13303,6 @@ msgstr "S’han fusionat {count} converses amb «{subject}»"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "Fusionada amb «{subject}»"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "Fusionar porta tot a una sola persona i elimina l’altra entrada."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "Membre següent"
 msgid "Next page"
 msgstr "Pàgina següent"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "Publicació següent"
@@ -15166,7 +15130,6 @@ msgstr "Cap triada"
 msgid "None waiting"
 msgstr "Cap en espera"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Encara cap"
@@ -15307,6 +15270,10 @@ msgstr "Sense mesurar"
 msgid "Not offered on this server"
 msgstr "No s'ofereix en aquest servidor"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "No és el mateix"
 
@@ -16357,6 +16323,7 @@ msgstr "Només el propietari d’aquesta safata personal en pot fusionar les con
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "Només la persona es pot tornar a subscriure, confirmant un correu."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "Pàgina anterior"
 msgid "Previous period"
 msgstr "Període anterior"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Publicació anterior"
@@ -18322,10 +18292,6 @@ msgstr "Valorat com a dolent"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "Valorat com a bo"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "Valorat com a bo {good} de {rated, plural, one {# vegada} other {# vegades}}."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "Llavors"
 msgid "There is already a team with this name."
 msgstr "Ja hi ha un equip amb aquest nom."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "Hi ha un altre <0>{person}</0>. És la mateixa persona?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "No hi ha cap adreça des de la qual enviar aquesta conversa. Introdueix una adreça de remitent del domini del canal o defineix l'adreça de remitent del canal a la configuració de la safata."
@@ -27313,10 +27275,6 @@ msgstr "verificat {when}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "Ha verificat el domini {domain} per a l'inici de sessió únic"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "Verificat amb un token d’identitat en iniciar la sessió"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

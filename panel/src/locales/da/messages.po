@@ -689,10 +689,6 @@ msgstr "{contact}s samtale er tildelt dig"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "{contact}s samtale er tildelt dit team"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {Ingen samtaler.} one {# samtale.} other {# samtaler.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} på sporet, {badN} overskredet"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# tidligere besked} other {# tidligere beskeder}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {# samtale mere} other {# samtaler mere}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# ikke udgivet} other {# ikke udgivet}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel} slettes. Det kan ikke fortrydes."
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} adresser afvist"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# listeabonnement.} other {# listeabonnementer.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "Aktiv"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "Aktivitet"
 
@@ -3292,7 +3282,6 @@ msgstr "Tilføj note"
 msgid "Add one so customers can write to {name}."
 msgstr "Tilføj en, så kunder kan skrive til {name}."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "Tilføj eller fjern tags"
@@ -4748,14 +4737,6 @@ msgstr "Bed administratoren af din mailserver om at videresende {address} til ad
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "spurgte"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "Spurgt fordi de har samme navn og samme bruger-id i to produkter."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "Spurgt fordi de har samme navn."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "Samtykkebevis"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "Samtykkeoptegnelser"
 
@@ -9724,10 +9705,6 @@ msgstr "Første svar {part} hurtigere: nu {a}, før {b}."
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "Første svar {part} langsommere: nu {a}, før {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "Første svar efter {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Første svar, 90. percentil"
@@ -10850,10 +10827,6 @@ msgstr "Identitetsudbyder: {provider}"
 msgid "Identity secret"
 msgstr "Identitetshemmelighed"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "Identitet verificeret"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "Inaktiv i {idle} min."
@@ -11052,10 +11025,6 @@ msgstr "Importer kører ét ad gangen i arbejdsområdet. Prøv igen, når det an
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "i {0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "I {where} med {address}, siden {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "Kendte personer, tomme felter udfyldt"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "Kendt siden"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "Kendt siden {since}."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "Flet med en anden"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "Flet…"
 
@@ -13339,10 +13303,6 @@ msgstr "Flettede {count} samtaler ind i “{subject}”"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "Flettet ind i “{subject}”"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "Sammenfletning samler alt hos én person og sletter den anden post."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "Næste medlem"
 msgid "Next page"
 msgstr "Næste side"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "Næste opslag"
@@ -15166,7 +15130,6 @@ msgstr "Ingen valgt"
 msgid "None waiting"
 msgstr "Ingen venter"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Ingen endnu"
@@ -15307,6 +15270,10 @@ msgstr "Ikke målt"
 msgid "Not offered on this server"
 msgstr "Tilbydes ikke på denne server"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "Ikke den samme"
 
@@ -16357,6 +16323,7 @@ msgstr "Kun ejeren af denne personlige postkasse kan flette dens samtaler."
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "Kun personen selv kan tilmelde sig igen ved at bekræfte en mail."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "Forrige side"
 msgid "Previous period"
 msgstr "Forrige periode"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Forrige opslag"
@@ -18322,10 +18292,6 @@ msgstr "Vurderet dårlig"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "Vurderet god"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "Bedømt godt {good} af {rated, plural, one {# gang} other {# gange}}."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "Så"
 msgid "There is already a team with this name."
 msgstr "Der findes allerede et team med dette navn."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "Der er en anden <0>{person}</0>. Er det den samme person?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Der er ingen adresse at sende denne samtale fra. Angiv en afsenderadresse på kanalens domæne, eller angiv kanalens afsenderadresse i postkassens indstillinger."
@@ -27313,10 +27275,6 @@ msgstr "verificeret {when}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "Verificerede domænet {domain} til single sign-on"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "Verificeret med et identitetstoken, da de loggede ind"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

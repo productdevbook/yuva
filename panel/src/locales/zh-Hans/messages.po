@@ -689,10 +689,6 @@ msgstr "{contact} 的对话已分配给你"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "{contact} 的对话已分配给你的团队"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {没有对话。} other {# 个对话。}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} 个按计划进行，{badN} 个未达标"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, other {更早的 # 条消息}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, other {另有 # 个对话}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, other {# 个未发布}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel}将被删除，此操作无法撤销。"
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} 个地址退回"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, other {# 个列表订阅。}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "已启用"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "动态"
 
@@ -3292,7 +3282,6 @@ msgstr "添加备注"
 msgid "Add one so customers can write to {name}."
 msgstr "添加一个，让客户可以联系{name}。"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "添加或移除标记"
@@ -4748,14 +4737,6 @@ msgstr "请让你的邮件服务器管理员在服务器上把 {address} 转发�
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "提问"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "询问是因为两个产品中有相同的姓名和相同的用户 ID。"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "询问是因为姓名相同。"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "同意记录"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "同意记录"
 
@@ -9724,10 +9705,6 @@ msgstr "首次回复快了{part}：现在 {a}，之前 {b}。"
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "首次回复慢了{part}：现在 {a}，之前 {b}。"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "{reply} 后首次回复。"
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "首次回复，第 90 百分位"
@@ -10850,10 +10827,6 @@ msgstr "身份提供商：{provider}"
 msgid "Identity secret"
 msgstr "身份密钥"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "身份已验证"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "闲置 {idle} 分钟"
@@ -11052,10 +11025,6 @@ msgstr "工作区中的导入一次只能运行一个。请在另一个结束后
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "在 {0} 中"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "自 {since} 起在{where}使用 {address}。"
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "已知联系人，已补全空字段"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "已知自"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "自{since}起已知。"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "与其他人合并"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "合并…"
 
@@ -13339,10 +13303,6 @@ msgstr "已将 {count} 个对话合并到“{subject}”"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "已合并到“{subject}”"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "合并会把所有内容归到一个联系人名下，并删除另一条记录。"
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "下一位成员"
 msgid "Next page"
 msgstr "下一页"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "下一条帖子"
@@ -15166,7 +15130,6 @@ msgstr "未选择"
 msgid "None waiting"
 msgstr "没有待处理"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "暂无"
@@ -15307,6 +15270,10 @@ msgstr "未衡量"
 msgid "Not offered on this server"
 msgstr "此服务器不提供"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "不是同一人"
 
@@ -16357,6 +16323,7 @@ msgstr "只有此个人邮箱的所有者可以合并其中的对话。"
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "只有本人可以通过确认邮件重新订阅。"
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "上一页"
 msgid "Previous period"
 msgstr "上一时段"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "上一条帖子"
@@ -18322,10 +18292,6 @@ msgstr "评为差"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "评为好"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "{rated, plural, other {# 次}}评分中有 {good} 次为好评。"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "则"
 msgid "There is already a team with this name."
 msgstr "已经有同名的团队。"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "还有另一个<0>{person}</0>。他们是同一个人吗？"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "没有可用来发送此对话的地址。请输入渠道域名下的发件地址，或在收件箱设置中设置渠道的发件地址。"
@@ -27313,10 +27275,6 @@ msgstr "{when}已验证"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "已为单点登录验证域名 {domain}"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "登录时已通过身份令牌验证"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx

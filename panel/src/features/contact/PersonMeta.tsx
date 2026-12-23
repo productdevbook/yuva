@@ -1,57 +1,45 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
-import { ProductMark } from "@/components/ProductMark"
 import { useContactPresence } from "@/features/contact/queries"
 import type { Contact } from "@/lib/api"
 import { formatRelative } from "@/lib/format"
-import { productOf, useProducts } from "@/lib/products"
 import { useMinute } from "@/lib/sla"
 
-function Seen({ contact }: { contact: Contact }) {
+function Seen({ contact, lead }: { contact: Contact; lead: boolean }) {
   const { i18n } = useLingui()
   const now = useMinute()
   const presence = useContactPresence(contact.id).data
   const seen = presence?.last_seen_at ?? contact.activity?.last_seen_at
   if (presence?.online)
     return (
-      <span className="text-good">
-        <Trans>Online now</Trans>
-      </span>
+      <>
+        {lead && " · "}
+        <span className="y-tn-ok">
+          <Trans>Online now</Trans>
+        </span>
+      </>
     )
   if (!seen) return null
   const when = formatRelative(seen, i18n.locale, now)
   return (
-    <span>
+    <>
+      {lead && " · "}
       <Trans>Last seen {when}</Trans>
-    </span>
+    </>
   )
 }
 
 export function PersonMeta({ contact }: { contact: Contact }) {
-  const products = useProducts()
   const company = contact.attributes?.company
-  const email = contact.emails[0]
+  const parts = [
+    typeof company === "string" && company ? company : undefined,
+    contact.emails[0],
+    ...contact.inboxes.slice(0, 3).map((i) => i.name),
+  ].filter((p) => p !== undefined)
   return (
-    <>
-      {typeof company === "string" && company && (
-        <span className="max-w-full truncate font-medium text-foreground" dir="auto" title={company}>
-          {company}
-        </span>
-      )}
-      {email && (
-        <span className="max-w-full truncate" dir="auto">
-          {email}
-        </span>
-      )}
-      {contact.inboxes.slice(0, 3).map((i) => (
-        <span key={i.id} className="flex max-w-full items-center gap-1.5">
-          <ProductMark inbox={productOf(products, i.id)?.inbox} size="sm" />
-          <span className="truncate" dir="auto" title={i.name}>
-            {i.name}
-          </span>
-        </span>
-      ))}
-      <Seen contact={contact} />
-    </>
+    <span className="min-w-0" dir="auto">
+      {parts.join(" · ")}
+      <Seen contact={contact} lead={parts.length > 0} />
+    </span>
   )
 }

@@ -689,10 +689,6 @@ msgstr "השיחה של {contact} הוקצתה לך"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "השיחה של {contact} הוקצתה לצוות שלך"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {אין שיחות.} one {שיחה #.} other {# שיחות.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -988,10 +984,6 @@ msgstr "{goodN} בזמן, {badN} פוספסו"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {הודעה קודמת #} two {# הודעות קודמות} other {# הודעות קודמות}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {שיחה נוספת #} other {# שיחות נוספות}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# לא פורסם} two {# לא פורסמו} other {# לא פורסמו}}"
@@ -1076,10 +1068,6 @@ msgstr "{leftLabel} יימחק. לא ניתן לבטל פעולה זו."
 #: src/features/broadcasts/Report.tsx
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} כתובות חזרו"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {מנוי # לרשימה.} other {# מנויים לרשימות.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -3009,7 +2997,9 @@ msgid "Active"
 msgstr "פעיל"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "פעילות"
 
@@ -3292,7 +3282,6 @@ msgstr "הוספת הערה"
 msgid "Add one so customers can write to {name}."
 msgstr "הוסיפו אחד כדי שלקוחות יוכלו לכתוב אל {name}."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "הוספה או הסרה של תגיות"
@@ -4748,14 +4737,6 @@ msgstr "בקש ממנהל שרת הדואר שלך להעביר את {address} �
 #: src/features/discussions/Post.tsx
 msgid "asked"
 msgstr "שאל"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "נשאל כי יש להם אותו שם ואותו מזהה משתמש בשני מוצרים."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "נשאל כי יש להם אותו שם."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
@@ -6802,7 +6783,7 @@ msgid "Consent record"
 msgstr "רשומת הסכמה"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "רישומי הסכמה"
 
@@ -9724,10 +9705,6 @@ msgstr "התשובה הראשונה מהירה יותר ב-{part}: עכשיו {a
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "התשובה הראשונה איטית יותר ב-{part}: עכשיו {a}, קודם {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "תשובה ראשונה אחרי {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "תשובה ראשונה, האחוזון ה-90"
@@ -10850,10 +10827,6 @@ msgstr "ספק זהויות: {provider}"
 msgid "Identity secret"
 msgstr "סוד זהות"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "הזהות אומתה"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "לא פעילה {idle} דק׳"
@@ -11052,10 +11025,6 @@ msgstr "ייבואים רצים אחד בכל פעם בסביבת העבודה. 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "ב-{0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "ב-{where} עם {address}, מאז {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11943,10 +11912,6 @@ msgstr "אנשים מוכרים, שדות ריקים מולאו"
 #: src/features/contact/PersonFacts.tsx
 msgid "Known since"
 msgstr "מוכר מאז"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "מוכר מאז {since}."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -13324,7 +13289,6 @@ msgstr "מיזוג עם אחר"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "מיזוג…"
 
@@ -13339,10 +13303,6 @@ msgstr "{count} שיחות מוזגו אל “{subject}”"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "מוזג אל “{subject}”"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "מיזוג מעביר הכול לאדם אחד ומוחק את הרשומה האחרת."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -14297,6 +14257,10 @@ msgstr "החבר הבא"
 msgid "Next page"
 msgstr "הדף הבא"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "הפוסט הבא"
@@ -15166,7 +15130,6 @@ msgstr "לא נבחרה"
 msgid "None waiting"
 msgstr "אין ממתינים"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "עדיין אין"
@@ -15307,6 +15270,10 @@ msgstr "לא נמדד"
 msgid "Not offered on this server"
 msgstr "לא מוצע בשרת הזה"
 
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
+
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
 #: src/features/public/PageSub.tsx
@@ -15401,7 +15368,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "לא אותו אדם"
 
@@ -16357,6 +16323,7 @@ msgstr "רק הבעלים של תיבת הדואר האישית הזו יכול 
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "רק האדם יכול להירשם שוב, באישור אימייל."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -17320,7 +17287,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17935,6 +17901,10 @@ msgstr "הדף הקודם"
 msgid "Previous period"
 msgstr "התקופה הקודמת"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "הפוסט הקודם"
@@ -18322,10 +18292,6 @@ msgstr "דורג רע"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "דורג טוב"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "דורג טוב {good} מתוך {rated, plural, one {פעם #} two {# פעמים} other {# פעמים}}."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -25116,10 +25082,6 @@ msgstr "אז"
 msgid "There is already a team with this name."
 msgstr "כבר יש צוות בשם הזה."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "יש עוד <0>{person}</0>. האם הם אותו אדם?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "אין כתובת שממנה אפשר לשלוח את השיחה הזו. הזינו כתובת שולח בדומיין של הערוץ, או הגדירו את כתובת השולח של הערוץ בהגדרות תיבת הדואר."
@@ -27313,10 +27275,6 @@ msgstr "אומת {when}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "אימת/ה את הדומיין {domain} להתחברות יחידה"
-
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "אומת עם אסימון זהות בעת ההתחברות"
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
