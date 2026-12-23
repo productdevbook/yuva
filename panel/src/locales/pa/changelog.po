@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pa\n"
 
-#. placeholder {0}: titleOf(failed)
-#: src/features/changelog/Entries.tsx
-msgid "{0}: publishing on schedule failed"
-msgstr "{0}: ਨਿਰਧਾਰਤ ਸਮੇਂ ’ਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ"
-
 #: src/features/changelog/Entries.tsx
 msgid "{n, plural, one {# post} other {# posts}}"
 msgstr "{n, plural, one {# ਪੋਸਟ} other {# ਪੋਸਟਾਂ}}"
@@ -86,7 +81,6 @@ msgstr "ਚੇਂਜਲੌਗ ਬਣਾਓ"
 msgid "Create draft broadcast"
 msgstr "ਬ੍ਰਾਡਕਾਸਟ ਦਾ ਡਰਾਫਟ ਬਣਾਓ"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "ਮਿਤੀ"
@@ -144,9 +138,7 @@ msgstr "ਖਰੜਾ ਜਮ੍ਹਾਂ ਕੀਤਾ ਗਿਆ। ਮਾਲਕ �
 msgid "Drafts"
 msgstr "ਡਰਾਫਟ"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
 msgstr "ਈ-ਮੇਲ"
 
@@ -179,7 +171,6 @@ msgstr "ਇਹ ਜਨਤਕ ਪੰਨੇ, ਫੀਡ ਅਤੇ ਵਿਜੇਟ �
 msgid "It had no text in the main language."
 msgstr "ਮੁੱਖ ਭਾਸ਼ਾ ਵਿੱਚ ਇਸ ਦਾ ਕੋਈ ਪਾਠ ਨਹੀਂ ਸੀ।"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryNotices.tsx
 msgid "It is still a draft and nobody has seen it."
 msgstr "ਇਹ ਹਾਲੇ ਡਰਾਫਟ ਹੈ ਅਤੇ ਕਿਸੇ ਨੇ ਇਸਨੂੰ ਨਹੀਂ ਦੇਖਿਆ।"
@@ -209,10 +200,6 @@ msgstr "ਪਿਛਲੇ {days} ਦਿਨ"
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "ਲਿਸਟਾਂ"
-
-#: src/features/changelog/Entries.tsx
-msgid "Look"
-msgstr "ਦਿੱਖ"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -277,6 +264,10 @@ msgstr "ਪੋਸਟ"
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "ਪੋਸਟ ਮਿਟਾਈ ਗਈ"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Posts and reach"
+msgstr "Posts and reach"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "posts published"

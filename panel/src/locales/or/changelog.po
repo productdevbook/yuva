@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: or\n"
 
-#. placeholder {0}: titleOf(failed)
-#: src/features/changelog/Entries.tsx
-msgid "{0}: publishing on schedule failed"
-msgstr "{0}: ନିର୍ଦ୍ଧାରିତ ପ୍ରକାଶନ ବିଫଳ ହେଲା"
-
 #: src/features/changelog/Entries.tsx
 msgid "{n, plural, one {# post} other {# posts}}"
 msgstr "{n, plural, one {# ପୋଷ୍ଟ} other {# ପୋଷ୍ଟ}}"
@@ -86,7 +81,6 @@ msgstr "ଚେଞ୍ଜଲଗ୍ ତିଆରି କରନ୍ତୁ"
 msgid "Create draft broadcast"
 msgstr "ବ୍ରଡକାଷ୍ଟର ଡ୍ରାଫ୍ଟ ତିଆରି କରନ୍ତୁ"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "ତାରିଖ"
@@ -144,9 +138,7 @@ msgstr "ଖସଡ଼ା ଦାଖଲ ହେଲା। ମାଲିକ କିମ�
 msgid "Drafts"
 msgstr "ଡ୍ରାଫ୍ଟ"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
 msgstr "ଇ-ମେଲ୍"
 
@@ -179,7 +171,6 @@ msgstr "ଏହା ସାର୍ବଜନୀନ ପୃଷ୍ଠା, ଫିଡ୍ �
 msgid "It had no text in the main language."
 msgstr "ମୁଖ୍ୟ ଭାଷାରେ ଏଥିର କୌଣସି ପାଠ ନଥିଲା।"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryNotices.tsx
 msgid "It is still a draft and nobody has seen it."
 msgstr "ଏହା ଏବେ ବି ଏକ ଡ୍ରାଫ୍ଟ ଏବଂ କେହି ଦେଖିନାହାନ୍ତି।"
@@ -209,10 +200,6 @@ msgstr "ଗତ {days} ଦିନ"
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "ତାଲିକା"
-
-#: src/features/changelog/Entries.tsx
-msgid "Look"
-msgstr "ରୂପ"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -277,6 +264,10 @@ msgstr "ପୋଷ୍ଟ"
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "ପୋଷ୍ଟ ଡିଲିଟ୍ ହେଲା"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Posts and reach"
+msgstr "Posts and reach"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "posts published"

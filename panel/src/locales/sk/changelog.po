@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sk\n"
 
-#. placeholder {0}: titleOf(failed)
-#: src/features/changelog/Entries.tsx
-msgid "{0}: publishing on schedule failed"
-msgstr "{0}: plánované zverejnenie zlyhalo"
-
 #: src/features/changelog/Entries.tsx
 msgid "{n, plural, one {# post} other {# posts}}"
 msgstr "{n, plural, one {# príspevok} few {# príspevky} many {# príspevku} other {# príspevkov}}"
@@ -86,7 +81,6 @@ msgstr "Vytvoriť zoznam zmien"
 msgid "Create draft broadcast"
 msgstr "Vytvoriť koncept hromadnej správy"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Dátum"
@@ -144,9 +138,7 @@ msgstr "Koncept bol odoslaný. Zverejniť ho môže vlastník alebo správca."
 msgid "Drafts"
 msgstr "Koncepty"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -179,7 +171,6 @@ msgstr "Zmizne z verejnej stránky, kanála aj widgetu. Koncepty zostanú."
 msgid "It had no text in the main language."
 msgstr "Nemal text v hlavnom jazyku."
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryNotices.tsx
 msgid "It is still a draft and nobody has seen it."
 msgstr "Je to stále koncept a nikto ho nevidel."
@@ -209,10 +200,6 @@ msgstr "Posledných {days} dní"
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Zoznamy"
-
-#: src/features/changelog/Entries.tsx
-msgid "Look"
-msgstr "Vzhľad"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -277,6 +264,10 @@ msgstr "Príspevok"
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Príspevok bol vymazaný"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Posts and reach"
+msgstr "Posts and reach"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "posts published"

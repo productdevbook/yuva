@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ru\n"
 
-#. placeholder {0}: titleOf(failed)
-#: src/features/changelog/Entries.tsx
-msgid "{0}: publishing on schedule failed"
-msgstr "{0}: публикация по расписанию не удалась"
-
 #: src/features/changelog/Entries.tsx
 msgid "{n, plural, one {# post} other {# posts}}"
 msgstr "{n, plural, one {# публикация} few {# публикации} many {# публикаций} other {# публикации}}"
@@ -86,7 +81,6 @@ msgstr "Создать журнал изменений"
 msgid "Create draft broadcast"
 msgstr "Создать черновик рассылки"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Дата"
@@ -144,9 +138,7 @@ msgstr "Черновик отправлен. Опубликовать его м�
 msgid "Drafts"
 msgstr "Черновики"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -179,7 +171,6 @@ msgstr "Она исчезнет с публичной страницы, из л�
 msgid "It had no text in the main language."
 msgstr "У неё не было текста на основном языке."
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryNotices.tsx
 msgid "It is still a draft and nobody has seen it."
 msgstr "Это всё ещё черновик, и его никто не видел."
@@ -209,10 +200,6 @@ msgstr "Последние {days} дн."
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "Списки"
-
-#: src/features/changelog/Entries.tsx
-msgid "Look"
-msgstr "Вид"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -277,6 +264,10 @@ msgstr "Запись"
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "Запись удалена"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Posts and reach"
+msgstr "Posts and reach"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "posts published"

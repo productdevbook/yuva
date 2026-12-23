@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kn\n"
 
-#. placeholder {0}: titleOf(failed)
-#: src/features/changelog/Entries.tsx
-msgid "{0}: publishing on schedule failed"
-msgstr "{0}: ನಿಗದಿತ ಪ್ರಕಟಣೆ ವಿಫಲವಾಯಿತು"
-
 #: src/features/changelog/Entries.tsx
 msgid "{n, plural, one {# post} other {# posts}}"
 msgstr "{n, plural, one {# ಪೋಸ್ಟ್} other {# ಪೋಸ್ಟ್‌ಗಳು}}"
@@ -86,7 +81,6 @@ msgstr "ಚೇಂಜ್‌ಲಾಗ್ ರಚಿಸಿ"
 msgid "Create draft broadcast"
 msgstr "ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ನ ಡ್ರಾಫ್ಟ್ ರಚಿಸಿ"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "ದಿನಾಂಕ"
@@ -144,9 +138,7 @@ msgstr "ಕರಡು ಸಲ್ಲಿಸಲಾಗಿದೆ. ಮಾಲೀಕರು
 msgid "Drafts"
 msgstr "ಡ್ರಾಫ್ಟ್‌ಗಳು"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
 msgstr "ಇ-ಮೇಲ್"
 
@@ -179,7 +171,6 @@ msgstr "ಇದು ಸಾರ್ವಜನಿಕ ಪುಟ, ಫೀಡ್ ಮತ್�
 msgid "It had no text in the main language."
 msgstr "ಮುಖ್ಯ ಭಾಷೆಯಲ್ಲಿ ಇದಕ್ಕೆ ಪಠ್ಯ ಇರಲಿಲ್ಲ."
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryNotices.tsx
 msgid "It is still a draft and nobody has seen it."
 msgstr "ಇದು ಇನ್ನೂ ಡ್ರಾಫ್ಟ್ ಮತ್ತು ಯಾರೂ ನೋಡಿಲ್ಲ."
@@ -209,10 +200,6 @@ msgstr "ಕಳೆದ {days} ದಿನಗಳು"
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "ಪಟ್ಟಿಗಳು"
-
-#: src/features/changelog/Entries.tsx
-msgid "Look"
-msgstr "ನೋಟ"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -277,6 +264,10 @@ msgstr "ಪೋಸ್ಟ್"
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "ಪೋಸ್ಟ್ ಅಳಿಸಲಾಗಿದೆ"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Posts and reach"
+msgstr "Posts and reach"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "posts published"

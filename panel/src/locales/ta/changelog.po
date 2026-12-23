@@ -7,11 +7,6 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ta\n"
 
-#. placeholder {0}: titleOf(failed)
-#: src/features/changelog/Entries.tsx
-msgid "{0}: publishing on schedule failed"
-msgstr "{0}: திட்டமிட்டபடி வெளியிடுதல் தோல்வியடைந்தது"
-
 #: src/features/changelog/Entries.tsx
 msgid "{n, plural, one {# post} other {# posts}}"
 msgstr "{n, plural, one {# இடுகை} other {# இடுகைகள்}}"
@@ -86,7 +81,6 @@ msgstr "மாற்றப் பதிவை உருவாக்கு"
 msgid "Create draft broadcast"
 msgstr "ஒளிபரப்பின் வரைவை உருவாக்கு"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "தேதி"
@@ -144,9 +138,7 @@ msgstr "வரைவு சமர்ப்பிக்கப்பட்டத�
 msgid "Drafts"
 msgstr "வரைவுகள்"
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
-#: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
 msgstr "மின்னஞ்சல்"
 
@@ -179,7 +171,6 @@ msgstr "இது பொதுப் பக்கம், ஃபீட் மற�
 msgid "It had no text in the main language."
 msgstr "முதன்மை மொழியில் இதற்கு உரை இல்லை."
 
-#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryNotices.tsx
 msgid "It is still a draft and nobody has seen it."
 msgstr "இது இன்னும் வரைவு, யாரும் பார்க்கவில்லை."
@@ -209,10 +200,6 @@ msgstr "கடந்த {days} நாட்கள்"
 #: src/features/changelog/MailEntry.tsx
 msgid "Lists"
 msgstr "பட்டியல்கள்"
-
-#: src/features/changelog/Entries.tsx
-msgid "Look"
-msgstr "தோற்றம்"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryPage.tsx
@@ -277,6 +264,10 @@ msgstr "இடுகை"
 #: src/features/changelog/EntryPage.tsx
 msgid "Post deleted"
 msgstr "இடுகை நீக்கப்பட்டது"
+
+#: src/features/changelog/UpdatesPage.tsx
+msgid "Posts and reach"
+msgstr "Posts and reach"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "posts published"
