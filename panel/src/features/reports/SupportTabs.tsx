@@ -21,6 +21,22 @@ export function useSupportTitles(): Record<SupportTab, string> {
   }
 }
 
+export function useSupportPages(current: SupportTab) {
+  const noAi = useAiOff()
+  const titles = useSupportTitles()
+  const { params } = useAddress()
+  const query = new URLSearchParams()
+  for (const key of KEPT) {
+    const value = params.get(key)
+    if (value) query.set(key, value)
+  }
+  return SUPPORT_TABS.filter((k) => k !== current && (!noAi || k !== "ai")).map((k) => ({
+    key: k,
+    label: titles[k],
+    to: address(k === "overview" ? "/reports" : `/reports/${k}`, query),
+  }))
+}
+
 export function SupportTabs({ current }: { current: SupportTab }) {
   const { t } = useLingui()
   const { params } = useAddress()

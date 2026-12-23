@@ -1829,6 +1829,10 @@ msgstr "Toplam {subscribers} abone"
 msgid "{title} was closed"
 msgstr "{title} kapatıldı"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# konuşma} other {# konuşma}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} açık"
@@ -9595,7 +9599,7 @@ msgstr "Makro seçildiğinde yazma alanını doldurur; temsilci göndermeden ön
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "Filtre"
 
@@ -22966,6 +22970,10 @@ msgstr "Hedefler"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "Hedefler kaydedildi"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Hedefler, ilk yanıt ve yoğun saatler"
 
 #: src/features/status/text.ts
 msgid "TCP"

@@ -1829,6 +1829,10 @@ msgstr "সব তালিকায় {subscribers} জন সাবস্ক�
 msgid "{title} was closed"
 msgstr "{title} বন্ধ করা হয়েছে"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} টি খোলা"
@@ -9595,7 +9599,7 @@ msgstr "ম্যাক্রো বাছলে কম্পোজার ভর
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "ফিল্টার"
 
@@ -22966,6 +22970,10 @@ msgstr "লক্ষ্য"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "লক্ষ্য সংরক্ষিত"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"

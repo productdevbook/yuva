@@ -1829,6 +1829,10 @@ msgstr "전체 리스트 구독자 {subscribers}명"
 msgid "{title} was closed"
 msgstr "{title}이(가) 종료되었습니다"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · 열림 {open}"
@@ -9595,7 +9599,7 @@ msgstr "매크로를 선택하면 작성 창이 채워지며, 상담원이 발�
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "필터"
 
@@ -22966,6 +22970,10 @@ msgstr "목표"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "목표를 저장했습니다"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"

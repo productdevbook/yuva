@@ -1829,6 +1829,10 @@ msgstr "ಎಲ್ಲಾ ಪಟ್ಟಿಗಳಲ್ಲಿ {subscribers} ಚಂ�
 msgid "{title} was closed"
 msgstr "{title} ಮುಚ್ಚಲಾಗಿದೆ"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} ತೆರೆದಿವೆ"
@@ -9595,7 +9599,7 @@ msgstr "ಮ್ಯಾಕ್ರೋ ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಕಂಪ
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "ಫಿಲ್ಟರ್"
 
@@ -22966,6 +22970,10 @@ msgstr "ಗುರಿಗಳು"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "ಗುರಿಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"

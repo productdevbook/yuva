@@ -1829,6 +1829,10 @@ msgstr "{subscribers} مشترك في كل القوائم"
 msgid "{title} was closed"
 msgstr "أُغلق {title}"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} مفتوحة"
@@ -9595,7 +9599,7 @@ msgstr "يملأ محرر الرد عند اختيار الماكرو؛ ويمك
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "تصفية"
 
@@ -22966,6 +22970,10 @@ msgstr "الأهداف"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "تم حفظ الأهداف"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"

@@ -1829,6 +1829,10 @@ msgstr "എല്ലാ ലിസ്റ്റുകളിലുമായി {sub
 msgid "{title} was closed"
 msgstr "{title} അടച്ചു"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} തുറന്നത്"
@@ -9595,7 +9599,7 @@ msgstr "മാക്രോ തിരഞ്ഞെടുക്കുമ്പോ�
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "ഫിൽട്ടർ"
 
@@ -22966,6 +22970,10 @@ msgstr "ലക്ഷ്യങ്ങൾ"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "ലക്ഷ്യങ്ങൾ സേവ് ചെയ്തു"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"

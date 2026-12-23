@@ -1829,6 +1829,10 @@ msgstr "అన్ని జాబితాలలో {subscribers} సబ్‌�
 msgid "{title} was closed"
 msgstr "{title} మూసివేయబడింది"
 
+#: src/features/reports/RankCards.tsx
+msgid "{total, plural, one {# conversation} other {# conversations}}"
+msgstr "{total, plural, one {# conversation} other {# conversations}}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "{total} · {open} open"
 msgstr "{total} · {open} తెరిచినవి"
@@ -9595,7 +9599,7 @@ msgstr "మాక్రోను ఎంచుకున్నప్పుడు �
 #: src/features/inbox/filters/FilterDialog.tsx
 #: src/features/inbox/filters/FilterMenu.tsx
 #: src/features/public/ListFilter.tsx
-#: src/features/reports/ReportFilters.tsx
+#: src/features/reports/SupportPage.tsx
 msgid "Filter"
 msgstr "ఫిల్టర్"
 
@@ -22966,6 +22970,10 @@ msgstr "లక్ష్యాలు"
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
 msgstr "లక్ష్యాలు సేవ్ చేయబడ్డాయి"
+
+#: src/features/reports/SupportPage.tsx
+msgid "Targets, first reply and busy hours"
+msgstr "Targets, first reply and busy hours"
 
 #: src/features/status/text.ts
 msgid "TCP"
