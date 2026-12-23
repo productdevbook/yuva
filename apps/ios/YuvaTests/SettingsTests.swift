@@ -265,16 +265,59 @@ struct SettingsTests {
         #expect(settings.devices.value?.isEmpty == true)
     }
 
-    @Test func otherAppsAreSignedOutInThePanel() async throws {
-        let desk = try await Desk()
+    private static func app(_ id: String, current: Bool = false) -> String {
+        #"{"id":"\#(id)","client_name":"Yuva","device_name":"Phone \#(id)","workspace_id":"w1","workspace_name":"Acme","created_at":"2026-12-01T10:00:00Z","current":\#(current)}"#
+    }
+
+    private func listed(_ desk: Desk) async throws -> (settings: MemberSettings, other: MemberApp) {
         let settings = await opened(desk)
-        await desk.answer("GET /v1/me/apps", Fixture.page([
-            #"{"id":"g1","client_name":"Yuva","device_name":"iPhone","workspace_id":"w1","workspace_name":"Acme","created_at":"2026-12-01T10:00:00Z","current":true}"#,
-        ]))
+        await desk.answer("GET /v1/me/apps", Fixture.page([Self.app("g1", current: true), Self.app("g2")]))
         await settings.loadApps()
-        #expect(settings.apps.value?.map(\.current) == [true])
-        #expect(settings.appsPage.absoluteString == "https://support.example.com/settings/profile?workspace=w1")
+        return (settings, try #require(settings.apps.value?.last))
+    }
+
+    @Test func anotherAppLeavesTheListWhenTheServerSignedItOut() async throws {
+        let desk = try await Desk()
+        let (settings, other) = try await listed(desk)
+        await desk.answer("DELETE /v1/me/apps/g2", Self.nothing)
+        let gate = await desk.yuva.hold("/v1/me/apps/g2")
+        let signOut = Task { try await settings.signOut(other) }
+        #expect(await eventually { await desk.yuva.sent("DELETE /v1/me/apps/g2").count == 1 })
+        #expect(settings.apps.value?.map(\.id) == ["g1", "g2"])
+        await gate.open()
+        try await signOut.value
+        #expect(settings.apps.value?.map(\.id) == ["g1"])
         #expect(settings.accountPage.absoluteString == "https://support.example.com/account")
+    }
+
+    @Test func anAppThatIsSignedOutAlreadyLeavesTheList() async throws {
+        let desk = try await Desk()
+        let (settings, other) = try await listed(desk)
+        await desk.answer("DELETE /v1/me/apps/g2", .init(status: 404, body: #"{"status":404,"code":"not_found","detail":"no such connected app"}"#))
+        try await settings.signOut(other)
+        #expect(settings.apps.value?.map(\.id) == ["g1"])
+    }
+
+    @Test func anAppThatWasNotSignedOutStaysWithTheReason() async throws {
+        let desk = try await Desk()
+        let (settings, other) = try await listed(desk)
+        await desk.answer("DELETE /v1/me/apps/g2", Self.refusal)
+        #expect(await refused { try await settings.signOut(other) } == .refused("Not like this."))
+        await desk.answer("DELETE /v1/me/apps/g2", .init(status: 404, body: "<html>"))
+        #expect(await refused { try await settings.signOut(other) } == .notFound)
+        await desk.answer("DELETE /v1/me/apps/g2", .init(status: 403, body: #"{"status":403,"code":"sso_required","detail":"Sign in with SSO."}"#))
+        #expect(await refused { try await settings.signOut(other) } == .refused("Sign in with SSO."))
+        await desk.yuva.change { $0.offline = true }
+        #expect(await refused { try await settings.signOut(other) } == .offline)
+        #expect(settings.apps.value?.map(\.id) == ["g1", "g2"])
+    }
+
+    @Test func aTimeOfTodayIsWrittenAsBesideAWeekday() {
+        var format = Date.FormatStyle(locale: Locale(identifier: "en_GB"), timeZone: .gmt).weekday(.abbreviated).hour().minute()
+        let time = Date(timeIntervalSinceReferenceDate: 4 * 3600 + 16 * 60)
+        #expect(SnoozeChoice.withoutWeekday(time.formatted(format.attributed)) == "04:16")
+        format.locale = Locale(identifier: "en_US")
+        #expect(SnoozeChoice.withoutWeekday(time.formatted(format.attributed)).hasPrefix("4:16"))
     }
 
     // MARK: Signatures

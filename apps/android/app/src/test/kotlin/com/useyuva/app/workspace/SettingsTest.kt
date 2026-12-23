@@ -3,6 +3,7 @@ package com.useyuva.app.workspace
 import com.useyuva.app.Desk
 import com.useyuva.app.Fixture
 import com.useyuva.app.TestClock
+import com.useyuva.app.accounts.Account
 import com.useyuva.app.api.Directory
 import com.useyuva.app.api.Inbox
 import com.useyuva.app.api.Me
@@ -251,15 +252,60 @@ class SettingsTest {
         assertEquals(0, settings.devices.value?.size)
     }
 
-    @Test
-    fun otherAppsAreSignedOutInThePanel() = test {
-        yuva.answer(
-            "GET /v1/me/apps",
-            Fixture.page("""{"id":"g1","client_name":"Yuva","device_name":"Pixel","workspace_name":"Acme","created_at":"2026-12-01T10:00:00Z","current":true}"""),
-        )
+    private fun app(id: String, isCurrent: Boolean = false) =
+        """{"id":"$id","client_name":"Yuva","device_name":"Pixel","workspace_name":"Acme","created_at":"2026-12-01T10:00:00Z","current":$isCurrent}"""
+
+    /** This app and two others are on the screen. */
+    private fun withApps(body: suspend Desk.() -> Unit) = test {
+        yuva.answer("GET /v1/me/apps", Fixture.page(app("g1", isCurrent = true), app("g2"), app("g3")))
         settings.loadApps()
-        assertEquals(listOf(true), settings.apps.value?.map { it.current })
-        assertEquals("https://support.example.com/settings/profile?workspace=w1", settings.appsPage.toString())
+        body()
+    }
+
+    private val Desk.apps get() = settings.apps.value.orEmpty()
+
+    @Test
+    fun anotherAppLeavesTheListWhenItIsSignedOut() = withApps {
+        assertEquals(listOf(true, false, false), apps.map { it.current })
+        yuva.answer("DELETE /v1/me/apps/g2", "", 204)
+        val answer = yuva.hold("/v1/me/apps/g2")
+        val signOut = scope.async { settings.signOut(apps[1]) }
+        answer.reached()
+        assertEquals(listOf("g1", "g2", "g3"), apps.map { it.id })
+        answer.open()
+        signOut.await()
+        assertEquals(listOf("g1", "g3"), apps.map { it.id })
+        assertEquals(Account.State.Active, accounts.items.single().state)
+    }
+
+    @Test
+    fun anAppThatIsSignedOutAlreadyLeavesTheList() = withApps {
+        yuva.answer("DELETE /v1/me/apps/g2", """{"status":404,"code":"not_found","detail":"Gone."}""", 404)
+        settings.signOut(apps[1])
+        assertEquals(listOf("g1", "g3"), apps.map { it.id })
+    }
+
+    @Test
+    fun anAppThatWasNotSignedOutStaysWithTheReason() = withApps {
+        refuse("DELETE /v1/me/apps/g2", 403)
+        assertEquals(Failure.Refused("Not like this."), refused { settings.signOut(apps[1]) })
+        refuse("DELETE /v1/me/apps/g2", 404)
+        assertEquals(Failure.NotFound, refused { settings.signOut(apps[1]) })
+        yuva.offline = true
+        assertEquals(Failure.Offline, refused { settings.signOut(apps[1]) })
+        assertEquals(listOf("g1", "g2", "g3"), apps.map { it.id })
+    }
+
+    @Test
+    fun whenTheAccountIsRefusedTheOtherAppStays() = withApps {
+        yuva.answer("DELETE /v1/me/apps/g2", """{"status":403,"code":"member_apps_disabled","detail":"Off."}""", 403)
+        assertEquals(Failure.Refused("Off."), refused { settings.signOut(apps[1]) })
+        assertEquals(3, apps.size)
+        assertEquals(Account.State.Refused("Off."), accounts.items.single().state)
+    }
+
+    @Test
+    fun theAccountIsDeletedOnTheServersPage() = test {
         assertEquals("https://support.example.com/account", settings.accountPage.toString())
     }
 

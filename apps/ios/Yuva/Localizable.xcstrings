@@ -154,6 +154,22 @@
         }
       }
     },
+    "%@ in %@ is signed out at once. To use it there again, sign in again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ in %2$@ wird sofort abgemeldet. Um die App dort wieder zu nutzen, melde dich erneut an."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ içindeki %1$@ oturumu hemen kapatılır. Orada yeniden kullanmak için yeniden giriş yapın."
+          }
+        }
+      }
+    },
     "%@ is not a Yuva server." : {
       "localizations" : {
         "de" : {
@@ -5050,18 +5066,18 @@
         }
       }
     },
-    "Sign Out Other Apps" : {
+    "Sign Out of %@?" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andere Apps abmelden"
+            "value" : "%@ abmelden?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diğer Uygulamalardan Çıkış Yap"
+            "value" : "%@ aygıtında oturum kapatılsın mı?"
           }
         }
       }
@@ -5498,18 +5514,18 @@
         }
       }
     },
-    "The apps signed in as you, in all your workspaces. This app can sign out only itself; you sign out the others in the panel." : {
+    "The apps signed in as you, in all your workspaces. Sign out one you lost or do not know." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Apps, die in allen deinen Arbeitsbereichen als du angemeldet sind. Diese App kann nur sich selbst abmelden; die anderen meldest du im Panel ab."
+            "value" : "Die Apps, die in allen deinen Arbeitsbereichen als du angemeldet sind. Melde eine ab, die du verloren hast oder nicht kennst."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tüm çalışma alanlarınızda sizin adınıza oturum açmış uygulamalar. Bu uygulama yalnızca kendi oturumunu kapatabilir; diğerlerini panelde kapatırsınız."
+            "value" : "Tüm çalışma alanlarınızda sizin adınıza oturum açmış uygulamalar. Kaybettiğiniz ya da tanımadığınız birinin oturumunu kapatın."
           }
         }
       }

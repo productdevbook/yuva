@@ -420,8 +420,9 @@
     <string name="remove_title">%1$s entfernen?</string>
     <string name="remove_device_text">Es erhält keine Benachrichtigungen mehr, bis die App wieder geöffnet wird. Um sie dauerhaft zu stoppen, melde die App ab.</string>
     <string name="signed_in_apps">Angemeldete Apps</string>
-    <string name="signed_in_apps_text">Die Apps, die in allen deinen Arbeitsbereichen als du angemeldet sind. Diese App kann nur sich selbst abmelden; die anderen meldest du im Panel ab.</string>
-    <string name="sign_out_others">Andere Apps abmelden</string>
+    <string name="signed_in_apps_text">Die Apps, die in allen deinen Arbeitsbereichen als du angemeldet sind. Tippe auf eine andere App, um sie abzumelden. Für diese App nutze „Abmelden“ in den Einstellungen.</string>
+    <string name="sign_out_app_title">%1$s abmelden?</string>
+    <string name="sign_out_app_text">%1$s wird dort sofort abgemeldet. Um die App wieder zu nutzen, musst du dich erneut anmelden.</string>
     <string name="this_app">Diese App</string>
     <string name="signed_in_at">Angemeldet %1$s</string>
     <string name="last_used">Zuletzt verwendet %1$s</string>

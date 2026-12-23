@@ -24,12 +24,20 @@ struct SnoozeChoice: Identifiable, Equatable {
     }
 
     var title: LocalizedStringKey {
-        let time = date.formatted(.dateTime.weekday(.abbreviated).hour().minute())
+        let format = Date.FormatStyle.dateTime.weekday(.abbreviated).hour().minute()
+        let time = date.formatted(format)
         return switch kind {
-        case .laterToday: "Later Today (\(date.formatted(date: .omitted, time: .shortened)))"
+        case .laterToday: "Later Today (\(Self.withoutWeekday(date.formatted(format.attributed))))"
         case .tomorrow: "Tomorrow (\(time))"
         case .nextWeek: "Next Week (\(time))"
         }
+    }
+
+    /// The hour alone is written without the leading zero it has beside a weekday.
+    static func withoutWeekday(_ text: AttributedString) -> String {
+        let parts = text.runs.filter { $0.dateField != nil && $0.dateField != .weekday }.map(\.range)
+        guard let first = parts.first, let last = parts.last else { return String(text.characters) }
+        return String(text[first.lowerBound..<last.upperBound].characters)
     }
 }
 

@@ -420,8 +420,9 @@
     <string name="remove_title">%1$s kaldırılsın mı?</string>
     <string name="remove_device_text">Uygulama yeniden açılana kadar bildirim almaz. Tamamen durdurmak için uygulamanın oturumunu kapatın.</string>
     <string name="signed_in_apps">Oturum açılmış uygulamalar</string>
-    <string name="signed_in_apps_text">Tüm çalışma alanlarınızda sizin adınıza oturum açmış uygulamalar. Bu uygulama yalnızca kendi oturumunu kapatabilir; diğerlerini panelde kapatırsınız.</string>
-    <string name="sign_out_others">Diğer uygulamalardan çıkış yap</string>
+    <string name="signed_in_apps_text">Tüm çalışma alanlarınızda sizin adınıza oturum açmış uygulamalar. Başka bir uygulamanın oturumunu kapatmak için ona dokunun. Bu uygulama için ayarlardaki “Çıkış yap” seçeneğini kullanın.</string>
+    <string name="sign_out_app_title">%1$s oturumu kapatılsın mı?</string>
+    <string name="sign_out_app_text">%1$s oturumu orada hemen kapatılır. Yeniden kullanmak için tekrar oturum açmanız gerekir.</string>
     <string name="this_app">Bu uygulama</string>
     <string name="signed_in_at">%1$s tarihinde oturum açıldı</string>
     <string name="last_used">Son kullanım: %1$s</string>

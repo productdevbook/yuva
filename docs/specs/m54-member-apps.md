@@ -301,8 +301,9 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   As built on iOS: it is what the account button opens. A change shows at once and goes back with the server's reason
   when it is refused or there is no connection. Quiet hours and the events of an inbox are stored as a whole, so they are
   read again before a change; a signature that was not saved stays in its editor. The first quiet hours send the device's time zone along, as the server
-  needs one. An app signs out only itself, so the other apps have a link to the panel's profile page; the job title is
-  changed in the panel too, as `UpdateMember` is not open to member apps. The language is the one of the panel and of
+  needs one. Each other signed-in app is signed out there after a question that names it, and leaves the
+  list when the server has done it (`RevokeMyApp` takes the token of Yuva's own apps for every app of the person); the job title is
+  changed in the panel, as `UpdateMember` is not open to member apps. The language is the one of the panel and of
   the server's messages; the app itself follows the device. Clearing the cache leaves the outbox and the drafts.
   As built on Android: the same; the push permission row is under Notifications.
 - **Push** (iOS **[Exists]**, #372; Android **[Exists]**, #377)**:** permission is asked after the first sign-in with a short reason; denied shows a row in

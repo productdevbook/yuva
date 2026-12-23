@@ -175,6 +175,17 @@ class MemberSettings(private val workspace: Workspace) {
         it
     }
 
+    /** It stays in the list until the server has ended its sign-in. */
+    suspend fun signOut(app: MemberApp) = apps.change({ it }) { list ->
+        try {
+            workspace.send(Requests.deleteApp(app.id))
+        } catch (error: ApiException.Refused) {
+            // Signed out already, there or in the panel.
+            if (error.status != 404 || error.problem.code != "not_found") throw error
+        }
+        list.filter { it.id != app.id }
+    }
+
     // Signatures
 
     suspend fun loadSignatures() = signatures.load { readSignatures() }
@@ -210,8 +221,6 @@ class MemberSettings(private val workspace: Workspace) {
     // On the server's pages
 
     val accountPage: HttpUrl get() = workspace.account.server.endpoint("/account")
-    val appsPage: HttpUrl
-        get() = workspace.account.server.endpoint("/settings/profile", mapOf("workspace" to workspace.account.workspaceId))
 
     companion object {
         const val LONGEST_NAME = 200
