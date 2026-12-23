@@ -13,7 +13,7 @@ const ActionItems = lazy(() =>
   import("@/features/conversation/header/ActionItems").then((m) => ({ default: m.ActionItems }))
 )
 
-export function ActionMenu({ groups, keys }: { groups: PageAction[][]; keys: boolean }) {
+export function ActionMenu({ groups, keys, outline }: { groups: PageAction[][]; keys: boolean; outline?: boolean }) {
   const { t } = useLingui()
   const [open, setOpen] = useState(false)
   useHotkeys({ [SHORTCUTS.more]: () => setOpen(true) }, keys)
@@ -25,8 +25,8 @@ export function ActionMenu({ groups, keys }: { groups: PageAction[][]; keys: boo
       className="w-72"
       button={
         <Button
-          variant="ghost"
-          size="icon-sm"
+          variant={outline ? "outline" : "ghost"}
+          size={outline ? "icon" : "icon-sm"}
           aria-label={t`More actions`}
           title={`${t`More actions`} (${SHORTCUTS.more})`}
         >
