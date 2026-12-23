@@ -124,6 +124,11 @@ msgstr "{0, plural, one {# συνημμένο} other {# συνημμένα}}"
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {# αυτόματη απάντηση, μόνο μετρημένη} other {# αυτόματες απαντήσεις, μόνο μετρημένες}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {# κλικ} other {# κλικ}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# σελίδα} other {# σελίδες}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# άτομο} other {# άτομα}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {# απάντηση περιμένει τον έλεγχό σας πριν σταλεί· γράφτηκε {ago}.} other {# απαντήσεις περιμένουν τον έλεγχό σας πριν σταλούν· η παλαιότερη γράφτηκε {ago}.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# απάντηση} other {# απαντήσεις}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {# ενεργοποίηση τις τελευταίες 
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {# αναπάντητη συζήτηση} other {# αναπάντητες συζητήσεις}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {# μη ανατεθειμένη συνομιλία δεν υπολογίζεται.} other {# μη ανατεθειμένες συνομιλίες δεν υπολογίζονται.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} ψήφοι"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {όλοι ανήκουν σε μια εταιρεία} one {# άτομο χωρίς εταιρεία} other {# άτομα χωρίς εταιρεία}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {Κανένα άρθρο ακόμη} one {# άρθρο} other {# άρθρα}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {Καμία συνομιλία.} one {# συ�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {# προϊόν} other {# προϊόντα}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "Το {host} χρησιμοποιεί το Yuva για τις συζητ�
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {Η μεγαλύτερη αναμονή είναι # ώρα.} other {Η μεγαλύτερη αναμονή είναι # ώρες.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ιδέα} other {# ιδέες}}"
@@ -1053,6 +1055,10 @@ msgstr "ελήφθησαν: {incoming}, στάλθηκαν: {outgoing}"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, one {Οι απορριφθείσες γραμμές διατηρούνται # ημέρα μετά το τέλος μιας εισαγωγής.} other {Οι απορριφθείσες γραμμές διατηρούνται # ημέρες μετά το τέλος μιας εισαγωγής.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {# συνομιλία ξεπέρασε τον στόχο απάντησης} other {# συνομιλίες ξεπέρασαν τον στόχο απάντησης}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "{notSent} δεν στάλθηκαν:"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {# άτομο συνδεδεμένο.} other {# άτομα συνδεδεμένα.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {# άτομο συνδεδεμένο} other {# άτομα συνδεδεμένα}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {# συζήτηση περιμένει απάντησ
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# ανοιχτή συνομιλία} other {# ανοιχτές συνομιλίες}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "{open} ανοιχτά"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} ανοιχτές · {replies} απαντήσεις σήμερα"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {# ανάρτηση περιμένει την έγ
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} περιμένουν έγκριση"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {κανείς ακόμη} one {από # άτομο} other {από # άτομα}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "Το {product} δεν έχει κανάλι e-mail για αποστολ
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "Το {product} δεν έχει στοιχεία αποστολέα για το υποσέλιδο"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "Το {product} αναφέρει πρόβλημα"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,8 +1863,16 @@ msgstr "{total} συνολικά, κατά τον υπολογισμό του Yu
 msgid "{total} of {max}"
 msgstr "{total} από {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {# συζήτηση δεν έχει απάντηση} other {# συζητήσεις δεν έχουν απάντηση}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
+msgstr "{unassigned, plural, one {# συνομιλία δεν έχει ανατεθεί σε κανέναν} other {# συνομιλίες δεν έχουν ανατεθεί σε κανέναν}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
 msgstr "{unassigned, plural, one {# συνομιλία δεν έχει ανατεθεί σε κανέναν} other {# συνομιλίες δεν έχουν ανατεθεί σε κανέναν}}"
 
 #: src/features/settings/ai/Knowledge.tsx
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "Ο/Η {who} απαντά"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "Ο/Η {who} σάς ανέφερε"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Ένας συνάδελφος"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "ζήτησε έγκριση"
 msgid "asked for changes"
 msgstr "ζήτησε αλλαγές"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "Σας ζητούνται"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "Ζήτησε άδεια για μαζικές αποστολές"
@@ -4781,6 +4818,7 @@ msgstr "Ζητήθηκε εγγραφή"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "Ανάθεση"
@@ -4859,6 +4897,7 @@ msgstr "Ανατεθειμένες σε εμένα"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "Ανατέθηκε σε εσάς"
 
@@ -5470,6 +5509,7 @@ msgstr "Μαζική αποστολή σε αυτή τη λίστα"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "Μαζικές αποστολές"
 
@@ -5614,6 +5654,7 @@ msgstr "Ετικέτες καμπάνιας"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Καμπάνιες"
@@ -6436,6 +6477,7 @@ msgstr "Σύμπτυξη πλαϊνού μενού"
 msgid "Collect feedback on your docs"
 msgstr "Συλλέξτε σχόλια για την τεκμηρίωσή σας"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "Συλλέξτε ιδέες"
@@ -7372,6 +7414,7 @@ msgstr "Οι πελάτες λαμβάνουν ό,τι γράφουν, χωρί�
 msgid "Customers may be told"
 msgstr "Μπορεί να ειπωθεί σε πελάτες"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Οι πελάτες διαβάζουν εκεί για διακοπές μόλις γίνει"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "Μειωμένη απόδοση"
@@ -8267,6 +8311,8 @@ msgstr "Μη γράφετε εδώ μυστικά: ένας πελάτης θα 
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "Τεκμηρίωση"
@@ -8397,6 +8443,7 @@ msgstr "Κατέβασε μια εξαγωγή συνομιλιών"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "Ολοκλήρωση χωρίς έλεγχο"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "Πρώτη απάντηση μετά από {reply}."
 msgid "First reply, 90th percentile"
 msgstr "Πρώτη απάντηση, 90ό εκατοστημόριο"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "Άρθρα βοήθειας"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "Κρατήστε την προώθηση, τη δρομολόγηση ή
 msgid "Keep the name only"
 msgstr "Διατήρηση μόνο του ονόματος"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Κρατήστε τη σελίδα κατάστασης ενημερωμένη μέχρι να λυθεί"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "Μεγάλη"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "Μεγάλη διακοπή"
@@ -14006,6 +14058,14 @@ msgstr "νέες συνομιλίες"
 msgid "New conversations"
 msgstr "Νέες συνομιλίες"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "νέες συνομιλίες · χθες τέτοια ώρα {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "Νέες συνομιλίες ανά ώρα, αθροιστικά: σήμερα {shownOpened}, χθες τέτοια ώρα {shownBefore}, χθες συνολικά {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "Το Νέες μετρά κάθε εγγραφή εκείνης της ημέρας, επιβεβαιωμένη ή όχι. Το ποσοστό επιβεβαίωσης είναι το μερίδιο των ατόμων που κλήθηκαν να επιβεβαιώσουν και το έκαναν."
@@ -14452,6 +14512,10 @@ msgstr "Καμία συνθήκη: ο κανόνας εκτελείται για
 msgid "No conversation #{number}"
 msgstr "Δεν υπάρχει συνομιλία #{number}"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "Καμία συνομιλία που σας έχει ανατεθεί δεν περιμένει απάντηση."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Καμία συνομιλία"
@@ -14875,6 +14939,7 @@ msgstr "Δεν υπάρχει ακόμη σελίδα κατάστασης. Δη
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "Χωρίς θέμα"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Χωρίς θέμα ακόμη"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "Κανείς δεν ειδοποιείται για νέες αναρτήσεις."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "Κανείς δεν περιμένει την απάντησή σας."
 
@@ -15542,6 +15609,7 @@ msgstr "Δεν έχει αναβληθεί τίποτα."
 msgid "Nothing is waiting for approval."
 msgstr "Τίποτα δεν περιμένει έγκριση."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "Τίποτα δεν περιμένει εσάς. Όλοι έχουν απάντηση."
@@ -15582,6 +15650,7 @@ msgstr "Τίποτα δεν ανοίγει αυτόματα."
 msgid "Nothing published yet"
 msgstr "Τίποτα δεν έχει δημοσιευθεί ακόμη"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "Τίποτα δεν έχει σταλεί ακόμη."
@@ -15843,7 +15912,6 @@ msgstr "Προσφέρεται στις φόρμες εγγραφής και σ�
 msgid "Office hours"
 msgstr "Ώρες γραφείου"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "Εκτός σύνδεσης"
@@ -16453,10 +16521,6 @@ msgstr "Άνοιγμα συνδέσμων του Claude"
 msgid "Open conversation"
 msgstr "Άνοιγμα συνομιλίας"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "ανοιχτές συνομιλίες"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Άνοιγμα Απορρήτου και ασφάλειας"
 msgid "Open reply"
 msgstr "Άνοιγμα απάντησης"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "Άνοιγμα σελίδας κατάστασης"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "Άνοιγμα των σχεδίων"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "Άνοιγμα των εισερχομένων"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "Οι ώρες ανοίγματος και κλεισίματος διαβάζονται σε αυτή τη ζώνη."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "Λειτουργεί"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "Γλώσσα πίνακα"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "Μερική διακοπή"
@@ -17781,6 +17849,7 @@ msgstr "Πολιτική: {name}"
 msgid "Port"
 msgstr "Θύρα"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "Δημόσια σελίδα"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "Οι απαντήσεις φεύγουν μέσω του δικού σα
 msgid "Replies on time"
 msgstr "Απαντήσεις εγκαίρως"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "Απαντήσεις που στάλθηκαν"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "Οι απαντήσεις που στάλθηκαν με αυτό και οι αλλαγές που έκανε παραμένουν στις συνομιλίες."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "Αμέσως μετά την εγγραφή, τα άτομα λαμβάνουν ένα σύντομο e-mail που την επιβεβαιώνει, με σύνδεσμο διαγραφής."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "Προγραμματισμός και αποστολή μαζικών α
 msgid "Schedule cancelled"
 msgstr "Ο προγραμματισμός ακυρώθηκε"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "Στάλθηκε"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "Ορισμός προτεραιότητας"
 msgid "Set the status"
 msgstr "Ορισμός κατάστασης"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "Ρύθμιση"
@@ -22523,6 +22601,7 @@ msgstr "κατάσταση"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "Σύνδεσμος υποστήριξης"
 msgid "Support only"
 msgstr "Μόνο υποστήριξη"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "Η ειδοποίηση κατάστασης «{title}» ενημερώ�
 msgid "The status page of {0} is not published"
 msgstr "Η σελίδα κατάστασης του {0} δεν έχει δημοσιευθεί"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "Η σελίδα κατάστασης του {product} δεν έχει δημοσιευθεί"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "Η σελίδα κατάστασης αναφέρει πρόβλημα"
@@ -26190,6 +26274,7 @@ msgstr "Προς: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "μαζί με το σήμερα έως τώρα"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Η σημερινή ημέρα περιλαμβάνεται μέχρι τώρα· οι ημέρες σύγκρισης είναι ολόκληρες."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "Σήμερα, μέχρι τώρα"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "χωρίς ανάθεση"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "Στο Configure › Authentication, ενεργοποιήστε μόνο τα δικαιώματα ανάγνωσης: ανάγνωση συνομιλιών, ανάγνωση χρηστών και εταιρειών, ανάγνωση διαχειριστών και ανάγνωση ετικετών."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "Σε συντήρηση"
@@ -26875,6 +26966,7 @@ msgstr "Μέχρι αύριο το πρωί"
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "Μαζική αποστολή χωρίς τίτλο"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "Ενημερώθηκε"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "Αναμονή"
 msgid "waiting {spoken}"
 msgstr "περιμένει {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "Σε αναμονή ανά προϊόν"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "Οι εκκρεμείς παραδόσεις επαναλαμβάνονται μέσα σε αυτόν τον χρόνο."
@@ -27512,6 +27609,10 @@ msgstr "Αναμονή για το όριο του {provider}· συνεχίζε
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "Αναμονή για {spoken}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "Αναμένουν απάντηση"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "Ποιος στέλνει και για τι;"
 msgid "Who should approve it"
 msgstr "Ποιος πρέπει να το εγκρίνει;"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "Ποιανού"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "Γιατί"
@@ -28701,6 +28806,14 @@ msgstr "ναι, στην τεκμηρίωση"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "Χθες"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "χθες {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "Χθες, {shownYesterday} συνολικά"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

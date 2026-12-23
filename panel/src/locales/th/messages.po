@@ -124,6 +124,11 @@ msgstr "{0, plural, other {ไฟล์แนบ # ไฟล์}}"
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, other {# การตอบกลับอัตโนมัติ (นับเท่านั้น)}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, other {# คลิก}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, other {# หน้า}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# คน}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, other {# การตอบกลับรอให้คุณตรวจสอบก่อนส่ง; ฉบับที่เก่าที่สุดเขียนไว้เมื่อ {ago}}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, other {# การตอบกลับ}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, other {# ทริกเกอร์ใน 30 วันท�
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, other {# กระทู้ที่ยังไม่มีคำตอบ}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, other {ไม่นับ # การสนทนาที่ยังไม่มอบหมาย}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} โหวต"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {ทุกคนอยู่ในบริษัท} other {# คนที่ไม่มีบริษัท}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {ยังไม่มีบทความ} other {# บทความ}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {ไม่มีการสนทนา} oth
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, other {# ผลิตภัณฑ์}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} ใช้ Yuva สำหรับการพูดคุย ล�
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, other {รอนานที่สุด # ชั่วโมง}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {# ไอเดีย}}"
@@ -1053,6 +1055,10 @@ msgstr "รับ {incoming} ส่ง {outgoing}"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, other {แถวที่ถูกปฏิเสธจะถูกเก็บไว้ # วันหลังการนำเข้าสิ้นสุด}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, other {# บทสนทนาเลยเป้าหมายการตอบกลับ}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,7 +1490,7 @@ msgid "{notSent} not sent:"
 msgstr "ส่งไม่สำเร็จ: {notSent}"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
 msgstr "{online, plural, other {ออนไลน์ # คน}}"
 
 #: src/features/settings/products/GeneralCards.tsx
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, other {# กระทู้รอการตอบกล
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, other {# การสนทนาที่เปิดอยู่}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "เปิดอยู่ {open}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "เปิดอยู่ {open} · วันนี้ตอบ {replies}"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, other {# โพสต์รอการอนุมั
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} รอการอนุมัติ"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {ยังไม่มีใคร} other {จาก # คน}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product} ไม่มีช่องทางอีเมลสำห�
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product} ไม่มีรายละเอียดผู้ส่งสำหรับท้ายอีเมล"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} รายงานปัญหา"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "รวม {total} ตามการคำนวณของ Yuva เอ
 msgid "{total} of {max}"
 msgstr "{total} จาก {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, other {# การสนทนายังไม่มีคำตอบ}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, other {# การสนทนายังไม่มีผู้รับผิดชอบ}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, other {# บทสนทนายังไม่ได้มอบหมายให้ใคร}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} กำลังตอบกลับ"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} กล่าวถึงคุณ"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "เพื่อนร่วมทีม"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "ขอให้ลงชื่ออนุมัติ"
 msgid "asked for changes"
 msgstr "ขอให้แก้ไข"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "สิ่งที่ขอจากคุณ"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "ขออนุญาตส่งบรอดแคสต์"
@@ -4781,6 +4818,7 @@ msgstr "ถูกขอให้สมัครรับ"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "มอบหมาย"
@@ -4859,6 +4897,7 @@ msgstr "มอบหมายให้ฉัน"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "มอบหมายให้คุณ"
 
@@ -5470,6 +5509,7 @@ msgstr "ส่งบรอดคาสต์ถึงรายชื่อนี
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "บรอดคาสต์"
 
@@ -5614,6 +5654,7 @@ msgstr "แท็กแคมเปญ"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "แคมเปญ"
@@ -6436,6 +6477,7 @@ msgstr "ย่อเมนูด้านข้าง"
 msgid "Collect feedback on your docs"
 msgstr "รวบรวมความคิดเห็นเกี่ยวกับเอกสารของคุณ"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "รวบรวมไอเดีย"
@@ -7372,6 +7414,7 @@ msgstr "ลูกค้าได้รับสิ่งที่เขียน
 msgid "Customers may be told"
 msgstr "บอกลูกค้าได้"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "ลูกค้าจะอ่านเรื่องระบบขัดข้องที่นั่นเมื่อพร้อมแล้ว"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "ประสิทธิภาพลดลง"
@@ -8267,6 +8311,8 @@ msgstr "อย่าเขียนความลับที่นี่ ล�
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "เอกสาร"
@@ -8397,6 +8443,7 @@ msgstr "ดาวน์โหลดการส่งออกการสนท
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "เสร็จสิ้นโดยไม่ตรวจสอบ"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "ตอบกลับครั้งแรกหลัง {reply}"
 msgid "First reply, 90th percentile"
 msgstr "การตอบกลับครั้งแรก เปอร์เซ็นไทล์ที่ 90"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "บทความช่วยเหลือ"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "คงการส่งต่อ การกำหนดเส้น�
 msgid "Keep the name only"
 msgstr "เก็บเฉพาะชื่อ"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "อัปเดตหน้าสถานะให้เป็นปัจจุบันจนกว่าจะแก้ไขเสร็จ"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "สูง"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "ขัดข้องรุนแรง"
@@ -14006,6 +14058,14 @@ msgstr "การสนทนาใหม่"
 msgid "New conversations"
 msgstr "การสนทนาใหม่"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "บทสนทนาใหม่ · เมื่อวานเวลานี้ {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "บทสนทนาใหม่รายชั่วโมงแบบสะสม: วันนี้ {shownOpened} เมื่อวานเวลานี้ {shownBefore} เมื่อวานรวม {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "ใหม่นับทุกการสมัครรับในวันนั้น ไม่ว่ายืนยันแล้วหรือไม่ อัตราการยืนยันคือสัดส่วนของผู้ที่ถูกขอให้ยืนยันและยืนยัน"
@@ -14452,6 +14512,10 @@ msgstr "ไม่มีเงื่อนไข: กฎทำงานกับ�
 msgid "No conversation #{number}"
 msgstr "ไม่มีการสนทนา #{number}"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "ไม่มีบทสนทนาที่มอบหมายให้คุณกำลังรอการตอบกลับ"
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "ไม่มีการสนทนา"
@@ -14875,6 +14939,7 @@ msgstr "ยังไม่มีหน้าสถานะ สร้างห�
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "ไม่มีหัวเรื่อง"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "ยังไม่มีหัวเรื่อง"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "ไม่มีใครได้รับแจ้งเรื่องโพสต์ใหม่"
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "ไม่มีใครรอการตอบกลับจากคุณ"
 
@@ -15542,6 +15609,7 @@ msgstr "ไม่มีอะไรที่เลื่อนไว้"
 msgid "Nothing is waiting for approval."
 msgstr "ไม่มีอะไรรออนุมัติ"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "ไม่มีอะไรรอคุณ ทุกคนมีคำตอบแล้ว"
@@ -15582,6 +15650,7 @@ msgstr "ไม่มีอะไรเปิดเอง"
 msgid "Nothing published yet"
 msgstr "ยังไม่มีอะไรที่เผยแพร่"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "ยังไม่ได้ส่งอะไร"
@@ -15843,7 +15912,6 @@ msgstr "เสนอบนแบบฟอร์มสมัครรับแล
 msgid "Office hours"
 msgstr "เวลาทำการ"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "ออฟไลน์"
@@ -16453,10 +16521,6 @@ msgstr "เปิด Claude connectors"
 msgid "Open conversation"
 msgstr "เปิดการสนทนา"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "การสนทนาที่เปิดอยู่"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "เปิด Privacy & Security"
 msgid "Open reply"
 msgstr "เปิดการตอบกลับ"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "เปิดหน้าสถานะ"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "เปิดดีไซน์"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "เปิดกล่องข้อความ"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "เวลาเปิดและปิดอ่านตามเขตเวลานี้"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "ทำงานปกติ"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "ภาษาของแผงควบคุม"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "ขัดข้องบางส่วน"
@@ -17781,6 +17849,7 @@ msgstr "นโยบาย: {name}"
 msgid "Port"
 msgstr "พอร์ต"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "หน้าสาธารณะ"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "การตอบกลับส่งผ่านบัญชี SMTP 
 msgid "Replies on time"
 msgstr "การตอบกลับทันเวลา"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "คำตอบที่ส่ง"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "การตอบกลับที่ส่งด้วยสิ่งนี้และการเปลี่ยนแปลงที่ทำไว้ยังอยู่ในการสนทนา"
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "ทันทีหลังสมัครรับ ผู้คนได้รับอีเมลสั้น ๆ ยืนยันการสมัคร พร้อมลิงก์ยกเลิกการสมัครรับ"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "ตั้งเวลาและส่งบรอดคาสต์ �
 msgid "Schedule cancelled"
 msgstr "ยกเลิกการตั้งเวลาแล้ว"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "ส่งแล้ว"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "ตั้งค่าลำดับความสำคัญ"
 msgid "Set the status"
 msgstr "ตั้งค่าสถานะ"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "ตั้งค่า"
@@ -22523,6 +22601,7 @@ msgstr "สถานะ"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "ลิงก์ฝ่ายสนับสนุน"
 msgid "Support only"
 msgstr "เฉพาะซัพพอร์ต"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "อัปเดตประกาศสถานะ “{title}” แล
 msgid "The status page of {0} is not published"
 msgstr "หน้าสถานะของ {0} ยังไม่เผยแพร่"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "หน้าสถานะของ {product} ยังไม่เผยแพร่"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "หน้าสถานะรายงานปัญหา"
@@ -26190,6 +26274,7 @@ msgstr "ถึง: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "รวมวันนี้จนถึงตอนนี้"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "รวมวันนี้เท่าที่มี ส่วนวันที่นำมาเปรียบเทียบเป็นวันเต็ม"
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "วันนี้จนถึงตอนนี้"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "ยังไม่ได้มอบหมาย"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "ใน Configure › Authentication ให้เปิดเฉพาะสิทธิ์การอ่าน ได้แก่ อ่านการสนทนา อ่านผู้ใช้และบริษัท อ่านผู้ดูแล และอ่านแท็ก"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "อยู่ระหว่างการบำรุงรักษา"
@@ -26875,6 +26966,7 @@ msgstr "จนถึงเช้าวันพรุ่งนี้"
 msgid "Untitled"
 msgstr "ไม่มีชื่อ"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "บรอดคาสต์ที่ไม่มีชื่อ"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "อัปเดตแล้ว"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "รอ"
 msgid "waiting {spoken}"
 msgstr "รอมา {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "รอตามผลิตภัณฑ์"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "ระบบลองส่งที่ค้างอยู่อีกครั้งในช่วงเวลานั้น"
@@ -27512,6 +27609,10 @@ msgstr "รอขีดจำกัดของ {provider} ดำเนินต
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "กำลังรอ {spoken}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "รอการตอบกลับ"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "ใครส่ง และเกี่ยวกับอะไร"
 msgid "Who should approve it"
 msgstr "ใครควรอนุมัติ"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "ของใคร"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "เหตุผล"
@@ -28701,6 +28806,14 @@ msgstr "ใช่ ในเอกสาร"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "เมื่อวานนี้"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "เมื่อวาน {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "เมื่อวาน รวม {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

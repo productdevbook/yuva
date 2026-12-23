@@ -124,6 +124,11 @@ msgstr "{0, plural, one {# вкладення} few {# вкладення} many {
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {# автовідповідь, лише підрахована} few {# автовідповіді, лише підраховані} many {# автовідповідей, лише підрахованих} other {# автовідповіді, лише підрахованої}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {# клік} few {# кліки} many {# кліків} other {# кліка}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# людина} few {# людини} many {# людей} other {# людини}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {# відповідь чекає вашої перевірки перед надсиланням; її написано {ago}.} few {# відповіді чекають вашої перевірки перед надсиланням; найстарішу написано {ago}.} many {# відповідей чекають вашої перевірки перед надсиланням; найстарішу написано {ago}.} other {# відповіді чекають вашої перевірки перед надсиланням; найстарішу написано {ago}.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# відповідь} few {# відповіді} many {# відповідей} other {# відповіді}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {# спрацювання за останні 30 дні�
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {# обговорення без відповіді} few {# обговорення без відповіді} many {# обговорень без відповіді} other {# обговорення без відповіді}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {# непризначена розмова не враховується.} few {# непризначені розмови не враховуються.} many {# непризначених розмов не враховуються.} other {# непризначеної розмови не враховуються.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "Голосів: {all}"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {усі пов’язані з компанією} one {# людина без компанії} few {# людини без компанії} many {# людей без компанії} other {# людини без компанії}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {Статей ще немає} one {# стаття} few {# статті} many {# статей} other {# статті}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {Розмов немає.} one {# розмо�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {# продукт} few {# продукти} many {# продуктів} other {# продукту}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} використовує Yuva для обговорень. Уві
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {Найдовше чекає # годину.} few {Найдовше чекає # години.} many {Найдовше чекає # годин.} other {Найдовше чекає # години.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ідея} few {# ідеї} many {# ідей} other {# ідеї}}"
@@ -1053,6 +1055,10 @@ msgstr "отримано: {incoming}, надіслано: {outgoing}"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, one {Відхилені рядки зберігаються # день після завершення імпорту.} few {Відхилені рядки зберігаються # дні після завершення імпорту.} many {Відхилені рядки зберігаються # днів після завершення імпорту.} other {Відхилені рядки зберігаються # дня після завершення імпорту.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {# розмова перевищила цільовий час відповіді} few {# розмови перевищили цільовий час відповіді} many {# розмов перевищили цільовий час відповіді} other {# розмови перевищили цільовий час відповіді}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "не надіслано: {notSent}"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {# людина онлайн.} few {# людини онлайн.} many {# людей онлайн.} other {# людини онлайн.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {# людина онлайн} few {# людини онлайн} many {# людей онлайн} other {# людини онлайн}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {# обговорення чекає відповід
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# відкрита розмова} few {# відкриті розмови} many {# відкритих розмов} other {# відкритої розмови}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "Відкрито: {open}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "відкрито {open} · сьогодні відповідей: {replies}"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {# публікація чекає вашого с
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "Чекають схвалення: {pending}"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {поки ніхто} one {від # особи} few {від # осіб} many {від # осіб} other {від # особи}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "У {product} немає e-mail-каналу для надсилання"
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "У {product} немає даних про відправника для нижнього колонтитула"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} повідомляє про проблему"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "Усього {total} за власним підрахунком Yuva."
 msgid "{total} of {max}"
 msgstr "{total} з {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {# обговорення без відповіді} few {# обговорення без відповіді} many {# обговорень без відповіді} other {# обговорення без відповіді}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# розмова без відповідального} few {# розмови без відповідального} many {# розмов без відповідального} other {# розмови без відповідального}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, one {# розмову нікому не призначено} few {# розмови нікому не призначено} many {# розмов нікому не призначено} other {# розмови нікому не призначено}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} пише відповідь"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} згадав(ла) вас"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Колега"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "запросив(-ла) підтвердження"
 msgid "asked for changes"
 msgstr "запросив(-ла) зміни"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "Вас просять"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "Запросив(ла) дозвіл на надсилання розсилок"
@@ -4781,6 +4818,7 @@ msgstr "Запропоновано підписатися"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "Призначити"
@@ -4859,6 +4897,7 @@ msgstr "Призначено мені"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "Призначено вам"
 
@@ -5470,6 +5509,7 @@ msgstr "Розіслати цьому списку"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "Розсилки"
 
@@ -5614,6 +5654,7 @@ msgstr "Мітки кампанії"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Кампанії"
@@ -6436,6 +6477,7 @@ msgstr "Згорнути бічне меню"
 msgid "Collect feedback on your docs"
 msgstr "Збирайте відгуки про свою документацію"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "Збирайте ідеї"
@@ -7372,6 +7414,7 @@ msgstr "Клієнти отримують те, що вони пишуть, бе
 msgid "Customers may be told"
 msgstr "Можна казати клієнтам"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Клієнти читатимуть там про збої, щойно вона стане публічною"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "Знижена продуктивність"
@@ -8267,6 +8311,8 @@ msgstr "Не пишіть тут секретів: клієнт може зму�
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "Документація"
@@ -8397,6 +8443,7 @@ msgstr "Завантажив(ла) експорт розмов"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "Завершити без перевірки"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "Перша відповідь через {reply}."
 msgid "First reply, 90th percentile"
 msgstr "Перша відповідь, 90-й процентиль"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "Статті довідки"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "Залиште переспрямування, маршрутизаці�
 msgid "Keep the name only"
 msgstr "Залишити лише ім'я"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Підтримуйте сторінку статусу актуальною, доки проблему не розв’язано"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "Значний"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "Масштабний збій"
@@ -14006,6 +14058,14 @@ msgstr "нові розмови"
 msgid "New conversations"
 msgstr "Нові розмови"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "нових розмов · учора о цій порі {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "Нові розмови за годинами, наростаючим підсумком: сьогодні {shownOpened}, учора о цій порі {shownBefore}, учора всього {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "«Нові» рахує всі підписки, оформлені цього дня, підтверджені чи ні. Частка підтверджень — це частка людей, яких просили підтвердити й які підтвердили."
@@ -14452,6 +14512,10 @@ msgstr "Умов немає: правило виконується для кож
 msgid "No conversation #{number}"
 msgstr "Розмови #{number} немає"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "Немає призначених вам розмов, що чекають на відповідь."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Немає розмов"
@@ -14875,6 +14939,7 @@ msgstr "Сторінок статусу ще немає. Спершу створ
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "Без теми"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Теми поки немає"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "Про нові публікації нікого не сповіщають."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "Ніхто не чекає вашої відповіді."
 
@@ -15542,6 +15609,7 @@ msgstr "Нічого не відкладено."
 msgid "Nothing is waiting for approval."
 msgstr "Нічого не чекає схвалення."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "Ніщо не чекає на вас. Усі мають відповідь."
@@ -15582,6 +15650,7 @@ msgstr "Ніщо не відкривається саме."
 msgid "Nothing published yet"
 msgstr "Поки що нічого не опубліковано"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "Поки що нічого не надіслано."
@@ -15843,7 +15912,6 @@ msgstr "Пропонується у формах підписки та на ст
 msgid "Office hours"
 msgstr "Робочий час"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "Не в мережі"
@@ -16453,10 +16521,6 @@ msgstr "Відкрити конектори Claude"
 msgid "Open conversation"
 msgstr "Відкрити розмову"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "відкриті розмови"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Відкрити «Конфіденційність і безпека»"
 msgid "Open reply"
 msgstr "Відкрити відповідь"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "Відкрити сторінку статусу"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "Відкрити дизайни"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "Відкрити скриньку"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "Час відкриття й закриття читається в цьому часовому поясі."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "Працює"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "Мова панелі"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "Частковий збій"
@@ -17781,6 +17849,7 @@ msgstr "Правило: {name}"
 msgid "Port"
 msgstr "Порт"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "Публічна сторінка"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "Відповіді йдуть через ваш власний облі�
 msgid "Replies on time"
 msgstr "Відповіді вчасно"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "Надіслано відповідей"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "Відповіді, надіслані з його допомогою, і зроблені ним зміни залишаються в розмовах."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "Одразу після підписки люди отримують короткий лист із підтвердженням і посиланням для відписки."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "Планувати й надсилати розсилки, якщо ро
 msgid "Schedule cancelled"
 msgstr "Планування скасовано"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "Надіслано"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "Задати пріоритет"
 msgid "Set the status"
 msgstr "Задати статус"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "Налаштувати"
@@ -22523,6 +22601,7 @@ msgstr "статус"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "Посилання на підтримку"
 msgid "Support only"
 msgstr "Лише підтримка"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "Сповіщення про статус «{title}» оновлено"
 msgid "The status page of {0} is not published"
 msgstr "Сторінку статусу {0} не опубліковано"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "Сторінку статусу {product} не опубліковано"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "Сторінка статусу повідомляє про проблему"
@@ -26190,6 +26274,7 @@ msgstr "Кому: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "сьогодні враховано до цього моменту"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Сьогодні враховано частково; дні, з якими порівнюється, взято повністю."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "Сьогодні наразі"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "не призначено"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "У розділі Configure › Authentication увімкніть лише дозволи на читання: читання розмов, читання користувачів і компаній, читання адміністраторів і читання тегів."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "На обслуговуванні"
@@ -26875,6 +26966,7 @@ msgstr "До завтрашнього ранку"
 msgid "Untitled"
 msgstr "Без назви"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "Розсилка без назви"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "Оновлено"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "Очікування"
 msgid "waiting {spoken}"
 msgstr "чекає {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "Очікують за продуктами"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "Очікувані доставки повторюються за цей час."
@@ -27512,6 +27609,10 @@ msgstr "Очікування ліміту {provider}; триватиме о {wai
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "Очікує {spoken}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "Чекають на відповідь"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "Хто надсилає і про що?"
 msgid "Who should approve it"
 msgstr "Хто має це схвалити"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "Чиї"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "Чому"
@@ -28701,6 +28806,14 @@ msgstr "так, у документації"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "Учора"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "учора {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "Учора, усього {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

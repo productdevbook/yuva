@@ -124,6 +124,11 @@ msgstr "{0, plural, one {# privitak} few {# privitka} other {# privitaka}}"
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {# automatski odgovor, samo prebrojan} few {# automatska odgovora, samo prebrojana} other {# automatskih odgovora, samo prebrojanih}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {# klik} few {# klika} other {# klikova}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# stranica} few {# stranice} other {# stranica}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# osoba} few {# osobe} other {# osoba}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {# odgovor čeka vašu provjeru prije slanja; napisan je {ago}.} few {# odgovora čekaju vašu provjeru prije slanja; najstariji je napisan {ago}.} other {# odgovora čeka vašu provjeru prije slanja; najstariji je napisan {ago}.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# odgovor} few {# odgovora} other {# odgovora}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {# okidač u zadnjih 30 dana;} few {# okidača u zadnjih
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {# rasprava bez odgovora} few {# rasprave bez odgovora} other {# rasprava bez odgovora}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {# nedodijeljeni razgovor nije uračunat.} few {# nedodijeljena razgovora nisu uračunata.} other {# nedodijeljenih razgovora nije uračunato.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "Glasova: {all}"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {svi pripadaju nekoj tvrtki} one {# osoba bez tvrtke} few {# osobe bez tvrtke} other {# osoba bez tvrtke}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {Još nema članaka} one {# članak} few {# članka} other {# članaka}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {Nema razgovora.} one {# razgovor.} few {# ra
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {# proizvod} few {# proizvoda} other {# proizvoda}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} koristi Yuvu za svoje rasprave. Prijavite se ili izradite račun 
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {Najduže je čekao # sat.} few {Najduže je čekao # sata.} other {Najduže je čekao # sati.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ideja} few {# ideje} other {# ideja}}"
@@ -1053,6 +1055,10 @@ msgstr "Primljeno: {incoming}, poslano: {outgoing}"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, one {Odbijeni retci čuvaju se # dan nakon završetka uvoza.} few {Odbijeni retci čuvaju se # dana nakon završetka uvoza.} other {Odbijeni retci čuvaju se # dana nakon završetka uvoza.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {# razgovor je prešao cilj odgovora} few {# razgovora su prešla cilj odgovora} other {# razgovora je prešlo cilj odgovora}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "nije poslano: {notSent}"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {# osoba je na mreži.} few {# osobe su na mreži.} other {# osoba je na mreži.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {# osoba je na mreži} few {# osobe su na mreži} other {# osoba je na mreži}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {# rasprava čeka odgovor} few {# rasprave čekaju od
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# otvoreni razgovor} few {# otvorena razgovora} other {# otvorenih razgovora}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "Otvoreno: {open}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} otvorenih · danas {replies} odgovora"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {# objava čeka vaše odobrenje} few {# objave če
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "Čeka odobrenje: {pending}"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {još nitko} one {od # osobe} few {od # osobe} other {od # osoba}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product} nema e-mail kanal za slanje"
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product} nema podatke o pošiljatelju za podnožje"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} javlja problem"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "Ukupno {total}, prema vlastitom izračunu Yuva."
 msgid "{total} of {max}"
 msgstr "{total} od {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {# rasprava nema odgovor} few {# rasprave nemaju odgovor} other {# rasprava nema odgovor}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# razgovor nema dodijeljenu osobu} few {# razgovora nemaju dodijeljenu osobu} other {# razgovora nema dodijeljenu osobu}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, one {# razgovor nije nikome dodijeljen} few {# razgovora nisu nikome dodijeljena} other {# razgovora nije nikome dodijeljeno}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} piše odgovor"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} vas je spomenuo/la"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Član tima"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "zatražio/zatražila potvrdu"
 msgid "asked for changes"
 msgstr "zatražio/zatražila izmjene"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "Traži se od vas"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "Zatražio/la dopuštenje za slanje masovnih poruka"
@@ -4781,6 +4818,7 @@ msgstr "Pozvan na pretplatu"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "Dodijeli"
@@ -4859,6 +4897,7 @@ msgstr "Dodijeljeno meni"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "Dodijeljeno vama"
 
@@ -5470,6 +5509,7 @@ msgstr "Pošalji masovnu poruku ovom popisu"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "Masovne poruke"
 
@@ -5614,6 +5654,7 @@ msgstr "Oznake kampanje"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Kampanje"
@@ -6436,6 +6477,7 @@ msgstr "Sažmi bočni izbornik"
 msgid "Collect feedback on your docs"
 msgstr "Prikupljajte povratne informacije o dokumentaciji"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "Prikupljajte ideje"
@@ -7372,6 +7414,7 @@ msgstr "Klijenti dobivaju ono što napišu, bez prethodne provjere."
 msgid "Customers may be told"
 msgstr "Smije se reći kupcima"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Korisnici ondje čitaju o ispadima čim bude"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "Smanjena učinkovitost"
@@ -8267,6 +8311,8 @@ msgstr "Ovdje ne pišite tajne: kupac bi mogao navesti agenta da ih ponovi."
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "Docs"
@@ -8397,6 +8443,7 @@ msgstr "Preuzeo/la izvoz razgovora"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "Završi bez provjere"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "Prvi odgovor nakon {reply}."
 msgid "First reply, 90th percentile"
 msgstr "Prvi odgovor, 90. percentil"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "Članci pomoći"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "Ostavite preusmjeravanje, usmjeravanje ili MX kakvi jesu: tako pošta sa
 msgid "Keep the name only"
 msgstr "Zadrži samo ime"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Održavajte stranicu statusa ažurnom dok se ne riješi"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "Velik"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "Veliki ispad"
@@ -14006,6 +14058,14 @@ msgstr "novi razgovori"
 msgid "New conversations"
 msgstr "Novi razgovori"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "novih razgovora · jučer u ovo vrijeme {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "Novi razgovori po satu, zbrojeno: danas {shownOpened}, jučer u ovo vrijeme {shownBefore}, jučer ukupno {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "Novi broji svaku pretplatu napravljenu taj dan, potvrđenu ili ne. Stopa potvrde je udio osoba koje su zamoljene da potvrde i koje su potvrdile."
@@ -14452,6 +14512,10 @@ msgstr "Bez uvjeta: pravilo se izvodi za svaki razgovor koji okidač obuhvaća."
 msgid "No conversation #{number}"
 msgstr "Nema razgovora #{number}"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "Nijedan vama dodijeljen razgovor ne čeka odgovor."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Nema razgovora"
@@ -14875,6 +14939,7 @@ msgstr "Još nema statusne stranice. Najprije je izradite u odjeljku Status."
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "Bez predmeta"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Još bez predmeta"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "Nitko se ne obavještava o novim objavama."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "Nitko ne čeka vaš odgovor."
 
@@ -15542,6 +15609,7 @@ msgstr "Ništa nije odgođeno."
 msgid "Nothing is waiting for approval."
 msgstr "Ništa ne čeka odobrenje."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "Ništa vas ne čeka. Svi imaju odgovor."
@@ -15582,6 +15650,7 @@ msgstr "Ništa se ne otvara samo od sebe."
 msgid "Nothing published yet"
 msgstr "Još ništa nije objavljeno"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "Još ništa nije poslano."
@@ -15843,7 +15912,6 @@ msgstr "Nudi se na obrascima za pretplatu i stranici postavki. Privatne popise p
 msgid "Office hours"
 msgstr "Radno vrijeme"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "Izvan mreže"
@@ -16453,10 +16521,6 @@ msgstr "Otvori Claude konektore"
 msgid "Open conversation"
 msgstr "Otvori razgovor"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "otvoreni razgovori"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Otvori Privacy & Security"
 msgid "Open reply"
 msgstr "Otvori odgovor"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "Otvori stranicu statusa"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "Otvori dizajne"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "Otvori pretinac"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "Vremena otvaranja i zatvaranja čitaju se u ovoj zoni."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "Radi"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "Jezik ploče"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "Djelomičan ispad"
@@ -17781,6 +17849,7 @@ msgstr "Pravilo: {name}"
 msgid "Port"
 msgstr "Port"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "Javna stranica"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "Odgovori odlaze preko vašeg vlastitog SMTP računa. Ostavite host praza
 msgid "Replies on time"
 msgstr "Odgovori na vrijeme"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "Poslani odgovori"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "Odgovori poslani s njim i promjene koje je napravio ostaju u razgovorima."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "Odmah nakon pretplate ljudi dobivaju kratku poruku koja je potvrđuje, s poveznicom za odjavu."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "Zakaži i šalji masovne poruke kad radni prostor dopusti ključevima i 
 msgid "Schedule cancelled"
 msgstr "Zakazivanje otkazano"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "Poslano"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "Postavi prioritet"
 msgid "Set the status"
 msgstr "Postavi status"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "Postavi"
@@ -22523,6 +22601,7 @@ msgstr "status"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "Poveznica na podršku"
 msgid "Support only"
 msgstr "Samo podrška"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "Obavijest o statusu „{title}“ je ažurirana"
 msgid "The status page of {0} is not published"
 msgstr "Stranica statusa za {0} nije objavljena"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "Stranica statusa za {product} nije objavljena"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "Stranica statusa javlja problem"
@@ -26190,6 +26274,7 @@ msgstr "Za: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "danas uključen do sada"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Danas je uključen do sada; dani s kojima se uspoređuje su cijeli."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "Danas, zasad"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "nedodijeljeno"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "U Configure › Authentication uključite samo dopuštenja za čitanje: čitanje razgovora, čitanje korisnika i tvrtki, čitanje administratora i čitanje oznaka."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "U održavanju"
@@ -26875,6 +26966,7 @@ msgstr "Do sutra ujutro"
 msgid "Untitled"
 msgstr "Bez naslova"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "Masovna poruka bez naslova"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "Ažurirano"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "Čeka"
 msgid "waiting {spoken}"
 msgstr "čeka {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "Na čekanju po proizvodu"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "Čekajuće se isporuke ponavljaju u tom razdoblju."
@@ -27512,6 +27609,10 @@ msgstr "Čekanje na ograničenje {provider}; nastavlja se {waiting}."
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "Čeka {spoken}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "Čekaju odgovor"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "Tko šalje i o čemu?"
 msgid "Who should approve it"
 msgstr "Tko bi to trebao odobriti"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "Čiji"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "Zašto"
@@ -28701,6 +28806,14 @@ msgstr "da, u dokumentaciji"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "Jučer"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "jučer {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "Jučer, ukupno {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

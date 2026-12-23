@@ -124,6 +124,11 @@ msgstr "{0, plural, one {קובץ מצורף #} two {# קבצים מצורפים
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {תשובה אוטומטית #, לספירה בלבד} two {# תשובות אוטומטיות, לספירה בלבד} other {# תשובות אוטומטיות, לספירה בלבד}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {קליק אחד} two {# קליקים} other {# קליקים}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {עמוד #} other {# עמודים}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {אדם #} other {# אנשים}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {תשובה # ממתינה לבדיקתך לפני שליחה; היא נכתבה {ago}.} other {# תשובות ממתינות לבדיקתך לפני שליחה; הוותיקה ביותר נכתבה {ago}.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {תגובה #} two {# תגובות} other {# תגובות}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {הפעלה # ב-30 הימים האחרונים;} other 
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {דיון # ללא מענה} other {# דיונים ללא מענה}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {שיחה # ללא הקצאה אינה נספרת.} other {# שיחות ללא הקצאה אינן נספרות.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} הצבעות"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {כולם שייכים לחברה} one {אדם # ללא חברה} other {# אנשים ללא חברה}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {עדיין אין מאמרים} one {מאמר #} two {# מאמרים} other {# מאמרים}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {אין שיחות.} one {שיחה #.} other 
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {מוצר #} other {# מוצרים}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} משתמש ב-Yuva לדיונים שלו. היכנס או צור 
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {הממתין הארוך ביותר ממתין שעה #.} two {הממתין הארוך ביותר ממתין # שעות.} other {הממתין הארוך ביותר ממתין # שעות.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {רעיון #} two {# רעיונות} other {# רעיונות}}"
@@ -1053,6 +1055,10 @@ msgstr "{incoming} התקבלו, {outgoing} נשלחו"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, one {שורות שנדחו נשמרות יום # לאחר סיום הייבוא.} two {שורות שנדחו נשמרות # ימים לאחר סיום הייבוא.} other {שורות שנדחו נשמרות # ימים לאחר סיום הייבוא.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {שיחה אחת חרגה מיעד התשובה} two {# שיחות חרגו מיעד התשובה} other {# שיחות חרגו מיעד התשובה}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "לא נשלחו {notSent}:"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {אדם # מחובר.} other {# אנשים מחוברים.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {אדם # מחובר} other {# אנשים מחוברים}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {דיון # ממתין לתשובה} other {# דיו�
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {שיחה פתוחה #} other {# שיחות פתוחות}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "{open} פתוחים"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} פתוחות · {replies} תשובות היום"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {פוסט # ממתין לאישורך} other {# פ
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} ממתינים לאישור"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {עדיין אף אחד} one {מאדם אחד} two {משני אנשים} other {מ־# אנשים}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "ל-{product} אין ערוץ דוא״ל לשליחה"
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "ל-{product} אין פרטי שולח לכותרת התחתונה"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} מדווח על בעיה"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "{total} בסך הכול, לפי החישוב של Yuva."
 msgid "{total} of {max}"
 msgstr "{total} מתוך {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {דיון אחד ללא תשובה} two {# דיונים ללא תשובה} other {# דיונים ללא תשובה}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {לשיחה # אין אחראי} two {ל-# שיחות אין אחראי} other {ל-# שיחות אין אחראי}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, one {שיחה אחת לא הוקצתה לאף אחד} two {# שיחות לא הוקצו לאף אחד} other {# שיחות לא הוקצו לאף אחד}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} כותב תשובה"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} תייג אותך"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "חבר צוות"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "ביקש אישור"
 msgid "asked for changes"
 msgstr "ביקש שינויים"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "מבקשים ממך"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "ביקש/ה אישור לשלוח שליחות המוניות"
@@ -4781,6 +4818,7 @@ msgstr "התבקש להירשם"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "הקצאה"
@@ -4859,6 +4897,7 @@ msgstr "מוקצות אליי"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "הוקצתה לך"
 
@@ -5470,6 +5509,7 @@ msgstr "שליחה המונית לרשימה הזו"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "שליחות המוניות"
 
@@ -5614,6 +5654,7 @@ msgstr "תגיות קמפיין"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "קמפיינים"
@@ -6436,6 +6477,7 @@ msgstr "כיווץ התפריט הצדדי"
 msgid "Collect feedback on your docs"
 msgstr "אספו משוב על התיעוד שלכם"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "אספו רעיונות"
@@ -7372,6 +7414,7 @@ msgstr "הלקוחות מקבלים את מה שהם כותבים, בלי שמי
 msgid "Customers may be told"
 msgstr "מותר לספר ללקוחות"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "לקוחות קוראים שם על תקלות ברגע שהדף פעיל"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "ביצועים מופחתים"
@@ -8267,6 +8311,8 @@ msgstr "אל תכתבו כאן סודות: לקוח עלול לגרום לסוכ
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "תיעוד"
@@ -8397,6 +8443,7 @@ msgstr "הוריד/ה ייצוא של שיחות"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "סיום בלי בדיקה"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "תשובה ראשונה אחרי {reply}."
 msgid "First reply, 90th percentile"
 msgstr "תשובה ראשונה, האחוזון ה-90"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "מאמרי עזרה"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "השאר את ההעברה, הניתוב או ה-MX כפי שהם: כך 
 msgid "Keep the name only"
 msgstr "שמירת השם בלבד"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "עדכנו את דף הסטטוס עד שהבעיה נפתרת"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "גדולה"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "השבתה גדולה"
@@ -14006,6 +14058,14 @@ msgstr "שיחות חדשות"
 msgid "New conversations"
 msgstr "שיחות חדשות"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "שיחות חדשות · אתמול בשעה זו {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "שיחות חדשות לפי שעה, במצטבר: היום {shownOpened}, אתמול בשעה זו {shownBefore}, אתמול בסך הכול {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "״חדשים״ סופר כל הרשמה שנעשתה באותו יום, מאושרת או לא. שיעור האישור הוא חלקם של מי שהתבקשו לאשר ואישרו."
@@ -14452,6 +14512,10 @@ msgstr "אין תנאים: הכלל רץ בכל שיחה שהטריגר מתאי
 msgid "No conversation #{number}"
 msgstr "אין שיחה #{number}"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "אין שיחה שהוקצתה לך שממתינה לתשובה."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "אין שיחות"
@@ -14875,6 +14939,7 @@ msgstr "אין עדיין דף סטטוס. צרו אחד קודם בסעיף ס�
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "ללא נושא"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "עדיין אין נושא"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "אף אחד לא מקבל הודעה על פוסטים חדשים."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "אף אחד לא ממתין לתשובה שלך."
 
@@ -15542,6 +15609,7 @@ msgstr "שום דבר לא נדחה."
 msgid "Nothing is waiting for approval."
 msgstr "שום דבר לא ממתין לאישור."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "שום דבר לא ממתין לך. לכולם יש תשובה."
@@ -15582,6 +15650,7 @@ msgstr "שום דבר לא נפתח מעצמו."
 msgid "Nothing published yet"
 msgstr "עדיין לא פורסם דבר"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "עדיין לא נשלח דבר."
@@ -15843,7 +15912,6 @@ msgstr "מוצע בטפסי הרשמה ובדף ההעדפות. רשימות פ�
 msgid "Office hours"
 msgstr "שעות עבודה"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "לא מקוון"
@@ -16453,10 +16521,6 @@ msgstr "פתיחת מחברי Claude"
 msgid "Open conversation"
 msgstr "פתיחת השיחה"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "שיחות פתוחות"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "פתיחת Privacy & Security"
 msgid "Open reply"
 msgstr "פתיחת התשובה"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "פתיחת דף הסטטוס"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "פתיחת העיצובים"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "פתיחת תיבת הדואר"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "שעות הפתיחה והסגירה נקראות באזור הזמן הזה."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "פועל"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "שפת הלוח"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "השבתה חלקית"
@@ -17781,6 +17849,7 @@ msgstr "מדיניות: {name}"
 msgid "Port"
 msgstr "פורט"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "דף ציבורי"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "תשובות יוצאות דרך חשבון ה-SMTP שלך. השאר א�
 msgid "Replies on time"
 msgstr "תשובות בזמן"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "תשובות שנשלחו"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "תשובות שנשלחו איתו והשינויים שביצע נשארים בשיחות."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "מיד אחרי ההרשמה אנשים מקבלים אימייל קצר שמאשר אותה, עם קישור להסרה מהרשימה."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "תזמון ושליחה של שליחות המוניות, כשסביבת
 msgid "Schedule cancelled"
 msgstr "התזמון בוטל"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "נשלח"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "קביעת עדיפות"
 msgid "Set the status"
 msgstr "קביעת סטטוס"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "הגדרה"
@@ -22523,6 +22601,7 @@ msgstr "סטטוס"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "קישור לתמיכה"
 msgid "Support only"
 msgstr "תמיכה בלבד"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "הודעת הסטטוס “{title}” עודכנה"
 msgid "The status page of {0} is not published"
 msgstr "דף הסטטוס של {0} לא פורסם"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "דף הסטטוס של {product} לא פורסם"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "עמוד הסטטוס מדווח על בעיה"
@@ -26190,6 +26274,7 @@ msgstr "אל: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "כולל היום עד עכשיו"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "היום נכלל עד כה; הימים שמשווים אליהם הם שלמים."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "היום, עד עכשיו"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "ללא הקצאה"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "תחת Configure › Authentication הפעילו רק את הרשאות הקריאה: קריאת שיחות, קריאת משתמשים וחברות, קריאת מנהלים וקריאת תגיות."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "בתחזוקה"
@@ -26875,6 +26966,7 @@ msgstr "עד מחר בבוקר"
 msgid "Untitled"
 msgstr "ללא כותרת"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "שליחה המונית ללא כותרת"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "עודכן"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "ממתין"
 msgid "waiting {spoken}"
 msgstr "ממתין {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "ממתינות לפי מוצר"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "מסירות שממתינות מנוסות שוב בזמן הזה."
@@ -27512,6 +27609,10 @@ msgstr "ממתין למגבלה של {provider}; ממשיך ב-{waiting}."
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "ממתין {spoken}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "ממתינות לתשובה"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "מי שולח, ועל מה?"
 msgid "Who should approve it"
 msgstr "מי צריך לאשר"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "של מי"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "סיבה"
@@ -28701,6 +28806,14 @@ msgstr "כן, בתיעוד"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "אתמול"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "אתמול {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "אתמול, {shownYesterday} בסך הכול"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

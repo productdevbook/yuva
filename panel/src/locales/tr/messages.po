@@ -124,6 +124,11 @@ msgstr "{0, plural, one {# ek} other {# ek}}"
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {# otomatik yanıt, yalnızca sayıldı} other {# otomatik yanıt, yalnızca sayıldı}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {# tıklama} other {# tıklama}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# sayfa} other {# sayfa}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# kişi} other {# kişi}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {# yanıt gönderilmeden önce incelemenizi bekliyor; {ago} yazıldı.} other {# yanıt gönderilmeden önce incelemenizi bekliyor; en eskisi {ago} yazıldı.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# yanıt} other {# yanıt}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {Son 30 günde # tetikleme;} other {Son 30 günde # teti
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {# yanıtsız tartışma} other {# yanıtsız tartışma}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {Atanmamış # konuşma sayılmadı.} other {Atanmamış # konuşma sayılmadı.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} oy"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {herkes bir şirkete bağlı} one {şirketi olmayan # kişi} other {şirketi olmayan # kişi}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {Henüz makale yok} one {# makale} other {# makale}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {Konuşma yok.} one {# konuşma.} other {# ko
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# kişi} other {# kişi}}: daha önce aboneliğini 
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# kişi} other {# kişi}}: daha önce giriş yapmış olanlar da alır. Geri dönen, ayrılan veya uymayanlar bu sayıdan önce elenir."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {# ürün} other {# ürün}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host}, tartışmaları için Yuva'yı kullanıyor. E-posta adresinizle 
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {En eskisi # saattir bekliyor.} other {En eskisi # saattir bekliyor.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# fikir} other {# fikir}}"
@@ -1053,6 +1055,10 @@ msgstr "{incoming} gelen, {outgoing} giden"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, other {Reddedilen satırlar, bir içe aktarma bittikten # gün sonrasına kadar saklanır.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {# konuşmanın yanıt süresi doldu} other {# konuşmanın yanıt süresi doldu}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "{notSent} taslak gönderilemedi:"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {# kişi çevrimiçi.} other {# kişi çevrimiçi.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {# kişi çevrimiçi} other {# kişi çevrimiçi}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {# tartışma yanıt bekliyor} other {# tartışma ya
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# açık konuşma} other {# açık konuşma}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "{open} açık"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} açık · bugün {replies} yanıt"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {# gönderi onayınızı bekliyor} other {# gönde
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} onay bekliyor"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {henüz kimseden} one {# kişiden} other {# kişiden}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product} ürününün gönderim yapacak bir e-posta kanalı yok"
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product} ürününün alt bilgi için gönderen bilgileri yok"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} bir sorun bildiriyor"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "Toplam {total}, Yuva’nın kendi hesabına göre."
 msgid "{total} of {max}"
 msgstr "{total} / {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {# tartışma yanıtsız} other {# tartışma yanıtsız}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# konuşmaya kimse atanmadı} other {# konuşmaya kimse atanmadı}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, one {# konuşma kimseye atanmamış} other {# konuşma kimseye atanmamış}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} yanıt yazıyor"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} sizden bahsetti"
 
@@ -2841,6 +2872,7 @@ msgstr "Bir ekip silindi"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Bir ekip arkadaşı"
@@ -3689,6 +3721,7 @@ msgstr "Deniz Arslan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "onay istedi"
 msgid "asked for changes"
 msgstr "değişiklik istedi"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "Sizden istenenler"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "Bülten gönderme izni istedi"
@@ -4781,6 +4818,7 @@ msgstr "Abone olmak istedi"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "Ata"
@@ -4859,6 +4897,7 @@ msgstr "Bana atananlar"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "Size atandı"
 
@@ -5470,6 +5509,7 @@ msgstr "Bu listeye bülten gönder"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "Bültenler"
 
@@ -5614,6 +5654,7 @@ msgstr "Kampanya etiketleri"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Kampanyalar"
@@ -6436,6 +6477,7 @@ msgstr "Yan menüyü daralt"
 msgid "Collect feedback on your docs"
 msgstr "Dokümanlarınızda geri bildirim toplayın"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "Fikir toplayın"
@@ -7372,6 +7414,7 @@ msgstr "Müşteriler, kimse önceden gözden geçirmeden yazılanları alır."
 msgid "Customers may be told"
 msgstr "Müşterilere söylenebilir"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Yayınlanınca müşteriler kesintileri oradan öğrenir"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Varsayılan hedef"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "Düşük performans"
@@ -8267,6 +8311,8 @@ msgstr "Buraya gizli bilgi yazmayın: bir müşteri temsilciye bunları tekrarla
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "Dokümanlar"
@@ -8397,6 +8443,7 @@ msgstr "Konuşmaların dışa aktarmasını indirdi"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "Kontrol etmeden bitir"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "İlk yanıt süresi: {reply}."
 msgid "First reply, 90th percentile"
 msgstr "İlk yanıt, 90. yüzdelik"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "Yardım makaleleri"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "Yönlendirmeyi ya da MX kayıtlarını olduğu gibi bırakın: e-postala
 msgid "Keep the name only"
 msgstr "Yalnızca adı koru"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Sorun çözülene kadar durum sayfasını güncel tutun"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "Büyük"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "Büyük kesinti"
@@ -14006,6 +14058,14 @@ msgstr "yeni konuşma"
 msgid "New conversations"
 msgstr "Yeni konuşmalar"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "yeni konuşma · dün bu saatte {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "Saate göre birikimli yeni konuşmalar: bugün {shownOpened}, dün aynı saatte {shownBefore}, dün toplam {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "Yeni, o gün yapılan onaylı ya da onaysız tüm abonelikleri sayar. Onay oranı, onaylaması istenen kişilerden onaylayanların oranıdır."
@@ -14452,6 +14512,10 @@ msgstr "Koşul yok: kural, tetikleyicinin uyduğu her konuşmada çalışır."
 msgid "No conversation #{number}"
 msgstr "#{number} numaralı konuşma yok"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "Size atanmış, yanıt bekleyen konuşma yok."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Konuşma yok"
@@ -14875,6 +14939,7 @@ msgstr "Henüz durum sayfası yok. Önce Durum bölümünde bir tane oluşturun.
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "Konu yok"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Henüz konu yok"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "Yeni gönderiler kimseye bildirilmez."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "Yanıtınızı bekleyen kimse yok."
 
@@ -15542,6 +15609,7 @@ msgstr "Ertelenmiş bir şey yok."
 msgid "Nothing is waiting for approval."
 msgstr "Onay bekleyen bir şey yok."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "Sizi bekleyen bir şey yok. Herkes yanıtını aldı."
@@ -15582,6 +15650,7 @@ msgstr "Kendiliğinden hiçbir şey açılmaz."
 msgid "Nothing published yet"
 msgstr "Henüz bir şey yayınlanmadı"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "Henüz bir şey gönderilmedi."
@@ -15843,7 +15912,6 @@ msgstr "Abonelik formlarında ve tercih sayfasında sunulur. Özel listeleri eki
 msgid "Office hours"
 msgstr "Çalışma saatleri"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "Çevrimdışı"
@@ -16453,10 +16521,6 @@ msgstr "Claude bağlayıcılarını aç"
 msgid "Open conversation"
 msgstr "Konuşmayı aç"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "açık konuşma"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Gizlilik ve Güvenlik'i aç"
 msgid "Open reply"
 msgstr "Yanıtı aç"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "Durum sayfasını aç"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "Tasarımları aç"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "Gelen kutusunu aç"
 
@@ -16609,7 +16675,7 @@ msgstr "Notu aç"
 
 #: src/features/overview/OverviewPage.tsx
 msgid "Open the oldest conversation"
-msgstr "En eski konuşmayı açın"
+msgstr "En eski konuşmayı aç"
 
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "Açılış ve kapanış saatleri bu saat dilimine göre okunur."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "Çalışıyor"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "Panel dili"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "Kısmi kesinti"
@@ -17781,6 +17849,7 @@ msgstr "Politika: {name}"
 msgid "Port"
 msgstr "Port"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "Herkese açık sayfa"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "Yanıtlar kendi SMTP hesabınızdan gider. Yalnızca posta almak için s
 msgid "Replies on time"
 msgstr "Zamanında yanıtlar"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "Gönderilen yanıt"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "Onunla gönderilen yanıtlar ve yaptığı değişiklikler konuşmalarda kalır."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "Abone olur olmaz kişilere bunu doğrulayan, abonelikten çıkma bağlantılı kısa bir e-posta gider."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "Çalışma alanı anahtarların ve asistanların göndermesine izin veri
 msgid "Schedule cancelled"
 msgstr "Zamanlama iptal edildi"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "Gönderilen"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "Önceliği ayarla"
 msgid "Set the status"
 msgstr "Durumu ayarla"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "Kur"
@@ -22523,6 +22601,7 @@ msgstr "durum"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "Destek bağlantısı"
 msgid "Support only"
 msgstr "Yalnızca destek"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "“{title}” durum duyurusu güncellendi"
 msgid "The status page of {0} is not published"
 msgstr "{0} durum sayfası yayında değil"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "{product} durum sayfası yayında değil"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "Durum sayfası bir sorun bildiriyor"
@@ -26190,6 +26274,7 @@ msgstr "Alıcı: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "bugün şu ana kadarıyla dahil"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Bugün şu ana kadarki hâliyle dahildir; karşılaştırılan günler tam gündür."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "Bugün, şu ana kadar"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "atanmamış"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "Configure › Authentication altında yalnızca okuma izinlerini açın: konuşmaları okuma, kullanıcıları ve şirketleri okuma, yöneticileri okuma ve etiketleri okuma."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "Bakımda"
@@ -26875,6 +26966,7 @@ msgstr "Yarın sabaha kadar"
 msgid "Untitled"
 msgstr "Başlıksız"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "Adsız bülten"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "Son güncelleme"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "Onay bekleyen"
 msgid "waiting {spoken}"
 msgstr "bekleme süresi {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "Ürüne göre bekleyen"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "Bekleyen teslimatlar bu süre içinde yeniden denenir."
@@ -27512,6 +27609,10 @@ msgstr "Bekliyor: {provider} sınırı, {waiting} itibarıyla devam edecek."
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "{spoken} bekliyor"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "Yanıt bekleyenler"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "Kim gönderiyor, ne hakkında?"
 msgid "Who should approve it"
 msgstr "Kim onaylamalı?"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "Kimin"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "Neden"
@@ -28701,6 +28806,14 @@ msgstr "evet, dokümanlarda"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "Dün"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "dün {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "Dün, toplam {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

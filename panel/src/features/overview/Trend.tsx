@@ -1,8 +1,8 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { ChevronRightIcon } from "lucide-react"
 import { Suspense } from "react"
 import { Link } from "@hamur/adapter-react"
 
+import { Box } from "@/components/Box"
 import { Change } from "@/components/Change"
 import { Spark } from "@/components/Spark"
 import { Button } from "@/components/ui/button"
@@ -100,7 +100,15 @@ function useGoals(home: Home) {
   }
 }
 
-export function Trend({ home, productId = "" }: { home: Home; productId?: string }) {
+export function Trend({
+  home,
+  productId = "",
+  actions,
+}: {
+  home: Home
+  productId?: string
+  actions?: React.ReactNode
+}) {
   const { i18n } = useLingui()
   const goal = useGoals(home)
   const { canManage } = useSession()
@@ -120,22 +128,18 @@ export function Trend({ home, productId = "" }: { home: Home; productId?: string
     onTime !== undefined && onTimeBefore !== undefined ? Math.round((onTime - onTimeBefore) * 100) : 0
   const days = period.days
   return (
-    <section className="flex flex-col overflow-hidden rounded-lg border">
-      <header className="flex items-center gap-2 border-b bg-muted/50 px-4 py-2.5 text-sm">
-        <h2 className="font-medium">
-          <Trans>Trend</Trans>
-        </h2>
-        <span className="truncate text-xs text-muted-foreground">
-          <Plural value={days} one="Last # day, against the one before" other="Last # days, against the # before" />
-        </span>
-        <Link
-          to="/reports"
-          className="ms-auto flex shrink-0 items-center gap-1 text-xs text-muted-foreground hover:text-foreground max-md:-my-2 max-md:h-10"
-        >
-          <Trans>Support report</Trans>
-          <ChevronRightIcon aria-hidden className="size-3.5 rtl:rotate-180" />
-        </Link>
-      </header>
+    <Box
+      title={<Trans>Trend</Trans>}
+      note={<Plural value={days} one="Last # day, against the one before" other="Last # days, against the # before" />}
+      actions={
+        <>
+          {actions}
+          <Link to="/reports" className="text-[13px] font-medium text-link hover:underline">
+            <Trans>Support report</Trans>
+          </Link>
+        </>
+      }
+    >
       <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-3 p-4">
           <div className="flex flex-col gap-0.5">
@@ -216,6 +220,6 @@ export function Trend({ home, productId = "" }: { home: Home; productId?: string
           )}
         </div>
       </div>
-    </section>
+    </Box>
   )
 }

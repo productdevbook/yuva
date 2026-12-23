@@ -166,7 +166,7 @@ function PublicSection({ home, productId }: Scope) {
   )
 }
 
-function PeopleSection({ productId }: Scope) {
+export function PeopleSection({ productId }: Scope) {
   const { t, i18n } = useLingui()
   const now = useMinute()
   const people =
@@ -202,7 +202,7 @@ function PeopleSection({ productId }: Scope) {
   )
 }
 
-function VisitorsSection({ home, productId }: Scope) {
+export function VisitorsSection({ home, productId }: Scope) {
   const { i18n } = useLingui()
   const own = (home.analytics?.properties ?? []).filter((p) => !productId || p.inbox_id === productId)
   const visitors = visitorsOf(own)

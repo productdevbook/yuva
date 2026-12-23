@@ -124,6 +124,11 @@ msgstr "{0, plural, one {# അറ്റാച്ച്‌മെന്റ്} oth
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {# ഓട്ടോമാറ്റിക് മറുപടി, എണ്ണിയത് മാത്രം} other {# ഓട്ടോമാറ്റിക് മറുപടികൾ, എണ്ണിയത് മാത്രം}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {# ക്ലിക്ക്} other {# ക്ലിക്കുകൾ}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# പേജ്} other {# പേജുകൾ}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# വ്യക്തി} other {# പേർ}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {# മറുപടി അയയ്ക്കുന്നതിന് മുമ്പ് നിങ്ങളുടെ അവലോകനത്തിനായി കാത്തിരിക്കുന്നു; ഇത് {ago} എഴുതിയതാണ്.} other {# മറുപടികൾ അയയ്ക്കുന്നതിന് മുമ്പ് നിങ്ങളുടെ അവലോകനത്തിനായി കാത്തിരിക്കുന്നു; ഏറ്റവും പഴയത് {ago} എഴുതിയതാണ്.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# മറുപടി} other {# മറുപടികൾ}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {കഴിഞ്ഞ 30 ദിവസത്തിൽ # ട
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {# മറുപടി ലഭിക്കാത്ത ചർച്ച} other {# മറുപടി ലഭിക്കാത്ത ചർച്ചകൾ}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {ആരെയും ഏൽപ്പിക്കാത്ത # സംഭാഷണം കണക്കാക്കുന്നില്ല.} other {ആരെയും ഏൽപ്പിക്കാത്ത # സംഭാഷണങ്ങൾ കണക്കാക്കുന്നില്ല.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} വോട്ടുകൾ"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {എല്ലാവരും ഒരു കമ്പനിയിലാണ്} one {കമ്പനിയില്ലാത്ത # വ്യക്തി} other {കമ്പനിയില്ലാത്ത # പേർ}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {ഇതുവരെ ലേഖനങ്ങളില്ല} one {# ലേഖനം} other {# ലേഖനങ്ങൾ}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {സംഭാഷണങ്ങളില്ല.}
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {# ഉൽപ്പന്നം} other {# ഉൽപ്പന്നങ്ങൾ}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} അതിന്റെ ചർച്ചകൾക്ക് Yuva ഉ�
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {ഏറ്റവും കൂടുതൽ കാത്തിരുന്നത് # മണിക്കൂർ.} other {ഏറ്റവും കൂടുതൽ കാത്തിരുന്നത് # മണിക്കൂർ.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ആശയം} other {# ആശയങ്ങൾ}}"
@@ -1053,6 +1055,10 @@ msgstr "{incoming} ലഭിച്ചു, {outgoing} അയച്ചു"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, one {നിരസിച്ച വരികൾ ഇംപോർട്ട് അവസാനിച്ച് # ദിവസം സൂക്ഷിക്കും.} other {നിരസിച്ച വരികൾ ഇംപോർട്ട് അവസാനിച്ച് # ദിവസം സൂക്ഷിക്കും.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {# സംഭാഷണം മറുപടി ലക്ഷ്യം കടന്നു} other {# സംഭാഷണങ്ങൾ മറുപടി ലക്ഷ്യം കടന്നു}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "അയച്ചില്ല: {notSent}"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {# വ്യക്തി ഓൺലൈനിൽ.} other {# പേർ ഓൺലൈനിൽ.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {# വ്യക്തി ഓൺലൈനിൽ} other {# പേർ ഓൺലൈനിൽ}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {# ചർച്ച മറുപടിക്കായ�
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# തുറന്ന സംഭാഷണം} other {# തുറന്ന സംഭാഷണങ്ങൾ}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "{open} തുറന്നത്"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} തുറന്നത് · ഇന്ന് {replies} മറുപടികൾ"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {# പോസ്റ്റ് നിങ്ങളു�
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {ഇതുവരെ ആരുമില്ല} one {# ആളിൽ നിന്ന്} other {# ആളുകളിൽ നിന്ന്}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product}-ന് അയയ്ക്കാൻ ഇ-മെയിൽ ചാ�
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product}-ന് ഫൂട്ടറിനുള്ള അയയ്ക്കുന്നയാളുടെ വിവരങ്ങൾ ഇല്ല"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} ഒരു പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുന്നു"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "ആകെ {total}, Yuva-യുടെ സ്വന്തം കണക്�
 msgid "{total} of {max}"
 msgstr "{max}-ൽ {total}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {# ചർച്ചയ്ക്ക് ഉത്തരമില്ല} other {# ചർച്ചകൾക്ക് ഉത്തരമില്ല}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# സംഭാഷണത്തിന് ആരെയും ഏൽപ്പിച്ചിട്ടില്ല} other {# സംഭാഷണങ്ങൾക്ക് ആരെയും ഏൽപ്പിച്ചിട്ടില്ല}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, one {# സംഭാഷണം ആർക്കും നൽകിയിട്ടില്ല} other {# സംഭാഷണങ്ങൾ ആർക്കും നൽകിയിട്ടില്ല}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} മറുപടി എഴുതുന്നു"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} നിങ്ങളെ പരാമർശിച്ചു"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "ഒരു ടീം അംഗം"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "അംഗീകാരം ആവശ്യപ്പെട്ടു"
 msgid "asked for changes"
 msgstr "മാറ്റങ്ങൾ ആവശ്യപ്പെട്ടു"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "നിങ്ങളോട് ആവശ്യപ്പെട്ടത്"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "ബ്രോഡ്‌കാസ്റ്റ് അയയ്ക്കാൻ അനുമതി ചോദിച്ചു"
@@ -4781,6 +4818,7 @@ msgstr "സബ്സ്ക്രൈബ് ചെയ്യാൻ ആവശ്യ�
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "ഏൽപ്പിക്കുക"
@@ -4859,6 +4897,7 @@ msgstr "എന്നെ ഏൽപ്പിച്ചത്"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "നിങ്ങൾക്ക് നൽകി"
 
@@ -5470,6 +5509,7 @@ msgstr "ഈ ലിസ്റ്റിലേക്ക് ബ്രോഡ്കാ�
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "ബ്രോഡ്കാസ്റ്റുകൾ"
 
@@ -5614,6 +5654,7 @@ msgstr "കാമ്പെയ്ൻ ടാഗുകൾ"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "കാമ്പെയ്‌നുകൾ"
@@ -6436,6 +6477,7 @@ msgstr "സൈഡ് മെനു ചുരുക്കുക"
 msgid "Collect feedback on your docs"
 msgstr "നിങ്ങളുടെ ഡോക്സിൽ ഫീഡ്ബാക്ക് ശേഖരിക്കുക"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "ആശയങ്ങൾ ശേഖരിക്കുക"
@@ -7372,6 +7414,7 @@ msgstr "ഉപഭോക്താക്കൾക്ക് അവർ എഴുത�
 msgid "Customers may be told"
 msgstr "ഉപഭോക്താക്കളോട് പറയാം"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "അത് ആയാൽ ഉപഭോക്താക്കൾ അവിടെ തടസ്സങ്ങളെക്കുറിച്ച് വായിക്കും"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "പ്രകടനം കുറഞ്ഞു"
@@ -8267,6 +8311,8 @@ msgstr "ഇവിടെ രഹസ്യങ്ങൾ എഴുതരുത്: �
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "ഡോക്സ്"
@@ -8397,6 +8443,7 @@ msgstr "സംഭാഷണങ്ങളുടെ എക്സ്പോർട്�
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "പരിശോധിക്കാതെ പൂർത്തിയാക�
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "{reply}-ന് ശേഷമുള്ള ആദ്യ മറുപടി.
 msgid "First reply, 90th percentile"
 msgstr "ആദ്യ മറുപടി, 90-ാം പെർസെന്റൈൽ"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "സഹായ ലേഖനങ്ങൾ"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "ഫോർവേഡിംഗ്, റൂട്ടിംഗ് അല്ല
 msgid "Keep the name only"
 msgstr "പേര് മാത്രം സൂക്ഷിക്കുക"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "പരിഹരിക്കുന്നതുവരെ സ്റ്റാറ്റസ് പേജ് കാലികമായി സൂക്ഷിക്കുക"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "വലിയ"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "വലിയ തടസ്സം"
@@ -14006,6 +14058,14 @@ msgstr "പുതിയ സംഭാഷണങ്ങൾ"
 msgid "New conversations"
 msgstr "പുതിയ സംഭാഷണങ്ങൾ"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "പുതിയ സംഭാഷണങ്ങൾ · ഇന്നലെ ഈ സമയം {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "മണിക്കൂർ തോറുമുള്ള പുതിയ സംഭാഷണങ്ങൾ, കൂട്ടിയത്: ഇന്ന് {shownOpened}, ഇന്നലെ ഈ സമയം {shownBefore}, ഇന്നലെ ആകെ {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "പുതിയത് ആ ദിവസം ചെയ്ത എല്ലാ സബ്സ്ക്രിപ്ഷനും കണക്കാക്കുന്നു, സ്ഥിരീകരിച്ചാലും ഇല്ലെങ്കിലും. സ്ഥിരീകരണ നിരക്ക് സ്ഥിരീകരിക്കാൻ ആവശ്യപ്പെട്ടവരിൽ സ്ഥിരീകരിച്ചവരുടെ പങ്കാണ്."
@@ -14452,6 +14512,10 @@ msgstr "വ്യവസ്ഥകളില്ല: ട്രിഗർ യോജി
 msgid "No conversation #{number}"
 msgstr "#{number} എന്ന നമ്പറിൽ സംഭാഷണമില്ല"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "നിങ്ങൾക്ക് നൽകിയ ഒരു സംഭാഷണവും മറുപടിക്കായി കാത്തിരിക്കുന്നില്ല."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "സംഭാഷണങ്ങളില്ല"
@@ -14875,6 +14939,7 @@ msgstr "ഇതുവരെ സ്റ്റാറ്റസ് പേജ് ഇല
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "വിഷയമില്ല"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "ഇതുവരെ വിഷയമില്ല"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "പുതിയ പോസ്റ്റുകളെക്കുറിച്ച് ആരെയും അറിയിക്കുന്നില്ല."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "നിങ്ങളുടെ മറുപടിക്കായി ആരും കാത്തിരിക്കുന്നില്ല."
 
@@ -15542,6 +15609,7 @@ msgstr "ഒന്നും സ്നൂസ് ചെയ്തിട്ടില�
 msgid "Nothing is waiting for approval."
 msgstr "ഒന്നും അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നില്ല."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "നിങ്ങൾക്കായി ഒന്നും കാത്തിരിക്കുന്നില്ല. എല്ലാവർക്കും ഉത്തരം ലഭിച്ചു."
@@ -15582,6 +15650,7 @@ msgstr "ഒന്നും സ്വയം തുറക്കുന്നില�
 msgid "Nothing published yet"
 msgstr "ഇതുവരെ ഒന്നും പ്രസിദ്ധീകരിച്ചിട്ടില്ല"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "ഇതുവരെ ഒന്നും അയച്ചിട്ടില്ല."
@@ -15843,7 +15912,6 @@ msgstr "സബ്സ്ക്രൈബ് ഫോമുകളിലും മു�
 msgid "Office hours"
 msgstr "ഓഫീസ് സമയം"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "ഓഫ്‌ലൈൻ"
@@ -16453,10 +16521,6 @@ msgstr "Claude connectors തുറക്കുക"
 msgid "Open conversation"
 msgstr "സംഭാഷണം തുറക്കുക"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "തുറന്ന സംഭാഷണങ്ങൾ"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Privacy & Security തുറക്കുക"
 msgid "Open reply"
 msgstr "മറുപടി തുറക്കുക"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "സ്റ്റാറ്റസ് പേജ് തുറക്കുക"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "ഡിസൈനുകൾ തുറക്കുക"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "ഇൻബോക്സ് തുറക്കുക"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "തുറക്കൽ, അടയ്ക്കൽ സമയങ്ങൾ ഈ സോണിൽ വായിക്കുന്നു."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "പ്രവർത്തിക്കുന്നു"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "പാനൽ ഭാഷ"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "ഭാഗിക തടസ്സം"
@@ -17781,6 +17849,7 @@ msgstr "നയം: {name}"
 msgid "Port"
 msgstr "പോർട്ട്"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "പൊതു പേജ്"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "മറുപടികൾ നിങ്ങളുടെ സ്വന്ത�
 msgid "Replies on time"
 msgstr "സമയത്തിനുള്ളിലെ മറുപടികൾ"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "അയച്ച മറുപടികൾ"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "ഇത് ഉപയോഗിച്ച് അയച്ച മറുപടികളും ഇത് വരുത്തിയ മാറ്റങ്ങളും സംഭാഷണങ്ങളിൽ നിലനിൽക്കും."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "സബ്സ്ക്രൈബ് ചെയ്ത ഉടനെ, ആളുകൾക്ക് അത് സ്ഥിരീകരിക്കുന്ന, അൺസബ്സ്ക്രൈബ് ലിങ്കുള്ള ഒരു ചെറിയ മെയിൽ ലഭിക്കും."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "വർക്ക്സ്പേസ് കീകൾക്കും അസ�
 msgid "Schedule cancelled"
 msgstr "ഷെഡ്യൂൾ റദ്ദാക്കി"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "അയച്ചു"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "മുൻഗണന സജ്ജമാക്കുക"
 msgid "Set the status"
 msgstr "നില സജ്ജമാക്കുക"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "സജ്ജമാക്കുക"
@@ -22523,6 +22601,7 @@ msgstr "സ്റ്റാറ്റസ്"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "പിന്തുണ ലിങ്ക്"
 msgid "Support only"
 msgstr "പിന്തുണ മാത്രം"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "“{title}” സ്റ്റാറ്റസ് അറിയിപ്പ
 msgid "The status page of {0} is not published"
 msgstr "{0}-ന്റെ സ്റ്റാറ്റസ് പേജ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "{product}-ന്റെ സ്റ്റാറ്റസ് പേജ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "സ്റ്റാറ്റസ് പേജ് ഒരു പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുന്നു"
@@ -26190,6 +26274,7 @@ msgstr "സ്വീകർത്താവ്: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "ഇന്ന് ഇതുവരെ ഉൾപ്പെടുന്നു"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "ഇന്നത്തേത് ഇതുവരെയുള്ളത് ഉൾപ്പെടുന്നു; താരതമ്യം ചെയ്യുന്ന ദിവസങ്ങൾ പൂർണമാണ്."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "ഇന്ന്, ഇതുവരെ"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "ആരെയും ഏൽപ്പിച്ചിട്ടില്ല"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "Configure › Authentication-ന് കീഴിൽ വായനാ അനുമതികൾ മാത്രം ഓൺ ചെയ്യുക: സംഭാഷണങ്ങൾ വായിക്കൽ, ഉപയോക്താക്കളെയും കമ്പനികളെയും വായിക്കൽ, അഡ്മിൻമാരെ വായിക്കൽ, ടാഗുകൾ വായിക്കൽ."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "അറ്റകുറ്റപ്പണിയിൽ"
@@ -26875,6 +26966,7 @@ msgstr "നാളെ രാവിലെ വരെ"
 msgid "Untitled"
 msgstr "പേരില്ലാത്തത്"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "പേരില്ലാത്ത ബ്രോഡ്കാസ്റ്റ്"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "അപ്ഡേറ്റ് ചെയ്തു"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "കാത്തിരിക്കുന്നു"
 msgid "waiting {spoken}"
 msgstr "{spoken} കാത്തിരിക്കുന്നു"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "ഉൽപ്പന്നം അനുസരിച്ച് കാത്തിരിക്കുന്നവ"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "തീർച്ചപ്പെടുത്താത്ത ഡെലിവറികൾ ആ സമയത്തിനുള്ളിൽ വീണ്ടും ശ്രമിക്കുന്നു."
@@ -27512,6 +27609,10 @@ msgstr "{provider}-ന്റെ പരിധിക്കായി കാത്�
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "{spoken} കാത്തിരിക്കുന്നു"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "മറുപടിക്കായി കാത്തിരിക്കുന്നു"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "ആര് അയയ്ക്കുന്നു, എന്തിനെക
 msgid "Who should approve it"
 msgstr "ആരാണ് അംഗീകരിക്കേണ്ടത്"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "ആരുടെ"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "എന്തുകൊണ്ട്"
@@ -28701,6 +28806,14 @@ msgstr "അതെ, ഡോക്സിൽ"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "ഇന്നലെ"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "ഇന്നലെ {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "ഇന്നലെ, ആകെ {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

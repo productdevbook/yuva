@@ -55,7 +55,7 @@ function Text({ item }: { item: Item }) {
   }
 }
 
-export function RecentActivity() {
+export function RecentActivity({ boxed }: { boxed?: boolean }) {
   const { i18n } = useLingui()
   const { workspaceId: ws } = useSession()
   const list = useQuery({
@@ -65,7 +65,7 @@ export function RecentActivity() {
   const items = list.data?.items ?? []
   if (items.length === 0) return null
   return (
-    <Side title={<Trans>Recent activity</Trans>}>
+    <Side boxed={boxed} title={<Trans>Recent activity</Trans>}>
       <ul className="flex flex-col gap-2.5">
         {items.map((item) => {
           const Icon = ICONS[item.kind]

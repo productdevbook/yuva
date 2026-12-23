@@ -124,6 +124,11 @@ msgstr "{0, plural, one {# atașament} few {# atașamente} other {# de atașamen
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {# răspuns automat, doar numărat} few {# răspunsuri automate, doar numărate} other {# de răspunsuri automate, doar numărate}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {# clic} few {# clicuri} other {# de clicuri}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# pagină} few {# pagini} other {# de pagini}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# persoană} few {# persoane} other {# de persoane}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {# răspuns așteaptă verificarea ta înainte să plece; a fost scris {ago}.} few {# răspunsuri așteaptă verificarea ta înainte să plece; cel mai vechi a fost scris {ago}.} other {# de răspunsuri așteaptă verificarea ta înainte să plece; cel mai vechi a fost scris {ago}.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# răspuns} few {# răspunsuri} other {# de răspunsuri}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {# declanșator în ultimele 30 de zile;} few {# declan�
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {# discuție fără răspuns} few {# discuții fără răspuns} other {# de discuții fără răspuns}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {# conversație neatribuită nu este numărată.} few {# conversații neatribuite nu sunt numărate.} other {# de conversații neatribuite nu sunt numărate.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} voturi"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {toți aparțin unei companii} one {# persoană fără companie} few {# persoane fără companie} other {# de persoane fără companie}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {Niciun articol încă} one {# articol} few {# articole} other {# de articole}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {Nicio conversație.} one {# conversație.} f
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {# produs} few {# produse} other {# de produse}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} folosește Yuva pentru discuțiile sale. Conectează-te sau creea
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {Cea mai lungă așteptare: # oră.} few {Cea mai lungă așteptare: # ore.} other {Cea mai lungă așteptare: # de ore.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# idee} few {# idei} other {# de idei}}"
@@ -1053,6 +1055,10 @@ msgstr "{incoming} primite, {outgoing} trimise"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, one {Rândurile refuzate sunt păstrate # zi după încheierea unui import.} few {Rândurile refuzate sunt păstrate # zile după încheierea unui import.} other {Rândurile refuzate sunt păstrate # de zile după încheierea unui import.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {# conversație a depășit ținta de răspuns} few {# conversații au depășit ținta de răspuns} other {# de conversații au depășit ținta de răspuns}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "{notSent} netrimise:"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {# persoană online.} few {# persoane online.} other {# de persoane online.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {# persoană online} few {# persoane online} other {# de persoane online}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {# discuție așteaptă un răspuns} few {# discuții
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# conversație deschisă} few {# conversații deschise} other {# de conversații deschise}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "{open} deschise"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} deschise · {replies} răspunsuri azi"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {# postare așteaptă aprobarea ta} few {# postăr
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} așteaptă aprobarea"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {încă nimeni} one {de la # persoană} few {de la # persoane} other {de la # de persoane}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product} nu are un canal de e-mail de pe care să trimită"
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product} nu are datele expeditorului pentru subsol"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} raportează o problemă"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "{total} în total, după calculul propriu al Yuva."
 msgid "{total} of {max}"
 msgstr "{total} din {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {# discuție fără răspuns} few {# discuții fără răspuns} other {# de discuții fără răspuns}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# conversație nu are pe nimeni atribuit} few {# conversații nu au pe nimeni atribuit} other {# de conversații nu au pe nimeni atribuit}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, one {# conversație nu este atribuită nimănui} few {# conversații nu sunt atribuite nimănui} other {# de conversații nu sunt atribuite nimănui}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} răspunde"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} te-a menționat"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Un coleg de echipă"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "a cerut o aprobare"
 msgid "asked for changes"
 msgstr "a cerut modificări"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "Vi se cere"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "A cerut permisiunea de a trimite difuzări"
@@ -4781,6 +4818,7 @@ msgstr "Invitat să se aboneze"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "Atribuie"
@@ -4859,6 +4897,7 @@ msgstr "Atribuite mie"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "Atribuită ție"
 
@@ -5470,6 +5509,7 @@ msgstr "Mesaj în masă către această listă"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "Mesaje în masă"
 
@@ -5614,6 +5654,7 @@ msgstr "Etichete de campanie"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Campanii"
@@ -6436,6 +6477,7 @@ msgstr "Restrânge meniul lateral"
 msgid "Collect feedback on your docs"
 msgstr "Colectează feedback despre documentația ta"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "Colectează idei"
@@ -7372,6 +7414,7 @@ msgstr "Clienții primesc ce se scrie, fără ca cineva să verifice înainte."
 msgid "Customers may be told"
 msgstr "Se poate spune clienților"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Clienții citesc acolo despre întreruperi, odată ce este"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "Performanță redusă"
@@ -8267,6 +8311,8 @@ msgstr "Nu scrie secrete aici: un client ar putea face agentul să le repete."
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "Documentație"
@@ -8397,6 +8443,7 @@ msgstr "A descărcat un export de conversații"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "Finalizează fără verificare"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "Primul răspuns după {reply}."
 msgid "First reply, 90th percentile"
 msgstr "Primul răspuns, percentila 90"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "Articole de ajutor"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "Lasă redirecționarea, rutarea sau MX-ul așa cum sunt: așa ajunge acu
 msgid "Keep the name only"
 msgstr "Păstrează doar numele"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Menține pagina de stare la zi până la rezolvare"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "Mare"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "Întrerupere majoră"
@@ -14006,6 +14058,14 @@ msgstr "conversații noi"
 msgid "New conversations"
 msgstr "Conversații noi"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "conversații noi · ieri la această oră {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "Conversații noi pe oră, cumulat: azi {shownOpened}, ieri la această oră {shownBefore}, ieri în total {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "Noi numără toate abonările făcute în acea zi, confirmate sau nu. Rata de confirmare este ponderea persoanelor cărora li s-a cerut să confirme și au confirmat."
@@ -14452,6 +14512,10 @@ msgstr "Nicio condiție: regula rulează pentru orice conversație la care se po
 msgid "No conversation #{number}"
 msgstr "Nu există conversația #{number}"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "Nicio conversație atribuită ție nu așteaptă răspuns."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Nicio conversație"
@@ -14875,6 +14939,7 @@ msgstr "Nu există încă nicio pagină de stare. Creează mai întâi una la St
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "Fără subiect"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Încă fără subiect"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "Nimeni nu este anunțat despre postările noi."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "Nimeni nu așteaptă răspunsul tău."
 
@@ -15542,6 +15609,7 @@ msgstr "Nimic nu este amânat."
 msgid "Nothing is waiting for approval."
 msgstr "Nimic nu așteaptă aprobarea."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "Nimic nu te așteaptă. Toată lumea are un răspuns."
@@ -15582,6 +15650,7 @@ msgstr "Nimic nu se deschide singur."
 msgid "Nothing published yet"
 msgstr "Încă nimic publicat"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "Încă nimic trimis."
@@ -15843,7 +15912,6 @@ msgstr "Oferită în formularele de abonare și pe pagina de preferințe. Listel
 msgid "Office hours"
 msgstr "Program de lucru"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "Offline"
@@ -16453,10 +16521,6 @@ msgstr "Deschide conectorii Claude"
 msgid "Open conversation"
 msgstr "Deschide conversația"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "conversații deschise"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Deschide Privacy & Security"
 msgid "Open reply"
 msgstr "Deschide răspunsul"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "Deschide pagina de stare"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "Deschide designurile"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "Deschide căsuța"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "Orele de deschidere și de închidere se citesc în acest fus orar."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "Funcțional"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "Limba panoului"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "Întrerupere parțială"
@@ -17781,6 +17849,7 @@ msgstr "Politică: {name}"
 msgid "Port"
 msgstr "Port"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "Pagină publică"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "Răspunsurile pleacă prin propriul tău cont SMTP. Lasă gazda goală c
 msgid "Replies on time"
 msgstr "Răspunsuri la timp"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "Răspunsuri trimise"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "Răspunsurile trimise cu ea și modificările făcute rămân în conversații."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "Imediat după abonare, oamenii primesc un scurt e-mail care o confirmă, cu un link de dezabonare."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "Programează și trimite mesaje în masă, când spațiul de lucru lasă
 msgid "Schedule cancelled"
 msgstr "Programare anulată"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "Trimis"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "Setează prioritatea"
 msgid "Set the status"
 msgstr "Setează starea"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "Configurează"
@@ -22523,6 +22601,7 @@ msgstr "stare"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "Link de asistență"
 msgid "Support only"
 msgstr "Doar asistență"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "Anunțul de stare „{title}” a fost actualizat"
 msgid "The status page of {0} is not published"
 msgstr "Pagina de stare a lui {0} nu este publicată"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "Pagina de stare a lui {product} nu este publicată"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "Pagina de stare raportează o problemă"
@@ -26190,6 +26274,7 @@ msgstr "Către: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "ziua de azi inclusă până acum"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Astăzi este inclus până acum; zilele cu care se compară sunt întregi."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "Azi, până acum"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "neatribuite"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "În Configure › Authentication, activează doar permisiunile de citire: citirea conversațiilor, citirea utilizatorilor și a companiilor, citirea administratorilor și citirea etichetelor."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "În mentenanță"
@@ -26875,6 +26966,7 @@ msgstr "Până mâine dimineață"
 msgid "Untitled"
 msgstr "Fără titlu"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "Mesaj în masă fără titlu"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "Actualizat"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "Așteaptă"
 msgid "waiting {spoken}"
 msgstr "așteaptă {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "În așteptare pe produs"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "Livrările în așteptare sunt reîncercate în acest interval."
@@ -27512,6 +27609,10 @@ msgstr "Se așteaptă limita {provider}; continuă {waiting}."
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "Așteaptă de {spoken}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "Așteaptă răspuns"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "Cine trimite și despre ce?"
 msgid "Who should approve it"
 msgstr "Cine ar trebui să îl aprobe"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "Ale cui"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "De ce"
@@ -28701,6 +28806,14 @@ msgstr "da, în documentație"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "Ieri"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "ieri {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "Ieri, {shownYesterday} în total"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

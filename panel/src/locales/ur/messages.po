@@ -124,6 +124,11 @@ msgstr "{0, plural, one {# منسلکہ} other {# منسلکات}}"
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {# خودکار جواب، صرف گنتی کے لیے} other {# خودکار جوابات، صرف گنتی کے لیے}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {# کلک} other {# کلکس}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# صفحہ} other {# صفحات}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# فرد} other {# افراد}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {# جواب بھیجے جانے سے پہلے آپ کے جائزے کا منتظر ہے؛ یہ {ago} لکھا گیا تھا۔} other {# جوابات بھیجے جانے سے پہلے آپ کے جائزے کے منتظر ہیں؛ سب سے پرانا {ago} لکھا گیا تھا۔}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# جواب} other {# جوابات}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {پچھلے 30 دنوں میں # ٹرگر؛} other {پچ
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {# بلا جواب مباحثہ} other {# بلا جواب مباحثے}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {# غیر تفویض شدہ گفتگو شمار نہیں کی گئی۔} other {# غیر تفویض شدہ گفتگوئیں شمار نہیں کی گئیں۔}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} ووٹ"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {ہر کوئی کسی کمپنی سے تعلق رکھتا ہے} one {# فرد بغیر کمپنی کے} other {# افراد بغیر کمپنی کے}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {ابھی کوئی مضمون نہیں} one {# مضمون} other {# مضامین}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {کوئی گفتگو نہیں۔} one {# گف�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {# پروڈکٹ} other {# پروڈکٹس}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} اپنی بحثوں کے لیے Yuva استعمال کرتا ہے
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {سب سے طویل انتظار # گھنٹے سے ہے۔} other {سب سے طویل انتظار # گھنٹے سے ہے۔}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# آئیڈیا} other {# آئیڈیاز}}"
@@ -1053,6 +1055,10 @@ msgstr "{incoming} موصول، {outgoing} بھیجے گئے"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, one {مسترد قطاریں امپورٹ ختم ہونے کے بعد # دن رکھی جاتی ہیں۔} other {مسترد قطاریں امپورٹ ختم ہونے کے بعد # دن رکھی جاتی ہیں۔}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {# گفتگو جواب کے ہدف سے آگے نکل گئی} other {# گفتگوئیں جواب کے ہدف سے آگے نکل گئیں}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "نہیں بھیجے گئے {notSent}:"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {# فرد آن لائن ہے۔} other {# افراد آن لائن ہیں۔}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {# فرد آن لائن ہے} other {# افراد آن لائن ہیں}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {# مباحثہ جواب کا منتظر ہے} other 
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# کھلی گفتگو} other {# کھلی گفتگوئیں}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "{open} کھلے"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} کھلی · آج {replies} جوابات"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {# پوسٹ آپ کی منظوری کی منتظر
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} منظوری کے منتظر"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {ابھی کوئی نہیں} one {# شخص سے} other {# لوگوں سے}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product} کا بھیجنے کے لیے کوئی ای میل چینل ن
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product} کے فوٹر کے لیے بھیجنے والے کی تفصیلات نہیں ہیں"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} ایک مسئلے کی اطلاع دے رہا ہے"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "کل {total}، Yuva کے اپنے حساب سے۔"
 msgid "{total} of {max}"
 msgstr "{max} میں سے {total}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {# بحث کا جواب نہیں} other {# بحثوں کا جواب نہیں}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# گفتگو کا کوئی ذمہ دار نہیں} other {# گفتگوؤں کا کوئی ذمہ دار نہیں}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, one {# گفتگو کسی کو تفویض نہیں} other {# گفتگوئیں کسی کو تفویض نہیں}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} جواب لکھ رہا ہے"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} نے آپ کا ذکر کیا"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "ٹیم کا ساتھی"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "منظوری مانگی"
 msgid "asked for changes"
 msgstr "تبدیلیاں مانگیں"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "آپ سے مانگا گیا"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "براڈکاسٹ بھیجنے کی اجازت مانگی"
@@ -4781,6 +4818,7 @@ msgstr "سبسکرائب کرنے کو کہا گیا"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "تفویض کریں"
@@ -4859,6 +4897,7 @@ msgstr "مجھے تفویض"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "آپ کو تفویض کی گئی"
 
@@ -5470,6 +5509,7 @@ msgstr "اس فہرست کو براڈکاسٹ"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "براڈکاسٹس"
 
@@ -5614,6 +5654,7 @@ msgstr "مہم ٹیگز"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "مہمات"
@@ -6436,6 +6477,7 @@ msgstr "سائیڈ مینو سمیٹیں"
 msgid "Collect feedback on your docs"
 msgstr "اپنی دستاویزات پر فیڈ بیک جمع کریں"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "آئیڈیاز جمع کریں"
@@ -7372,6 +7414,7 @@ msgstr "صارفین کو وہی ملتا ہے جو وہ لکھتے ہیں، پ�
 msgid "Customers may be told"
 msgstr "گاہکوں کو بتایا جا سکتا ہے"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "ایک بار فعال ہونے پر صارفین وہاں بندش کے بارے میں پڑھتے ہیں"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "کارکردگی میں کمی"
@@ -8267,6 +8311,8 @@ msgstr "یہاں راز نہ لکھیں: کوئی گاہک ایجنٹ سے ان�
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "دستاویزات"
@@ -8397,6 +8443,7 @@ msgstr "گفتگوؤں کی برآمد ڈاؤن لوڈ کی"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "جانچ کے بغیر مکمل کریں"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "{reply} کے بعد پہلا جواب۔"
 msgid "First reply, 90th percentile"
 msgstr "پہلا جواب، 90واں پرسنٹائل"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "مدد کے مضامین"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "فارورڈنگ، روٹنگ یا MX جیسا ہے ویسا رہنے د
 msgid "Keep the name only"
 msgstr "صرف نام رکھیں"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "حل ہونے تک اسٹیٹس پیج کو تازہ رکھیں"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "بڑا"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "بڑی بندش"
@@ -14006,6 +14058,14 @@ msgstr "نئی گفتگوئیں"
 msgid "New conversations"
 msgstr "نئی گفتگوئیں"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "نئی گفتگوئیں · کل اس وقت {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "گھنٹے کے لحاظ سے نئی گفتگوئیں، مجموعی: آج {shownOpened}، کل اس وقت {shownBefore}، کل مجموعی طور پر {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "«نئے» اس دن کی ہر سبسکرپشن شمار کرتا ہے، تصدیق شدہ ہو یا نہیں۔ تصدیق کی شرح ان لوگوں کا تناسب ہے جن سے تصدیق مانگی گئی اور انہوں نے کی۔"
@@ -14452,6 +14512,10 @@ msgstr "کوئی شرط نہیں: ٹرگر جس گفتگو پر لاگو ہو ا
 msgid "No conversation #{number}"
 msgstr "#{number} نمبر کی کوئی گفتگو نہیں"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "آپ کو تفویض کردہ کوئی گفتگو جواب کی منتظر نہیں۔"
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "کوئی گفتگو نہیں"
@@ -14875,6 +14939,7 @@ msgstr "ابھی کوئی اسٹیٹس صفحہ نہیں ہے۔ پہلے اسٹ�
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "کوئی موضوع نہیں"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "ابھی کوئی موضوع نہیں"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "نئی پوسٹس کی اطلاع کسی کو نہیں ملتی۔"
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "کوئی آپ کے جواب کا منتظر نہیں۔"
 
@@ -15542,6 +15609,7 @@ msgstr "کچھ موخر نہیں۔"
 msgid "Nothing is waiting for approval."
 msgstr "کچھ منظوری کا منتظر نہیں۔"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "آپ کے لیے کچھ منتظر نہیں۔ ہر ایک کے پاس جواب ہے۔"
@@ -15582,6 +15650,7 @@ msgstr "کچھ خود نہیں کھلتا۔"
 msgid "Nothing published yet"
 msgstr "ابھی کچھ شائع نہیں"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "ابھی کچھ بھیجا نہیں گیا۔"
@@ -15843,7 +15912,6 @@ msgstr "سبسکرائب فارمز اور ترجیحات کے صفحے پر پ�
 msgid "Office hours"
 msgstr "دفتری اوقات"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "آف لائن"
@@ -16453,10 +16521,6 @@ msgstr "Claude کنیکٹرز کھولیں"
 msgid "Open conversation"
 msgstr "گفتگو کھولیں"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "کھلی گفتگوئیں"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Privacy & Security کھولیں"
 msgid "Open reply"
 msgstr "جواب کھولیں"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "اسٹیٹس پیج کھولیں"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "ڈیزائن کھولیں"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "ان باکس کھولیں"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "کھلنے اور بند ہونے کے اوقات اسی زون میں پڑھے جاتے ہیں۔"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "چل رہا ہے"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "پینل کی زبان"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "جزوی بندش"
@@ -17781,6 +17849,7 @@ msgstr "پالیسی: {name}"
 msgid "Port"
 msgstr "پورٹ"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "عوامی صفحہ"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "جوابات آپ کے اپنے SMTP اکاؤنٹ سے جاتے ہیں۔
 msgid "Replies on time"
 msgstr "وقت پر جوابات"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "بھیجے گئے جوابات"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "اس کے ساتھ بھیجے گئے جوابات اور اس کی کی ہوئی تبدیلیاں گفتگوؤں میں رہتی ہیں۔"
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "سبسکرائب کرتے ہی لوگوں کو اس کی تصدیق کی مختصر میل ملتی ہے، ان سبسکرائب لنک کے ساتھ۔"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "براڈکاسٹس شیڈول اور روانہ کریں، جب ورک �
 msgid "Schedule cancelled"
 msgstr "شیڈول منسوخ ہو گیا"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "بھیجا گیا"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "ترجیح مقرر کریں"
 msgid "Set the status"
 msgstr "حالت مقرر کریں"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "سیٹ اپ"
@@ -22523,6 +22601,7 @@ msgstr "اسٹیٹس"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "سپورٹ لنک"
 msgid "Support only"
 msgstr "صرف سپورٹ"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "اسٹیٹس نوٹس “{title}” اپ ڈیٹ ہو گیا"
 msgid "The status page of {0} is not published"
 msgstr "{0} کا اسٹیٹس پیج شائع نہیں ہے"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "{product} کا اسٹیٹس پیج شائع نہیں ہے"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "اسٹیٹس پیج کسی مسئلے کی اطلاع دیتا ہے"
@@ -26190,6 +26274,7 @@ msgstr "بنام: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "آج اب تک شامل"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "آج اب تک شامل ہے؛ جن دنوں سے موازنہ ہے وہ مکمل ہیں۔"
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "آج، اب تک"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "غیر تفویض شدہ"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "Configure › Authentication کے تحت صرف پڑھنے کی اجازتیں آن کریں: گفتگو پڑھنا، صارفین اور کمپنیاں پڑھنا، منتظمین پڑھنا اور ٹیگز پڑھنا۔"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "مینٹیننس میں"
@@ -26875,6 +26966,7 @@ msgstr "کل صبح تک"
 msgid "Untitled"
 msgstr "بلا عنوان"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "بلا عنوان براڈکاسٹ"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "اپ ڈیٹ ہو گیا"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "منتظر"
 msgid "waiting {spoken}"
 msgstr "{spoken} سے منتظر"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "پروڈکٹ کے لحاظ سے منتظر"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "منتظر ڈیلیوریز کی اس وقت میں دوبارہ کوشش ہوتی ہے۔"
@@ -27512,6 +27609,10 @@ msgstr "{provider} کی حد کا انتظار؛ {waiting} پر جاری رہت�
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "{spoken} سے انتظار میں"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "جواب کے منتظر"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "کون بھیجتا ہے، اور کس بارے میں؟"
 msgid "Who should approve it"
 msgstr "کون منظور کرے"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "کس کے"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "کیوں"
@@ -28701,6 +28806,14 @@ msgstr "ہاں، دستاویزات میں"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "کل"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "کل {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "کل، مجموعی طور پر {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

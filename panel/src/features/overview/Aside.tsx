@@ -18,7 +18,7 @@ const ADDRESSES: Record<Step["id"], string> = {
   newsletter: "/setup/newsletter",
 }
 
-export function SetupProgress({ steps }: { steps: Step[] }) {
+export function SetupProgress({ steps, boxed }: { steps: Step[]; boxed?: boolean }) {
   const { t } = useLingui()
   const names: Record<Step["id"], string> = {
     chat: t`Add chat to your website`,
@@ -33,8 +33,9 @@ export function SetupProgress({ steps }: { steps: Step[] }) {
   const total = steps.length
   return (
     <Side
+      boxed={boxed}
       title={
-        <span className="flex items-baseline justify-between">
+        <span className="flex items-baseline justify-between gap-2">
           <Trans>Set up Yuva</Trans>
           <span className="font-normal text-muted-foreground tabular-nums">
             {done} / {total}
@@ -75,7 +76,7 @@ function address(u: Home["upcoming"][number]) {
   return `/status-pages/${u.status_page_id}/incidents/${u.id}`
 }
 
-export function Upcoming({ items }: { items: Home["upcoming"] }) {
+export function Upcoming({ items, boxed }: { items: Home["upcoming"]; boxed?: boolean }) {
   const { i18n } = useLingui()
   if (items.length === 0) return null
   const when = new Intl.DateTimeFormat(i18n.locale, {
@@ -86,7 +87,7 @@ export function Upcoming({ items }: { items: Home["upcoming"] }) {
   })
   const number = new Intl.NumberFormat(i18n.locale)
   return (
-    <Side title={<Trans>Coming up</Trans>}>
+    <Side boxed={boxed} title={<Trans>Coming up</Trans>}>
       <ul className="-mx-2 flex flex-col">
         {items.slice(0, 5).map((u) => {
           const Icon = ICONS[u.kind]

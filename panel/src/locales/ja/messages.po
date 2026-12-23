@@ -124,6 +124,11 @@ msgstr "{0, plural, other {添付ファイル # 件}}"
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, other {自動返信 # 件(カウントのみ)}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, other {# クリック}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, other {# ページ}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# 人}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, other {# 件の返信が送信前にレビュー待ちです。最も古いものは {ago} に作成されました。}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, other {返信 # 件}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, other {過去 30 日間に # 件のトリガー。}}"
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, other {未回答のディスカッション # 件}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, other {未割り当ての会話 # 件は集計されません。}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} 票"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {全員が会社に所属しています} other {会社に所属していない人 # 人}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {まだ記事はありません} other {# 件の記事}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {会話はありません。} other {# 件の
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, other {# 件の製品}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} はディスカッションに Yuva を使っています。サ�
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, other {最長で # 時間待機中です。}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {# 件のアイデア}}"
@@ -1053,6 +1055,10 @@ msgstr "受信 {incoming} 件、送信 {outgoing} 件"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, other {拒否された行はインポート終了後 # 日間保持されます。}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, other {# 件の会話が返信目標を過ぎています}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "未送信 {notSent} 件："
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, other {オンライン # 人。}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, other {オンライン # 人}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, other {返信待ちのディスカッションが # 件�
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, other {未解決の会話 # 件}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "未対応 {open} 件"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "未完了 {open} 件 · 今日の返信 {replies} 件"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, other {あなたの承認待ちの投稿が # 件あ�
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "承認待ち {pending} 件"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {まだなし} other {# 人から}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product} にはメール送信用のチャンネルがありません"
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product} にはフッター用の送信者情報がありません"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} で問題が報告されています"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "合計 {total}（Yuva 独自の計算）。"
 msgid "{total} of {max}"
 msgstr "{total} / {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, other {# 件のディスカッションが未回答}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, other {担当者のいない会話が # 件あります}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, other {# 件の会話が誰にも割り当てられていません}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} さんが返信中です"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} があなたにメンションしました"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "チームメンバー"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "承認を依頼"
 msgid "asked for changes"
 msgstr "変更を依頼"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "あなたへの依頼"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "一斉送信の許可を申請しました"
@@ -4781,6 +4818,7 @@ msgstr "登録をリクエスト済み"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "割り当て"
@@ -4859,6 +4897,7 @@ msgstr "自分に割り当て済み"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "あなたに割り当てました"
 
@@ -5470,6 +5509,7 @@ msgstr "このリストに一斉配信"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "一斉配信"
 
@@ -5614,6 +5654,7 @@ msgstr "キャンペーンタグ"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "キャンペーン"
@@ -6436,6 +6477,7 @@ msgstr "サイドメニューを閉じる"
 msgid "Collect feedback on your docs"
 msgstr "ドキュメントへのフィードバックを集める"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "アイデアを集める"
@@ -7372,6 +7414,7 @@ msgstr "お客様には、事前に誰もレビューすることなく、書か
 msgid "Customers may be told"
 msgstr "顧客に伝えてよい"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "公開すると、顧客はそこで障害情報を確認できます"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "パフォーマンス低下"
@@ -8267,6 +8311,8 @@ msgstr "ここに秘密情報を書かないでください。顧客がエージ
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "ドキュメント"
@@ -8397,6 +8443,7 @@ msgstr "会話のエクスポートをダウンロードしました"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "確認せずに完了"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "{reply} 後の最初の返信。"
 msgid "First reply, 90th percentile"
 msgstr "初回返信、90パーセンタイル"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "ヘルプ記事"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "転送、ルーティング、MX はそのままにしてください。
 msgid "Keep the name only"
 msgstr "名前のみ保持"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "解決するまでステータスページを最新に保つ"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "大"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "大規模な障害"
@@ -14006,6 +14058,14 @@ msgstr "新規の会話"
 msgid "New conversations"
 msgstr "新しい会話"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "件の新しい会話 · 昨日の同時刻 {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "時間ごとの新しい会話の累計: 今日 {shownOpened}、昨日の同時刻 {shownBefore}、昨日の合計 {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "「新規」は、確認済みかどうかにかかわらず、その日のすべての購読を数えます。確認率は、確認を求められた人のうち実際に確認した人の割合です。"
@@ -14452,6 +14512,10 @@ msgstr "条件なし: トリガーに合うすべての会話でルールが実�
 msgid "No conversation #{number}"
 msgstr "#{number} の会話はありません"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "あなたに割り当てられた返信待ちの会話はありません。"
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "会話はありません"
@@ -14875,6 +14939,7 @@ msgstr "ステータスページがまだありません。まず「ステータ
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "件名なし"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "件名はまだありません"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "新しい投稿は誰にも通知されません。"
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "あなたの返信を待っている人はいません。"
 
@@ -15542,6 +15609,7 @@ msgstr "スヌーズ中のものはありません。"
 msgid "Nothing is waiting for approval."
 msgstr "承認待ちのものはありません。"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "対応待ちはありません。すべての人に回答済みです。"
@@ -15582,6 +15650,7 @@ msgstr "自動では何も開きません。"
 msgid "Nothing published yet"
 msgstr "まだ何も公開されていません"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "まだ何も送信されていません。"
@@ -15843,7 +15912,6 @@ msgstr "登録フォームと設定ページに表示されます。非公開リ
 msgid "Office hours"
 msgstr "営業時間"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "オフライン"
@@ -16453,10 +16521,6 @@ msgstr "Claude コネクタを開く"
 msgid "Open conversation"
 msgstr "会話を開く"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "未解決の会話"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "プライバシーとセキュリティを開く"
 msgid "Open reply"
 msgstr "返信を開く"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "ステータスページを開く"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "デザインを開く"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "受信トレイを開く"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "開始時刻と終了時刻はこのタイムゾーンで解釈されます。"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "正常稼働"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "パネルの言語"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "一部障害"
@@ -17781,6 +17849,7 @@ msgstr "ポリシー: {name}"
 msgid "Port"
 msgstr "ポート"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "公開ページ"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "返信は、お客様自身の SMTP アカウントから送信されま
 msgid "Replies on time"
 msgstr "期限内の返信"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "送信した返信"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "これで送信した返信と行われた変更は、会話に残ります。"
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "登録直後に、確認用の短いメールが配信停止リンク付きで届きます。"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "ワークスペースがキーとアシスタントによる送信を許
 msgid "Schedule cancelled"
 msgstr "予約を取り消しました"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "送信済み"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "優先度を設定"
 msgid "Set the status"
 msgstr "ステータスを設定"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "設定する"
@@ -22523,6 +22601,7 @@ msgstr "ステータス"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "サポートのリンク"
 msgid "Support only"
 msgstr "サポートのみ"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "ステータスのお知らせ「{title}」が更新されました"
 msgid "The status page of {0} is not published"
 msgstr "{0} のステータスページは公開されていません"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "{product} のステータスページは公開されていません"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "ステータスページが問題を報告しています"
@@ -26190,6 +26274,7 @@ msgstr "宛先: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "今日は現時点までを含む"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "今日はここまでを含み、比較する日は丸 1 日分です。"
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "今日のこれまで"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "未割り当て"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "Configure › Authentication で、読み取り権限だけをオンにします。会話の読み取り、ユーザーと会社の読み取り、管理者の読み取り、タグの読み取りです。"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "メンテナンス中"
@@ -26875,6 +26966,7 @@ msgstr "明日の朝まで"
 msgid "Untitled"
 msgstr "無題"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "無題の一斉配信"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "更新済み"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "待機中"
 msgid "waiting {spoken}"
 msgstr "待機中 {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "製品別の返信待ち"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "待機中の配信は、その時間内に再試行されます。"
@@ -27512,6 +27609,10 @@ msgstr "{provider} の上限を待機中。{waiting} に再開します。"
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "{spoken} 待機"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "返信待ち"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "誰が送信し、何についてですか?"
 msgid "Who should approve it"
 msgstr "承認する人"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "担当"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "理由"
@@ -28701,6 +28806,14 @@ msgstr "はい、ドキュメント内"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "昨日"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "昨日 {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "昨日、合計 {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

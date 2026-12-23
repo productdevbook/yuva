@@ -137,6 +137,7 @@ export function Page({
   measure,
   aside,
   asideFirst = true,
+  rail,
   scroller,
   phone,
   titleOnPhone = true,
@@ -157,6 +158,7 @@ export function Page({
   measure?: string
   aside?: React.ReactNode
   asideFirst?: boolean
+  rail?: React.ReactNode
   scroller?: React.Ref<HTMLDivElement>
   phone?: PhoneFrame
   titleOnPhone?: boolean
@@ -170,6 +172,11 @@ export function Page({
     <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_316px] max-xl:lg:grid-cols-[minmax(0,1fr)_280px]">
       <div className="flex min-w-0 flex-col gap-4">{children}</div>
       <FactsPane className={asideFirst ? "max-lg:order-first" : undefined}>{aside}</FactsPane>
+    </div>
+  ) : rail ? (
+    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="flex min-w-0 flex-col gap-4">{children}</div>
+      <div className="flex min-w-0 flex-col gap-4">{rail}</div>
     </div>
   ) : (
     children
@@ -219,7 +226,7 @@ export function Page({
     )
   return (
     <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
-      <div className={pageFrame}>{column(aside ? undefined : measure)}</div>
+      <div className={pageFrame}>{column(aside || rail ? undefined : measure)}</div>
     </div>
   )
 }

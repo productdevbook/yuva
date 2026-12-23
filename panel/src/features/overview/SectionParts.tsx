@@ -18,13 +18,13 @@ export function Section({
   children: React.ReactNode
 }) {
   return (
-    <section className={cn("flex min-w-0 flex-col overflow-hidden rounded-lg border", wide && "md:col-span-2")}>
-      <header className="flex items-center gap-2 border-b bg-muted/50 px-4 py-2.5">
-        <Icon aria-hidden className="size-4 text-muted-foreground" />
-        <h2 className="text-sm font-medium">{title}</h2>
+    <section className={cn("flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card", wide && "md:col-span-2")}>
+      <header className="flex min-h-11 items-center gap-2 border-b px-4">
+        <Icon aria-hidden className="size-4 text-ink-quiet" />
+        <h2 className="text-base leading-[22px] font-semibold">{title}</h2>
         <Link
           to={to}
-          className="ms-auto flex items-center gap-0.5 text-xs text-muted-foreground hover:text-foreground max-md:-my-2 max-md:h-10"
+          className="ms-auto flex items-center gap-0.5 text-[13px] font-medium text-link hover:underline max-md:-my-2 max-md:h-10"
         >
           <Trans>All</Trans>
           <ChevronRightIcon aria-hidden className="size-3.5 rtl:rotate-180" />

@@ -124,6 +124,11 @@ msgstr "{0, plural, one {# Anhang} other {# Anhänge}}"
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, one {# automatische Antwort, nur gezählt} other {# automatische Antworten, nur gezählt}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, one {# Klick} other {# Klicks}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# Seite} other {# Seiten}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# Person} other {# Personen}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, one {# Antwort wartet auf Ihre Prüfung, bevor sie gesendet wird; sie wurde {ago} verfasst.} other {# Antworten warten auf Ihre Prüfung, bevor sie gesendet werden; die älteste wurde {ago} verfasst.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, one {# Antwort} other {# Antworten}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, one {# Auslösung in den letzten 30 Tagen;} other {# Auslös
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, one {# unbeantwortete Diskussion} other {# unbeantwortete Diskussionen}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, one {# nicht zugewiesene Unterhaltung wird nicht mitgezählt.} other {# nicht zugewiesene Unterhaltungen werden nicht mitgezählt.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} Stimmen"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {alle gehören zu einem Unternehmen} one {# Person ohne Unternehmen} other {# Personen ohne Unternehmen}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {Noch keine Artikel} one {# Artikel} other {# Artikel}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {Keine Unterhaltungen.} one {# Unterhaltung.}
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# Person} other {# Personen}}, die ihr Abonnement v
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# Person} other {# Personen}}, die sich vorher angemeldet haben, bekämen sie auch; Adressen mit Bounce, Abgemeldete und nicht passende Kontakte sind darin noch nicht abgezogen."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, one {# Produkt} other {# Produkte}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} nutzt Yuva für seine Diskussionen. Melden Sie sich an oder erste
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, one {Die längste wartet seit # Stunde.} other {Die längste wartet seit # Stunden.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# Idee} other {# Ideen}}"
@@ -1053,6 +1055,10 @@ msgstr "{incoming} empfangen, {outgoing} gesendet"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, one {Abgelehnte Zeilen werden # Tag nach Ende eines Imports aufbewahrt.} other {Abgelehnte Zeilen werden # Tage nach Ende eines Imports aufbewahrt.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, one {# Unterhaltung hat ihr Antwortziel überschritten} other {# Unterhaltungen haben ihr Antwortziel überschritten}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "{notSent} nicht gesendet:"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, one {# Person online.} other {# Personen online.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, one {# Person online} other {# Personen online}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, one {# Diskussion wartet auf eine Antwort} other {# Disku
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# offene Unterhaltung} other {# offene Unterhaltungen}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "{open} offen"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} offen · heute {replies} Antworten"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, one {# Beitrag wartet auf Ihre Freigabe} other {# Beit
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} warten auf Freigabe"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {noch niemand} one {von # Person} other {von # Personen}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product} hat keinen E-Mail-Kanal zum Senden"
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product} hat keine Absenderangaben für die Fußzeile"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} meldet ein Problem"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,8 +1863,16 @@ msgstr "Insgesamt {total}, nach Yuvas eigener Zählung."
 msgid "{total} of {max}"
 msgstr "{total} von {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, one {# Diskussion ist unbeantwortet} other {# Diskussionen sind unbeantwortet}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
+msgstr "{unassigned, plural, one {# Unterhaltung ist niemandem zugewiesen} other {# Unterhaltungen sind niemandem zugewiesen}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
 msgstr "{unassigned, plural, one {# Unterhaltung ist niemandem zugewiesen} other {# Unterhaltungen sind niemandem zugewiesen}}"
 
 #: src/features/settings/ai/Knowledge.tsx
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} antwortet gerade"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} hat Sie erwähnt"
 
@@ -2841,6 +2872,7 @@ msgstr "Ein Team wurde gelöscht"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Ein Teammitglied"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "hat um eine Freigabe gebeten"
 msgid "asked for changes"
 msgstr "hat um Änderungen gebeten"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "Von Ihnen erbeten"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "Um die Erlaubnis für Broadcasts gebeten"
@@ -4781,6 +4818,7 @@ msgstr "Zum Abonnieren aufgefordert"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "Zuweisen"
@@ -4859,6 +4897,7 @@ msgstr "Mir zugewiesen"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "Ihnen zugewiesen"
 
@@ -5470,6 +5509,7 @@ msgstr "Broadcast an diese Liste"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "Broadcasts"
 
@@ -5614,6 +5654,7 @@ msgstr "Kampagnen-Tags"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Kampagnen"
@@ -6436,6 +6477,7 @@ msgstr "Seitenmenü einklappen"
 msgid "Collect feedback on your docs"
 msgstr "Feedback zu Ihrer Dokumentation sammeln"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "Ideen sammeln"
@@ -7372,6 +7414,7 @@ msgstr "Kunden erhalten, was sie schreiben, ohne dass es vorher jemand prüft."
 msgid "Customers may be told"
 msgstr "Darf Kunden gesagt werden"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Kunden lesen dort über Ausfälle, sobald sie aktiv ist"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Standardziel"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "Eingeschränkte Leistung"
@@ -8267,6 +8311,8 @@ msgstr "Schreiben Sie hier keine Geheimnisse hinein: Ein Kunde könnte den Agent
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "Dokumentation"
@@ -8397,6 +8443,7 @@ msgstr "Einen Export von Unterhaltungen heruntergeladen"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "Ohne Prüfung abschließen"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "Erste Antwort nach {reply}."
 msgid "First reply, 90th percentile"
 msgstr "Erste Antwort, 90. Perzentil"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "Hilfeartikel"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "Lassen Sie Weiterleitung, Routing oder MX, wie sie sind: So kommt die Ma
 msgid "Keep the name only"
 msgstr "Nur den Namen behalten"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Halten Sie die Statusseite aktuell, bis es gelöst ist"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "Hoch"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "Großer Ausfall"
@@ -14006,6 +14058,14 @@ msgstr "neue Unterhaltungen"
 msgid "New conversations"
 msgstr "Neue Unterhaltungen"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "neue Unterhaltungen · gestern um diese Zeit {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "Neue Unterhaltungen pro Stunde, aufsummiert: heute {shownOpened}, gestern um diese Zeit {shownBefore}, gestern insgesamt {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "„Neu“ zählt jedes an dem Tag eingegangene Abonnement, bestätigt oder nicht. Die Bestätigungsrate ist der Anteil der um Bestätigung gebetenen Personen, die bestätigt haben."
@@ -14452,6 +14512,10 @@ msgstr "Keine Bedingungen: Die Regel läuft für jede Unterhaltung, auf die der 
 msgid "No conversation #{number}"
 msgstr "Keine Unterhaltung #{number}"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "Keine Ihnen zugewiesene Unterhaltung wartet auf eine Antwort."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Keine Unterhaltungen"
@@ -14875,6 +14939,7 @@ msgstr "Noch keine Status-Seite. Legen Sie zuerst unter Status eine an."
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "Kein Betreff"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Noch kein Betreff"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "Niemand wird über neue Beiträge informiert."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "Niemand wartet auf Ihre Antwort."
 
@@ -15542,6 +15609,7 @@ msgstr "Nichts ist zurückgestellt."
 msgid "Nothing is waiting for approval."
 msgstr "Nichts wartet auf Freigabe."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "Nichts wartet auf Sie. Alle haben eine Antwort."
@@ -15582,6 +15650,7 @@ msgstr "Nichts öffnet sich von selbst."
 msgid "Nothing published yet"
 msgstr "Noch nichts veröffentlicht"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "Noch nichts gesendet."
@@ -15843,7 +15912,6 @@ msgstr "Wird in Anmeldeformularen und auf der Einstellungsseite angeboten. Priva
 msgid "Office hours"
 msgstr "Bürozeiten"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "Offline"
@@ -16453,10 +16521,6 @@ msgstr "Claude-Connectors öffnen"
 msgid "Open conversation"
 msgstr "Unterhaltung öffnen"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "offene Unterhaltungen"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Datenschutz & Sicherheit öffnen"
 msgid "Open reply"
 msgstr "Antwort öffnen"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "Statusseite öffnen"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "Designs öffnen"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "Das Postfach öffnen"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "Öffnungs- und Schließzeiten werden in dieser Zone gelesen."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "Betriebsbereit"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "Sprache des Panels"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "Teilausfall"
@@ -17781,6 +17849,7 @@ msgstr "Richtlinie: {name}"
 msgid "Port"
 msgstr "Port"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "Öffentliche Seite"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "Antworten gehen über Ihr eigenes SMTP-Konto raus. Lassen Sie den Host l
 msgid "Replies on time"
 msgstr "Pünktliche Antworten"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "Gesendete Antworten"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "Damit gesendete Antworten und die Änderungen, die es vorgenommen hat, bleiben in den Unterhaltungen."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "Direkt nach der Anmeldung erhalten Personen eine kurze Mail, die sie bestätigt, mit einem Abmelde-Link."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "Broadcasts planen und senden, wenn der Workspace Schlüsseln und Assiste
 msgid "Schedule cancelled"
 msgstr "Planung abgebrochen"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "Gesendet"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "Priorität festlegen"
 msgid "Set the status"
 msgstr "Status festlegen"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "Einrichten"
@@ -22523,6 +22601,7 @@ msgstr "Status"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "Support-Link"
 msgid "Support only"
 msgstr "Nur Support"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "Die Statusmeldung „{title}“ wurde aktualisiert"
 msgid "The status page of {0} is not published"
 msgstr "Die Statusseite von {0} ist nicht veröffentlicht"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "Die Statusseite von {product} ist nicht veröffentlicht"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "Die Statusseite meldet ein Problem"
@@ -26190,6 +26274,7 @@ msgstr "An: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "heute bis jetzt eingerechnet"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Heute ist bisher enthalten; die Tage, mit denen verglichen wird, sind vollständig."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "Heute bisher"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "nicht zugewiesen"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "Aktivieren Sie unter Configure › Authentication nur die Leseberechtigungen: Konversationen lesen, Benutzer und Unternehmen lesen, Administratoren lesen und Tags lesen."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "In Wartung"
@@ -26875,6 +26966,7 @@ msgstr "Bis morgen früh"
 msgid "Untitled"
 msgstr "Ohne Titel"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "Broadcast ohne Titel"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "Aktualisiert"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "Wartet"
 msgid "waiting {spoken}"
 msgstr "wartet {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "Wartend nach Produkt"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "Wartende Zustellungen werden in dieser Zeit erneut versucht."
@@ -27512,6 +27609,10 @@ msgstr "Wartet auf das Limit von {provider}; geht um {waiting} weiter."
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "Wartet auf {spoken}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "Warten auf Antwort"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "Wer sendet, und worum geht es?"
 msgid "Who should approve it"
 msgstr "Wer soll es freigeben?"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "Wessen"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "Warum"
@@ -28701,6 +28806,14 @@ msgstr "ja, in der Dokumentation"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "Gestern"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "gestern {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "Gestern, insgesamt {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx

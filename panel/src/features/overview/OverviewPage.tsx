@@ -1,4 +1,4 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { InboxIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 
@@ -6,24 +6,32 @@ import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
+import { Asked } from "@/features/overview/Asked"
 import { SetupProgress, Upcoming } from "@/features/overview/Aside"
+import { ByProduct } from "@/features/overview/ByProduct"
+import { Campaigns } from "@/features/overview/Campaigns"
 import { isQuiet, productRows, type Home } from "@/features/overview/data"
 import { Headline } from "@/features/overview/Headline"
 import { Loading } from "@/features/overview/Loading"
 import { ProductTable } from "@/features/overview/ProductTable"
 import { useHome, type Period } from "@/features/overview/queries"
-import { Sections } from "@/features/overview/Sections"
+import { PeopleSection, VisitorsSection } from "@/features/overview/Sections"
+import { Published } from "@/features/overview/Published"
 import { SetupSteps } from "@/features/overview/SetupSteps"
 import { Team } from "@/features/overview/Team"
+import { Today } from "@/features/overview/Today"
 import { Trend } from "@/features/overview/Trend"
-import { WaitingNow } from "@/features/overview/WaitingNow"
+import { WaitingList } from "@/features/overview/WaitingList"
 import { lazy } from "@/lib/lazy"
 import { useProducts, type Product } from "@/lib/products"
-import { useSession } from "@/lib/session"
 import { useMinute } from "@/lib/sla"
 import { useInboxes } from "@/lib/workspace"
 
-function parts(home: Home, products: Product[]): { main: React.ReactNode; aside?: React.ReactNode } {
+function parts(
+  home: Home,
+  products: Product[],
+  period: React.ReactNode
+): { main: React.ReactNode; rail?: React.ReactNode } {
   if (products.length === 0 && !home.setup)
     return {
       main: (
@@ -47,19 +55,29 @@ function parts(home: Home, products: Product[]): { main: React.ReactNode; aside?
   return {
     main: (
       <>
-        <WaitingNow home={home} products={products} fresh={false} />
+        <WaitingList home={home} products={products} />
+        <Today />
+        <div className={rows.length > 1 ? "grid gap-4 md:grid-cols-2" : "grid gap-4"}>
+          {rows.length > 1 && <ByProduct home={home} products={products} />}
+          <Campaigns home={home} products={products} />
+        </div>
+        <Trend home={home} actions={period} />
         {rows.length > 1 && <ProductTable rows={rows} />}
-        <Trend home={home} />
-        <Sections home={home} products={products} productId="" inbox={false} />
+        <div className="grid gap-4 md:grid-cols-2">
+          <PeopleSection home={home} products={products} productId="" />
+          <VisitorsSection home={home} products={products} productId="" />
+        </div>
       </>
     ),
-    aside: (
+    rail: (
       <>
+        <Asked home={home} products={products} />
         <Team home={home} />
-        <Upcoming items={home.upcoming} />
-        {steps && <SetupProgress steps={steps} />}
+        <Published home={home} />
+        <Upcoming items={home.upcoming} boxed />
+        {steps && <SetupProgress steps={steps} boxed />}
         <Suspense fallback={null}>
-          <RecentActivity />
+          <RecentActivity boxed />
         </Suspense>
       </>
     ),
@@ -86,44 +104,34 @@ export function OverviewPage() {
   const home = useHome("", days)
   const inboxes = useInboxes()
   const products = useProducts()
-  const workspace = useSession().membership.workspace.name
-  const today = new Intl.DateTimeFormat(i18n.locale, { weekday: "long", day: "numeric", month: "long" })
+  const today = new Intl.DateTimeFormat(i18n.locale, { dateStyle: "full" })
+  const time = new Intl.DateTimeFormat(i18n.locale, { timeStyle: "short" })
   const now = useMinute()
   const error = (!home.data && home.error) || (!products && inboxes.error)
-  const loaded = home.data && products ? parts(home.data, products) : undefined
-  const count = products?.length ?? 0
+  const period = (
+    <span className="max-sm:hidden">
+      <PeriodPicker value={days} onChange={setDays} />
+    </span>
+  )
+  const loaded = home.data && products ? parts(home.data, products, period) : undefined
   const oldest = home.data?.inbox.waiting_conversations[0]
   return (
     <Page
       title={t`Overview`}
-      titleOnPhone={false}
-      note={
-        <span className="text-sm">
-          {today.format(now)} · {workspace}
-          {count > 1 && (
-            <>
-              , <Plural value={count} one="# product" other="# products" />
-            </>
-          )}
+      sub={
+        <span>
+          {today.format(now)}, {time.format(now)}
         </span>
       }
       actions={
-        <>
-          {loaded?.aside && (
-            <span className="max-sm:hidden">
-              <PeriodPicker value={days} onChange={setDays} />
-            </span>
-          )}
-          {oldest && (
-            <LinkButton to={`/inbox/${oldest.id}`}>
-              <InboxIcon data-icon="inline-start" />
-              <Trans>Open the oldest conversation</Trans>
-            </LinkButton>
-          )}
-        </>
+        oldest && (
+          <LinkButton to={`/inbox/${oldest.id}`}>
+            <InboxIcon data-icon="inline-start" />
+            <Trans>Open the oldest conversation</Trans>
+          </LinkButton>
+        )
       }
-      aside={loaded?.aside}
-      asideFirst={false}
+      rail={loaded?.rail}
     >
       {loaded ? (
         loaded.main

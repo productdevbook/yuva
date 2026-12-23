@@ -68,13 +68,13 @@ export function ProductTable({ rows: all }: { rows: ProductRow[] }) {
   const number = new Intl.NumberFormat(i18n.locale)
   const percent = new Intl.NumberFormat(i18n.locale, { style: "percent" })
   return (
-    <section className="flex flex-col overflow-hidden rounded-lg border">
-      <header className="flex items-center gap-2 border-b bg-muted/50 px-4 py-2.5 text-sm">
-        <h2 className="font-medium">
+    <section className="flex flex-col overflow-hidden rounded-xl border bg-card">
+      <header className="flex min-h-11 items-center gap-2 border-b px-4">
+        <h2 className="text-base leading-[22px] font-semibold">
           <Trans>Products</Trans>
-          <span className="ms-2 font-normal text-muted-foreground tabular-nums">{rows.length}</span>
+          <span className="ms-2 text-[13px] font-normal text-ink-quiet tabular-nums">{rows.length}</span>
         </h2>
-        <span className="ms-auto text-xs text-muted-foreground">
+        <span className="ms-auto text-[13px] text-ink-quiet">
           <Trans>Needing attention first</Trans>
         </span>
       </header>

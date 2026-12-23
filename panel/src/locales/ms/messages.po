@@ -124,6 +124,11 @@ msgstr "{0, plural, other {# lampiran}}"
 msgid "{0, plural, one {# automatic reply, only counted} other {# automatic replies, only counted}}"
 msgstr "{0, plural, other {# balasan automatik, hanya dikira}}"
 
+#. placeholder {0}: last.clicked
+#: src/features/overview/Campaigns.tsx
+msgid "{0, plural, one {# click} other {# clicks}}"
+msgstr "{0, plural, other {# klik}}"
+
 #. placeholder {0}: row.home.open_sla_breached
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {# conversation is over the reply target} other {# conversations are over the reply target}}"
@@ -247,11 +252,12 @@ msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, other {# halaman}}"
 
 #. placeholder {0}: b.counts.enrolled ?? 0
+#. placeholder {0}: b.counts.recipients
 #. placeholder {0}: bulk.online
-#. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# orang}}"
 
@@ -277,9 +283,11 @@ msgid "{0, plural, one {# reply waits for your review before it goes; it was wri
 msgstr "{0, plural, other {# balasan menunggu semakan anda sebelum dihantar; yang terlama ditulis {ago}.}}"
 
 #. placeholder {0}: d.reply_count
+#. placeholder {0}: last.replied
 #. placeholder {0}: rows.length
 #: src/features/account/AccountLists.tsx
 #: src/features/docs/DiscussionPage.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# reply} other {# replies}}"
 msgstr "{0, plural, other {# balasan}}"
@@ -318,11 +326,6 @@ msgstr "{0, plural, other {# pencetus dalam 30 hari lepas;}}"
 #: src/features/public/SummaryTable.tsx
 msgid "{0, plural, one {# unanswered discussion} other {# unanswered discussions}}"
 msgstr "{0, plural, other {# perbincangan belum dijawab}}"
-
-#. placeholder {0}: home.inbox.unassigned
-#: src/features/overview/Team.tsx
-msgid "{0, plural, one {# unassigned conversation is not counted.} other {# unassigned conversations are not counted.}}"
-msgstr "{0, plural, other {# perbualan tanpa penerima tugasan tidak dikira.}}"
 
 #. placeholder {0}: visit.pageviews
 #: src/features/contact/PersonVisits.tsx
@@ -583,6 +586,7 @@ msgstr "{all} undi"
 msgid "{alone, plural, =0 {everyone belongs to a company} one {# person without a company} other {# people without a company}}"
 msgstr "{alone, plural, =0 {semua orang tergolong dalam syarikat} other {# orang tanpa syarikat}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{articles, plural, =0 {No articles yet} one {# article} other {# articles}}"
 msgstr "{articles, plural, =0 {Belum ada artikel} other {# artikel}}"
@@ -690,6 +694,7 @@ msgstr "{conversations, plural, =0 {Tiada perbualan.} other {# perbualan.}}"
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/reports/HoursCard.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
@@ -747,10 +752,6 @@ msgstr "{count, plural, one {# person} other {# people}} who confirmed before wo
 #: src/features/broadcasts/StartFields.tsx
 msgid "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
 msgstr "{count, plural, one {# person} other {# people}} who signed in before would get it too, before anyone who bounced, left or does not match is left out."
-
-#: src/features/overview/OverviewPage.tsx
-msgid "{count, plural, one {# product} other {# products}}"
-msgstr "{count, plural, other {# produk}}"
 
 #: src/features/settings/ai/Questions.tsx
 msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
@@ -1026,6 +1027,7 @@ msgstr "{host} menggunakan Yuva untuk perbincangannya. Log masuk atau cipta akau
 msgid "{hours, plural, one {The longest has waited # hour.} other {The longest has waited # hours.}}"
 msgstr "{hours, plural, other {Yang terlama telah menunggu # jam.}}"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {# idea}}"
@@ -1053,6 +1055,10 @@ msgstr "{incoming} diterima, {outgoing} dihantar"
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "{kept, plural, one {Refused rows are kept # day after an import ends.} other {Refused rows are kept # days after an import ends.}}"
 msgstr "{kept, plural, other {Baris yang ditolak disimpan # hari selepas import tamat.}}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "{late, plural, one {# conversation is past its reply target} other {# conversations are past their reply target}}"
+msgstr "{late, plural, other {# perbualan melepasi sasaran balasan}}"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "{left} left when it resumes"
@@ -1484,8 +1490,8 @@ msgid "{notSent} not sent:"
 msgstr "{notSent} tidak dihantar:"
 
 #: src/features/overview/Team.tsx
-msgid "{online, plural, one {# person online.} other {# people online.}}"
-msgstr "{online, plural, other {# orang dalam talian.}}"
+msgid "{online, plural, one {# person online} other {# people online}}"
+msgstr "{online, plural, other {# orang dalam talian}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{open, plural, one {# conversation is open.} other {# conversations are open.}}"
@@ -1503,6 +1509,14 @@ msgstr "{open, plural, other {# perbincangan menunggu balasan}}"
 #: src/features/contact/ContactPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, other {# perbualan terbuka}}"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open"
+msgstr "{open} terbuka"
+
+#: src/features/overview/Team.tsx
+msgid "{open} open · {replies} replies today"
+msgstr "{open} terbuka · {replies} balasan hari ini"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1537,6 +1551,10 @@ msgstr "{pending, plural, other {# siaran menunggu kelulusan anda}}"
 #: src/features/docs/Discussions.tsx
 msgid "{pending} waiting for approval"
 msgstr "{pending} menunggu kelulusan"
+
+#: src/features/overview/Today.tsx
+msgid "{people, plural, =0 {nobody yet} one {from # person} other {from # people}}"
+msgstr "{people, plural, =0 {belum ada} other {daripada # orang}}"
 
 #: src/features/broadcasts/BroadcastLine.tsx
 msgid "{people, plural, one {# person} other {# people}}"
@@ -1602,6 +1620,10 @@ msgstr "{product} tiada saluran e-mel untuk menghantar"
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{product} has no sender details for the footer"
 msgstr "{product} tiada butiran penghantar untuk pengaki"
+
+#: src/features/overview/Asked.tsx
+msgid "{product} reports a problem"
+msgstr "{product} melaporkan masalah"
 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
@@ -1841,9 +1863,17 @@ msgstr "Jumlah {total}, mengikut kiraan Yuva sendiri."
 msgid "{total} of {max}"
 msgstr "{total} daripada {max}"
 
+#: src/features/overview/Asked.tsx
+msgid "{unanswered, plural, one {# discussion has no answer} other {# discussions have no answer}}"
+msgstr "{unanswered, plural, other {# perbincangan belum berjawab}}"
+
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, other {# perbualan tiada penugasan}}"
+
+#: src/features/overview/Team.tsx
+msgid "{unassigned, plural, one {# conversation is not assigned to anyone} other {# conversations are not assigned to anyone}}"
+msgstr "{unassigned, plural, other {# perbualan tidak ditugaskan kepada sesiapa}}"
 
 #: src/features/settings/ai/Knowledge.tsx
 msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
@@ -1951,6 +1981,7 @@ msgid "{who} is replying"
 msgstr "{who} sedang membalas"
 
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Asked.tsx
 msgid "{who} mentioned you"
 msgstr "{who} menyebut anda"
 
@@ -2841,6 +2872,7 @@ msgstr "A team was deleted"
 
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
+#: src/features/overview/Asked.tsx
 #: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Rakan sepasukan"
@@ -3689,6 +3721,7 @@ msgstr "Alex Morgan"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/overview/SectionParts.tsx
 #: src/features/overview/WaitingCard.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
@@ -4764,6 +4797,10 @@ msgstr "meminta kelulusan"
 msgid "asked for changes"
 msgstr "meminta perubahan"
 
+#: src/features/overview/Asked.tsx
+msgid "Asked of you"
+msgstr "Diminta daripada anda"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Asked to be allowed to send broadcasts"
 msgstr "Meminta kebenaran untuk menghantar siaran"
@@ -4781,6 +4818,7 @@ msgstr "Diminta melanggan"
 #: src/features/conversation/useActions.ts
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/overview/Team.tsx
 #: src/features/overview/Todo.tsx
 msgid "Assign"
 msgstr "Tugaskan"
@@ -4859,6 +4897,7 @@ msgstr "Ditugaskan kepada saya"
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/feedText.ts
+#: src/features/overview/WaitingList.tsx
 msgid "Assigned to you"
 msgstr "Ditugaskan kepada anda"
 
@@ -5470,6 +5509,7 @@ msgstr "Siarkan kepada senarai ini"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
+#: src/features/overview/Campaigns.tsx
 msgid "Broadcasts"
 msgstr "Siaran"
 
@@ -5614,6 +5654,7 @@ msgstr "Tag kempen"
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
 msgstr "Kempen"
@@ -6436,6 +6477,7 @@ msgstr "Lipat menu sisi"
 msgid "Collect feedback on your docs"
 msgstr "Kumpul maklum balas tentang dokumen anda"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Collect ideas"
 msgstr "Kumpul idea"
@@ -7372,6 +7414,7 @@ msgstr "Pelanggan mendapat apa yang mereka tulis, tanpa sesiapa menyemaknya dahu
 msgid "Customers may be told"
 msgstr "Boleh diberitahu kepada pelanggan"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Pelanggan membaca tentang gangguan di sana apabila ia aktif"
@@ -7534,6 +7577,7 @@ msgid "Default target"
 msgstr "Default target"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Degraded performance"
 msgstr "Prestasi merosot"
@@ -8267,6 +8311,8 @@ msgstr "Jangan tulis rahsia di sini: pelanggan boleh membuat ejen mengulanginya.
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 #: src/features/docs/DocsPage.tsx
+#: src/features/overview/Asked.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Docs"
 msgstr "Dokumen"
@@ -8397,6 +8443,7 @@ msgstr "Memuat turun eksport perbualan"
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
 #: src/features/oauth/DraftPreview.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/writing/states.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -9627,6 +9674,7 @@ msgstr "Selesai tanpa semakan"
 #: src/features/broadcasts/Details.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/overview/Today.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -9695,6 +9743,7 @@ msgstr "Balasan pertama selepas {reply}."
 msgid "First reply, 90th percentile"
 msgstr "Balasan pertama, persentil ke-90"
 
+#: src/features/overview/Today.tsx
 #: src/features/reports/summary/Figures.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
@@ -10475,6 +10524,7 @@ msgid "Help articles"
 msgstr "Artikel bantuan"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
@@ -11816,6 +11866,7 @@ msgstr "Kekalkan pemajuan, penghalaan atau MX seperti sedia ada: begitulah mel s
 msgid "Keep the name only"
 msgstr "Simpan nama sahaja"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Pastikan halaman status sentiasa terkini sehingga ia diselesaikan"
@@ -12926,6 +12977,7 @@ msgid "Major"
 msgstr "Besar"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Major outage"
 msgstr "Gangguan besar"
@@ -14006,6 +14058,14 @@ msgstr "perbualan baharu"
 msgid "New conversations"
 msgstr "Perbualan baharu"
 
+#: src/features/overview/Today.tsx
+msgid "new conversations · yesterday at this time {shownBefore}"
+msgstr "perbualan baharu · semalam pada waktu ini {shownBefore}"
+
+#: src/features/overview/Today.tsx
+msgid "New conversations by hour, added up: today {shownOpened}, yesterday at this time {shownBefore}, yesterday in total {shownYesterday}"
+msgstr "Perbualan baharu mengikut jam, terkumpul: hari ini {shownOpened}, semalam pada waktu ini {shownBefore}, semalam jumlah {shownYesterday}"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "New counts every subscription made that day, confirmed or not. The confirmation rate is the share of people asked to confirm who did."
 msgstr "Baharu mengira setiap langganan yang dibuat pada hari itu, disahkan atau tidak. Kadar pengesahan ialah bahagian orang yang diminta mengesahkan yang berbuat demikian."
@@ -14452,6 +14512,10 @@ msgstr "Tiada syarat: peraturan dijalankan untuk setiap perbualan yang sesuai de
 msgid "No conversation #{number}"
 msgstr "Tiada perbualan #{number}"
 
+#: src/features/overview/WaitingList.tsx
+msgid "No conversation assigned to you is waiting for a reply."
+msgstr "Tiada perbualan yang ditugaskan kepada anda sedang menunggu balasan."
+
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Tiada perbualan"
@@ -14875,6 +14939,7 @@ msgstr "Belum ada halaman status. Cipta satu dahulu di bawah Status."
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
@@ -14882,6 +14947,7 @@ msgstr "Tiada subjek"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ContentCard.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "No subject yet"
 msgstr "Belum ada subjek"
@@ -15040,6 +15106,7 @@ msgid "Nobody is told about new posts."
 msgstr "Tiada sesiapa dimaklumkan tentang siaran baharu."
 
 #: src/features/inbox/EmptyList.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Nobody is waiting for your reply."
 msgstr "Tiada sesiapa menunggu balasan anda."
 
@@ -15542,6 +15609,7 @@ msgstr "Tiada apa ditangguhkan."
 msgid "Nothing is waiting for approval."
 msgstr "Tiada apa menunggu kelulusan."
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Nothing is waiting for you. Everyone has an answer."
 msgstr "Tiada apa yang menunggu anda. Semua orang ada jawapan."
@@ -15582,6 +15650,7 @@ msgstr "Tiada apa yang dibuka sendiri."
 msgid "Nothing published yet"
 msgstr "Belum ada apa diterbitkan"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Nothing sent yet."
 msgstr "Belum ada apa dihantar."
@@ -15843,7 +15912,6 @@ msgstr "Ditawarkan pada borang langganan dan halaman keutamaan. Senarai persendi
 msgid "Office hours"
 msgstr "Waktu pejabat"
 
-#: src/features/overview/Team.tsx
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Offline"
 msgstr "Luar talian"
@@ -16453,10 +16521,6 @@ msgstr "Buka penyambung Claude"
 msgid "Open conversation"
 msgstr "Buka perbualan"
 
-#: src/features/overview/Team.tsx
-msgid "open conversations"
-msgstr "perbualan terbuka"
-
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -16562,6 +16626,7 @@ msgstr "Buka Privacy & Security"
 msgid "Open reply"
 msgstr "Buka balasan"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open status page"
 msgstr "Buka halaman status"
@@ -16587,6 +16652,7 @@ msgid "Open the designs"
 msgstr "Buka reka bentuk"
 
 #: src/features/migrations/DoneStep.tsx
+#: src/features/overview/WaitingList.tsx
 msgid "Open the inbox"
 msgstr "Buka peti masuk"
 
@@ -16670,6 +16736,7 @@ msgid "Opening and closing times are read in this zone."
 msgstr "Waktu buka dan tutup dibaca dalam zon ini."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Operational"
 msgstr "Beroperasi"
@@ -17021,6 +17088,7 @@ msgid "Panel language"
 msgstr "Bahasa panel"
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Partial outage"
 msgstr "Gangguan separa"
@@ -17781,6 +17849,7 @@ msgstr "Dasar: {name}"
 msgid "Port"
 msgstr "Port"
 
+#: src/features/overview/Asked.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/Now.tsx
@@ -18103,6 +18172,7 @@ msgid "Public page"
 msgstr "Halaman awam"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/PublicNav.tsx
 #: src/features/public/SummaryPage.tsx
@@ -19151,6 +19221,10 @@ msgstr "Balasan dihantar melalui akaun SMTP anda sendiri. Biarkan hos kosong unt
 msgid "Replies on time"
 msgstr "Balasan tepat pada masanya"
 
+#: src/features/overview/Today.tsx
+msgid "Replies sent"
+msgstr "Balasan dihantar"
+
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Replies sent with it and the changes it made stay in conversations."
 msgstr "Balasan yang dihantar dengannya dan perubahan yang dibuatnya kekal dalam perbualan."
@@ -19641,6 +19715,7 @@ msgid "Right after subscribing, people get a short mail that confirms it, with a
 msgstr "Sejurus selepas melanggan, orang mendapat mel pendek yang mengesahkannya, dengan pautan nyahlangganan."
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
 msgid "Roadmap"
@@ -20069,6 +20144,7 @@ msgstr "Jadualkan dan hantar siaran, apabila ruang kerja membenarkan kunci dan p
 msgid "Schedule cancelled"
 msgstr "Penjadualan dibatalkan"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
@@ -20962,6 +21038,7 @@ msgstr "Dihantar"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+#: src/features/overview/Campaigns.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
 msgid "Sent"
@@ -21161,6 +21238,7 @@ msgstr "Tetapkan keutamaan"
 msgid "Set the status"
 msgstr "Tetapkan status"
 
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 msgid "Set up"
 msgstr "Sediakan"
@@ -22523,6 +22601,7 @@ msgstr "status"
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/StatusTabs.tsx
 #: src/features/migrations/MapStep.tsx
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/PageList.tsx
@@ -22843,6 +22922,7 @@ msgstr "Pautan sokongan"
 msgid "Support only"
 msgstr "Sokongan sahaja"
 
+#: src/features/overview/Today.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/SummaryPage.tsx
 msgid "Support report"
@@ -24821,6 +24901,10 @@ msgstr "Notis status “{title}” telah dikemas kini"
 msgid "The status page of {0} is not published"
 msgstr "Halaman status {0} belum diterbitkan"
 
+#: src/features/overview/Asked.tsx
+msgid "The status page of {product} is not published"
+msgstr "Halaman status {product} belum diterbitkan"
+
 #: src/features/overview/HealthNote.tsx
 msgid "The status page reports a problem"
 msgstr "Halaman status melaporkan masalah"
@@ -26190,6 +26274,7 @@ msgstr "Kepada: {who}"
 
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
+#: src/features/overview/Today.tsx
 #: src/features/reports/period.ts
 #: src/lib/format.ts
 msgid "Today"
@@ -26214,6 +26299,10 @@ msgstr "hari ini termasuk setakat ini"
 #: src/features/reports/SupportFigures.tsx
 msgid "Today is included so far; the days it is compared with are whole."
 msgstr "Hari ini dimasukkan setakat ini; hari yang dibandingkan adalah penuh."
+
+#: src/features/overview/Today.tsx
+msgid "Today, so far"
+msgstr "Hari ini, setakat ini"
 
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
@@ -26522,6 +26611,7 @@ msgstr "tanpa penerima tugasan"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/QueueStats.tsx
+#: src/features/overview/WaitingList.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/settings/inbox/MacroActions.tsx
 msgid "Unassigned"
@@ -26559,6 +26649,7 @@ msgid "Under Configure › Authentication, turn on only the read permissions: re
 msgstr "Di bawah Configure › Authentication, hidupkan hanya kebenaran baca: baca perbualan, baca pengguna dan syarikat, baca pentadbir dan baca teg."
 
 #: src/components/StatusBadge.tsx
+#: src/features/overview/Published.tsx
 #: src/features/status/text.ts
 msgid "Under maintenance"
 msgstr "Dalam penyelenggaraan"
@@ -26875,6 +26966,7 @@ msgstr "Sehingga pagi esok"
 msgid "Untitled"
 msgstr "Tanpa tajuk"
 
+#: src/features/overview/Campaigns.tsx
 #: src/features/overview/Todo.tsx
 msgid "Untitled broadcast"
 msgstr "Siaran tanpa tajuk"
@@ -26949,6 +27041,7 @@ msgid "Updated"
 msgstr "Dikemas kini"
 
 #: src/app/places.ts
+#: src/features/overview/Published.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
@@ -27501,6 +27594,10 @@ msgstr "Menunggu"
 msgid "waiting {spoken}"
 msgstr "menunggu {spoken}"
 
+#: src/features/overview/ByProduct.tsx
+msgid "Waiting by product"
+msgstr "Menunggu mengikut produk"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Waiting deliveries are retried in that time."
 msgstr "Penghantaran yang menunggu dicuba semula dalam masa itu."
@@ -27512,6 +27609,10 @@ msgstr "Menunggu had {provider}; bersambung pada {waiting}."
 #: src/components/Wait.tsx
 msgid "Waiting for {spoken}"
 msgstr "Menunggu selama {spoken}"
+
+#: src/features/overview/WaitingList.tsx
+msgid "Waiting for a reply"
+msgstr "Menunggu balasan"
 
 #: src/features/conversation/header/Facts.tsx
 msgid "Waiting for a reply for {waited}"
@@ -28312,6 +28413,10 @@ msgstr "Siapa yang menghantar, dan tentang apa?"
 msgid "Who should approve it"
 msgstr "Siapa yang patut meluluskan"
 
+#: src/features/overview/WaitingList.tsx
+msgid "Whose"
+msgstr "Milik siapa"
+
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
 msgstr "Sebab"
@@ -28701,6 +28806,14 @@ msgstr "ya, dalam dokumen"
 #: src/lib/format.ts
 msgid "Yesterday"
 msgstr "Semalam"
+
+#: src/features/overview/Today.tsx
+msgid "yesterday {value}"
+msgstr "semalam {value}"
+
+#: src/features/overview/Today.tsx
+msgid "Yesterday, {shownYesterday} in total"
+msgstr "Semalam, jumlah {shownYesterday}"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
