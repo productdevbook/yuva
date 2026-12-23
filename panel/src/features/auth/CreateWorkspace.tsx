@@ -7,7 +7,6 @@ import { Navigate, useRouter } from "@hamur/adapter-react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { AuthLayout } from "@/features/auth/AuthLayout"
@@ -67,26 +66,22 @@ export function CreateWorkspace({
       actions={
         <>
           {(back || onCancel) && (
-            <Button variant="outline" size="lg" onClick={() => (onCancel ? onCancel() : void navigate(back ?? "/"))}>
+            <Button
+              variant="outline"
+              size="lg"
+              className="y-lg"
+              onClick={() => (onCancel ? onCancel() : void navigate(back ?? "/"))}
+            >
               <Trans>Cancel</Trans>
             </Button>
           )}
-          <Button type="submit" size="lg" form="new-workspace" disabled={create.isPending || !ready}>
+          <Button type="submit" size="lg" className="y-lg" form="new-workspace" disabled={create.isPending || !ready}>
             {create.isPending && <Spinner data-icon="inline-start" />}
             <Trans>Create workspace</Trans>
           </Button>
         </>
       }
-      footer={
-        <>
-          <span className="text-muted-foreground">
-            <Trans>
-              Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace.
-            </Trans>
-          </span>
-          {!back && !onCancel && <SignOutButton />}
-        </>
-      }
+      footer={!back && !onCancel && <SignOutButton />}
     >
       <form
         id="new-workspace"
@@ -95,47 +90,47 @@ export function CreateWorkspace({
           if (ready) create.mutate()
         }}
       >
-        <FieldGroup>
-          {askName && (
-            <Field>
-              <FieldLabel htmlFor="person">
-                <Trans>Your name</Trans>
-              </FieldLabel>
-              <Input
-                id="person"
-                autoComplete="name"
-                required
-                autoFocus
-                maxLength={200}
-                value={person}
-                onChange={(e) => setPerson(e.target.value)}
-                placeholder={t`Your first and last name`}
-              />
-              <FieldDescription>
-                <Trans>Shown to your team and to customers you reply to</Trans>
-              </FieldDescription>
-            </Field>
-          )}
-          <Field>
-            <FieldLabel htmlFor="workspace">
-              <Trans>Workspace name</Trans>
-            </FieldLabel>
+        {askName && (
+          <label className="y-fl">
+            <span>
+              <Trans>Your name</Trans>
+            </span>
             <Input
-              id="workspace"
-              autoComplete="organization"
+              id="person"
+              autoComplete="name"
               required
-              autoFocus={!askName}
+              autoFocus
               maxLength={200}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t`For example Acme`}
+              value={person}
+              onChange={(e) => setPerson(e.target.value)}
+              placeholder={t`Your first and last name`}
             />
-            {suggested && (
-              <FieldDescription>
-                <Trans>We suggested it from the domain of your e-mail address; change it as you like.</Trans>
-              </FieldDescription>
-            )}
-          </Field>
+            <small>
+              <Trans>Shown to your team and to customers you reply to</Trans>
+            </small>
+          </label>
+        )}
+        <label className="y-fl">
+          <span>
+            <Trans>Workspace name</Trans>
+          </span>
+          <Input
+            id="workspace"
+            autoComplete="organization"
+            required
+            autoFocus={!askName}
+            maxLength={200}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder={t`For example Acme`}
+          />
+          {suggested && (
+            <small>
+              <Trans>We suggested it from the domain of your e-mail address; change it as you like.</Trans>
+            </small>
+          )}
+        </label>
+        <div className="y-mt16 flex flex-col gap-4">
           <FocusField value={focus} onChange={setFocus} />
           {reason ? (
             <div className="flex flex-col gap-3">
@@ -157,7 +152,7 @@ export function CreateWorkspace({
           ) : (
             <ErrorAlert error={error} />
           )}
-        </FieldGroup>
+        </div>
       </form>
     </AuthLayout>
   )

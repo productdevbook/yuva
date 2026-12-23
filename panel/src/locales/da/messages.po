@@ -27495,10 +27495,6 @@ msgstr "Venter på en godkendelse"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Venter på en ledig kollega siden {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Venter du på en invitation? Åbn linket i e-mailen; du behøver ikke oprette et arbejdsområde."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

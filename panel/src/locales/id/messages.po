@@ -27495,10 +27495,6 @@ msgstr "Menunggu persetujuan"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Menunggu rekan yang tersedia sejak {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Menunggu undangan? Buka tautan di e-mail; Anda tidak perlu membuat ruang kerja."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

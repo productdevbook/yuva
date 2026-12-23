@@ -27495,10 +27495,6 @@ msgstr "승인 대기 중"
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since}부터 가능한 팀원을 기다리는 중"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "초대를 기다리고 있나요? 이메일의 링크를 여세요. 워크스페이스를 만들 필요가 없습니다."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

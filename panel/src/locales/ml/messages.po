@@ -27495,10 +27495,6 @@ msgstr "അംഗീകാരത്തിനായി കാത്തിരി�
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since} മുതൽ ലഭ്യമായ സഹപ്രവർത്തകനായി കാത്തിരിക്കുന്നു"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "ഒരു ക്ഷണത്തിനായി കാത്തിരിക്കുകയാണോ? ഇ-മെയിലിലെ ലിങ്ക് തുറക്കുക; നിങ്ങൾ ഒരു വർക്ക്സ്പേസ് ഉണ്ടാക്കേണ്ടതില്ല."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

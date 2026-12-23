@@ -27495,10 +27495,6 @@ msgstr "等待簽核"
 msgid "Waiting for an available teammate since {since}"
 msgstr "自 {since} 起等待有空的同事"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "在等邀請嗎？請開啟郵件中的連結；無需建立工作區。"
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

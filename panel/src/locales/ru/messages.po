@@ -27495,10 +27495,6 @@ msgstr "Ожидает согласования"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Ждёт свободного коллегу с {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Ждёте приглашение? Откройте ссылку из письма; создавать рабочее пространство не нужно."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

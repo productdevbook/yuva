@@ -27495,10 +27495,6 @@ msgstr "अनुमोदन की प्रतीक्षा में"
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since} से उपलब्ध साथी की प्रतीक्षा"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "आमंत्रण का इंतज़ार है? ईमेल का लिंक खोलें; वर्कस्पेस बनाने की ज़रूरत नहीं।"
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

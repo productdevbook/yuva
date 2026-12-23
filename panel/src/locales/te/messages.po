@@ -27495,10 +27495,6 @@ msgstr "ఆమోదం కోసం వేచి ఉంది"
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since} నుండి అందుబాటులో ఉన్న సహోద్యోగి కోసం వేచి ఉంది"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "ఆహ్వానం కోసం వేచి ఉన్నారా? ఇ-మెయిల్‌లోని లింక్‌ను తెరవండి; మీరు వర్క్‌స్పేస్ సృష్టించాల్సిన అవసరం లేదు."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

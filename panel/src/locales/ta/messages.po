@@ -27495,10 +27495,6 @@ msgstr "ஒப்புதலுக்குக் காத்திருக�
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since} முதல் கிடைக்கும் சக ஊழியருக்காக காத்திருக்கிறது"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "அழைப்புக்காகக் காத்திருக்கிறீர்களா? மின்னஞ்சலில் உள்ள இணைப்பைத் திறக்கவும்; பணியிடத்தை உருவாக்க வேண்டியதில்லை."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

@@ -27495,10 +27495,6 @@ msgstr "Esperant una aprovació"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Esperant un company disponible des de {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Esperes una invitació? Obre l’enllaç del correu; no cal que creïs un espai de treball."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

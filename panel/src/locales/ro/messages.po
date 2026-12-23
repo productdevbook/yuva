@@ -27495,10 +27495,6 @@ msgstr "În așteptarea unei aprobări"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Așteaptă un coleg disponibil din {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Aștepți o invitație? Deschide linkul din e-mail; nu trebuie să creezi un spațiu de lucru."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

@@ -27495,10 +27495,6 @@ msgstr "Czeka na akceptację"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Czeka na dostępnego kolegę od {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Czekasz na zaproszenie? Otwórz link z e-maila; nie musisz tworzyć obszaru roboczego."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

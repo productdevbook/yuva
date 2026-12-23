@@ -15,14 +15,13 @@ export function SignOutButton() {
   const signOut = useSignOut()
   const { replace } = useRouter()
   return (
-    <Button
-      variant="link"
-      size="sm"
-      className="h-auto px-0 text-[13px] text-link"
+    <button
+      type="button"
+      className="y-lk y-s13"
       onClick={() => void signOut().then(() => replace("/sign-in", { block: false }))}
     >
       <Trans>Sign out</Trans>
-    </Button>
+    </button>
   )
 }
 
@@ -36,7 +35,9 @@ export function NoWorkspace({ email }: { email: string }) {
         </Trans>
       }
     >
-      <p className="break-words">{email}</p>
+      <p className="break-words">
+        <bdi>{email}</bdi>
+      </p>
       <div className="flex justify-center">
         <SignOutButton />
       </div>
@@ -54,23 +55,18 @@ export function WorkspacePicker({ me, onChoose }: { me: Me; onChoose: (id: strin
     <AuthLayout title={<Trans>Choose a workspace</Trans>} description={<Trans>You are signed in as {email}.</Trans>}>
       <div className="flex flex-col gap-2">
         {me.memberships.map((m) => (
-          <button
-            key={m.workspace.id}
-            type="button"
-            onClick={() => onChoose(m.workspace.id)}
-            className="flex min-h-14 items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-start outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring"
-          >
+          <button key={m.workspace.id} type="button" onClick={() => onChoose(m.workspace.id)} className="y-bt y-wbtn">
             <WorkspaceMark name={m.workspace.name} logo={m.workspace.logo_url} className="size-8 text-sm" />
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate font-semibold">{m.workspace.name}</span>
-              <span className="truncate text-[13px] text-ink-quiet">{role[m.role]}</span>
+            <span className="y-grow y-col text-start">
+              <b className="y-b6 y-el">{m.workspace.name}</b>
+              <span className="y-s13 y-q y-el">{role[m.role]}</span>
             </span>
-            <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-icon-quiet rtl:rotate-180" />
+            <ChevronRightIcon aria-hidden className="y-i size-4 rtl:rotate-180" />
           </button>
         ))}
       </div>
       {signup === "open" && (
-        <Button variant="outline" size="lg" className="w-full" onClick={() => setCreating(true)}>
+        <Button variant="outline" size="lg" className="y-lg w-full" onClick={() => setCreating(true)}>
           <PlusIcon data-icon="inline-start" />
           <Trans>Create workspace</Trans>
         </Button>

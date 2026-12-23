@@ -27495,10 +27495,6 @@ msgstr "অনুমোদনের অপেক্ষায়"
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since} থেকে উপলব্ধ সহকর্মীর অপেক্ষায়"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "আমন্ত্রণের অপেক্ষায়? ইমেইলের লিংকটি খুলুন; ওয়ার্কস্পেস তৈরি করতে হবে না।"
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx

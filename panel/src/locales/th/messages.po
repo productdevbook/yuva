@@ -27495,10 +27495,6 @@ msgstr "รอลงนามอนุมัติ"
 msgid "Waiting for an available teammate since {since}"
 msgstr "กำลังรอเพื่อนร่วมทีมที่ว่างตั้งแต่ {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "รอคำเชิญอยู่ใช่ไหม เปิดลิงก์ในอีเมล คุณไม่ต้องสร้างพื้นที่ทำงาน"
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
