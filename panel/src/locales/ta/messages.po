@@ -3143,6 +3143,10 @@ msgstr "சந்தாதாரரைச் சேர்"
 msgid "Add a subscriber to {listName}"
 msgstr "{listName}-இல் சந்தாதாரரைச் சேர்"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "மதிப்பைச் சேர்க்கவும்"
@@ -5216,6 +5220,10 @@ msgstr "குழுவுக்குத் திரும்பு"
 msgid "Back to To do"
 msgstr "செய்ய வேண்டியவைக்குத் திரும்பு"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "மோசமான மதிப்பீடுகள்"
@@ -5554,7 +5562,6 @@ msgstr "உலாவி"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "புள்ளிப் பட்டியல்"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME பதிவு"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "குறியீடு"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "குறியீட்டுத் தொகுதி"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "இனி இது அறிவிப்புகளைப் பெற
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "சாய்வு"
 
@@ -12037,7 +12039,6 @@ msgstr "லேபிள்கள் உரையாடல்களை பில�
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "மின்னஞ்சல்கள் {city} நேரப்படி {start} முதல் {end} வரை செல்லும் ({utcStart}–{utcEnd} UTC), மறுநாள் தொடரும்."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "முதன்மை"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "முதன்மை"
@@ -13123,6 +13119,10 @@ msgstr "இந்த இடுகையை ஸ்பேம் எனக் க�
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "புதுப்பிக்கப்பட்டதாகக் குறி"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "பயன்படுத்தப்படவில்லை"
 msgid "Not working"
 msgstr "செயல்படவில்லை"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "எழுதப்படவில்லை"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "எழுதப்படவில்லை"
@@ -15829,10 +15825,6 @@ msgstr "பதில் நேரப் பட்டியலில் எண்
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "விதிகள் பட்டியலில் எண் {place} · மாற்றப்பட்டது {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "எண்ணிட்ட பட்டியல்"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "வரிசை"
 msgid "Origin"
 msgstr "மூலம்"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "எங்கள் கண்காணிப்பு {monitor} {at} முதல் ஒரு சிக்கலைக் கண்டுள்ளது. நாங்கள் ஆராய்கிறோம்."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "காலாவதியானது"
 
@@ -18338,7 +18328,6 @@ msgstr "அமைதி நிமிடங்கள்"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "மேற்கோள்"
 
@@ -21267,6 +21256,7 @@ msgstr "டெனன்ட்டை அமைக்கிறது…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "தேடலைச் சுருக்குங்கள் அல்�
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "மிகப் பெரிய அஞ்சல்பெட்டிய�
 msgid "via {app}"
 msgstr "{app} வழியாக"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "பார்"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "பணியிடங்கள்"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "உலகம் முழுவதும்"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "எழுது"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

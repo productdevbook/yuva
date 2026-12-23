@@ -3143,6 +3143,10 @@ msgstr "Tambah pelanggan"
 msgid "Add a subscriber to {listName}"
 msgstr "Tambah pelanggan ke {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Tambah nilai"
@@ -5216,6 +5220,10 @@ msgstr "Kembali ke pasukan"
 msgid "Back to To do"
 msgstr "Kembali ke Untuk dibuat"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Penilaian buruk"
@@ -5554,7 +5562,6 @@ msgstr "Pelayar"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Senarai berpeluru"
 
@@ -6472,10 +6479,6 @@ msgstr "Rekod CNAME"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Kod"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Blok kod"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "Ia tidak lagi menerima pemberitahuan."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Condong"
 
@@ -12037,7 +12039,6 @@ msgstr "Label menyusun perbualan mengikut topik, seperti pengebilan atau pepijat
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "E-mel dihantar antara {start} dan {end} waktu {city} ({utcStart}–{utcEnd} UTC) dan bersambung pada hari berikutnya."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "utama"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Utama"
@@ -13123,6 +13119,10 @@ msgstr "Tanda siaran ini sebagai spam?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Tandakan terkini"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "Tidak digunakan"
 msgid "Not working"
 msgstr "Tidak berfungsi"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "tidak ditulis"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "Tidak ditulis"
@@ -15829,10 +15825,6 @@ msgstr "Nombor {place} dalam senarai masa balasan · diubah {when}"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Nombor {place} dalam senarai peraturan · diubah {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Senarai bernombor"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "Susunan"
 msgid "Origin"
 msgstr "Asal"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "Monitor kami {monitor} melihat masalah sejak {at}. Kami sedang menyiasatnya."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Sudah lapuk"
 
@@ -18338,7 +18328,6 @@ msgstr "minit senyap"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Petikan"
 
@@ -21267,6 +21256,7 @@ msgstr "Menyediakan penyewa…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "Pendekkan carian atau buang satu penapis."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "Peti mel sangat besar? Mulakan dengan fail Google Takeout"
 msgid "via {app}"
 msgstr "melalui {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "Lihat"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "Ruang kerja"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Seluruh dunia"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Tulis"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

@@ -1,6 +1,5 @@
 import { useImperativeHandle, useRef } from "react"
 
-import { Textarea } from "@/components/ui/textarea"
 import { format, insertBlock, type Format } from "@/features/public/writing/markdown"
 import { Toolbar } from "@/features/public/writing/Toolbar"
 
@@ -13,22 +12,30 @@ export function MarkdownArea({
   title,
   value,
   readOnly,
+  autoFocus,
   label,
+  titleLabel,
   placeholder,
+  titlePlaceholder,
   uploading,
   upload,
   onChange,
+  onTitle,
   onError,
 }: {
   handle: React.Ref<AreaHandle>
-  title?: React.ReactNode
+  title: string
   value: string
   readOnly: boolean
+  autoFocus?: boolean
   label: string
+  titleLabel: string
   placeholder: string
+  titlePlaceholder: string
   uploading: boolean
   upload: (file: File) => Promise<{ markdown: string }>
   onChange: (body: string) => void
+  onTitle: (title: string) => void
   onError: (err: unknown) => void
 }) {
   const area = useRef<HTMLTextAreaElement>(null)
@@ -58,12 +65,8 @@ export function MarkdownArea({
     void add(image)
   }
   return (
-    <div className="flex min-w-0 flex-col">
-      {!readOnly && (
-        <div className="sticky top-12 z-[5] border-b bg-background px-3 py-1">
-          <Toolbar onFormat={apply} onImage={pickImage} uploading={uploading} />
-        </div>
-      )}
+    <>
+      {!readOnly && <Toolbar onFormat={apply} onImage={pickImage} uploading={uploading} />}
       <input
         ref={files}
         type="file"
@@ -75,20 +78,32 @@ export function MarkdownArea({
           if (file) void add(file)
         }}
       />
-      {title}
-      <Textarea
-        ref={area}
-        value={value}
-        readOnly={readOnly}
-        aria-label={label}
-        placeholder={placeholder}
-        spellCheck
-        dir="auto"
-        className="min-h-[55svh] rounded-none border-0 px-4 py-4 text-[15px] leading-relaxed shadow-none focus-visible:ring-0 md:px-8"
-        onChange={(e) => onChange(e.target.value)}
-        onPaste={(e) => take(e, e.clipboardData.files)}
-        onDrop={(e) => take(e, e.dataTransfer.files)}
-      />
-    </div>
+      <div className="y-cb">
+        <input
+          value={title}
+          maxLength={200}
+          readOnly={readOnly}
+          autoFocus={autoFocus}
+          aria-label={titleLabel}
+          placeholder={titlePlaceholder}
+          dir="auto"
+          className="y-ttl"
+          onChange={(e) => onTitle(e.target.value)}
+        />
+        <textarea
+          ref={area}
+          value={value}
+          readOnly={readOnly}
+          aria-label={label}
+          placeholder={placeholder}
+          spellCheck
+          dir="auto"
+          className="y-body y-mt16 block"
+          onChange={(e) => onChange(e.target.value)}
+          onPaste={(e) => take(e, e.clipboardData.files)}
+          onDrop={(e) => take(e, e.dataTransfer.files)}
+        />
+      </div>
+    </>
   )
 }

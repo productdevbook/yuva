@@ -3143,6 +3143,10 @@ msgstr "Abone ekle"
 msgid "Add a subscriber to {listName}"
 msgstr "{listName} listesine abone ekle"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Çeviri ekle"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Değer ekle"
@@ -5216,6 +5220,10 @@ msgstr "Ekibe dön"
 msgid "Back to To do"
 msgstr "Sıraya geri al"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Yazıya dön"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Kötü değerlendirmeler"
@@ -5554,7 +5562,6 @@ msgstr "Tarayıcı"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Madde işaretli liste"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME kaydı"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Kod"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Kod bloğu"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "Artık bildirim almayacak."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "İtalik"
 
@@ -12037,7 +12039,6 @@ msgstr "Etiketler konuşmaları faturalama veya hatalar gibi konulara göre ayı
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Postalar {sentence} gider, her kişiye bir kez. Duraklatmak göndermeyi 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "E-postalar {city} saatiyle {start} ile {end} arasında gider ({utcStart}–{utcEnd} UTC) ve ertesi gün devam eder."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "ana dil"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Ana"
@@ -13123,6 +13119,10 @@ msgstr "Bu gönderi spam olarak işaretlensin mi?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Güncel olarak işaretle"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "Kullanılmıyor"
 msgid "Not working"
 msgstr "Çalışmıyor"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "yazılmadı"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "Yazılmadı"
@@ -15829,10 +15825,6 @@ msgstr "Yanıt süreleri listesinde {place}. sırada · son değişiklik: {when}
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Kurallar listesinde {place}. sırada · son değişiklik: {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Numaralı liste"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "Sıralama"
 msgid "Origin"
 msgstr "Köken"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "{monitor} monitörümüz {at} saatinden beri bir sorun görüyor. İnceliyoruz."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Güncel değil"
 
@@ -18338,7 +18328,6 @@ msgstr "dakika hareketsizlik"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Alıntı"
 
@@ -21267,6 +21256,7 @@ msgstr "Kiracı kuruluyor…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "Aramayı kısaltın ya da bir filtreyi kaldırın."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "Posta kutunuz çok mu büyük? Bir Google Takeout dosyasıyla başlayın
 msgid "via {app}"
 msgstr "{app} üzerinden"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "Görünüm"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "Çalışma alanları"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Dünya geneli"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Yaz"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

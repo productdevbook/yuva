@@ -3143,6 +3143,10 @@ msgstr "إضافة مشترك"
 msgid "Add a subscriber to {listName}"
 msgstr "إضافة مشترك إلى {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "إضافة قيمة"
@@ -5216,6 +5220,10 @@ msgstr "العودة إلى الفريق"
 msgid "Back to To do"
 msgstr "العودة إلى المهام"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "التقييمات السيئة"
@@ -5554,7 +5562,6 @@ msgstr "المتصفح"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "قائمة نقطية"
 
@@ -6472,10 +6479,6 @@ msgstr "سجل CNAME"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "الرمز"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "كتلة برمجية"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "لن يتلقى إشعارات بعد الآن."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "مائل"
 
@@ -12037,7 +12039,6 @@ msgstr "تصنّف الوسوم المحادثات حسب الموضوع، مث�
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "تُرسل الرسائل بين {start} و{end} بتوقيت {city} ({utcStart}–{utcEnd} UTC) وتستمر في اليوم التالي."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "رئيسي"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "الرئيسية"
@@ -13123,6 +13119,10 @@ msgstr "تمييز هذا المنشور كرسالة غير مرغوبة؟"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "وضع علامة محدّث"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "غير مستخدم"
 msgid "Not working"
 msgstr "لا يعمل"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "غير مكتوب"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "لم يُكتب"
@@ -15829,10 +15825,6 @@ msgstr "الرقم {place} في قائمة أوقات الرد · تغيّر {wh
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "الرقم {place} في قائمة القواعد · تغيّر {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "قائمة مرقّمة"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "الترتيب"
 msgid "Origin"
 msgstr "المصدر"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "رصد مراقبنا {monitor} مشكلة منذ {at}. نحن نتحقق منها."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "قديم"
 
@@ -18338,7 +18328,6 @@ msgstr "دقائق الهدوء"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "اقتباس"
 
@@ -21267,6 +21256,7 @@ msgstr "جارٍ إعداد المستأجر…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "اختصر البحث أو أزل فلترًا."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "صندوق بريد كبير جدًا؟ ابدأ بملف Google Takeout
 msgid "via {app}"
 msgstr "عبر {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "عرض"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "مساحات العمل"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "حول العالم"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "كتابة"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

@@ -3143,6 +3143,10 @@ msgstr "Додати підписника"
 msgid "Add a subscriber to {listName}"
 msgstr "Додати підписника до {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Додати значення"
@@ -5216,6 +5220,10 @@ msgstr "Назад до команди"
 msgid "Back to To do"
 msgstr "Назад до «До виконання»"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Погані оцінки"
@@ -5554,7 +5562,6 @@ msgstr "Браузер"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Маркований список"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME-запис"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Код"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Блок коду"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "Він більше не отримуватиме сповіщення."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Курсив"
 
@@ -12037,7 +12039,6 @@ msgstr "Мітки сортують розмови за темою, наприк
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "Листи надходять з {start} до {end} за часом: {city} ({utcStart}–{utcEnd} UTC) і продовжуються наступного дня."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "основний"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Головна"
@@ -13123,6 +13119,10 @@ msgstr "Позначити це повідомлення як спам?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Позначити як актуальне"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "Не використовується"
 msgid "Not working"
 msgstr "Не працює"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "не написано"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "Не написано"
@@ -15829,10 +15825,6 @@ msgstr "Номер {place} у списку часу відповіді · змі
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Номер {place} у списку правил · змінено {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Нумерований список"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "Сортування"
 msgid "Origin"
 msgstr "Джерело"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "Наш монітор {monitor} виявив проблему з {at}. Ми розбираємося."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Застаріло"
 
@@ -18338,7 +18328,6 @@ msgstr "тихих хвилин"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Цитата"
 
@@ -21267,6 +21256,7 @@ msgstr "Налаштування орендаря…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "Скоротіть запит або приберіть фільтр."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "Дуже велика скринька? Почніть із файлу G
 msgid "via {app}"
 msgstr "через {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "Перегляд"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "Робочі простори"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Увесь світ"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Написати"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

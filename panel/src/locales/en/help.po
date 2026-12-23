@@ -79,12 +79,6 @@ msgstr "{0, plural, one {Readers opened # conversation after this article} other
 msgid "{0} out of date"
 msgstr "{0} out of date"
 
-#. placeholder {0}: s?.helpful_up ?? 0
-#. placeholder {1}: s?.helpful_down ?? 0
-#: src/features/help/ArticleDetails.tsx
-msgid "{0} yes, {1} no"
-msgstr "{0} yes, {1} no"
-
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
 msgstr "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
@@ -97,7 +91,18 @@ msgstr "{n, plural, one {# article} other {# articles}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
-#: src/features/help/ArticlePage.tsx
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} published"
+msgstr "{who} published"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} restored an earlier version"
+msgstr "{who} restored an earlier version"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "{who} saved"
+msgstr "{who} saved"
+
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
 msgstr "A former teammate"
@@ -126,7 +131,6 @@ msgstr "Address"
 msgid "AI agent"
 msgstr "AI agent"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
 msgstr "All"
@@ -136,7 +140,6 @@ msgid "An address, a link or a number"
 msgstr "An address, a link or a number"
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "An API key"
 msgstr "An API key"
@@ -157,6 +160,11 @@ msgstr "Article deleted"
 #: src/features/help/HelpTop.tsx
 msgid "article reads"
 msgstr "article reads"
+
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/ArticlePage.tsx
+msgid "Article settings"
+msgstr "Article settings"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -250,9 +258,9 @@ msgstr "Collections"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Collections group articles so visitors can browse. Articles can stay without one."
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Comments"
-msgstr "Comments"
+#: src/features/help/ArticlePage.tsx
+msgid "Comments in the inbox"
+msgstr "Comments in the inbox"
 
 #: src/features/help/CommentsLink.tsx
 msgid "Comments: {shown}. Open them in the inbox"
@@ -262,10 +270,6 @@ msgstr "Comments: {shown}. Open them in the inbox"
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
 msgstr "Compare with published"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Conversations started"
-msgstr "Conversations started"
 
 #: src/features/help/ArticleNotice.tsx
 msgid "Counted over the last 30 days."
@@ -381,11 +385,6 @@ msgstr "Download as CSV"
 msgid "Draft"
 msgstr "Draft"
 
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Draft by {author}, saved {0}."
-msgstr "Draft by {author}, saved {0}."
-
 #: src/features/help/ArticlePage.tsx
 msgid "Draft submitted. An owner or admin can publish it."
 msgstr "Draft submitted. An owner or admin can publish it."
@@ -447,10 +446,6 @@ msgstr "Everyone who writes to you may be told what this article says."
 msgid "Failed"
 msgstr "Failed"
 
-#: src/features/help/ArticleDetails.tsx
-msgid "Found it helpful"
-msgstr "Found it helpful"
-
 #: src/features/help/HelpImport.tsx
 msgid "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
 msgstr "From a Zendesk Guide or Help Scout Docs site, with translations and images, as drafts."
@@ -463,6 +458,7 @@ msgstr "Getting started"
 msgid "Globe"
 msgstr "Globe"
 
+#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/HelpImport.tsx
 #: src/features/help/HelpPage.tsx
@@ -481,6 +477,10 @@ msgstr "Help center deleted"
 #: src/features/help/HelpSettings.tsx
 msgid "Help center settings"
 msgstr "Help center settings"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "History"
+msgstr "History"
 
 #: src/features/help/NewArticle.tsx
 msgid "How do I reset my password?"
@@ -558,15 +558,6 @@ msgstr "Languages"
 #: src/features/help/SearchGaps.tsx
 msgid "last {days} days"
 msgstr "last {days} days"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Last 30 days"
-msgstr "Last 30 days"
-
-#. placeholder {0}: formatRelative(text.updated_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Last saved {0} by {author}."
-msgstr "Last saved {0} by {author}."
 
 #: src/features/help/StartImport.tsx
 msgid "Leave empty to read every site."
@@ -752,7 +743,6 @@ msgid "Publish changes"
 msgstr "Publish changes"
 
 #: src/features/help/ArticleBulk.tsx
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Articles.tsx
 #: src/features/help/ImportDetail.tsx
@@ -760,18 +750,9 @@ msgstr "Publish changes"
 msgid "Published"
 msgstr "Published"
 
-#. placeholder {0}: formatRelative(text.published.published_at, i18n.locale)
-#: src/features/help/ArticlePage.tsx
-msgid "Published {0}."
-msgstr "Published {0}."
-
 #: src/features/help/text.ts
 msgid "Question mark"
 msgstr "Question mark"
-
-#: src/features/help/ArticlePage.tsx
-msgid "Readers see the published copy until you publish the changes."
-msgstr "Readers see the published copy until you publish the changes."
 
 #: src/features/help/HelpSettings.tsx
 msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
@@ -780,10 +761,6 @@ msgstr "Readers who answer No can write a comment. It arrives as feedback in the
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
 msgstr "Readers wrote to you right after reading it."
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Reads"
-msgstr "Reads"
 
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
@@ -801,7 +778,6 @@ msgstr "Redirects"
 msgid "Restore this version"
 msgstr "Restore this version"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Restored"
 msgstr "Restored"
@@ -810,7 +786,6 @@ msgstr "Restored"
 msgid "Restoring a version replaces the draft. The published text stays until you publish."
 msgstr "Restoring a version replaces the draft. The published text stays until you publish."
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "Revisions"
@@ -832,7 +807,6 @@ msgstr "Running"
 msgid "Save"
 msgstr "Save"
 
-#: src/features/help/ArticleDetails.tsx
 #: src/features/help/Revisions.tsx
 msgid "Saved"
 msgstr "Saved"
@@ -861,10 +835,6 @@ msgstr "Searches with no result"
 #: src/features/help/HelpTop.tsx
 msgid "searches, {0} without a result"
 msgstr "searches, {0} without a result"
-
-#: src/features/help/ArticleDetails.tsx
-msgid "Sent in a chat"
-msgstr "Sent in a chat"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Set these up at the old address yourself. A new address answers “not found” until you publish the article."
@@ -949,10 +919,6 @@ msgstr "The pages stop working for visitors. The drafts stay, and you can publis
 #: src/features/help/StartImport.tsx
 msgid "The read-only sign-in of this migration is reused."
 msgstr "The read-only sign-in of this migration is reused."
-
-#: src/features/help/ArticleDetails.tsx
-msgid "This article"
-msgstr "This article"
 
 #: src/features/help/ArticleReaders.tsx
 msgid "This article is published, so only members who may publish can change this."
@@ -1048,6 +1014,10 @@ msgstr "Waiting to start"
 #: src/features/help/HelpTop.tsx
 msgid "What readers did"
 msgstr "What readers did"
+
+#: src/features/help/ArticleDetails.tsx
+msgid "Where"
+msgstr "Where"
 
 #: src/features/help/ArticleReaders.tsx
 #: src/features/help/Articles.tsx

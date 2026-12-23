@@ -3143,6 +3143,10 @@ msgstr "구독자 추가"
 msgid "Add a subscriber to {listName}"
 msgstr "{listName}에 구독자 추가"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "값 추가"
@@ -5216,6 +5220,10 @@ msgstr "팀으로 돌아가기"
 msgid "Back to To do"
 msgstr "할 일로 돌아가기"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "나쁜 평가"
@@ -5554,7 +5562,6 @@ msgstr "브라우저"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "글머리 기호 목록"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME 레코드"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "코드"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "코드 블록"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "더 이상 알림을 받지 않습니다."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "기울임꼴"
 
@@ -12037,7 +12039,6 @@ msgstr "레이블은 결제나 버그 같은 주제별로 대화를 분류합니
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "메일은 {city} 시간 {start}~{end}({utcStart}~{utcEnd} UTC)에 발송되고 다음 날 이어집니다."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "기본"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "기본"
@@ -13123,6 +13119,10 @@ msgstr "이 게시물을 스팸으로 표시할까요?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "최신 상태로 표시"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "사용 안 함"
 msgid "Not working"
 msgstr "작동하지 않음"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "작성되지 않음"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "작성되지 않음"
@@ -15829,10 +15825,6 @@ msgstr "답장 시간 목록의 {place}번째 · {when}에 변경됨"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "규칙 목록의 {place}번째 · {when}에 변경됨"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "번호 목록"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "정렬"
 msgid "Origin"
 msgstr "출처"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "모니터 {monitor}이(가) {at}부터 문제를 감지했습니다. 조사 중입니다."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "오래됨"
 
@@ -18338,7 +18328,6 @@ msgstr "방해 금지 분"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "인용"
 
@@ -21267,6 +21256,7 @@ msgstr "테넌트를 설정하는 중…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "검색어를 줄이거나 필터를 하나 지우세요."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "매우 큰 메일함인가요? Google Takeout 파일로 시작하세요"
 msgid "via {app}"
 msgstr "{app}에서"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "보기"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "워크스페이스"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "전 세계"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "작성"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

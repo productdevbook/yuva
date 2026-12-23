@@ -3143,6 +3143,10 @@ msgstr "新增訂閱者"
 msgid "Add a subscriber to {listName}"
 msgstr "向 {listName} 新增訂閱者"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "新增值"
@@ -5216,6 +5220,10 @@ msgstr "返回團隊"
 msgid "Back to To do"
 msgstr "返回待辦"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "差評"
@@ -5554,7 +5562,6 @@ msgstr "瀏覽器"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "項目符號清單"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME 記錄"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "程式碼"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "程式碼區塊"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "它將不再收到通知。"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "斜體"
 
@@ -12037,7 +12039,6 @@ msgstr "標籤依主題整理對話，例如帳單或錯誤。"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "郵件在{city}時間 {start} 至 {end}（{utcStart}–{utcEnd} UTC）寄出，並於隔天繼續。"
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "主要"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "主要"
@@ -13123,6 +13119,10 @@ msgstr "將此帖子標為垃圾?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "標記為最新"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "不使用"
 msgid "Not working"
 msgstr "未生效"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "未撰寫"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "未填寫"
@@ -15829,10 +15825,6 @@ msgstr "在回覆時間列表中排第 {place} · {when}更改"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "在規則列表中排第 {place} · {when}更改"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "編號清單"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "排序"
 msgid "Origin"
 msgstr "來源"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "我們的監控 {monitor} 自 {at} 起發現問題。我們正在調查。"
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "已過期"
 
@@ -18338,7 +18328,6 @@ msgstr "安靜分鐘數"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "引用"
 
@@ -21267,6 +21256,7 @@ msgstr "正在設定租戶…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "縮短搜尋內容或移除一個篩選條件。"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "信箱非常大?從 Google Takeout 檔案開始"
 msgid "via {app}"
 msgstr "透過 {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "檢視"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "工作區"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "全球"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "撰寫"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

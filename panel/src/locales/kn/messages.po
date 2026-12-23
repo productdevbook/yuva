@@ -3143,6 +3143,10 @@ msgstr "ಚಂದಾದಾರರನ್ನು ಸೇರಿಸಿ"
 msgid "Add a subscriber to {listName}"
 msgstr "{listName} ಗೆ ಚಂದಾದಾರರನ್ನು ಸೇರಿಸಿ"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "ಮೌಲ್ಯ ಸೇರಿಸಿ"
@@ -5216,6 +5220,10 @@ msgstr "ತಂಡಕ್ಕೆ ಹಿಂತಿರುಗಿ"
 msgid "Back to To do"
 msgstr "ಮಾಡಬೇಕಾದವುಗಳಿಗೆ ಹಿಂತಿರುಗಿ"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "ಕೆಟ್ಟ ರೇಟಿಂಗ್‌ಗಳು"
@@ -5554,7 +5562,6 @@ msgstr "ಬ್ರೌಸರ್"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "ಬುಲೆಟ್ ಪಟ್ಟಿ"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME ದಾಖಲೆ"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "ಕೋಡ್"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "ಕೋಡ್ ಬ್ಲಾಕ್"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "ಇದು ಇನ್ನು ಅಧಿಸೂಚನೆಗಳನ್ನು ಸ
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "ಓರೆ"
 
@@ -12037,7 +12039,6 @@ msgstr "ಲೇಬಲ್‌ಗಳು ಸಂಭಾಷಣೆಗಳನ್ನು ಬ�
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "ಮೇಲ್‌ಗಳು {city} ಸಮಯದಲ್ಲಿ {start} ರಿಂದ {end} ನಡುವೆ ಹೋಗುತ್ತವೆ ({utcStart}–{utcEnd} UTC) ಮತ್ತು ಮರುದಿನ ಮುಂದುವರಿಯುತ್ತವೆ."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "ಮುಖ್ಯ"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "ಮುಖ್ಯ"
@@ -13123,6 +13119,10 @@ msgstr "ಈ ಪೋಸ್ಟ್ ಅನ್ನು ಸ್ಪ್ಯಾಮ್ ಎಂ�
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "ನವೀಕೃತವೆಂದು ಗುರುತಿಸಿ"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "ಬಳಸಲಾಗುತ್ತಿಲ್ಲ"
 msgid "Not working"
 msgstr "ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "ಬರೆದಿಲ್ಲ"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "ಬರೆದಿಲ್ಲ"
@@ -15829,10 +15825,6 @@ msgstr "ಉತ್ತರ ಸಮಯಗಳ ಪಟ್ಟಿಯಲ್ಲಿ ಸಂಖ
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "ನಿಯಮಗಳ ಪಟ್ಟಿಯಲ್ಲಿ ಸಂಖ್ಯೆ {place} · {when} ಬದಲಾಯಿಸಲಾಗಿದೆ"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "ಸಂಖ್ಯೆಯ ಪಟ್ಟಿ"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "ಕ್ರಮ"
 msgid "Origin"
 msgstr "ಮೂಲ"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "ನಮ್ಮ ಮಾನಿಟರ್ {monitor} {at} ರಿಂದ ಸಮಸ್ಯೆ ಗಮನಿಸಿದೆ. ನಾವು ಪರಿಶೀಲಿಸುತ್ತಿದ್ದೇವೆ."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "ಹಳೆಯದಾಗಿದೆ"
 
@@ -18338,7 +18328,6 @@ msgstr "ಶಾಂತ ನಿಮಿಷಗಳು"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "ಉಲ್ಲೇಖ"
 
@@ -21267,6 +21256,7 @@ msgstr "ಟೆನೆಂಟ್ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ�
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "ಹುಡುಕಾಟವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ �
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "ಬಹಳ ದೊಡ್ಡ ಮೇಲ್‌ಬಾಕ್ಸ್? Google Take
 msgid "via {app}"
 msgstr "{app} ಮೂಲಕ"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "ನೋಡಿ"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "ವರ್ಕ್‌ಸ್ಪೇಸ್‌ಗಳು"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "ವಿಶ್ವಾದ್ಯಂತ"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "ಬರೆಯಿರಿ"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

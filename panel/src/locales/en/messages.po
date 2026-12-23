@@ -3137,6 +3137,10 @@ msgstr "Add a subscriber"
 msgid "Add a subscriber to {listName}"
 msgstr "Add a subscriber to {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Add a value"
@@ -5210,6 +5214,10 @@ msgstr "Back to the team"
 msgid "Back to To do"
 msgstr "Back to To do"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Bad ratings"
@@ -5548,7 +5556,6 @@ msgstr "Browser"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Bulleted list"
 
@@ -6466,10 +6473,6 @@ msgstr "CNAME record"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Code"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Code block"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11717,7 +11720,6 @@ msgstr "It will no longer receive notifications."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Italic"
 
@@ -12031,7 +12033,6 @@ msgstr "Labels sort conversations by topic, such as billing or bugs."
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12945,11 +12946,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "main"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Main"
@@ -13117,6 +13113,10 @@ msgstr "Mark this post as spam?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Mark up to date"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15446,10 +15446,6 @@ msgstr "Not used"
 msgid "Not working"
 msgstr "Not working"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "not written"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "Not written"
@@ -15823,10 +15819,6 @@ msgstr "Number {place} in the reply times list · changed {when}"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Number {place} in the rules list · changed {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Numbered list"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16842,7 +16834,6 @@ msgstr "Ordering"
 msgid "Origin"
 msgstr "Origin"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16887,7 +16878,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "Our monitor {monitor} has seen a problem since {at}. We are looking into it."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Out of date"
 
@@ -18332,7 +18322,6 @@ msgstr "quiet minutes"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Quote"
 
@@ -21261,6 +21250,7 @@ msgstr "Setting up the tenant…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21371,7 +21361,6 @@ msgstr "Shorten the search or remove a filter."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27383,6 +27372,10 @@ msgstr "Very large mailbox? Start with a Google Takeout file"
 msgid "via {app}"
 msgstr "via {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "View"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28593,10 +28586,6 @@ msgstr "Workspaces"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Worldwide"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Write"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

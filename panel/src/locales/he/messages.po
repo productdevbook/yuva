@@ -3143,6 +3143,10 @@ msgstr "הוספת מנוי"
 msgid "Add a subscriber to {listName}"
 msgstr "הוספת מנוי ל-{listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "הוספת ערך"
@@ -5216,6 +5220,10 @@ msgstr "חזרה לצוות"
 msgid "Back to To do"
 msgstr "חזרה למשימות"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "דירוגים רעים"
@@ -5554,7 +5562,6 @@ msgstr "דפדפן"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "רשימת תבליטים"
 
@@ -6472,10 +6479,6 @@ msgstr "רשומת CNAME"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "קוד"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "בלוק קוד"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "הוא לא יקבל עוד התראות."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "נטוי"
 
@@ -12037,7 +12039,6 @@ msgstr "תוויות ממיינות שיחות לפי נושא, כמו חיוב 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "הודעות יוצאות בין {start} ל-{end} שעון {city} ({utcStart}–{utcEnd} UTC) וממשיכות למחרת."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "ראשי"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "ראשי"
@@ -13123,6 +13119,10 @@ msgstr "לסמן את הפוסט הזה כספאם?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "סימון כמעודכן"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "לא בשימוש"
 msgid "Not working"
 msgstr "לא עובד"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "לא נכתב"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "לא נכתב"
@@ -15829,10 +15825,6 @@ msgstr "מספר {place} ברשימת זמני התשובה · שונה {when}"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "מספר {place} ברשימת הכללים · שונה {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "רשימה ממוספרת"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "מיון"
 msgid "Origin"
 msgstr "מקור"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "המוניטור שלנו {monitor} מזהה בעיה מאז {at}. אנחנו בודקים."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "לא עדכני"
 
@@ -18338,7 +18328,6 @@ msgstr "דקות שקט"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "ציטוט"
 
@@ -21267,6 +21256,7 @@ msgstr "מגדיר את הדייר…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "קצרו את החיפוש או הסירו מסנן."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "תיבת דואר גדולה מאוד? התחל עם קובץ Google Tak
 msgid "via {app}"
 msgstr "דרך {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "תצוגה"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "סביבות עבודה"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "כל העולם"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "כתיבה"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

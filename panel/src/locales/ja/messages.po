@@ -3143,6 +3143,10 @@ msgstr "購読者を追加"
 msgid "Add a subscriber to {listName}"
 msgstr "{listName} に登録者を追加"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "値を追加"
@@ -5216,6 +5220,10 @@ msgstr "チームに戻る"
 msgid "Back to To do"
 msgstr "「未対応」に戻る"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "低評価"
@@ -5554,7 +5562,6 @@ msgstr "ブラウザー"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "箇条書きリスト"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME レコード"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "コード"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "コードブロック"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "通知は届かなくなります。"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "斜体"
 
@@ -12037,7 +12039,6 @@ msgstr "ラベルは、請求やバグなどのトピックで会話を整理し
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "メールは{city}時間の {start}～{end}（{utcStart}～{utcEnd} UTC）に送られ、翌日に続きます。"
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "メイン"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "メイン"
@@ -13123,6 +13119,10 @@ msgstr "この投稿をスパムにしますか?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "最新としてマーク"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "使わない"
 msgid "Not working"
 msgstr "動作していません"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "未作成"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "未記入"
@@ -15829,10 +15825,6 @@ msgstr "返信時間の一覧の {place} 番目 · {when} に変更"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "ルールの一覧の {place} 番目 · {when} に変更"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "番号付きリスト"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "並び順"
 msgid "Origin"
 msgstr "発生元"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "モニター「{monitor}」が {at} から問題を検知しています。調査中です。"
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "古い"
 
@@ -18338,7 +18328,6 @@ msgstr "静かな時間（分）"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "引用"
 
@@ -21267,6 +21256,7 @@ msgstr "テナントを設定中…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "検索を短くするか、フィルターを外してください。"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "非常に大きなメールボックスですか?Google Takeout ファ�
 msgid "via {app}"
 msgstr "{app} 経由"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "表示"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "ワークスペース"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "全世界"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "作成"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

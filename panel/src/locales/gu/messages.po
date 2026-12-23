@@ -3143,6 +3143,10 @@ msgstr "સબ્સ્ક્રાઇબર ઉમેરો"
 msgid "Add a subscriber to {listName}"
 msgstr "{listName} માં સબ્સ્ક્રાઇબર ઉમેરો"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "મૂલ્ય ઉમેરો"
@@ -5216,6 +5220,10 @@ msgstr "ટીમ પર પાછા જાઓ"
 msgid "Back to To do"
 msgstr "કરવાનાં કામ પર પાછા"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "ખરાબ રેટિંગ"
@@ -5554,7 +5562,6 @@ msgstr "બ્રાઉઝર"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "બુલેટ યાદી"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME રેકોર્ડ"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "કોડ"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "કોડ બ્લૉક"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "તેને હવે સૂચનાઓ મળશે નહીં."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "ત્રાંસા"
 
@@ -12037,7 +12039,6 @@ msgstr "લેબલ વાતચીતને વિષય પ્રમાણે
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "મેઇલ {city} સમયમાં {start} અને {end} વચ્ચે જાય છે ({utcStart}–{utcEnd} UTC) અને બીજા દિવસે ચાલુ રહે છે."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "મુખ્ય"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "મુખ્ય"
@@ -13123,6 +13119,10 @@ msgstr "આ પોસ્ટને સ્પામ ચિહ્નિત કર�
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "અદ્યતન તરીકે ચિહ્નિત કરો"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "વપરાતું નથી"
 msgid "Not working"
 msgstr "કામ કરતું નથી"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "લખાયું નથી"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "લખ્યું નથી"
@@ -15829,10 +15825,6 @@ msgstr "જવાબ સમયના લિસ્ટમાં નંબર {plac
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "નિયમોના લિસ્ટમાં નંબર {place} · {when} બદલાયું"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "ક્રમાંકિત યાદી"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "ક્રમ"
 msgid "Origin"
 msgstr "મૂળ"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "અમારું મોનિટર {monitor} {at} થી સમસ્યા જોઈ રહ્યું છે. અમે તપાસ કરી રહ્યા છીએ."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "જૂનું"
 
@@ -18338,7 +18328,6 @@ msgstr "શાંત મિનિટો"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "અવતરણ"
 
@@ -21267,6 +21256,7 @@ msgstr "ટેનન્ટ સેટ થઈ રહ્યું છે…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "શોધ ટૂંકી કરો અથવા કોઈ ફિલ્�
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "ખૂબ મોટું મેઇલબૉક્સ? Google Takeout �
 msgid "via {app}"
 msgstr "{app} દ્વારા"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "જુઓ"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "વર્કસ્પેસ"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "વિશ્વભરમાં"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "લખો"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

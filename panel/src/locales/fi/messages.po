@@ -3143,6 +3143,10 @@ msgstr "Lisää tilaaja"
 msgid "Add a subscriber to {listName}"
 msgstr "Lisää tilaaja listalle {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Lisää arvo"
@@ -5216,6 +5220,10 @@ msgstr "Takaisin tiimiin"
 msgid "Back to To do"
 msgstr "Takaisin kohtaan Tehtävät"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Huonot arviot"
@@ -5554,7 +5562,6 @@ msgstr "Selain"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Luettelo ranskalaisilla viivoilla"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME-tietue"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Koodi"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Koodilohko"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "Se ei enää vastaanota ilmoituksia."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Kursivointi"
 
@@ -12037,7 +12039,6 @@ msgstr "Tunnisteet lajittelevat keskustelut aiheen mukaan, esimerkiksi laskutus 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "Viestit lähtevät klo {start}–{end} {city}n aikaa ({utcStart}–{utcEnd} UTC) ja jatkuvat seuraavana päivänä."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "pääosoite"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Pää"
@@ -13123,6 +13119,10 @@ msgstr "Merkitäänkö tämä viesti roskapostiksi?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Merkitse ajan tasalle"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "Ei käytössä"
 msgid "Not working"
 msgstr "Ei toimi"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "ei kirjoitettu"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "Ei kirjoitettu"
@@ -15829,10 +15825,6 @@ msgstr "Sija {place} vastausaikalistassa · muutettu {when}"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Sija {place} sääntölistassa · muutettu {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Numeroitu luettelo"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "Järjestys"
 msgid "Origin"
 msgstr "Alkuperä"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "Valvontamme {monitor} on havainnut ongelman kello {at} alkaen. Selvitämme asiaa."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Vanhentunut"
 
@@ -18338,7 +18328,6 @@ msgstr "hiljaiset minuutit"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Lainaus"
 
@@ -21267,6 +21256,7 @@ msgstr "Määritetään tenanttia …"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "Lyhennä hakua tai poista suodatin."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "Erittäin suuri postilaatikko? Aloita Google Takeout -tiedostolla"
 msgid "via {app}"
 msgstr "kautta: {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "Näytä"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "Työtilat"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Koko maailma"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Kirjoita"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

@@ -3143,6 +3143,10 @@ msgstr "Dodaj pretplatnika"
 msgid "Add a subscriber to {listName}"
 msgstr "Dodaj pretplatnika na {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Dodaj vrijednost"
@@ -5216,6 +5220,10 @@ msgstr "Natrag na tim"
 msgid "Back to To do"
 msgstr "Natrag na Za obradu"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Loše ocjene"
@@ -5554,7 +5562,6 @@ msgstr "Preglednik"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Popis s oznakama"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME zapis"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Kôd"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Blok koda"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "Više neće primati obavijesti."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "Kurziv"
 
@@ -12037,7 +12039,6 @@ msgstr "Oznake razvrstavaju razgovore po temi, na primjer naplata ili greške."
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "Poruke se šalju između {start} i {end} po vremenu {city} ({utcStart}–{utcEnd} UTC) i nastavljaju sljedeći dan."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "glavni"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Glavni"
@@ -13123,6 +13119,10 @@ msgstr "Označiti ovu objavu kao neželjenu poštu?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Označi kao ažurno"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "Ne koristi se"
 msgid "Not working"
 msgstr "Ne radi"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "nije napisano"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "Nije napisano"
@@ -15829,10 +15825,6 @@ msgstr "Broj {place} na popisu vremena odgovora · promijenjeno {when}"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Broj {place} na popisu pravila · promijenjeno {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Numerirani popis"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "Poredak"
 msgid "Origin"
 msgstr "Podrijetlo"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "Naš monitor {monitor} bilježi problem od {at}. Istražujemo."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Zastarjelo"
 
@@ -18338,7 +18328,6 @@ msgstr "tihih minuta"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Citat"
 
@@ -21267,6 +21256,7 @@ msgstr "Postavljanje zakupca…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "Skratite pretragu ili uklonite filtar."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "Vrlo velik pretinac? Počnite s Google Takeout datotekom"
 msgid "via {app}"
 msgstr "putem {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "Pogledaj"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "Radni prostori"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Cijeli svijet"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Piši"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

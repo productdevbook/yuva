@@ -3143,6 +3143,10 @@ msgstr "Thêm người đăng ký"
 msgid "Add a subscriber to {listName}"
 msgstr "Thêm người đăng ký vào {listName}"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "Thêm giá trị"
@@ -5216,6 +5220,10 @@ msgstr "Quay lại nhóm"
 msgid "Back to To do"
 msgstr "Quay lại Việc cần làm"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "Đánh giá tệ"
@@ -5554,7 +5562,6 @@ msgstr "Trình duyệt"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "Danh sách dấu đầu dòng"
 
@@ -6472,10 +6479,6 @@ msgstr "Bản ghi CNAME"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "Mã"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "Khối mã"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "Nó sẽ không nhận thông báo nữa."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "In nghiêng"
 
@@ -12037,7 +12039,6 @@ msgstr "Nhãn sắp xếp cuộc trò chuyện theo chủ đề, như thanh toá
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "Thư được gửi từ {start} đến {end} giờ {city} ({utcStart}–{utcEnd} UTC) và tiếp tục vào ngày hôm sau."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "chính"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "Chính"
@@ -13123,6 +13119,10 @@ msgstr "Đánh dấu bài đăng này là thư rác?"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "Đánh dấu là đã cập nhật"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "Không dùng"
 msgid "Not working"
 msgstr "Không hoạt động"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "chưa viết"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "Chưa viết"
@@ -15829,10 +15825,6 @@ msgstr "Số {place} trong danh sách thời gian trả lời · đổi {when}"
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "Số {place} trong danh sách quy tắc · đổi {when}"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "Danh sách đánh số"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "Sắp xếp"
 msgid "Origin"
 msgstr "Nguồn gốc"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "Trình giám sát {monitor} của chúng tôi phát hiện sự cố từ {at}. Chúng tôi đang điều tra."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "Đã lỗi thời"
 
@@ -18338,7 +18328,6 @@ msgstr "phút yên tĩnh"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "Trích dẫn"
 
@@ -21267,6 +21256,7 @@ msgstr "Đang thiết lập tenant…"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "Rút ngắn tìm kiếm hoặc bỏ một bộ lọc."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "Hộp thư rất lớn? Hãy bắt đầu bằng tệp Google Takeout"
 msgid "via {app}"
 msgstr "qua {app}"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "Xem"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "Không gian làm việc"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "Toàn cầu"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "Viết"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."

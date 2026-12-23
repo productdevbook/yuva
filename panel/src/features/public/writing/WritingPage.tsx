@@ -1,14 +1,16 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon, TriangleAlertIcon } from "lucide-react"
+import { CheckIcon, EyeIcon, TriangleAlertIcon } from "lucide-react"
 import { useRef, useState } from "react"
 
-import { Choices } from "@/components/Choices"
+import { scoped } from "@/app/places"
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { Page } from "@/components/Page"
+import type { Crumb } from "@/components/PageBar"
+import { Seg } from "@/components/Seg"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { usePublicError } from "@/features/public/errors"
-import { ItemFrame } from "@/features/public/ItemFrame"
 import { Notice } from "@/features/public/Notice"
 import { OpenButton } from "@/features/public/OpenButton"
 import { MarkdownArea, type AreaHandle } from "@/features/public/writing/MarkdownArea"
@@ -17,6 +19,7 @@ import type { Writing, Written } from "@/features/public/writing/useWriting"
 import { useWritingKeys } from "@/features/public/writing/useWritingKeys"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLanguageName } from "@/lib/format"
+import { useProduct } from "@/lib/products"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { alt, mod } from "@/lib/shortcuts"
 import { cn } from "@/lib/utils"
@@ -53,6 +56,7 @@ export function WritingPage<T extends Written>({
   name,
   placeholder,
   back,
+  trail: more = [],
   w,
   badge,
   locale,
@@ -73,6 +77,7 @@ export function WritingPage<T extends Written>({
   name: string
   placeholder: string
   back: { label: string; to: string; go: () => void }
+  trail?: Crumb[]
   w: Writing<T>
   badge: React.ReactNode
   locale: string
@@ -94,6 +99,9 @@ export function WritingPage<T extends Written>({
   const errorText = usePublicError()
   const language = useLanguageName()
   const [pane, setPane] = useState<Pane>("write")
+  const [view, setView] = useState<"write" | "settings">("write")
+  const product = useProduct().id
+  const trail = [{ label: back.label, to: scoped(back.to, product) }, ...more]
   const area = useRef<AreaHandle>(null)
   const main = page.default_locale
   const translated = locale !== main
@@ -133,26 +141,15 @@ export function WritingPage<T extends Written>({
   })
   useHotkeys({ Escape: back.go })
   useWritingKeys(area, { w, primary, toggle, translated })
-  const title = (
-    <input
-      value={w.fields.title}
-      maxLength={200}
-      readOnly={w.readOnly}
-      autoFocus={!w.text}
-      aria-label={t`Title`}
-      placeholder={placeholder}
-      dir="auto"
-      className="w-full bg-transparent px-4 pt-6 text-2xl font-semibold outline-none placeholder:text-muted-foreground md:px-8 md:text-3xl"
-      onChange={(e) => w.set({ title: e.target.value })}
-    />
-  )
+  const showing: PageAction[] = translated
+    ? [{ id: "text-original-menu", label: t`Original text`, keys: `${alt} c`, run: () => toggle("original") }]
+    : []
   return (
-    <ItemFrame
-      place={{ to: back.to, label: back.label }}
+    <Page
       title={w.fields.title || placeholder}
-      badges={badge}
+      crumbs={{ trail, name: w.fields.title || placeholder, badges: badge }}
       meta={<SaveState w={w} />}
-      aside={details}
+      page="Article"
       actions={
         <>
           {open && (
@@ -160,13 +157,22 @@ export function WritingPage<T extends Written>({
               {open.label}
             </OpenButton>
           )}
+          <Button
+            variant="outline"
+            aria-pressed={pane === "preview"}
+            title={`${t`Preview`} (${alt} P)`}
+            onClick={() => toggle("preview")}
+          >
+            <EyeIcon aria-hidden className="y-i" size={16} />
+            <Trans>Preview</Trans>
+          </Button>
           {primary && !primary.done && (
             <Button title={`${primary.label} (${mod} ↵)`} disabled={!w.titleOk || primary.busy} onClick={primary.run}>
               {primary.busy && <Spinner data-icon="inline-start" />}
               {primary.label}
             </Button>
           )}
-          <ActionMenu keys groups={groups} />
+          <ActionMenu keys groups={[showing, ...groups]} />
         </>
       }
     >
@@ -211,81 +217,59 @@ export function WritingPage<T extends Written>({
         </Notice>
       )}
       <ErrorAlert error={errorText(w.error ?? error)} />
-      <section
-        aria-label={name}
-        className="overflow-hidden rounded-xl border bg-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0"
-      >
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-2 py-1">
-          <div role="tablist" aria-label={t`Language`} className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
-            {languages.map((l) => {
-              const text = textOf(l)
-              return (
-                <button
-                  key={l}
-                  type="button"
-                  role="tab"
-                  aria-selected={l === locale}
-                  onClick={() => void switchTo(l)}
-                  className={cn(
-                    "flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring max-sm:h-10",
-                    l === locale && "bg-background font-medium text-foreground shadow-xs"
-                  )}
-                >
-                  {language(l)}
-                  {l === main && languages.length > 1 && (
-                    <span className="text-xs font-normal text-muted-foreground">
-                      <Trans>main</Trans>
-                    </span>
-                  )}
-                  {text?.outdated && (
-                    <span className="rounded bg-warn/10 px-1 text-xs font-normal text-warn">
-                      <Trans>Out of date</Trans>
-                    </span>
-                  )}
-                  {!text && (
-                    <span className="text-xs font-normal text-muted-foreground">
-                      <Trans>not written</Trans>
-                    </span>
-                  )}
-                </button>
-              )
-            })}
-          </div>
-          <span className="ms-auto flex items-center gap-3">
-            <Choices<Pane>
-              size="sm"
-              label={t`Show`}
-              value={pane}
-              options={[
-                ["write", t`Write`],
-                ["preview", t`Preview`],
-                ...(translated ? [["original", t`Original`] as const] : []),
-              ]}
-              onChange={setPane}
+      <div className="y-edm">
+        <Seg
+          label={t`View`}
+          value={view}
+          options={[
+            ["write", t`Text`],
+            ["settings", t`Settings`],
+          ]}
+          onChange={setView}
+        />
+      </div>
+      <div className={cn("y-ed", view === "write" ? "y-v-w" : "y-v-s")}>
+        <section aria-label={name} className="y-cd y-write">
+          {pane === "write" ? (
+            <MarkdownArea
+              handle={area}
+              value={w.fields.body}
+              title={w.fields.title}
+              readOnly={w.readOnly}
+              autoFocus={!w.text}
+              label={t`Text`}
+              titleLabel={t`Title`}
+              placeholder={t`Write in Markdown…`}
+              titlePlaceholder={placeholder}
+              uploading={upload.isPending}
+              upload={upload.mutateAsync}
+              onChange={(body) => w.set({ body })}
+              onTitle={(title) => w.set({ title })}
+              onError={w.fail}
             />
-          </span>
-        </div>
-        {pane === "write" ? (
-          <MarkdownArea
-            handle={area}
-            title={title}
-            value={w.fields.body}
-            readOnly={w.readOnly}
-            label={t`Text`}
-            placeholder={t`Write in Markdown…`}
-            uploading={upload.isPending}
-            upload={upload.mutateAsync}
-            onChange={(body) => w.set({ body })}
-            onError={w.fail}
-          />
-        ) : (
-          <div className="p-4 md:p-6">
-            {pane === "preview" ? preview : <OriginalText source={textOf(main)} language={language(main)} />}
-          </div>
-        )}
-      </section>
+          ) : (
+            <>
+              <div className="y-tbar">
+                <span className="y-s13 y-b5 self-center px-2">
+                  {pane === "preview" ? <Trans>Preview</Trans> : <Trans>Original text</Trans>}
+                </span>
+                <span className="y-grow" />
+                <Button variant="ghost" size="sm" onClick={() => setPane("write")}>
+                  <Trans>Back to writing</Trans>
+                </Button>
+              </div>
+              <div className="y-cb">
+                {pane === "preview" ? preview : <OriginalText source={textOf(main)} language={language(main)} />}
+              </div>
+            </>
+          )}
+        </section>
+        <aside aria-label={t`Settings`} className="y-side y-cd">
+          {details}
+        </aside>
+      </div>
       {below}
       {children}
-    </ItemFrame>
+    </Page>
   )
 }

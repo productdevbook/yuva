@@ -3143,6 +3143,10 @@ msgstr "ഒരു സബ്സ്ക്രൈബറെ ചേർക്കുക"
 msgid "Add a subscriber to {listName}"
 msgstr "{listName}-ലേക്ക് ഒരു സബ്സ്ക്രൈബറെ ചേർക്കുക"
 
+#: src/features/public/writing/Languages.tsx
+msgid "Add a translation"
+msgstr "Add a translation"
+
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
 msgid "Add a value"
 msgstr "മൂല്യം ചേർക്കുക"
@@ -5216,6 +5220,10 @@ msgstr "ടീമിലേക്ക് മടങ്ങുക"
 msgid "Back to To do"
 msgstr "ചെയ്യാനുള്ളതിലേക്ക് തിരികെ"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "Back to writing"
+msgstr "Back to writing"
+
 #: src/features/notifications/feedText.ts
 msgid "Bad ratings"
 msgstr "മോശം റേറ്റിംഗുകൾ"
@@ -5554,7 +5562,6 @@ msgstr "ബ്രൗസർ"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Bulleted list"
 msgstr "ബുള്ളറ്റ് ലിസ്റ്റ്"
 
@@ -6472,10 +6479,6 @@ msgstr "CNAME റെക്കോർഡ്"
 #: src/features/setup/InstallCode.tsx
 msgid "Code"
 msgstr "കോഡ്"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Code block"
-msgstr "കോഡ് ബ്ലോക്ക്"
 
 #: src/features/conversation/messages/Letter.tsx
 msgid "Collapse"
@@ -11723,7 +11726,6 @@ msgstr "ഇതിന് ഇനി അറിയിപ്പുകൾ ലഭിക
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Italic"
 msgstr "ചരിഞ്ഞത്"
 
@@ -12037,7 +12039,6 @@ msgstr "ലേബലുകൾ സംഭാഷണങ്ങളെ ബില്ല�
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
@@ -12951,11 +12952,6 @@ msgstr "Mails go out {sentence}, once to each person. Pausing stops sending but 
 msgid "Mails go out between {start} and {end} {city} time ({utcStart}–{utcEnd} UTC) and continue the next day."
 msgstr "മെയിലുകൾ {city} സമയത്തിൽ {start}-നും {end}-നും ഇടയിൽ പോകുന്നു ({utcStart}–{utcEnd} UTC), അടുത്ത ദിവസം തുടരുന്നു."
 
-#: src/features/public/writing/Languages.tsx
-#: src/features/public/writing/WritingPage.tsx
-msgid "main"
-msgstr "പ്രധാനം"
-
 #: src/features/public/Languages.tsx
 msgid "Main"
 msgstr "പ്രധാനം"
@@ -13123,6 +13119,10 @@ msgstr "ഈ പോസ്റ്റ് സ്പാം ആയി അടയാള�
 #: src/features/public/writing/WritingPage.tsx
 msgid "Mark up to date"
 msgstr "കാലികമായി അടയാളപ്പെടുത്തുക"
+
+#: src/features/public/writing/Toolbar.tsx
+msgid "Markdown"
+msgstr "Markdown"
 
 #: src/features/linking/DiscussionDialog.tsx
 #: src/features/linking/IdeaDialog.tsx
@@ -15452,10 +15452,6 @@ msgstr "ഉപയോഗിക്കുന്നില്ല"
 msgid "Not working"
 msgstr "പ്രവർത്തിക്കുന്നില്ല"
 
-#: src/features/public/writing/WritingPage.tsx
-msgid "not written"
-msgstr "എഴുതിയിട്ടില്ല"
-
 #: src/features/public/writing/states.tsx
 msgid "Not written"
 msgstr "എഴുതിയിട്ടില്ല"
@@ -15829,10 +15825,6 @@ msgstr "മറുപടി സമയ ലിസ്റ്റിലെ നമ്പ
 #: src/features/settings/rules/RulePage.tsx
 msgid "Number {place} in the rules list · changed {when}"
 msgstr "നിയമ ലിസ്റ്റിലെ നമ്പർ {place} · {when} മാറ്റി"
-
-#: src/features/public/writing/Toolbar.tsx
-msgid "Numbered list"
-msgstr "അക്കമിട്ട ലിസ്റ്റ്"
 
 #: src/features/settings/ai/CheckPage.tsx
 msgid "Numbers, dates and addresses are marked. Compare them with the original."
@@ -16848,7 +16840,6 @@ msgstr "ക്രമം"
 msgid "Origin"
 msgstr "ഉറവിടം"
 
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
@@ -16893,7 +16884,6 @@ msgid "Our monitor {monitor} has seen a problem since {at}. We are looking into 
 msgstr "ഞങ്ങളുടെ മോണിറ്റർ {monitor} {at} മുതൽ ഒരു പ്രശ്നം കണ്ടു. ഞങ്ങൾ പരിശോധിക്കുന്നു."
 
 #: src/features/public/writing/states.tsx
-#: src/features/public/writing/WritingPage.tsx
 msgid "Out of date"
 msgstr "കാലഹരണപ്പെട്ടത്"
 
@@ -18338,7 +18328,6 @@ msgstr "ശാന്ത മിനിറ്റുകൾ"
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/conversation/composer/FormatRow.tsx
-#: src/features/public/writing/Toolbar.tsx
 msgid "Quote"
 msgstr "ഉദ്ധരണി"
 
@@ -21267,6 +21256,7 @@ msgstr "ടെനന്റ് സജ്ജീകരിക്കുന്നു�
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
@@ -21377,7 +21367,6 @@ msgstr "തിരയൽ ചെറുതാക്കുക അല്ലെങ്�
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -27389,6 +27378,10 @@ msgstr "വളരെ വലിയ മെയിൽബോക്സോ? ഒരു G
 msgid "via {app}"
 msgstr "{app} വഴി"
 
+#: src/features/public/writing/WritingPage.tsx
+msgid "View"
+msgstr "കാണുക"
+
 #: src/components/ListControls.tsx
 msgctxt "shown columns"
 msgid "View"
@@ -28599,10 +28592,6 @@ msgstr "വർക്ക്സ്പേസുകൾ"
 #: src/features/settings/ai/KeyForm.tsx
 msgid "Worldwide"
 msgstr "ലോകമെമ്പാടും"
-
-#: src/features/public/writing/WritingPage.tsx
-msgid "Write"
-msgstr "എഴുതുക"
 
 #: src/features/settings/products/GreetingLanguages.tsx
 msgid "Write a greeting or remove this language."
