@@ -1106,6 +1106,10 @@ msgstr "{n, plural, one {טיוטה # ממתינה לשליחה, כבר {age}.} 
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, one {רשימה #} other {# רשימות}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, one {בקשה # החודש} other {# בקשות החודש}}
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {אתר #} other {# אתרים}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, one {מנוי #} two {# מנויים} other {# מנויים}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (פרטי)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "+{fresh} ב-30 הימים האחרונים"
+msgid "+{fresh} this month"
+msgstr "+{fresh} החודש"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "הסוד החדש מוצג פעם אחת; webhooks של GitHub נדחי�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "הסוד החדש מוצג פעם אחת; הישן ממשיך לחתום במשך 24 שעות כדי שלא יאבד אירוע."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "מנוי חדש מצטרף אחרי לחיצה על קישור האישור"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "נוסף"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "נוסף"
 
@@ -3449,7 +3460,6 @@ msgstr "הכתובת של {name}"
 msgid "Address of your {provider}"
 msgstr "הכתובת של {provider} שלכם"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "כתובת או שם"
@@ -4539,6 +4549,10 @@ msgstr "ארכבו את הרשימה במקום זאת כדי לשמור את ה
 msgid "Archived"
 msgstr "בארכיון"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "רשימות בארכיון"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "שליחה המונית לרשימה הזו"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "ניקוי התשובה"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "ניקוי המסננים"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "ניקוי החיפוש"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "אשר את ההסכמה כדי לייבא את הקובץ."
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "אשר את האזהרה ובחר <0>Create as a plugin</0>. ChatGPT רושם את עצמו בשרת הזה."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "התבקש אישור"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "נשלח דוא״ל אישור"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "שדרוג מסד הנתונים"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "הושלם"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "שיחות שהושלמו ושהושהו עוזבות את תיבת הדואר; שום דבר לא הולך לאיבוד."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "אישור כפול"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "קוד בדוא״ל"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "אישור בדוא״ל"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "אנשי קשר בדוא״ל מקבלים הודעה קצרה עם שני קישורים לדירוג."
@@ -8469,6 +8486,10 @@ msgstr "שלחו לי דוא״ל כשההעתקה מסתיימת או זקוקה
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "אימייל בלבד"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "דוא״ל או שם"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "אימייל: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "הודעות דוא״ל שנשלחות מעצמן כשמישהו עושה משהו."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "למשל: חדשות למפתחים"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "הסתיים"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "התראות שהופעלו מפילות את המוניטור, ואלה שנפתרו משחזרות אותו."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "מוצגים {shown} הראשונים"
@@ -9939,6 +9962,10 @@ msgstr "מההודעה הראשונה של איש הקשר ועד התגובה �
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "מתחילת השיחה ועד לסגירה הראשונה שלה."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "מאיפה"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "בשרשור הזה"
 msgid "in turn"
 msgstr "בתורות"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "בשימוש"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "בשעות העבודה, כשהלוח פתוח, אתם מופיעים כמחוברים בצ׳אטים חיים. בזמן שאתם לא זמינים אתם אף פעם לא מופיעים כמחוברים."
@@ -11052,7 +11075,6 @@ msgstr "ב-Zoho Mail, פתח Settings › Mail accounts › IMAP access והפע
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "היא נפתחת כטיוטה; איש לא יקבל אותה עד שת�
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "הוא נפתח משויך אליך; כתוב שם את ההודעה הראשונה."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "מופיע בטופס ההרשמה ובדף ההעדפות."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "3 החודשים האחרונים"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "השיחות שנבחרו קושרו ל-{title}"
 msgid "Linked to {title}"
 msgstr "קושרה ל-{title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "מקושרת לדף הסטטוס"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "הקישור נכנס לתוקף מיד. כדי לנתק, שנו את המוצר בעמוד הכללי של תיבת הדואר."
@@ -12403,6 +12432,10 @@ msgstr "רשום לכל היותר 20 מקורות."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "הרשימה נמחקה"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "שם הרשימה"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "קרא לו Yuva. תחת <0>Connection</0> בחר <1>Public endpoint</1>
 msgid "Name of the broadcast"
 msgstr "שם השליחה"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "שם הרשימה"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "שם תיבת הדואר החדשה"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "שם לא ידוע"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "תשובה שמורה חדשה"
 msgid "New subscribers added"
 msgstr "מנויים חדשים נוספו"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "מנויים חדשים יופיעו כאן אחרי שטופס ההרשמה יהיה באתר שלכם."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "הרשמות חדשות"
@@ -13971,6 +14016,10 @@ msgstr "תגית חדשה"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "צוות חדש"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "חדשים החודש"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "אין דואר אוטומטי פתוח."
 msgid "No blocked addresses"
 msgstr "אין כתובות חסומות"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "עדיין לא נשלחה שליחה לרשימה הזו."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "אין שליחה שמתאימה למסנן הזה"
@@ -14248,10 +14301,6 @@ msgstr "אין חברה תואמת"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "אין תנאים: הכלל רץ בכל שיחה שהטריגר מתאים לה."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "ללא אישור"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "ללא הגבלה"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "אין רשימה שתואמת ל„{q}”."
+msgid "No list matches this filter"
+msgstr "אין רשימה שמתאימה למסנן הזה"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "עדיין אין רשימה"
@@ -14496,10 +14546,6 @@ msgstr "כבר לא בתיבת הדואר"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "לא נמצא שרת דואר עבור {domain}. בחר את הספק שלך למטה, או „Other IMAP server” והזן את השרת בשלב הבא."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "עדיין אין רשימות תפוצה"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "לא נמצא מנוי תואם"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "עדיין אין מנויים"
+msgid "No subscriber matches this search"
+msgstr "אין מנוי שמתאים לחיפוש הזה"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "עדיין אף אחד לא כאן"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "אף אחד ב-{handles} לא רואה את תיבת הדואר הזו, ולכן אף אחד שם לא יקבל התראה."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "אין אף אחד בכרטיסייה הזו"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "עדיין אין איש ברשימת הנמענים."
@@ -14864,7 +14914,6 @@ msgstr "אף אחד לא הצטרף או עזב בחלון הזה."
 msgid "Nobody looks like a duplicate"
 msgstr "אף אחד לא נראה ככפילות"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "פתיחת טיוטת אירוע"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "פתחו פנייה ב-GitHub או ב-Linear ממשוב ורעיונות, או קשרו פנייה קיימת."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "צרו רשימה, שימו את טופס ההרשמה באתר או ייבאו את הכתובות שיש לכם."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "פתיחת Account security"
@@ -17035,10 +17088,6 @@ msgstr "אנשים נכנסים מקובץ CSV בלי להצטרף לרשימה,
 msgid "People it already created or filled in stay."
 msgstr "אנשים שכבר יצר או מילא נשארים."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "אנשים מצטרפים דרך הטפסים שלכם, בייבוא או דרך ה-API. ההסכמה של כל אחד נרשמת."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "אנשים בוחרים אחד מאלה כששולחים משוב מהאפליקציות והעמודים של {name}."
@@ -17046,10 +17095,6 @@ msgstr "אנשים בוחרים אחד מאלה כששולחים משוב מהא
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "אנשים נרשמים באתר שלך; שליחות המוניות הולכות לרשימה."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "הרשאה לשלוח"
 msgid "Permissions"
 msgstr "הרשאות"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "עדיפות: {priority}"
 msgid "Privacy"
 msgstr "פרטיות"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "הודעות יזומות"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "הוכחה ברשומת DNS ב-{when}."
 msgid "Provider"
 msgstr "ספק"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "הסרת {email}"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "הסרת נקודת קצה"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "הסרת נקודת קצה…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "הסרה מהרשימה"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "מגדיר את הדייר…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "קיצור"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "קצרו את החיפוש או הסירו מסנן."
 
@@ -21071,8 +21122,6 @@ msgstr "הראו לי"
 msgid "Show message text in the notification"
 msgstr "הצגת טקסט ההודעה בהתראה"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "הצגת עוד כפילויות"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "הצגה בדף"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "הצגה בדף ההעדפות"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "בנודניק עד שאיש הקשר יכתוב שוב"
 msgid "Snoozed, back {when}"
 msgstr "בנודניק, חוזר {when}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "עד עכשיו"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "כך ש-Yuva תשמע על שינוי מיד. ב-Linear פתחו Settings › API › Webhooks › New webhook; הדביקו את הכתובת, בחרו Issues, ואז הדביקו בכרטיס שלמעלה את סוד החתימה ש-Linear מציג."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "מיון לפי העמודה הזו"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "דף הסטטוס נמחק"
 msgid "Status page settings"
 msgstr "הגדרות דף הסטטוס"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "מנויי דפי הסטטוס"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "עמודי סטטוס"
@@ -22375,8 +22435,6 @@ msgstr "טופס הרשמה"
 msgid "subscribed"
 msgstr "רשום כמנוי"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "מנוי"
@@ -22394,7 +22452,10 @@ msgstr "נרשם כמנוי ל-{list}"
 msgid "Subscribed to a list"
 msgstr "נרשם כמנוי לרשימה"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "מנוי"
 
@@ -22410,6 +22471,10 @@ msgstr "מנויים"
 msgid "Subscribers added"
 msgstr "מנויים נוספו"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "מנויים יכולים להצטרף לרשימה ולעזוב אותה בעצמם"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "המנויים מאשרים את כתובתם בדוא״ל לפני שהם מקבלים הודעות."
@@ -22417,6 +22482,10 @@ msgstr "המנויים מאשרים את כתובתם בדוא״ל לפני שה
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "מנויים מאשרים את הכתובת שלהם בדואר קודם. כל אחד מקבל רק את הרכיבים שבחר."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "המנויים מאשרים את הדוא״ל שלהם"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "ערוץ האימייל ששולח את אימיילי האישור וה
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "דומיין האימייל לא מאומת עבור סביבת עבודה זו"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "מנויי הדוא״ל של עמודי סטטוס אינם מופיעים כאן; נהלו אותם בכל עמוד סטטוס."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "האלמנטים משתמשים בצ׳אט האתר של המוצר, ועדיין אין לו אחד."
@@ -23845,10 +23910,6 @@ msgstr "הקישור לדף האפליקציה שלכם. בלעדיו Yuva מח�
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "הרשימה פרטית עכשיו, ולכן העמוד לא מציג דבר. הפכו אותה לציבורית בהגדרות."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "הרשימה שולחת בשם תיבת הדואר הזאת, ותשובות לדואר שלה נוחתות בה."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "הם מקבלים התראה. מי שמאשר קובע את המועד."
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "הם לא מקבלים דואר עד שילחצו על קישור האישור. זה מונע הרשמות שאיש לא ביקש."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "לתיבת הדואר הזו כבר יש מרכז עזרה."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "לתיבת הדואר הזאת כבר יש רשימה בשם הזה."
@@ -26018,6 +26084,10 @@ msgstr "נסו את הצ׳אט כאן"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "נסו את הצ׳אט כאן: הודעה שנשלחת מכאן נספרת כהודעה הראשונה"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "נסו להקליד את הכתובת המלאה."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "מנסה שוב"
@@ -26417,14 +26487,18 @@ msgstr "בוטל מנוי"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "הסיר את עצמו"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "הסיר את עצמו"
 
@@ -26966,7 +27040,6 @@ msgstr "הצגת הדף הציבורי"
 msgid "Views"
 msgstr "צפיות"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "נראות"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "ממתינים"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "ממתינים"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "ממתין"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "ממתין"
 
@@ -27816,6 +27892,10 @@ msgstr "על אילו הודעות דוא״ל הוא עונה"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "לאיזה מוצר זה?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "לאיזה מוצר הרשימה?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

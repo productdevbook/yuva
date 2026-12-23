@@ -1106,6 +1106,10 @@ msgstr "{n, plural, other {# 篇草稿等待傳送，最早的已等待{age}。}
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, other {# 個列表}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, other {本月 # 次請求}}"
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, other {# 個站點}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, other {# 位訂閱者}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0}（私有）"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "過去 30 天 +{fresh}"
+msgid "+{fresh} this month"
+msgstr "本月 +{fresh}"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "新金鑰只顯示一次；在你將其貼上到 GitHub 之前，GitHub 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "新金鑰只顯示一次；舊金鑰會繼續簽名 24 小時，以免丟失任何事件。"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "新訂閱者點擊確認連結後加入"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "已新增"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "已新增"
 
@@ -3449,7 +3460,6 @@ msgstr "{name} 的地址"
 msgid "Address of your {provider}"
 msgstr "你的 {provider} 位址"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "地址或名稱"
@@ -4539,6 +4549,10 @@ msgstr "請改為封存清單，以保留記錄。"
 msgid "Archived"
 msgstr "已歸檔"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "已封存的清單"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "向此列表群發"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "清除回答"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "清除篩選"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "清除搜尋"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "確認同意後才能匯入檔案。"
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "確認警告並選擇<0>建立為外掛</0>。ChatGPT 會自行向此伺服器註冊。"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "已要求確認"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "已寄出確認郵件"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "資料庫升級"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "完成"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "已完成和已推遲的對話會離開你的收件箱；不會丟失任何內容。"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "雙重確認訂閱"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "郵件驗證碼"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "郵件確認"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "郵件聯絡人會收到一封帶兩個評分連結的簡短郵件。"
@@ -8469,6 +8486,10 @@ msgstr "複製結束或需要處理時給我發郵件"
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "僅郵件"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "電子郵件或姓名"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "郵件:{label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "有人做了某件事時自動寄出的郵件。"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "例如：開發者消息"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "已完成"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "觸發的警示會讓監控失敗，已解決的警示會讓它恢復。"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "顯示前 {shown} 個"
@@ -9939,6 +9962,10 @@ msgstr "從聯絡人的第一則訊息到第一次公開回覆。"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "從對話開始到第一次關閉。"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "來源"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "此對話串中"
 msgid "in turn"
 msgstr "輪流"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "使用中"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "在工作時間且面板開啟時，你在線上聊天中顯示為線上。離開期間絕不會顯示線上。"
@@ -11052,7 +11075,6 @@ msgstr "在 Zoho Mail 中,開啟「設定 › 郵件帳戶 › IMAP 存取」並
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "它以草稿開啟；在你寄出之前沒有人會收到。"
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "它會以指派給你的狀態開啟;請在那裡寫第一條訊息。"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "顯示在訂閱表單和偏好設定頁面上。"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "最近 3 個月"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "已將選取的對話連結到 {title}"
 msgid "Linked to {title}"
 msgstr "已連結到 {title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "已連結狀態頁"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "關聯立即生效。如需取消關聯，請在信箱的“常規”頁面更改產品。"
@@ -12403,6 +12432,10 @@ msgstr "最多列出 20 個來源。"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "列表已刪除"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "清單名稱"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "命名為 Yuva。在<0>連線</0>下選擇<1>公開端點</1>並貼上�
 msgid "Name of the broadcast"
 msgstr "群發名稱"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "清單名稱"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "新收件匣的名稱"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "姓名不明"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "新增已儲存的回覆"
 msgid "New subscribers added"
 msgstr "新增的訂閱者"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "把訂閱表單放到你的網站上後，新訂閱者會顯示在這裡。"
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "新訂閱"
@@ -13971,6 +14016,10 @@ msgstr "新標記"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "新團隊"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "本月新增"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "沒有未處理的自動郵件。"
 msgid "No blocked addresses"
 msgstr "沒有已封鎖的地址"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "還沒有群發寄到此清單。"
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "沒有符合此篩選條件的群發"
@@ -14248,10 +14301,6 @@ msgstr "沒有匹配的公司"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "沒有條件:規則會對觸發器適用的每個對話執行。"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "無需確認"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "無限制"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "沒有符合「{q}」的名單。"
+msgid "No list matches this filter"
+msgstr "沒有符合此篩選條件的清單"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "還沒有清單"
@@ -14496,10 +14546,6 @@ msgstr "已不在信箱中"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "沒有找到 {domain} 的郵件伺服器。請在下面選擇你的供應商,或選擇「其他 IMAP 伺服器」並在下一步輸入伺服器。"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "還沒有郵件列表"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "沒有符合的訂閱者"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "還沒有訂閱者"
+msgid "No subscriber matches this search"
+msgstr "沒有符合此搜尋的訂閱者"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "這裡還沒有人"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "{handles} 中沒有人能看到此收件匣，因此不會通知任何人。"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "此分頁中沒有人"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "收件人列表中還沒有人。"
@@ -14864,7 +14914,6 @@ msgstr "此時間段內沒有人加入或退訂。"
 msgid "Nobody looks like a duplicate"
 msgstr "沒有看起來重複的人員"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "開啟事件草稿"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "從反饋和想法建立 GitHub 或 Linear 問題，或關聯已有的問題。"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "建立清單、把訂閱表單放到網站上，或匯入你已有的地址。"
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "開啟帳號安全"
@@ -17035,10 +17088,6 @@ msgstr "聯絡人從 CSV 檔案匯入而不加入列表，因此不會徵求同�
 msgid "People it already created or filled in stay."
 msgstr "它已建立或已填寫的聯絡人會保留。"
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "大家透過你的表單、匯入或 API 加入。每個人的同意都會被記錄。"
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "人們從{name}的應用程式和頁面傳送反饋時會選擇其中一項。"
@@ -17046,10 +17095,6 @@ msgstr "人們從{name}的應用程式和頁面傳送反饋時會選擇其中一
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "人們在你的網站上訂閱;群發傳送到列表。"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "傳送許可權"
 msgid "Permissions"
 msgstr "權限"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "優先順序：{priority}"
 msgid "Privacy"
 msgstr "隱私權"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "主動訊息"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "已於 {when} 用 DNS 記錄驗證。"
 msgid "Provider"
 msgstr "供應商"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "移除 {email}"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "移除端點"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "移除端點…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "從清單中移除"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "正在設定租戶…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "快捷鍵"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "縮短搜尋內容或移除一個篩選條件。"
 
@@ -21071,8 +21122,6 @@ msgstr "給我看看"
 msgid "Show message text in the notification"
 msgstr "在通知中顯示訊息內容"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "顯示更多重複項"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "在頁面上顯示"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "在偏好設定頁面顯示"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "已推遲，直到聯絡人再次來信"
 msgid "Snoozed, back {when}"
 msgstr "已推遲，{when}回來"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "至今"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "這樣 Yuva 能立即得知更改。在 Linear 中開啟設定 › API › Webhooks › 新建 Webhook；貼上地址，選擇 Issues，然後將 Linear 顯示的簽名金鑰貼上到上方卡片中。"
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "依此欄排序"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "狀態頁已刪除"
 msgid "Status page settings"
 msgstr "狀態頁面設定"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "狀態頁訂閱者"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "狀態頁"
@@ -22375,8 +22435,6 @@ msgstr "訂閱表單"
 msgid "subscribed"
 msgstr "已訂閱"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "已訂閱"
@@ -22394,7 +22452,10 @@ msgstr "已訂閱{list}"
 msgid "Subscribed to a list"
 msgstr "訂閱了某個列表"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "訂閱者"
 
@@ -22410,6 +22471,10 @@ msgstr "訂閱者"
 msgid "Subscribers added"
 msgstr "已新增訂閱者"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "訂閱者可以自行加入和退出此清單"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "訂閱者需先透過郵件確認地址,才會收到通知。"
@@ -22417,6 +22482,10 @@ msgstr "訂閱者需先透過郵件確認地址,才會收到通知。"
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "訂閱者會先透過郵件確認地址。每個人只會收到自己所選的元件。"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "訂閱者確認電子郵件"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "傳送確認郵件和歡迎郵件的郵件頻道。它需要一個 SMTP 
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "此電子郵件網域尚未在此工作區中驗證"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "狀態頁的郵件訂閱者不在此列出；請在各狀態頁上管理。"
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "這些元素使用產品的網頁聊天,而該產品還沒有。"
@@ -23845,10 +23910,6 @@ msgstr "你的應用程式頁面的連結。沒有連結時，Yuva 會在美國 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "此列表現在是私人的，因此頁面不顯示任何內容。請在設定中將其設為公開。"
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "該列表以此收件匣的名義傳送,對其郵件的回覆會進入這裡。"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "他們會收到通知。核准的人會為其排程。"
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "在點擊確認連結之前他們不會收到郵件。這樣可以擋住無人要求的註冊。"
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "此收件匣已有說明中心。"
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "此收件匣中已有同名列表。"
@@ -26018,6 +26084,10 @@ msgstr "在這裡試用聊天"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "在這裡試用聊天：從這裡傳送的訊息算作第一條訊息"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "試試輸入完整地址。"
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "正在重試"
@@ -26417,14 +26487,18 @@ msgstr "已退訂"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "已退訂"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "已退訂"
 
@@ -26966,7 +27040,6 @@ msgstr "檢視公開頁面"
 msgid "Views"
 msgstr "瀏覽"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "可見性"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "待處理"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "待處理"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "等待中"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "等待中"
 
@@ -27816,6 +27892,10 @@ msgstr "回答哪些郵件"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "它用於哪個產品?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "這個清單屬於哪個產品？"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

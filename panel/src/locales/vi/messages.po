@@ -1106,6 +1106,10 @@ msgstr "{n, plural, other {# bản nháp đang chờ gửi, bản cũ nhất đ�
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, other {# danh sách}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, other {# yêu cầu trong tháng này}}"
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, other {# trang web}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, other {# người đăng ký}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (riêng tư)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "+{fresh} trong 30 ngày qua"
+msgid "+{fresh} this month"
+msgstr "+{fresh} tháng này"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "Khóa bí mật mới chỉ hiển thị một lần; webhook của GitH
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Khóa bí mật mới chỉ hiển thị một lần; khóa cũ tiếp tục ký trong 24 giờ để không mất sự kiện nào."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "Người đăng ký mới tham gia sau khi bấm liên kết xác nhận"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "đã thêm"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "Đã thêm"
 
@@ -3449,7 +3460,6 @@ msgstr "Địa chỉ của {name}"
 msgid "Address of your {provider}"
 msgstr "Địa chỉ {provider} của bạn"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "Địa chỉ hoặc tên"
@@ -4539,6 +4549,10 @@ msgstr "Hãy lưu trữ danh sách thay vì xóa để giữ các bản ghi."
 msgid "Archived"
 msgstr "Đã lưu trữ"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "Danh sách đã lưu trữ"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "Gửi thư hàng loạt đến danh sách này"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "Xóa câu trả lời"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Xóa bộ lọc"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "Xóa tìm kiếm"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "Hãy xác nhận sự đồng ý để nhập tệp."
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "Hãy xác nhận cảnh báo và chọn <0>Create as a plugin</0>. ChatGPT sẽ tự đăng ký với máy chủ này."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "Đã yêu cầu xác nhận"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "đã gửi e-mail xác nhận"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "Nâng cấp cơ sở dữ liệu"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "Xong"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Mục đã xong và tạm hoãn rời khỏi hộp thư của bạn; không mất gì cả."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "Xác nhận kép"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "Mã gửi qua e-mail"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "Xác nhận qua e-mail"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "Liên hệ qua e-mail nhận một e-mail ngắn có hai liên kết để đánh giá."
@@ -8469,6 +8486,10 @@ msgstr "Gửi e-mail cho tôi khi việc sao chép kết thúc hoặc cần chú
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "Chỉ email"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "E-mail hoặc tên"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "Email: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "E-mail tự gửi đi khi ai đó làm một việc gì đó."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "vd. Tin cho nhà phát triển"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "Đã hoàn tất"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Cảnh báo đang kích hoạt làm trình giám sát ngừng, cảnh báo đã giải quyết khôi phục nó."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Hiển thị {shown} mục đầu"
@@ -9939,6 +9962,10 @@ msgstr "Từ tin nhắn đầu tiên của liên hệ đến phản hồi công 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "Từ khi cuộc trò chuyện bắt đầu đến lần đóng đầu tiên."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "Từ đâu"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "Trong chuỗi này"
 msgid "in turn"
 msgstr "lần lượt"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "Đang dùng"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "Trong giờ làm việc, khi bảng điều khiển đang mở, bạn hiện trực tuyến trong chat trực tiếp. Khi vắng mặt, bạn không bao giờ hiện trực tuyến."
@@ -11052,7 +11075,6 @@ msgstr "Trong Zoho Mail, mở Settings › Mail accounts › IMAP access và b�
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "Thư mở ra dưới dạng bản nháp; không ai nhận được cho �
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Nó mở ra và được giao cho bạn; hãy viết tin nhắn đầu tiên ở đó."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "Hiện trên biểu mẫu đăng ký và trang tùy chọn."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "3 tháng qua"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "Đã liên kết các cuộc trò chuyện đã chọn với {title}"
 msgid "Linked to {title}"
 msgstr "Đã liên kết với {title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "Liên kết với trang trạng thái"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "Liên kết có hiệu lực ngay. Để hủy liên kết, hãy đổi sản phẩm ở trang Chung của hộp thư."
@@ -12403,6 +12432,10 @@ msgstr "Liệt kê tối đa 20 origin."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "Đã xóa danh sách"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "Tên danh sách"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "Đặt tên Yuva. Trong <0>Connection</0> chọn <1>Public endpoint</1> 
 msgid "Name of the broadcast"
 msgstr "Tên thư hàng loạt"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "Tên danh sách"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Tên của hộp thư mới"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "Không rõ tên"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "Câu trả lời đã lưu mới"
 msgid "New subscribers added"
 msgstr "Người đăng ký mới được thêm"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "Người đăng ký mới sẽ hiện ở đây khi biểu mẫu đăng ký có trên trang của bạn."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "lượt đăng ký mới"
@@ -13971,6 +14016,10 @@ msgstr "Thẻ mới"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Nhóm mới"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "Mới tháng này"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "Không có thư tự động nào đang mở."
 msgid "No blocked addresses"
 msgstr "Không có địa chỉ bị chặn"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "Chưa có thư hàng loạt nào gửi tới danh sách này."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "Không có thư hàng loạt nào khớp với bộ lọc này"
@@ -14248,10 +14301,6 @@ msgstr "Không có công ty nào khớp"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Không có điều kiện: quy tắc chạy cho mọi cuộc trò chuyện mà trình kích hoạt áp dụng."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "Không có xác nhận"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "Không giới hạn"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "Không có danh sách nào khớp với “{q}”."
+msgid "No list matches this filter"
+msgstr "Không có danh sách nào khớp với bộ lọc này"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "Chưa có danh sách"
@@ -14496,10 +14546,6 @@ msgstr "Không còn trong hộp thư"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "Không tìm thấy máy chủ thư nào cho {domain}. Hãy chọn nhà cung cấp của bạn bên dưới, hoặc “Máy chủ IMAP khác” và nhập máy chủ ở bước tiếp theo."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "Chưa có danh sách gửi thư"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "Không có người đăng ký nào phù hợp"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "Chưa có người đăng ký"
+msgid "No subscriber matches this search"
+msgstr "Không có người đăng ký nào khớp với tìm kiếm này"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "Chưa có ai ở đây"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "Không ai trong {handles} thấy hộp thư này, nên không ai ở đó được thông báo."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "Không có ai trong thẻ này"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Chưa có ai trong danh sách người nhận."
@@ -14864,7 +14914,6 @@ msgstr "Không ai tham gia hay rời đi trong khoảng thời gian này."
 msgid "Nobody looks like a duplicate"
 msgstr "Không ai trông giống bản trùng lặp"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "Mở bản nháp sự cố"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "Mở một vấn đề GitHub hoặc Linear từ phản hồi và ý tưởng, hoặc liên kết vấn đề có sẵn."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "Mở một danh sách, đặt biểu mẫu đăng ký lên trang hoặc nhập các địa chỉ bạn có."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "Mở Account security"
@@ -17035,10 +17088,6 @@ msgstr "Mọi người được nhập từ tệp CSV mà không tham gia danh s
 msgid "People it already created or filled in stay."
 msgstr "Những người nó đã tạo hoặc điền sẽ được giữ lại."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "Mọi người tham gia qua biểu mẫu, nhập dữ liệu hoặc API. Sự đồng ý của từng người được ghi lại."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Mọi người chọn một trong số này khi gửi phản hồi từ các ứng dụng và trang của {name}."
@@ -17046,10 +17095,6 @@ msgstr "Mọi người chọn một trong số này khi gửi phản hồi từ 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "Mọi người đăng ký trên trang web của bạn; thư hàng loạt gửi đến danh sách."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "Quyền gửi"
 msgid "Permissions"
 msgstr "Quyền"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "Mức ưu tiên: {priority}"
 msgid "Privacy"
 msgstr "Quyền riêng tư"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "Tin nhắn chủ động"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "Đã chứng minh bằng bản ghi DNS lúc {when}."
 msgid "Provider"
 msgstr "Nhà cung cấp"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "Xóa {email}"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "Gỡ endpoint"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "Gỡ điểm cuối…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "Gỡ khỏi danh sách"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "Đang thiết lập tenant…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "Phím tắt"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Rút ngắn tìm kiếm hoặc bỏ một bộ lọc."
 
@@ -21071,8 +21122,6 @@ msgstr "Cho tôi xem"
 msgid "Show message text in the notification"
 msgstr "Hiện nội dung tin nhắn trong thông báo"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "Hiện thêm mục trùng"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "Hiện trên trang"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "Hiện trên trang tùy chọn"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "Đã hoãn cho đến khi liên hệ viết lại"
 msgid "Snoozed, back {when}"
 msgstr "Đã hoãn, quay lại {when}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "đến nay"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Để Yuva biết ngay về thay đổi. Trong Linear, mở Cài đặt › API › Webhook › Webhook mới; dán địa chỉ, chọn Issues, rồi dán khóa bí mật ký mà Linear hiển thị vào thẻ phía trên."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "Sắp xếp theo cột này"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "Đã xóa trang trạng thái"
 msgid "Status page settings"
 msgstr "Cài đặt trang trạng thái"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "Người đăng ký trang trạng thái"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "Trang trạng thái"
@@ -22375,8 +22435,6 @@ msgstr "Biểu mẫu đăng ký"
 msgid "subscribed"
 msgstr "đã đăng ký"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "Đã đăng ký"
@@ -22394,7 +22452,10 @@ msgstr "Đã đăng ký {list}"
 msgid "Subscribed to a list"
 msgstr "Đã đăng ký một danh sách"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "Người đăng ký"
 
@@ -22410,6 +22471,10 @@ msgstr "Người đăng ký"
 msgid "Subscribers added"
 msgstr "Đã thêm người đăng ký"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "Người đăng ký có thể tự tham gia và rời danh sách này"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Người đăng ký xác nhận địa chỉ qua thư trước khi nhận thông báo."
@@ -22417,6 +22482,10 @@ msgstr "Người đăng ký xác nhận địa chỉ qua thư trước khi nhậ
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "Người đăng ký xác nhận địa chỉ qua thư trước. Mỗi người chỉ nhận các thành phần họ đã chọn."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "Người đăng ký xác nhận e-mail"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "Kênh email gửi thư xác nhận và chào mừng. Nó cần một tà
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "tên miền email chưa được xác minh cho không gian làm việc này"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "Người đăng ký e-mail của trang trạng thái không liệt kê ở đây; hãy quản lý trên từng trang trạng thái."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Các phần tử dùng chat web của sản phẩm, mà sản phẩm chưa có."
@@ -23845,10 +23910,6 @@ msgstr "Liên kết tới trang ứng dụng của bạn. Nếu không có, Yuva
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "Danh sách hiện ở chế độ riêng tư nên trang không hiển thị gì. Hãy đặt công khai trong phần cài đặt."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "Danh sách gửi với tên của hộp thư này, và phản hồi cho thư của nó đến đó."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "Họ sẽ nhận được thông báo. Người duyệt sẽ là ngườ
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "Họ không nhận thư cho đến khi bấm liên kết xác nhận. Điều này chặn các đăng ký không mong muốn."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "Hộp thư này đã có trung tâm trợ giúp."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "Hộp thư này đã có một danh sách với tên này."
@@ -26018,6 +26084,10 @@ msgstr "Thử chat tại đây"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "Thử chat tại đây: tin nhắn gửi từ đây được tính là tin nhắn đầu tiên"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "Hãy thử gõ đầy đủ địa chỉ."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "Đang thử lại"
@@ -26417,14 +26487,18 @@ msgstr "đã hủy đăng ký"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "Đã hủy đăng ký"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "Đã hủy đăng ký"
 
@@ -26966,7 +27040,6 @@ msgstr "Xem trang công khai"
 msgid "Views"
 msgstr "Lượt xem"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Khả năng hiển thị"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "đang chờ"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "đang chờ"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "Đang chờ"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "Đang chờ"
 
@@ -27816,6 +27892,10 @@ msgstr "Những email được trả lời"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "Nó dành cho sản phẩm nào?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "Danh sách này dành cho sản phẩm nào?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

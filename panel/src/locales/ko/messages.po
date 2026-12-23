@@ -1106,6 +1106,10 @@ msgstr "{n, plural, other {초안 #개가 발송을 기다리고 있습니다. �
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, other {리스트 #개}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, other {이번 달 요청 #건}}"
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, other {사이트 #개}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, other {구독자 #명}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (비공개)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "최근 30일 동안 +{fresh}"
+msgid "+{fresh} this month"
+msgstr "이번 달 +{fresh}"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "새 시크릿은 한 번만 표시되며, 여기에 붙여 넣기 전까
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "새 시크릿은 한 번만 표시되며, 이벤트 손실이 없도록 이전 시크릿이 24시간 동안 계속 서명합니다."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "새 구독자는 확인 링크를 클릭하면 가입됩니다"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "추가됨"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "추가됨"
 
@@ -3449,7 +3460,6 @@ msgstr "{name}의 주소"
 msgid "Address of your {provider}"
 msgstr "{provider} 주소"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "주소 또는 이름"
@@ -4539,6 +4549,10 @@ msgstr "기록을 보존하려면 대신 목록을 보관하세요."
 msgid "Archived"
 msgstr "보관됨"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "보관된 리스트"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "이 리스트로 일괄 발송"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "답변 해제"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "필터 지우기"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "검색 지우기"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "동의를 확인해야 파일을 가져옵니다."
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "경고를 확인하고 <0>플러그인으로 만들기</0>를 선택하세요. ChatGPT가 이 서버에 스스로 등록합니다."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "확인 요청됨"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "확인 메일 발송됨"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "데이터베이스 업그레이드"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "완료"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "완료와 다시 알림 처리된 대화는 받은 편지함에서 사라지며, 잃는 것은 없습니다."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "이중 옵트인"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "이메일 코드"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "이메일 확인"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "이메일 연락처에는 평가용 링크 두 개가 담긴 짧은 이메일이 발송됩니다."
@@ -8469,6 +8486,10 @@ msgstr "복사가 끝나거나 확인이 필요하면 이메일로 알려 주세
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "이메일만"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "이메일 또는 이름"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "이메일: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "누군가 어떤 행동을 하면 저절로 나가는 이메일입니다."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "예: 개발자 소식"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "완료됨"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "발생한 알림은 모니터를 다운시키고 해결된 알림은 복구합니다."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "처음 {shown}개 표시"
@@ -9939,6 +9962,10 @@ msgstr "연락처의 첫 메시지부터 첫 공개 답변까지."
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "대화 시작부터 첫 종료까지."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "출처"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "이 스레드"
 msgid "in turn"
 msgstr "순서대로"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "사용 중"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "근무 시간에 패널이 열려 있으면 라이브 채팅에서 온라인으로 표시됩니다. 부재 중에는 온라인으로 표시되지 않습니다."
@@ -11052,7 +11075,6 @@ msgstr "Zoho Mail에서 설정 › 메일 계정 › IMAP 접근을 열고 IMAP�
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "초안으로 열립니다. 보내기 전까지 아무도 받지 않습�
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "나에게 배정된 상태로 열립니다. 첫 메시지는 거기서 작성하세요."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "구독 양식과 환경설정 페이지에 표시됩니다."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "최근 3개월"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "선택한 대화를 {title}에 연결했습니다"
 msgid "Linked to {title}"
 msgstr "{title}에 연결했습니다"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "상태 페이지와 연결됨"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "연결은 즉시 적용됩니다. 연결을 해제하려면 메일함의 일반 페이지에서 제품을 변경하세요."
@@ -12403,6 +12432,10 @@ msgstr "오리진은 최대 20개까지 나열할 수 있습니다."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "리스트를 삭제했습니다"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "리스트 이름"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "이름을 Yuva로 짓습니다. <0>연결</0>에서 <1>공개 엔드포�
 msgid "Name of the broadcast"
 msgstr "일괄 발송 이름"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "리스트 이름"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "새 받은 편지함 이름"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "이름 모름"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "새 저장된 답장"
 msgid "New subscribers added"
 msgstr "추가된 새 구독자"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "구독 양식을 사이트에 넣으면 새 구독자가 여기에 표시됩니다."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "신규 구독"
@@ -13971,6 +14016,10 @@ msgstr "새 태그"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "새 팀"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "이번 달 신규"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "열려 있는 자동 발송 메일이 없습니다."
 msgid "No blocked addresses"
 msgstr "차단된 주소 없음"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "이 리스트로 아직 일괄 발송이 나가지 않았습니다."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "이 필터와 일치하는 일괄 발송이 없습니다"
@@ -14248,10 +14301,6 @@ msgstr "일치하는 회사가 없습니다"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "조건 없음: 트리거에 해당하는 모든 대화에서 규칙이 실행됩니다."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "확인 없음"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "제한 없음"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "“{q}”와 일치하는 목록이 없습니다."
+msgid "No list matches this filter"
+msgstr "이 필터와 일치하는 리스트가 없습니다"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "아직 리스트가 없습니다"
@@ -14496,10 +14546,6 @@ msgstr "메일함에 더 이상 없음"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "{domain}의 메일 서버를 찾지 못했습니다. 아래에서 제공업체를 선택하거나 \"다른 IMAP 서버\"를 선택해 다음 단계에서 서버를 입력하세요."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "아직 메일링 리스트가 없습니다"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "일치하는 구독자가 없습니다"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "아직 구독자가 없습니다"
+msgid "No subscriber matches this search"
+msgstr "이 검색과 일치하는 구독자가 없습니다"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "아직 아무도 없습니다"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "{handles}의 누구도 이 받은 편지함을 볼 수 없어서 알림을 받는 사람이 없습니다."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "이 탭에는 아무도 없습니다"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "수신자 목록에 아직 아무도 없습니다."
@@ -14864,7 +14914,6 @@ msgstr "이 기간에는 가입하거나 탈퇴한 사람이 없습니다."
 msgid "Nobody looks like a duplicate"
 msgstr "중복으로 보이는 사람이 없습니다"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "인시던트 초안 열기"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "피드백과 아이디어에서 GitHub 또는 Linear 이슈를 만들거나, 기존 이슈를 연결하세요."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "리스트를 만들거나, 구독 양식을 사이트에 넣거나, 가진 주소를 가져오세요."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "계정 보안 열기"
@@ -17035,10 +17088,6 @@ msgstr "사람은 리스트에 가입하지 않고 CSV 파일에서 들어오므
 msgid "People it already created or filled in stay."
 msgstr "이미 만들거나 채운 사람은 그대로 유지됩니다."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "사람들은 양식, 가져오기 또는 API로 가입합니다. 각자의 동의가 기록됩니다."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "{name}의 앱과 페이지에서 피드백을 보낼 때 이 중 하나를 선택합니다."
@@ -17046,10 +17095,6 @@ msgstr "{name}의 앱과 페이지에서 피드백을 보낼 때 이 중 하나�
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "사이트에서 구독하며, 일괄 발송은 리스트로 나갑니다."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "발송 권한"
 msgid "Permissions"
 msgstr "권한"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "우선순위: {priority}"
 msgid "Privacy"
 msgstr "개인정보 보호"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "선제 메시지"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "{when}에 DNS 레코드로 증명했습니다."
 msgid "Provider"
 msgstr "제공업체"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "{email} 제거"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "엔드포인트 제거"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "엔드포인트 제거…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "리스트에서 빼기"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "테넌트를 설정하는 중…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "단축키"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "검색어를 줄이거나 필터를 하나 지우세요."
 
@@ -21071,8 +21122,6 @@ msgstr "보기"
 msgid "Show message text in the notification"
 msgstr "알림에 메시지 내용 표시"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "중복 더 보기"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "페이지에 표시"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "환경설정 페이지에 표시"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "연락처가 다시 쓸 때까지 다시 알림"
 msgid "Snoozed, back {when}"
 msgstr "다시 알림, {when}에 돌아옴"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "지금까지"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Yuva가 변경을 바로 알 수 있도록 합니다. Linear에서 설정 › API › 웹훅 › 새 웹훅을 열고 주소를 붙여 넣은 뒤 이슈를 선택하고, Linear가 보여 주는 서명 시크릿을 위 카드에 붙여 넣으세요."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "이 열 기준으로 정렬"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "상태 페이지를 삭제했습니다"
 msgid "Status page settings"
 msgstr "상태 페이지 설정"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "상태 페이지 구독자"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "상태 페이지"
@@ -22375,8 +22435,6 @@ msgstr "구독 양식"
 msgid "subscribed"
 msgstr "구독함"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "구독함"
@@ -22394,7 +22452,10 @@ msgstr "{list} 구독함"
 msgid "Subscribed to a list"
 msgstr "리스트 구독함"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "구독자"
 
@@ -22410,6 +22471,10 @@ msgstr "구독자"
 msgid "Subscribers added"
 msgstr "구독자를 추가했습니다"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "구독자가 직접 이 리스트에 가입하고 나갈 수 있습니다"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "구독자는 알림을 받기 전에 메일로 주소를 확인합니다."
@@ -22417,6 +22482,10 @@ msgstr "구독자는 알림을 받기 전에 메일로 주소를 확인합니다
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "구독자는 먼저 메일로 주소를 확인합니다. 각자 선택한 구성 요소만 받습니다."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "구독자가 이메일을 확인합니다"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "확인 메일과 환영 메일을 보내는 이메일 채널입니다. S
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "이메일 도메인이 이 워크스페이스에서 인증되지 않았습니다"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "상태 페이지의 이메일 구독자는 여기에 표시되지 않으며, 각 상태 페이지에서 관리합니다."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "이 요소는 제품의 웹 채팅을 사용하는데 아직 없습니다."
@@ -23845,10 +23910,6 @@ msgstr "앱 페이지의 링크입니다. 링크가 없으면 Yuva가 미국 App
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "리스트가 비공개 상태라 페이지에 아무것도 표시되지 않습니다. 설정에서 공개로 바꾸세요."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "리스트는 이 받은 편지함의 이름으로 발송되며, 그 메일에 대한 답장은 여기로 옵니다."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "알림이 갑니다. 승인하는 사람이 예약합니다."
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "확인 링크를 클릭하기 전에는 메일을 받지 않습니다. 원치 않는 가입을 막아 줍니다."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "이 받은 편지함에는 이미 도움말 센터가 있습니다."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "이 받은 편지함에 같은 이름의 리스트가 이미 있습니다."
@@ -26018,6 +26084,10 @@ msgstr "여기서 채팅 체험하기"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "여기서 채팅을 사용해 보세요. 여기서 보낸 메시지는 첫 메시지로 집계됩니다"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "전체 주소를 입력해 보세요."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "다시 시도 중"
@@ -26417,14 +26487,18 @@ msgstr "구독 취소함"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "구독 취소됨"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "구독 취소됨"
 
@@ -26966,7 +27040,6 @@ msgstr "공개 페이지 보기"
 msgid "Views"
 msgstr "조회"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "공개 범위"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "대기 중"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "대기 중"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "대기 중"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "대기 중"
 
@@ -27816,6 +27892,10 @@ msgstr "답변하는 메일"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "어느 제품용인가요?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "이 리스트는 어떤 제품용인가요?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

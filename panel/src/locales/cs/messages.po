@@ -1106,6 +1106,10 @@ msgstr "{n, plural, one {# koncept čeká na odeslání, již {age}.} few {# kon
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, one {# seznam} few {# seznamy} many {# seznamu} other {# seznamů}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, one {# požadavek tento měsíc} few {# požadavky tento mě
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# web} few {# weby} many {# webu} other {# webů}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, one {# odběratel} few {# odběratelé} many {# odběratele} other {# odběratelů}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (soukromé)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "+{fresh} za posledních 30 dní"
+msgid "+{fresh} this month"
+msgstr "+{fresh} tento měsíc"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "Nové tajemství se zobrazí jen jednou; webhooky z GitHubu jsou odmít�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Nové tajemství se zobrazí jen jednou; staré podepisuje dalších 24 hodin, aby se neztratila žádná událost."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "Nový odběratel se přidá po kliknutí na potvrzovací odkaz"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "přidáno"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "Přidáno"
 
@@ -3449,7 +3460,6 @@ msgstr "Adresa uživatele {name}"
 msgid "Address of your {provider}"
 msgstr "Adresa vašeho {provider}"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "Adresa nebo jméno"
@@ -4539,6 +4549,10 @@ msgstr "Seznam raději archivujte, záznamy tak zůstanou."
 msgid "Archived"
 msgstr "Archivováno"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "Archivované skupiny"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "Hromadná zpráva tomuto seznamu"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "Vymazat odpověď"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Zrušit filtry"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "Vymazat hledání"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "Potvrďte souhlas, abyste soubor importovali."
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "Potvrďte varování a vyberte <0>Create as a plugin</0>. ChatGPT se zaregistruje na tomto serveru."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "Vyžádáno potvrzení"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "potvrzovací e-mail odeslán"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "Upgrade databáze"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "Hotovo"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Hotové a odložené konverzace opouštějí vaši schránku; nic se neztratí."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "Dvojí potvrzení"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "Kód z e-mailu"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "Potvrzení e-mailem"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "Kontakty z e-mailu dostanou krátký e-mail se dvěma odkazy pro hodnocení."
@@ -8469,6 +8486,10 @@ msgstr "Pošlete mi e-mail, až kopírování skončí nebo bude potřebovat poz
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "Jen e-mail"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "E-mail nebo jméno"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "E-mail: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "E-maily, které odcházejí samy, když někdo něco udělá."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "např. Novinky pro vývojáře"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "Dokončeno"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Spuštěné výstrahy monitor vyřadí, vyřešené ho obnoví."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Zobrazeno prvních {shown}"
@@ -9939,6 +9962,10 @@ msgstr "Od první zprávy kontaktu do první veřejné odpovědi."
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "Od začátku konverzace do jejího prvního uzavření."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "Odkud"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "V tomto vlákně"
 msgid "in turn"
 msgstr "postupně"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "Používané"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "V pracovní době a s otevřeným panelem se v živých chatech zobrazujete jako online. Když jste pryč, nikdy se jako online nezobrazujete."
@@ -11052,7 +11075,6 @@ msgstr "V Zoho Mail otevřete Settings › Mail accounts › IMAP access a zapn�
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "Otevře se jako koncept; nikdo ji nedostane, dokud ji neodešlete."
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Otevře se přiřazená vám; napište tam první zprávu."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "Zobrazí se ve formuláři k odběru a na stránce předvoleb."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "Poslední 3 měsíce"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "Vybrané konverzace byly propojeny s incidentem {title}"
 msgid "Linked to {title}"
 msgstr "Propojeno s incidentem {title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "Propojeno se stavovou stránkou"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "Propojení se projeví okamžitě. Chcete-li ho zrušit, změňte produkt na obecné stránce schránky."
@@ -12403,6 +12432,10 @@ msgstr "Uveďte nejvýše 20 originů."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "Skupina smazána"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "Název skupiny"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "Pojmenujte ji Yuva. V části <0>Connection</0> zvolte <1>Public endpoin
 msgid "Name of the broadcast"
 msgstr "Název hromadné zprávy"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "Název skupiny"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Název nové schránky"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "Jméno neznámé"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "Nová uložená odpověď"
 msgid "New subscribers added"
 msgstr "Noví odběratelé přidáni"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "Noví odběratelé se tu objeví, jakmile bude formulář k odběru na vašem webu."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "nové odběry"
@@ -13971,6 +14016,10 @@ msgstr "Nový štítek"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Nový tým"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "Nově tento měsíc"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "Žádná automatická pošta není otevřená."
 msgid "No blocked addresses"
 msgstr "Žádné blokované adresy"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "Do této skupiny zatím nešla žádná hromadná zpráva."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "Tomuto filtru neodpovídá žádná hromadná zpráva"
@@ -14248,10 +14301,6 @@ msgstr "Žádná firma neodpovídá"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Žádné podmínky: pravidlo se spustí pro každou konverzaci, na kterou spouštěč sedí."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "Bez potvrzení"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "Bez limitu"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "Žádný seznam neodpovídá „{q}“."
+msgid "No list matches this filter"
+msgstr "Tomuto filtru neodpovídá žádná skupina"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "Zatím žádná skupina"
@@ -14496,10 +14546,6 @@ msgstr "Už není ve schránce"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "Pro {domain} nebyl nalezen žádný poštovní server. Vyberte níže svého poskytovatele, nebo „Jiný server IMAP“ a server zadejte v dalším kroku."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "Zatím žádné e-mailové skupiny"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "Nic neodpovídá hledání"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "Zatím žádní odběratelé"
+msgid "No subscriber matches this search"
+msgstr "Tomuto hledání neodpovídá žádný odběratel"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "Zatím tu nikdo není"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "Nikdo z {handles} tuto schránku nevidí, takže tam nikdo nedostane upozornění."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "Na této kartě nikdo není"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Na seznamu příjemců zatím nikdo není."
@@ -14864,7 +14914,6 @@ msgstr "V tomto okně se nikdo nepřipojil ani neodešel."
 msgid "Nobody looks like a duplicate"
 msgstr "Nikdo nevypadá jako duplicita"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "Otevřít koncept incidentu"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "Otevřete problém na GitHubu nebo v Linearu ze zpětné vazby a nápadů, nebo propojte existující."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "Založte skupinu, vložte formulář k odběru na web nebo importujte adresy, které máte."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "Otevřít Zabezpečení účtu"
@@ -17035,10 +17088,6 @@ msgstr "Lidé přicházejí ze souboru CSV bez přidání do seznamu, takže se 
 msgid "People it already created or filled in stay."
 msgstr "Lidé, které už vytvořil nebo doplnil, zůstanou."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "Lidé se přihlašují přes vaše formuláře, importem nebo přes API. Souhlas každého se zaznamená."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Lidé si jednu z nich vyberou, když posílají zpětnou vazbu z aplikací a stránek {name}."
@@ -17046,10 +17095,6 @@ msgstr "Lidé si jednu z nich vyberou, když posílají zpětnou vazbu z aplikac
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "Lidé se přihlašují k odběru na vašem webu; hromadné zprávy jdou skupině."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "Oprávnění k odesílání"
 msgid "Permissions"
 msgstr "Oprávnění"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "Priorita: {priority}"
 msgid "Privacy"
 msgstr "Soukromí"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "Proaktivní zprávy"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "Ověřeno záznamem DNS {when}."
 msgid "Provider"
 msgstr "Poskytovatel"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "Odebrat {email}"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "Odebrat koncový bod"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "Odebrat koncový bod…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "Odebrat ze skupiny"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "Nastavuje se tenant…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "Zkratka"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Zkraťte hledání nebo odeberte filtr."
 
@@ -21071,8 +21122,6 @@ msgstr "Ukažte mi"
 msgid "Show message text in the notification"
 msgstr "Zobrazit text zprávy v oznámení"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "Zobrazit další duplicity"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "Zobrazit na stránce"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "Zobrazit na stránce předvoleb"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "Odloženo, dokud kontakt znovu nenapíše"
 msgid "Snoozed, back {when}"
 msgstr "Odloženo, vrátí se {when}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "zatím"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Aby se Yuva o změně dozvěděla hned. V Linearu otevřete Settings › API › Webhooks › New webhook; vložte adresu, vyberte Issues a podpisové tajemství, které Linear zobrazí, vložte do karty výše."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "Seřadit podle tohoto sloupce"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "Stránka stavu smazána"
 msgid "Status page settings"
 msgstr "Nastavení stavové stránky"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "Odběratelé stavových stránek"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "Stavové stránky"
@@ -22375,8 +22435,6 @@ msgstr "Formulář k odběru"
 msgid "subscribed"
 msgstr "přihlášen(a) k odběru"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "Přihlášen(a) k odběru"
@@ -22394,7 +22452,10 @@ msgstr "Přihlášen(a) k odběru {list}"
 msgid "Subscribed to a list"
 msgstr "Přihlášen(a) k odběru seznamu"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "Odběratel"
 
@@ -22410,6 +22471,10 @@ msgstr "Odběratelé"
 msgid "Subscribers added"
 msgstr "Odběratelé přidáni"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "Odběratelé se do této skupiny mohou sami přihlásit i odhlásit"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Odběratelé před prvním oznámením potvrdí svou adresu e-mailem."
@@ -22417,6 +22482,10 @@ msgstr "Odběratelé před prvním oznámením potvrdí svou adresu e-mailem."
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "Odběratelé nejdřív potvrdí svou adresu e-mailem. Každý dostane jen komponenty, které si vybral."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "Odběratelé potvrdí svůj e-mail"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "E-mailový kanál, který odesílá potvrzovací a uvítací zprávy. Po
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "doména e-mailu není pro tento pracovní prostor ověřena"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "E-mailoví odběratelé stavových stránek se zde nezobrazují; spravujte je na každé stavové stránce."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Prvky používají webový chat produktu a ten zatím žádný nemá."
@@ -23845,10 +23910,6 @@ msgstr "Odkaz na stránku vaší aplikace. Bez něj Yuva hledá v americkém App
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "Seznam je nyní soukromý, takže stránka nic nezobrazuje. Nastavte ho v nastavení jako veřejný."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "Skupina odesílá jménem této schránky a odpovědi na její zprávy dorazí tam."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "Dostanou upozornění. Kdo ji schválí, ten ji naplánuje."
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "Nedostanou žádný e-mail, dokud nekliknou na potvrzovací odkaz. Zabrání to nechtěným registracím."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "Tato schránka už má centrum nápovědy."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "Tato schránka už má skupinu s tímto názvem."
@@ -26018,6 +26084,10 @@ msgstr "Vyzkoušejte chat zde"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "Vyzkoušejte chat zde: zpráva odeslaná odsud se počítá jako první zpráva"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "Zkuste napsat celou adresu."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "Zkouší se znovu"
@@ -26417,14 +26487,18 @@ msgstr "odhlášen(a) z odběru"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "Odhlášeno"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "Odhlášeno"
 
@@ -26966,7 +27040,6 @@ msgstr "Zobrazit veřejnou stránku"
 msgid "Views"
 msgstr "Zobrazení"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Viditelnost"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "čeká"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "čeká"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "Čeká"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "Čeká"
 
@@ -27816,6 +27892,10 @@ msgstr "Na které e-maily odpovídá"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "Pro který produkt to je?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "Pro který produkt je skupina?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

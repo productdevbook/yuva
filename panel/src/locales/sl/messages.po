@@ -1106,6 +1106,10 @@ msgstr "{n, plural, one {# osnutek čaka na pošiljanje že {age}.} two {# osnut
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, one {# seznam} two {# seznama} few {# seznami} other {# seznamov}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, one {# zahtevek ta mesec} two {# zahtevka ta mesec} few {# z
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# spletno mesto} two {# spletni mesti} few {# spletna mesta} other {# spletnih mest}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, one {# naročnik} two {# naročnika} few {# naročniki} other {# naročnikov}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (zasebno)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "+{fresh} v zadnjih 30 dneh"
+msgid "+{fresh} this month"
+msgstr "+{fresh} ta mesec"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "Nova skrivnost se pokaže samo enkrat; webhooki GitHub so zavrnjeni, dok
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Nova skrivnost se pokaže samo enkrat; stara podpisuje še 24 ur, da se noben dogodek ne izgubi."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "Nov naročnik se pridruži, ko klikne povezavo za potrditev"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "dodano"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "Dodano"
 
@@ -3449,7 +3460,6 @@ msgstr "Naslov: {name}"
 msgid "Address of your {provider}"
 msgstr "Naslov vašega {provider}"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "Naslov ali ime"
@@ -4539,6 +4549,10 @@ msgstr "Seznam raje arhivirajte, da zapisi ostanejo."
 msgid "Archived"
 msgstr "Arhivirano"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "Arhivirani seznami"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "Pošlji množično sporočilo temu seznamu"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "Počisti odgovor"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Počisti filtre"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "Počisti iskanje"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "Potrdite soglasje za uvoz datoteke."
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "Potrdite opozorilo in izberite <0>Create as a plugin</0>. ChatGPT se registrira na tem strežniku."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "Zahtevana potrditev"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "e-pošta za potrditev poslana"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "Nadgradnja podatkovne baze"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "Končano"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Končano in odloženo zapustita nabiralnik; nič se ne izgubi."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "Dvojna potrditev"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "Koda iz e-pošte"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "Potrditev po e-pošti"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "Stiki po e-pošti dobijo kratko e-sporočilo z dvema povezavama za oceno."
@@ -8469,6 +8486,10 @@ msgstr "Pošlji mi e-sporočilo, ko se kopiranje konča ali potrebuje pozornost"
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "Samo e-pošta"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "E-pošta ali ime"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "E-pošta: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "E-sporočila, ki odidejo sama, ko nekdo nekaj naredi."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "npr. Novice za razvijalce"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "Končano"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Sprožena opozorila monitor ustavijo, rešena ga obnovijo."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Prikazanih prvih {shown}"
@@ -9939,6 +9962,10 @@ msgstr "Od prvega sporočila stika do prvega javnega odgovora."
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "Od začetka pogovora do prvega zaprtja."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "Od kod"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "V tej niti"
 msgid "in turn"
 msgstr "po vrsti"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "V uporabi"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "V delovnem času, z odprto ploščo, se v klepetih v živo prikazujete kot dosegljivi. Ko ste odsotni, se nikoli ne prikažete kot dosegljivi."
@@ -11052,7 +11075,6 @@ msgstr "V Zoho Mail odprite Settings › Mail accounts › IMAP access in vklopi
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "Odpre se kot osnutek; nihče ga ne dobi, dokler ga ne pošljete."
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Odpre se dodeljena vam; tam napišite prvo sporočilo."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "Prikaže se v obrazcu za naročnino in na strani nastavitev."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "Zadnji 3 meseci"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "Izbrani pogovori so povezani z incidentom {title}"
 msgid "Linked to {title}"
 msgstr "Povezano z incidentom {title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "Povezan s stranjo stanja"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "Povezava začne veljati takoj. Če jo želite prekiniti, spremenite izdelek na strani Splošno poštnega predala."
@@ -12403,6 +12432,10 @@ msgstr "Navedite največ 20 originov."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "Seznam izbrisan"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "Ime seznama"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "Poimenujte ga Yuva. Pod <0>Connection</0> izberite <1>Public endpoint</1
 msgid "Name of the broadcast"
 msgstr "Ime množičnega sporočila"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "Ime seznama"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Ime novega nabiralnika"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "Ime neznano"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "Nov shranjeni odgovor"
 msgid "New subscribers added"
 msgstr "Novi naročniki dodani"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "Novi naročniki se prikažejo tukaj, ko bo obrazec za naročnino na vaši strani."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "nove naročnine"
@@ -13971,6 +14016,10 @@ msgstr "Nova oznaka"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Nova ekipa"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "Novi ta mesec"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "Ni odprte samodejne pošte."
 msgid "No blocked addresses"
 msgstr "Ni blokiranih naslovov"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "Na ta seznam še ni šlo nobeno množično sporočilo."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "Temu filtru ne ustreza nobeno množično sporočilo"
@@ -14248,10 +14301,6 @@ msgstr "Nobeno podjetje ne ustreza"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Brez pogojev: pravilo se izvede za vsak pogovor, ki ga sproženec pokriva."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "Brez potrditve"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "Brez omejitve"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "Noben seznam se ne ujema z »{q}«."
+msgid "No list matches this filter"
+msgstr "Temu filtru ne ustreza noben seznam"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "Še ni seznama"
@@ -14496,10 +14546,6 @@ msgstr "Ni več v nabiralniku"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "Za {domain} ni bil najden noben poštni strežnik. Spodaj izberite svojega ponudnika ali »Drug strežnik IMAP« in strežnik vnesite v naslednjem koraku."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "Še ni poštnih seznamov"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "Noben naročnik ne ustreza"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "Še ni naročnikov"
+msgid "No subscriber matches this search"
+msgstr "Temu iskanju ne ustreza noben naročnik"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "Tu še nikogar ni"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "Nihče iz {handles} ne vidi tega nabiralnika, zato tam nihče ne dobi obvestila."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "Na tem zavihku ni nikogar"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Na seznamu prejemnikov še nikogar ni."
@@ -14864,7 +14914,6 @@ msgstr "V tem obdobju se nihče ni pridružil ali odšel."
 msgid "Nobody looks like a duplicate"
 msgstr "Nihče ne izgleda kot dvojnik"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "Odpri osnutek incidenta"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "Odprite nalogo GitHub ali Linear iz povratne informacije ali ideje ali povežite obstoječo."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "Odprite seznam, postavite obrazec za naročnino na stran ali uvozite naslove, ki jih imate."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "Odpri Varnost računa"
@@ -17035,10 +17088,6 @@ msgstr "Osebe se iz datoteke CSV uvozijo brez pridružitve seznamu, zato se sogl
 msgid "People it already created or filled in stay."
 msgstr "Osebe, ki jih je že ustvaril ali izpolnil, ostanejo."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "Ljudje se pridružijo prek vaših obrazcev, uvoza ali API-ja. Privolitev vsakega se zabeleži."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Osebe izberejo eno od teh, ko pošljejo povratno informacijo iz aplikacij in strani izdelka {name}."
@@ -17046,10 +17095,6 @@ msgstr "Osebe izberejo eno od teh, ko pošljejo povratno informacijo iz aplikaci
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "Ljudje se naročijo na vašem spletnem mestu; množična sporočila gredo na seznam."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "Dovoljenje za pošiljanje"
 msgid "Permissions"
 msgstr "Dovoljenja"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "Prednost: {priority}"
 msgid "Privacy"
 msgstr "Zasebnost"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "Proaktivna sporočila"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "Potrjeno z zapisom DNS {when}."
 msgid "Provider"
 msgstr "Ponudnik"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "Odstrani {email}"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "Odstrani končno točko"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "Odstrani končno točko…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "Odstrani s seznama"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "Nastavljanje najemnika …"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "Bližnjica"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Skrajšajte iskanje ali odstranite filter."
 
@@ -21071,8 +21122,6 @@ msgstr "Pokaži mi"
 msgid "Show message text in the notification"
 msgstr "Prikaži besedilo sporočila v obvestilu"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "Pokaži več dvojnikov"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "Pokaži na strani"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "Prikaži na strani nastavitev"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "Odloženo, dokler stik ne napiše znova"
 msgid "Snoozed, back {when}"
 msgstr "Odloženo, vrne se {when}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "doslej"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Da Yuva takoj izve za spremembo. V Linearu odprite Settings › API › Webhooks › New webhook; prilepite naslov, izberite Issues, nato prilepite podpisno skrivnost, ki jo prikaže Linear, v kartico zgoraj."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "Razvrsti po tem stolpcu"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "Stran stanja izbrisana"
 msgid "Status page settings"
 msgstr "Nastavitve strani stanja"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "Naročniki strani stanja"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "Strani stanja"
@@ -22375,8 +22435,6 @@ msgstr "Naročniški obrazec"
 msgid "subscribed"
 msgstr "naročen"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "Naročen(a)"
@@ -22394,7 +22452,10 @@ msgstr "Naročen(a) na {list}"
 msgid "Subscribed to a list"
 msgstr "Naročil(a) se je na seznam"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "Naročnik"
 
@@ -22410,6 +22471,10 @@ msgstr "Naročniki"
 msgid "Subscribers added"
 msgstr "Naročniki dodani"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "Naročniki se lahko sami pridružijo seznamu in ga zapustijo"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Naročniki pred prejemom obvestil potrdijo svoj naslov po e-pošti."
@@ -22417,6 +22482,10 @@ msgstr "Naročniki pred prejemom obvestil potrdijo svoj naslov po e-pošti."
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "Naročniki najprej potrdijo naslov po e-pošti. Vsak prejme samo komponente, ki jih je izbral."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "Naročniki potrdijo svojo e-pošto"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "E-poštni kanal, ki pošilja potrditvena in pozdravna sporočila. Potreb
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "domena e-pošte ni preverjena za ta delovni prostor"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "E-poštni naročniki strani stanja tukaj niso navedeni; upravljajte jih na vsaki strani stanja."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Elementi uporabljajo spletni klepet izdelka, ta pa še ne obstaja."
@@ -23845,10 +23910,6 @@ msgstr "Povezava do strani vaše aplikacije. Brez nje Yuva v ameriški App Store
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "Seznam je zdaj zaseben, zato stran ne prikazuje ničesar. V nastavitvah ga nastavite kot javnega."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "Seznam pošilja v imenu tega nabiralnika, odgovori na njegova sporočila pa pristanejo tam."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "Dobijo obvestilo. Kdor potrdi, ga načrtuje."
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "Dokler ne kliknejo povezave za potrditev, ne dobijo pošte. To prepreči neželene prijave."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "Ta nabiralnik že ima center za pomoč."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "Ta nabiralnik že ima seznam s tem imenom."
@@ -26018,6 +26084,10 @@ msgstr "Preizkusite klepet tukaj"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "Preizkusite klepet tukaj: sporočilo, poslano od tu, se šteje za prvo sporočilo"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "Poskusite vpisati celoten naslov."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "Ponovni poskus"
@@ -26417,14 +26487,18 @@ msgstr "odjavljen"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "Odjavljeni"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "Odjavljeni"
 
@@ -26966,7 +27040,6 @@ msgstr "Poglej javno stran"
 msgid "Views"
 msgstr "Ogledi"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Vidnost"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "čaka"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "čaka"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "Čaka"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "Čaka"
 
@@ -27816,6 +27892,10 @@ msgstr "Na katera e-poštna sporočila odgovarja"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "Za kateri izdelek je?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "Za kateri izdelek je seznam?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

@@ -1,8 +1,10 @@
+import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import { ListEmpty, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import { ListPager, usePager } from "@/components/ListControls"
 import { Button } from "@/components/ui/button"
 import { useSubscriptions } from "@/features/broadcasts/listQueries"
 import { useComponentNames } from "@/features/broadcasts/lists/queries"
@@ -10,7 +12,7 @@ import { SubscriberBulk } from "@/features/broadcasts/lists/SubscriberBulk"
 import { SubscriberSheet } from "@/features/broadcasts/lists/SubscriberSheet"
 import { SubscriberTable } from "@/features/broadcasts/lists/SubscriberTable"
 import { useListCursor } from "@/features/inbox/listCursor"
-import { useNumber } from "@/features/broadcasts/numbers"
+import { useSort } from "@/features/broadcasts/useSort"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -27,7 +29,6 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
   const { t } = useLingui()
   const text = useEnumText()
   const { canManage } = useSession()
-  const num = useNumber()
   const { params, set } = useAddress()
   const [show, setShow] = useState<Show>("all")
   const [query, setQuery] = useState("")
@@ -36,14 +37,24 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
   const input = useRef<HTMLInputElement>(null)
   const names = useComponentNames(list)
   const subs = useSubscriptions(list.id, show === "all" ? "" : show, q)
-  const items = subs.data?.pages.flatMap((p) => p.items) ?? []
+  const loaded = subs.data?.pages.flatMap((p) => p.items) ?? []
+  const sort = useSort(loaded, { person: { by: (s) => s.email } })
+  const items = sort.rows
+  const known =
+    show === "all" ? list.counts.subscribed + list.counts.pending + list.counts.unsubscribed : list.counts[show]
+  const pager = usePager(items, {
+    size: 25,
+    total: q ? undefined : known,
+    more: !!subs.hasNextPage,
+    loadMore: () => void subs.fetchNextPage(),
+    scope: `${list.id}|${show}|${q}|${sort.key}`,
+  })
   const opened = params.get("subscriber")
   const open = (id: string) => set({ subscriber: id })
   const selectable = canManage && !list.archived_at
   const selection = useSelection(selectable ? items.map((s) => s.id) : [], `${list.id}|${show}|${q}`)
-  const { cursorId, moveCursor, openCursor } = useListCursor(items, null, open, !opened, table, true, true)
+  const { cursorId, moveCursor, openCursor } = useListCursor(pager.rows, null, open, !opened, table, true, true)
   useHotkeys({ Escape: selection.count > 0 ? selection.stop : onBack })
-  const filtered = show !== "all" || !!q
   usePageActions(
     {
       title: t`Subscribers`,
@@ -68,7 +79,6 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
     },
     !opened
   )
-  const shown = num(items.length)
   return (
     <div ref={table} className="flex flex-col gap-4">
       <ListFrame>
@@ -84,7 +94,7 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
             },
             ...SUBSCRIPTION_STATES.map((s) => ({
               key: s,
-              label: s === "pending" ? t`Waiting` : text.subscription[s],
+              label: text.subscription[s],
               count: list.counts[s],
               onPick: () => setShow(s),
             })),
@@ -94,7 +104,7 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
           <ListSearch
             input={input}
             label={t`Search subscribers`}
-            placeholder={t`Address or name`}
+            placeholder={t`E-mail or name`}
             value={query}
             onChange={setQuery}
             onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
@@ -107,34 +117,41 @@ export function Subscribers({ list, onBack }: { list: MailingList; onBack: () =>
         ) : subs.isPending ? (
           <ListTable label={t`Subscribers`} columns={[]} rows={[]} rowKey={String} loading />
         ) : items.length === 0 ? (
-          <ListEmpty
-            title={filtered ? <Trans>Nobody matches.</Trans> : <Trans>No subscribers yet</Trans>}
-            text={!filtered && !names && <Trans>People subscribe on your site; broadcasts go to the list.</Trans>}
-          />
+          q ? (
+            <ListEmpty
+              title={<Trans>No subscriber matches this search</Trans>}
+              text={<Trans>Try typing the whole address.</Trans>}
+              action={
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setQuery("")
+                    setShow("all")
+                  }}
+                >
+                  <Trans>Clear the filters</Trans>
+                </Button>
+              }
+            />
+          ) : (
+            <ListEmpty
+              title={<Trans>Nobody in this tab</Trans>}
+              text={!names && <Trans>New subscribers show here once the subscription form is on your site.</Trans>}
+            />
+          )
         ) : (
           <SubscriberTable
-            rows={items}
+            rows={pager.rows}
             names={names}
+            sort={sort.column}
             cursorId={cursorId}
             selection={selectable ? selection : undefined}
             bulk={selectable && <SubscriberBulk listId={list.id} items={items} selection={selection} />}
             onOpen={open}
           />
         )}
-        {items.length > 0 && subs.hasNextPage && (
-          <ListFoot
-            range={<Trans>First {shown} shown</Trans>}
-            page={
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={subs.isFetchingNextPage}
-                onClick={() => void subs.fetchNextPage()}
-              >
-                <Trans>Show more</Trans>
-              </Button>
-            }
-          />
+        {!subs.isPending && !(subs.error && !subs.data) && (
+          <ListPager pager={pager} count={(n) => plural(n, { one: "# subscriber", other: "# subscribers" })} />
         )}
       </ListFrame>
       {opened && (

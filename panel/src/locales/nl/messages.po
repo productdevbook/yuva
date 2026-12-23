@@ -1106,6 +1106,10 @@ msgstr "{n, plural, one {# concept wacht al {age} om verzonden te worden.} other
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, one {# lijst} other {# lijsten}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, one {# verzoek deze maand} other {# verzoeken deze maand}}"
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# site} other {# sites}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, one {# abonnee} other {# abonnees}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (privé)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "+{fresh} in de afgelopen 30 dagen"
+msgid "+{fresh} this month"
+msgstr "+{fresh} deze maand"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "Een nieuw geheim wordt één keer getoond; de webhooks van GitHub worden
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Een nieuw geheim wordt één keer getoond; het oude blijft nog 24 uur ondertekenen zodat geen gebeurtenis verloren gaat."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "Een nieuwe abonnee doet mee na een klik op de bevestigingslink"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "toegevoegd"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "Toegevoegd"
 
@@ -3449,7 +3460,6 @@ msgstr "Adres van {name}"
 msgid "Address of your {provider}"
 msgstr "Adres van je {provider}"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "Adres of naam"
@@ -4539,6 +4549,10 @@ msgstr "Archiveer de lijst liever, dan blijven de registraties bewaard."
 msgid "Archived"
 msgstr "Gearchiveerd"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "Gearchiveerde lijsten"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "Mailing naar deze lijst"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "Het antwoord wissen"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Filters wissen"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "De zoekopdracht wissen"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "Bevestig de toestemming om het bestand te importeren."
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "Bevestig de waarschuwing en selecteer <0>Create as a plugin</0>. ChatGPT registreert zichzelf bij deze server."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "Bevestiging gevraagd"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "bevestigingsmail verstuurd"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "Database-upgrade"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "Klaar"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Afgeronde en uitgestelde verlaten je mailbox; er gaat niets verloren."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "Double opt-in"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "E-mailcode"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "Bevestiging per e-mail"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "E-mailcontacten krijgen een korte e-mail met twee links voor de beoordeling."
@@ -8469,6 +8486,10 @@ msgstr "Mail me wanneer het kopiëren eindigt of aandacht nodig heeft"
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "Alleen e-mail"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "E-mail of naam"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "E-mail: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "E-mails die vanzelf uitgaan wanneer iemand iets doet."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "bijv. Ontwikkelaarsnieuws"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "Afgerond"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Actieve alerts laten de monitor uitvallen, opgeloste herstellen hem."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "De eerste {shown} worden getoond"
@@ -9939,6 +9962,10 @@ msgstr "Van het eerste bericht van de contactpersoon tot het eerste openbare ant
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "Van het begin van het gesprek tot de eerste sluiting."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "Herkomst"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "In deze draad"
 msgid "in turn"
 msgstr "om de beurt"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "In gebruik"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "Binnen werktijd verschijn je met het paneel open als online in livechats. Terwijl je afwezig bent, verschijn je nooit als online."
@@ -11052,7 +11075,6 @@ msgstr "Open in Zoho Mail Instellingen › Mailaccounts › IMAP-toegang en zet 
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "Hij opent als concept; niemand krijgt hem tot je hem verstuurt."
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Hij opent aan jou toegewezen; schrijf daar het eerste bericht."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "Staat op het aanmeldformulier en de voorkeurenpagina."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "Laatste 3 maanden"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "Geselecteerde gesprekken gekoppeld aan {title}"
 msgid "Linked to {title}"
 msgstr "Gekoppeld aan {title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "Gekoppeld aan de statuspagina"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "Koppelen werkt meteen. Om te ontkoppelen wijzig je het product op de pagina Algemeen van de mailbox."
@@ -12403,6 +12432,10 @@ msgstr "Noem maximaal 20 origins."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "Lijst verwijderd"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "Lijstnaam"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "Noem hem Yuva. Kies onder <0>Connection</0> <1>Public endpoint</1> en pl
 msgid "Name of the broadcast"
 msgstr "Naam van de mailing"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "Naam van de lijst"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Naam van de nieuwe mailbox"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "Naam onbekend"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "Nieuw opgeslagen antwoord"
 msgid "New subscribers added"
 msgstr "Nieuwe abonnees toegevoegd"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "Nieuwe abonnees verschijnen hier zodra het aanmeldformulier op je site staat."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "nieuwe abonnementen"
@@ -13971,6 +14016,10 @@ msgstr "Nieuwe tag"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Nieuw team"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "Nieuw deze maand"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "Er staat geen automatische e-mail open."
 msgid "No blocked addresses"
 msgstr "Geen geblokkeerde adressen"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "Er is nog geen mailing naar deze lijst gegaan."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "Geen mailing past bij dit filter"
@@ -14248,10 +14301,6 @@ msgstr "Geen bedrijf komt overeen"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Geen voorwaarden: de regel draait voor elk gesprek waar de trigger bij past."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "Geen bevestiging"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "Geen limiet"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "Geen lijst komt overeen met ‘{q}’."
+msgid "No list matches this filter"
+msgstr "Geen lijst past bij dit filter"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "Nog geen lijst"
@@ -14496,10 +14546,6 @@ msgstr "Niet meer in de mailbox"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "Er is geen mailserver gevonden voor {domain}. Kies hieronder je provider, of “Andere IMAP-server” en voer de server in bij de volgende stap."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "Nog geen mailinglijsten"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "Geen abonnee gevonden"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "Nog geen abonnees"
+msgid "No subscriber matches this search"
+msgstr "Geen abonnee past bij deze zoekopdracht"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "Nog niemand hier"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "Niemand in {handles} ziet deze mailbox, dus daar krijgt niemand een melding."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "Niemand in dit tabblad"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Er staat nog niemand op de lijst met ontvangers."
@@ -14864,7 +14914,6 @@ msgstr "In deze periode is niemand toegetreden of vertrokken."
 msgid "Nobody looks like a duplicate"
 msgstr "Niemand lijkt een duplicaat"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "Een conceptincident openen"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "Open een GitHub- of Linear-issue vanuit feedback en ideeën, of koppel een bestaande."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "Open een lijst, zet het aanmeldformulier op je site of importeer de adressen die je hebt."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "Accountbeveiliging openen"
@@ -17035,10 +17088,6 @@ msgstr "Mensen komen uit een CSV-bestand binnen zonder zich bij een lijst aan te
 msgid "People it already created or filled in stay."
 msgstr "Mensen die het al heeft aangemaakt of ingevuld, blijven."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "Mensen schrijven zich in via je formulieren, een import of de API. Van iedereen wordt de toestemming vastgelegd."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Mensen kiezen er een van wanneer ze feedback sturen vanuit de apps en pagina's van {name}."
@@ -17046,10 +17095,6 @@ msgstr "Mensen kiezen er een van wanneer ze feedback sturen vanuit de apps en pa
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "Mensen melden zich aan op je site; mailings gaan naar de lijst."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "Toestemming om te verzenden"
 msgid "Permissions"
 msgstr "Machtigingen"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "Prioriteit: {priority}"
 msgid "Privacy"
 msgstr "Privacy"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "Proactieve berichten"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "Op {when} bewezen met het DNS-record."
 msgid "Provider"
 msgstr "Aanbieder"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "{email} verwijderen"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "Endpoint verwijderen"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "Eindpunt verwijderen…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "Van de lijst halen"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "De tenant instellen…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "Sneltoets"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Maak de zoekopdracht korter of haal een filter weg."
 
@@ -21071,8 +21122,6 @@ msgstr "Toon mij"
 msgid "Show message text in the notification"
 msgstr "Berichttekst tonen in de melding"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "Meer duplicaten tonen"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "Op de pagina tonen"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "Tonen op de voorkeurenpagina"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "Uitgesteld tot de contactpersoon weer schrijft"
 msgid "Snoozed, back {when}"
 msgstr "Uitgesteld, terug {when}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "tot nu toe"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Zodat Yuva meteen van een wijziging hoort. Open in Linear Settings › API › Webhooks › New webhook; plak het adres, selecteer Issues en plak daarna het ondertekeningsgeheim dat Linear toont in de kaart hierboven."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "Op deze kolom sorteren"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "Statuspagina verwijderd"
 msgid "Status page settings"
 msgstr "Instellingen van de statuspagina"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "Abonnees van statuspagina’s"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "Statuspagina's"
@@ -22375,8 +22435,6 @@ msgstr "Aanmeldformulier"
 msgid "subscribed"
 msgstr "geabonneerd"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "Aangemeld"
@@ -22394,7 +22452,10 @@ msgstr "Geabonneerd op {list}"
 msgid "Subscribed to a list"
 msgstr "Geabonneerd op een lijst"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "Abonnee"
 
@@ -22410,6 +22471,10 @@ msgstr "Abonnees"
 msgid "Subscribers added"
 msgstr "Abonnees toegevoegd"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "Abonnees kunnen zich zelf aan- en afmelden voor deze lijst"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Abonnees bevestigen hun adres per mail voordat ze berichten ontvangen."
@@ -22417,6 +22482,10 @@ msgstr "Abonnees bevestigen hun adres per mail voordat ze berichten ontvangen."
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "Abonnees bevestigen eerst hun adres per mail. Iedereen krijgt alleen de componenten die hij of zij koos."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "Abonnees bevestigen hun e-mail"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "Het e-mailkanaal dat de bevestigings- en welkomstmails verzendt. Het hee
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "het e-maildomein is niet geverifieerd voor deze workspace"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "De e-mailabonnees van statuspagina's staan hier niet; beheer ze op elke statuspagina."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "De elementen gebruiken de webchat van het product, en die heeft het nog niet."
@@ -23845,10 +23910,6 @@ msgstr "De link naar de pagina van je app. Zonder link zoekt Yuva in de Amerikaa
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "De lijst is nu privé, dus de pagina toont niets. Maak de lijst openbaar in de instellingen."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "De lijst verzendt namens deze mailbox, en antwoorden op zijn mail komen daar terecht."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "Ze krijgen een melding. Wie het goedkeurt, plant het in."
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "Ze krijgen geen mail tot ze op de bevestigingslink klikken. Zo blijven ongevraagde aanmeldingen buiten."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "Deze mailbox heeft al een helpcentrum."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "Deze mailbox heeft al een lijst met deze naam."
@@ -26018,6 +26084,10 @@ msgstr "Probeer de chat hier"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "Probeer de chat hier uit: een bericht dat je hier verstuurt, telt als het eerste bericht"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "Probeer het hele adres te typen."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "Opnieuw proberen"
@@ -26417,14 +26487,18 @@ msgstr "afgemeld"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "Afgemeld"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "Afgemeld"
 
@@ -26966,7 +27040,6 @@ msgstr "De openbare pagina bekijken"
 msgid "Views"
 msgstr "Weergaven"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Zichtbaarheid"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "wachtend"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "wachtend"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "Wachten"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "Wachten"
 
@@ -27816,6 +27892,10 @@ msgstr "Welke e-mails hij beantwoordt"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "Voor welk product is het?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "Voor welk product is de lijst?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

@@ -1106,6 +1106,10 @@ msgstr "{n, plural, one {# taslak {age} süredir gönderilmeyi bekliyor.} other 
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {biri {inbox} ürününe ilk kez giriş yaptıktan # saat sonra} other {biri {inbox} ürününe ilk kez giriş yaptıktan # saat sonra}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, one {# liste} other {# liste}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, one {Bu ay # istek} other {Bu ay # istek}}"
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# site} other {# site}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, one {# abone} other {# abone}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1754,7 +1762,7 @@ msgstr "{subscribed} abone"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
-msgstr "Tüm listelerde {subscribers} abone"
+msgstr "Toplam {subscribers} abone"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "{title} was closed"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (özel)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "son 30 günde +{fresh}"
+msgid "+{fresh} this month"
+msgstr "bu ay +{fresh}"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "Yeni gizli anahtar yalnızca bir kez gösterilir; onu GitHub'a yapışt�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Yeni gizli anahtar yalnızca bir kez gösterilir; hiçbir olay kaybolmasın diye eskisi 24 saat daha imzalamaya devam eder."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "Yeni abone onay bağlantısına tıklayınca katılır"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "ekledi"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "Eklendi"
 
@@ -3449,7 +3460,6 @@ msgstr "{name} adresi"
 msgid "Address of your {provider}"
 msgstr "{provider} adresiniz"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "Adres ya da ad"
@@ -4539,6 +4549,10 @@ msgstr "Kayıtları saklamak için bunun yerine listeyi arşivleyin."
 msgid "Archived"
 msgstr "Arşivlendi"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "Arşivlenen listeler"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "Bu listeye bülten gönder"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "Kabulü kaldır"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Filtreleri temizle"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "Aramayı temizle"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "Dosyayı içe aktarmak için onayı doğrulayın."
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "Uyarıyı onaylayıp <0>Create as a plugin</0> seçeneğini seçin. ChatGPT kendini bu sunucuya kaydeder."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "Onay isteniyor"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "onay e-postası gönderildi"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "Veritabanı yükseltmesi"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "Tamamlandı"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Bitti ve ertelenenler gelen kutunuzdan çıkar; hiçbir şey kaybolmaz."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "Çift onay"
@@ -8442,6 +8455,10 @@ msgstr "E-posta özniteliği"
 msgid "E-mail code"
 msgstr "E-posta kodu"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "E-posta onayı"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "E-postayla yazan kişiler, değerlendirme için iki bağlantılı kısa bir e-posta alır."
@@ -8469,6 +8486,10 @@ msgstr "Kopyalama bittiğinde ya da ilgi gerektirdiğinde bana e-posta gönder"
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "Yalnızca e-posta"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "E-posta ya da ad"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "E-posta: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "Bir kişi bir şey yaptığında kendiliğinden giden e-postalar."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "Örn. Geliştiriciler"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "Biten"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Tetiklenen uyarılar monitörü düşürür, çözülenler düzeltir."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "İlk {shown} gösteriliyor"
@@ -9939,6 +9962,10 @@ msgstr "Kişinin ilk mesajından ilk herkese açık yanıta kadar."
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "Görüşmenin başlangıcından ilk kapanışına kadar."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "Nereden"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "Bu yazışmada"
 msgid "in turn"
 msgstr "sırayla"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "Kullanımda"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "Çalışma saatlerinde, panel açıkken canlı sohbetlerde çevrimiçi görünürsünüz. Uzaktayken asla çevrimiçi görünmezsiniz."
@@ -11052,7 +11075,6 @@ msgstr "Zoho Mail'de Ayarlar › Posta hesapları › IMAP erişimi'ni açın ve
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "Taslak olarak açılır; gönderene kadar kimseye gitmez."
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Sana atanmış olarak açılır; ilk mesajı orada yaz."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "Abonelik formunda ve tercih sayfasında görünür."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "Son 3 ay"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "Seçili konuşmalar {title} olayına bağlandı"
 msgid "Linked to {title}"
 msgstr "{title} olayına bağlandı"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "Durum sayfasıyla bağlı"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "Bağlama hemen geçerli olur. Bağlantıyı kaldırmak için posta kutusunun Genel sayfasında ürünü değiştirin."
@@ -12403,6 +12432,10 @@ msgstr "En fazla 20 kaynak yazın."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "Liste silindi"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "Liste adı"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "Adını Yuva koyun. <0>Connection</0> altında <1>Public endpoint</1> se
 msgid "Name of the broadcast"
 msgstr "Bültenin adı"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "Listenin adı"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Yeni gelen kutusunun adı"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "Adı bilinmiyor"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "Yeni kayıtlı yanıt"
 msgid "New subscribers added"
 msgstr "Eklenecek yeni aboneler"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "Abonelik formunu sitenize koyduğunuzda yeni aboneler burada görünür."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "yeni abonelik"
@@ -13971,6 +14016,10 @@ msgstr "Yeni etiket"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Yeni ekip"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "Bu ay yeni"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "Açık otomatik posta yok."
 msgid "No blocked addresses"
 msgstr "Engellenen adres yok"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "Bu listeye henüz bülten gitmedi."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "Bu filtreye uyan bülten yok"
@@ -14248,10 +14301,6 @@ msgstr "Eşleşen şirket yok"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Koşul yok: kural, tetikleyicinin uyduğu her konuşmada çalışır."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "Onay istenmiyor"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "Sınırsız"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "“{q}” ile eşleşen liste yok."
+msgid "No list matches this filter"
+msgstr "Bu filtreye uyan liste yok"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "Henüz liste yok"
@@ -14496,10 +14546,6 @@ msgstr "Artık posta kutusunda değil"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "{domain} için bir e-posta sunucusu bulunamadı. Aşağıdan sağlayıcınızı seçin ya da “Diğer IMAP sunucusu”nu seçip sunucuyu sonraki adımda girin."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "Henüz e-posta listesi yok"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "Eşleşen abone yok"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "Henüz abone yok"
+msgid "No subscriber matches this search"
+msgstr "Bu aramaya uyan abone yok"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "Henüz kimse yok"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "{handles} içinde bu gelen kutusunu gören kimse yok, bu yüzden orada kimseye bildirim gitmez."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "Bu sekmede kimse yok"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Alıcı listesinde henüz kimse yok."
@@ -14864,7 +14914,6 @@ msgstr "Bu dönemde kimse katılmadı ya da ayrılmadı."
 msgid "Nobody looks like a duplicate"
 msgstr "Yinelenen görünen kimse yok"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "Taslak olay aç"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "Geri bildirim ve fikirlerden bir GitHub ya da Linear issue'su açın veya var olan birini bağlayın."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "Bir liste açın, abonelik formunu sitenize koyun ya da elinizdeki adresleri içe aktarın."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "Hesap güvenliğini aç"
@@ -17035,10 +17088,6 @@ msgstr "Kişiler bir CSV dosyasından bir listeye katılmadan gelir; bu yüzden 
 msgid "People it already created or filled in stay."
 msgstr "Önceden oluşturduğu ya da doldurduğu kişiler kalır."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "Kişiler formlarınızdan, içe aktarmayla ya da API üzerinden katılır. Her birinin onay kaydı tutulur."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Kişiler {name} uygulamalarından ve sayfalarından geri bildirim gönderirken bunlardan birini seçer."
@@ -17046,10 +17095,6 @@ msgstr "Kişiler {name} uygulamalarından ve sayfalarından geri bildirim gönde
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "Kişiler yine kod veya geçiş anahtarıyla giriş yapar ve tek oturum açma zorunlu olmaktan çıkar. Alan adlarınız kalır."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "Kişiler sitenizden abone olur; bültenler listeye gider."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "Gönderim izni"
 msgid "Permissions"
 msgstr "İzinler"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "Öncelik: {priority}"
 msgid "Privacy"
 msgstr "Gizlilik"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "Proaktif mesajlar"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "{when} tarihinde DNS kaydıyla doğrulandı."
 msgid "Provider"
 msgstr "Sağlayıcı"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "{email} adresini kaldır"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "Uç noktayı kaldır"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "Uç noktayı kaldır…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "Listeden çıkar"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20763,7 +20812,7 @@ msgstr "{who} kişisine gönderildi"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 msgid "Sent to this list"
-msgstr "Bu listeye gönderilenler"
+msgstr "Bu listeye gidenler"
 
 #: src/features/migrations/NotifyMe.tsx
 msgid "Sent to your sign-in address. Each owner and admin chooses for themselves."
@@ -20902,6 +20951,7 @@ msgstr "Kiracı kuruluyor…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "Kısayol"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Aramayı kısaltın ya da bir filtreyi kaldırın."
 
@@ -21071,8 +21122,6 @@ msgstr "Göster"
 msgid "Show message text in the notification"
 msgstr "Bildirimde ileti metnini göster"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "Daha fazla yineleneni göster"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "Sayfada göster"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "Tercih sayfasında görünsün"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "Kişi yeniden yazana kadar ertelendi"
 msgid "Snoozed, back {when}"
 msgstr "Ertelendi, {when} dönecek"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "şimdiye kadar"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Böylece Yuva bir değişikliği hemen öğrenir. Linear'da Settings › API › Webhooks › New webhook yolunu açın; adresi yapıştırın, Issues seçeneğini işaretleyin, ardından Linear'ın gösterdiği imzalama anahtarını yukarıdaki karta yapıştırın."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "Bu sütuna göre sırala"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "Durum sayfası silindi"
 msgid "Status page settings"
 msgstr "Durum sayfası ayarları"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "Durum sayfası aboneleri"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "Durum sayfaları"
@@ -22375,8 +22435,6 @@ msgstr "Abonelik formu"
 msgid "subscribed"
 msgstr "abone"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "Abone"
@@ -22394,7 +22452,10 @@ msgstr "{list} listesine abone oldu"
 msgid "Subscribed to a list"
 msgstr "Bir listeye abone oldu"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "Abone"
 
@@ -22410,6 +22471,10 @@ msgstr "Aboneler"
 msgid "Subscribers added"
 msgstr "Eklenen aboneler"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "Aboneler bu listeye kendileri katılıp ayrılabilir"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Aboneler bildirim almadan önce adreslerini e-postayla onaylar."
@@ -22417,6 +22482,10 @@ msgstr "Aboneler bildirim almadan önce adreslerini e-postayla onaylar."
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "Aboneler önce adreslerini e-postayla onaylar. Herkes yalnızca seçtiği bileşenlerin duyurularını alır."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "Abone olan e-postasını onaylasın"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "Onay ve hoş geldin e-postalarını gönderen e-posta kanalı. SMTP hesa
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "e-posta alan adı bu çalışma alanı için doğrulanmamış"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "Durum sayfalarının e-posta aboneleri burada listelenmez; onları her durum sayfasında yönetin."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Öğeler ürünün web sohbetini kullanır ve ürünün henüz web sohbeti yok."
@@ -23845,10 +23910,6 @@ msgstr "Uygulamanızın sayfasının bağlantısı. Bağlantı yoksa Yuva, Anlı
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "Liste artık özel, bu yüzden sayfa hiçbir şey göstermiyor. Ayarlardan herkese açık yapın."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "Liste bu gelen kutusunun adıyla gönderir; e-postalarına gelen yanıtlar da buraya düşer."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "Bildirim alırlar. Onaylayan kişi bülteni zamanlar."
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "Bu tetiklemeli e-postadan posta almazlar ve bir daha sayılmazlar."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "Onay bağlantısına tıklayana kadar e-posta almaz. İstenmeyen kayıtları önler."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "Bu gelen kutusunun zaten bir yardım merkezi var."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "Bu gelen kutusunda bu adla bir liste zaten var."
@@ -26018,6 +26084,10 @@ msgstr "Sohbeti burada deneyin"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "Sohbeti burada deneyin: buradan gönderilen mesaj ilk mesaj sayılır"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "Adresi tam yazmayı deneyin."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "Yeniden deneniyor"
@@ -26417,8 +26487,6 @@ msgstr "abonelikten çıktı"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -26427,6 +26495,12 @@ msgstr "abonelikten çıktı"
 #: src/lib/enums.ts
 msgid "Unsubscribed"
 msgstr "Ayrıldı"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
+msgid "Unsubscribed"
+msgstr "Ayrılan"
 
 #: src/lib/enums.ts
 msgid "Unsubscribed before it went out"
@@ -26966,7 +27040,6 @@ msgstr "Herkese açık sayfayı görüntüle"
 msgid "Views"
 msgstr "Görüntüleme"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Görünürlük"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "bekliyor"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27124,6 +27194,12 @@ msgstr "bekliyor"
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "Bekleyen"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
+msgid "Waiting"
+msgstr "Onay bekleyen"
 
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "waiting {spoken}"
@@ -27816,6 +27892,10 @@ msgstr "Hangi e-postaları yanıtlar"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "Hangi ürün için?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "Hangi ürünün listesi?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

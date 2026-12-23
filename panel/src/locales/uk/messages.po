@@ -1106,6 +1106,10 @@ msgstr "{n, plural, one {# чернетка чекає на надсилання
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, one {# список} few {# списки} many {# списків} other {# списку}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, one {# запит цього місяця} few {# запит
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# сайт} few {# сайти} many {# сайтів} other {# сайту}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, one {# підписник} few {# підписники} many {# підписників} other {# підписника}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (приватний)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "+{fresh} за останні 30 днів"
+msgid "+{fresh} this month"
+msgstr "+{fresh} цього місяця"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "Новий секрет показується один раз; вебх
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Новий секрет показується один раз; старий продовжує підписувати 24 години, щоб не втратити події."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "Новий підписник приєднується після переходу за посиланням підтвердження"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "додано"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "Додано"
 
@@ -3449,7 +3460,6 @@ msgstr "Адреса {name}"
 msgid "Address of your {provider}"
 msgstr "Адреса вашого {provider}"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "Адреса або ім'я"
@@ -4539,6 +4549,10 @@ msgstr "Краще архівуйте список, щоб зберегти за
 msgid "Archived"
 msgstr "В архіві"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "Архівні списки"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "Розіслати цьому списку"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "Скинути відповідь"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Очистити фільтри"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "Очистити пошук"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "Підтвердьте згоду, щоб імпортувати фай�
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "Підтвердьте попередження й виберіть <0>Create as a plugin</0>. ChatGPT зареєструється на цьому сервері сам."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "Підтвердження запитано"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "лист із підтвердженням надіслано"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "Оновлення бази даних"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "Готово"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Виконані та відкладені йдуть із вхідних; нічого не втрачається."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "Подвійне підтвердження"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "Код з листа"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "Підтвердження e-mail"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "Контакти електронною поштою отримують короткий лист із двома посиланнями для оцінки."
@@ -8469,6 +8486,10 @@ msgstr "Написати мені, коли копіювання закінчи�
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "Лише e-mail"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "E-mail або ім’я"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "E-mail: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "Листи, що йдуть самі, коли людина щось робить."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "наприклад, Новини для розробників"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "Завершено"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Спрацьовані сповіщення переводять монітор у збій, розв'язані відновлюють його."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Показано перші {shown}"
@@ -9939,6 +9962,10 @@ msgstr "Від першого повідомлення контакту до п�
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "Від початку розмови до її першого закриття."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "Звідки"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "У цьому листуванні"
 msgid "in turn"
 msgstr "по черзі"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "Використовуються"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "У робочий час за відкритої панелі ви відображаєтеся онлайн у живих чатах. Коли вас немає, ви ніколи не відображаєтеся онлайн."
@@ -11052,7 +11075,6 @@ msgstr "У Zoho Mail відкрийте «Налаштування › Пошт�
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "Вона відкриється як чернетка; ніхто її �
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Він відкривається призначеним вам; напишіть там перше повідомлення."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "Видно у формі підписки та на сторінці налаштувань."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "Останні 3 місяці"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "Вибрані розмови прив’язано до інциден�
 msgid "Linked to {title}"
 msgstr "Прив’язано до інциденту {title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "Пов’язаний зі сторінкою статусу"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "Прив’язка діє одразу. Щоб відв’язати, змініть продукт на сторінці «Загальні» поштової скриньки."
@@ -12403,6 +12432,10 @@ msgstr "Вкажіть щонайбільше 20 джерел."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "Список видалено"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "Назва списку"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "Назвіть його Yuva. У розділі <0>Connection</0> виб
 msgid "Name of the broadcast"
 msgstr "Назва розсилки"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "Назва списку"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Назва нової скриньки"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "Ім’я невідоме"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "Нова збережена відповідь"
 msgid "New subscribers added"
 msgstr "Додано нових підписників"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "Нові підписники з’являться тут, коли форма підписки буде на вашому сайті."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "нові підписки"
@@ -13971,6 +14016,10 @@ msgstr "Новий тег"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Нова команда"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "Нові цього місяця"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "Немає відкритих автоматичних листів."
 msgid "No blocked addresses"
 msgstr "Немає заблокованих адрес"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "До цього списку ще не йшла жодна розсилка."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "Немає розсилок, що відповідають цьому фільтру"
@@ -14248,10 +14301,6 @@ msgstr "Немає відповідних компаній"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Умов немає: правило виконується для кожної розмови, яка підходить під тригер."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "Без підтвердження"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "Без обмежень"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "Немає списків за запитом «{q}»."
+msgid "No list matches this filter"
+msgstr "Немає списків, що відповідають цьому фільтру"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "Списків поки немає"
@@ -14496,10 +14546,6 @@ msgstr "Більше немає в скриньці"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "Для {domain} не знайдено поштового сервера. Виберіть свого провайдера нижче або «Інший сервер IMAP» і введіть сервер на наступному кроці."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "Списків розсилки поки немає"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "Підписників не знайдено"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "Підписників поки немає"
+msgid "No subscriber matches this search"
+msgstr "Немає підписників, що відповідають цьому запиту"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "Тут поки нікого немає"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "Ніхто з {handles} не бачить цю скриньку, тому там ніхто не отримає сповіщення."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "У цій вкладці нікого немає"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "У списку отримувачів поки нікого немає."
@@ -14864,7 +14914,6 @@ msgstr "За цей період ніхто не приєднався й не в
 msgid "Nobody looks like a duplicate"
 msgstr "Схожих на дублікати немає"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "Відкрити чернетку інциденту"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "Відкрийте задачу GitHub або Linear із відгуку чи ідеї або зв’яжіть уже наявну."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "Створіть список, розмістіть форму підписки на сайті або імпортуйте адреси, які у вас є."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "Відкрити «Безпеку облікового запису»"
@@ -17035,10 +17088,6 @@ msgstr "Люди додаються з файлу CSV без вступу до �
 msgid "People it already created or filled in stay."
 msgstr "Люди, яких воно вже створило чи заповнило, залишаються."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "Люди підписуються через ваші форми, імпорт або API. Згоду кожного записано."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Люди вибирають одну з них, коли надсилають відгук із застосунків і сторінок {name}."
@@ -17046,10 +17095,6 @@ msgstr "Люди вибирають одну з них, коли надсила�
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "Люди підписуються на вашому сайті; розсилки йдуть у список."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "Дозвіл на надсилання"
 msgid "Permissions"
 msgstr "Дозволи"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "Пріоритет: {priority}"
 msgid "Privacy"
 msgstr "Конфіденційність"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "Проактивні повідомлення"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "Підтверджено записом DNS {when}."
 msgid "Provider"
 msgstr "Провайдер"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "Прибрати {email}"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "Видалити ендпоїнт"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "Видалити кінцеву точку…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "Прибрати зі списку"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "Налаштування орендаря…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "Комбінація клавіш"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Скоротіть запит або приберіть фільтр."
 
@@ -21071,8 +21122,6 @@ msgstr "Показати мені"
 msgid "Show message text in the notification"
 msgstr "Показувати текст повідомлення в сповіщенні"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "Показати більше дублікатів"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "Показувати на сторінці"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "Показувати на сторінці налаштувань"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "Відкладено, доки контакт не напише знов
 msgid "Snoozed, back {when}"
 msgstr "Відкладено, повернеться {when}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "за весь час"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Щоб Yuva одразу дізнавалася про зміну. У Linear відкрийте Settings › API › Webhooks › New webhook; вставте адресу, виберіть Issues, потім вставте показаний Linear секрет підпису в картку вище."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "Сортувати за цим стовпцем"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "Сторінку статусу видалено"
 msgid "Status page settings"
 msgstr "Налаштування сторінки статусу"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "Підписники сторінок статусу"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "Сторінки статусу"
@@ -22375,8 +22435,6 @@ msgstr "Форма підписки"
 msgid "subscribed"
 msgstr "підписаний(-на)"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "Підписаний(а)"
@@ -22394,7 +22452,10 @@ msgstr "Підписаний(-на) на {list}"
 msgid "Subscribed to a list"
 msgstr "Підписався(-лась) на список"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "Підписник"
 
@@ -22410,6 +22471,10 @@ msgstr "Підписники"
 msgid "Subscribers added"
 msgstr "Підписників додано"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "Підписники можуть самі приєднуватися до списку й виходити з нього"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Підписники підтверджують адресу листом, перш ніж отримувати сповіщення."
@@ -22417,6 +22482,10 @@ msgstr "Підписники підтверджують адресу листо�
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "Підписники спочатку підтверджують адресу поштою. Кожен отримує лише вибрані ним компоненти."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "Підписники підтверджують e-mail"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "Поштовий канал, що надсилає листи з під�
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "домен електронної пошти не підтверджено для цього робочого простору"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "E-mail-підписники сторінок статусу тут не перелічені; керуйте ними на кожній сторінці статусу."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Елементи використовують вебчат продукту, а його ще немає."
@@ -23845,10 +23910,6 @@ msgstr "Посилання на сторінку вашого застосунк
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "Список тепер приватний, тому сторінка нічого не показує. Зробіть його публічним у налаштуваннях."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "Список надсилає від імені цієї скриньки, і відповіді на його листи надходять туди."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "Вони отримають сповіщення. Той, хто схв�
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "Вони не отримують листів, доки не перейдуть за посиланням підтвердження. Це відсікає непрохані підписки."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "У цієї скриньки вже є центр допомоги."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "У цій скриньці вже є список з такою назвою."
@@ -26018,6 +26084,10 @@ msgstr "Спробуйте чат тут"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "Спробуйте чат тут: надіслане звідси повідомлення вважається першим повідомленням"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "Спробуйте ввести адресу повністю."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "Повторна спроба"
@@ -26417,14 +26487,18 @@ msgstr "відписаний(-на)"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "Відписані"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "Відписані"
 
@@ -26966,7 +27040,6 @@ msgstr "Переглянути публічну сторінку"
 msgid "Views"
 msgstr "Перегляди"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Видимість"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "очікує"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "очікує"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "Очікування"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "Очікування"
 
@@ -27816,6 +27892,10 @@ msgstr "На які листи він відповідає"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "Для якого продукту?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "Для якого продукту список?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

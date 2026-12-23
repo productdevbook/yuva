@@ -2,6 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tansta
 
 import { api, unwrap, type MailingList, type SubscriptionBulkChange, type SubscriptionState } from "@/lib/api"
 import { keys, type GrowthDays } from "@/lib/keys"
+import { useNow } from "@/hooks/use-now"
 import { useSession } from "@/lib/session"
 
 export const GROWTH_WINDOWS: GrowthDays[] = [30, 90]
@@ -10,10 +11,11 @@ export function listLink(id: string, tab?: string) {
   return `/broadcasts/lists/${id}${tab ? `?tab=${tab}` : ""}`
 }
 
-export function useLists(inboxId: string, archived: boolean) {
+export function useLists(inboxId: string, archived: boolean, kind: MailingList["kind"] = "list") {
   const { workspaceId: ws } = useSession()
   return useInfiniteQuery({
-    queryKey: keys.listPages(ws, inboxId, archived),
+    queryKey:
+      kind === "list" ? keys.listPages(ws, inboxId, archived) : [...keys.listPages(ws, inboxId, archived), kind],
     queryFn: ({ pageParam }) =>
       unwrap(
         api.GET("/v1/lists", {
@@ -21,6 +23,7 @@ export function useLists(inboxId: string, archived: boolean) {
             query: {
               inbox_id: inboxId || undefined,
               archived: archived || undefined,
+              kind: kind === "list" ? undefined : kind,
               cursor: pageParam,
               limit: 100,
             },
@@ -156,4 +159,11 @@ export function useDeleteList() {
       void qc.invalidateQueries({ queryKey: keys.lists(ws) })
     },
   })
+}
+
+export function useNewThisMonth(listId: string) {
+  const today = new Date(useNow(3_600_000))
+  const month = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`
+  const days = useGrowth(listId, today.getDate() > 30 ? 90 : 30).data?.days
+  return days?.filter((d) => d.date.startsWith(month)).reduce((n, d) => n + d.new, 0)
 }

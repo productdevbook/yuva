@@ -1106,6 +1106,10 @@ msgstr "{n, plural, one {# πρόχειρο περιμένει αποστολή,
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, one {# λίστα} other {# λίστες}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, one {# αίτημα αυτόν τον μήνα} other {# α�
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# ιστότοπος} other {# ιστότοποι}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, one {# συνδρομητής} other {# συνδρομητές}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (ιδιωτικό)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "+{fresh} τις τελευταίες 30 ημέρες"
+msgid "+{fresh} this month"
+msgstr "+{fresh} αυτόν τον μήνα"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "Το νέο μυστικό εμφανίζεται μία φορά· τα
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Το νέο μυστικό εμφανίζεται μία φορά· το παλιό συνεχίζει να υπογράφει για 24 ώρες ώστε να μη χαθεί κανένα συμβάν."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "Ο νέος συνδρομητής εγγράφεται αφού πατήσει τον σύνδεσμο επιβεβαίωσης"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "προστέθηκε"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "Προστέθηκε"
 
@@ -3449,7 +3460,6 @@ msgstr "Διεύθυνση του {name}"
 msgid "Address of your {provider}"
 msgstr "Διεύθυνση του {provider} σας"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "Διεύθυνση ή όνομα"
@@ -4539,6 +4549,10 @@ msgstr "Αρχειοθετήστε τη λίστα αντί γι' αυτό, γι
 msgid "Archived"
 msgstr "Αρχειοθετημένο"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "Αρχειοθετημένες λίστες"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "Μαζική αποστολή σε αυτή τη λίστα"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "Διαγραφή της απάντησης"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Καθαρισμός φίλτρων"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "Εκκαθάριση της αναζήτησης"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "Επιβεβαιώστε τη συναίνεση για να εισαγ�
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "Επιβεβαιώστε την προειδοποίηση και επιλέξτε <0>Create as a plugin</0>. Το ChatGPT καταχωρίζεται μόνο του σε αυτόν τον διακομιστή."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "Ζητήθηκε επιβεβαίωση"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "στάλθηκε e-mail επιβεβαίωσης"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "Αναβάθμιση βάσης δεδομένων"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "Ολοκληρώθηκε"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Οι ολοκληρωμένες και οι σε αναβολή συνομιλίες φεύγουν από τα εισερχόμενά σας· τίποτα δεν χάνεται."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "Διπλή επιβεβαίωση"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "Κωδικός e-mail"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "Επιβεβαίωση e-mail"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "Οι επαφές e-mail λαμβάνουν ένα σύντομο e-mail με δύο συνδέσμους για την αξιολόγηση."
@@ -8469,6 +8486,10 @@ msgstr "Στείλτε μου e-mail όταν τελειώσει η αντιγρ
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "Μόνο e-mail"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "E-mail ή όνομα"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "E-mail: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "E-mail που φεύγουν μόνα τους όταν κάποιος κάνει κάτι."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "π.χ. Νέα για προγραμματιστές"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "Ολοκληρώθηκε"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Οι ενεργοποιημένες ειδοποιήσεις ρίχνουν την παρακολούθηση, οι επιλυμένες την αποκαθιστούν."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Εμφανίζονται τα πρώτα {shown}"
@@ -9939,6 +9962,10 @@ msgstr "Από το πρώτο μήνυμα της επαφής έως την π
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "Από την αρχή της συνομιλίας έως το πρώτο κλείσιμό της."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "Από πού"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "Σε αυτό το νήμα"
 msgid "in turn"
 msgstr "με τη σειρά"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "Σε χρήση"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "Στις ώρες εργασίας, με ανοιχτό τον πίνακα, εμφανίζεστε συνδεδεμένος στις ζωντανές συνομιλίες. Όσο είστε μακριά, δεν εμφανίζεστε ποτέ συνδεδεμένος."
@@ -11052,7 +11075,6 @@ msgstr "Στο Zoho Mail, ανοίξτε Ρυθμίσεις › Λογαριασ
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "Ανοίγει ως πρόχειρο· κανείς δεν το λαμβ
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Ανοίγει ανατεθειμένη σε εσάς· γράψτε εκεί το πρώτο μήνυμα."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "Εμφανίζεται στη φόρμα εγγραφής και στη σελίδα προτιμήσεων."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "Τελευταίοι 3 μήνες"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "Οι επιλεγμένες συνομιλίες συνδέθηκαν μ
 msgid "Linked to {title}"
 msgstr "Συνδέθηκε με το {title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "Συνδέεται με τη σελίδα κατάστασης"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "Η σύνδεση ισχύει αμέσως. Για να την αφαιρέσετε, αλλάξτε το προϊόν στη σελίδα Γενικά του γραμματοκιβωτίου."
@@ -12403,6 +12432,10 @@ msgstr "Δώστε το πολύ 20 προελεύσεις."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "Η λίστα διαγράφηκε"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "Όνομα λίστας"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "Ονομάστε το Yuva. Στο <0>Connection</0> επιλέξτε <1
 msgid "Name of the broadcast"
 msgstr "Όνομα της αποστολής"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "Όνομα της λίστας"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Όνομα των νέων εισερχομένων"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "Άγνωστο όνομα"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "Νέα αποθηκευμένη απάντηση"
 msgid "New subscribers added"
 msgstr "Νέοι συνδρομητές που προστέθηκαν"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "Οι νέοι συνδρομητές εμφανίζονται εδώ όταν βάλετε τη φόρμα εγγραφής στον ιστότοπό σας."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "νέες εγγραφές"
@@ -13971,6 +14016,10 @@ msgstr "Νέα ετικέτα"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Νέα ομάδα"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "Νέοι αυτόν τον μήνα"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "Δεν υπάρχουν ανοιχτά αυτόματα email."
 msgid "No blocked addresses"
 msgstr "Καμία αποκλεισμένη διεύθυνση"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "Δεν έχει σταλεί ακόμη αποστολή σε αυτή τη λίστα."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "Καμία αποστολή δεν ταιριάζει με αυτό το φίλτρο"
@@ -14248,10 +14301,6 @@ msgstr "Καμία εταιρεία δεν ταιριάζει"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Καμία συνθήκη: ο κανόνας εκτελείται για κάθε συνομιλία που καλύπτει η σκανδάλη."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "Χωρίς επιβεβαίωση"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "Χωρίς όριο"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "Καμία λίστα δεν ταιριάζει με «{q}»."
+msgid "No list matches this filter"
+msgstr "Καμία λίστα δεν ταιριάζει με αυτό το φίλτρο"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "Καμία λίστα ακόμη"
@@ -14496,10 +14546,6 @@ msgstr "Δεν υπάρχει πια στο γραμματοκιβώτιο"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "Δεν βρέθηκε διακομιστής αλληλογραφίας για το {domain}. Επιλέξτε τον πάροχό σας παρακάτω ή «Άλλος διακομιστής IMAP» και εισαγάγετε τον διακομιστή στο επόμενο βήμα."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "Καμία λίστα αλληλογραφίας ακόμη"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "Κανένας συνδρομητής δεν ταιριάζει"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "Κανένας συνδρομητής ακόμη"
+msgid "No subscriber matches this search"
+msgstr "Κανένας συνδρομητής δεν ταιριάζει με αυτή την αναζήτηση"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "Κανείς ακόμη εδώ"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "Κανείς στο {handles} δεν βλέπει αυτά τα εισερχόμενα, οπότε κανείς εκεί δεν ειδοποιείται."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "Κανείς σε αυτή την καρτέλα"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Κανείς δεν είναι ακόμη στη λίστα παραληπτών."
@@ -14864,7 +14914,6 @@ msgstr "Κανείς δεν μπήκε ή έφυγε σε αυτό το διάσ
 msgid "Nobody looks like a duplicate"
 msgstr "Κανείς δεν μοιάζει με διπλότυπο"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "Άνοιγμα πρόχειρου περιστατικού"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "Ανοίξτε ένα ζήτημα GitHub ή Linear από σχόλια και ιδέες, ή συνδέστε ένα υπάρχον."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "Δημιουργήστε μια λίστα, βάλτε τη φόρμα εγγραφής στον ιστότοπό σας ή εισαγάγετε τις διευθύνσεις που έχετε."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "Άνοιγμα Ασφάλειας λογαριασμού"
@@ -17035,10 +17088,6 @@ msgstr "Τα άτομα έρχονται από αρχείο CSV χωρίς να
 msgid "People it already created or filled in stay."
 msgstr "Τα άτομα που έχει ήδη δημιουργήσει ή συμπληρώσει παραμένουν."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "Οι άνθρωποι εγγράφονται από τις φόρμες σας, με εισαγωγή ή μέσω του API. Η συναίνεση του καθενός καταγράφεται."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Τα άτομα επιλέγουν μία από αυτές όταν στέλνουν σχόλια από τις εφαρμογές και τις σελίδες του {name}."
@@ -17046,10 +17095,6 @@ msgstr "Τα άτομα επιλέγουν μία από αυτές όταν σ�
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "Τα άτομα εγγράφονται στον ιστότοπό σας· οι μαζικές αποστολές πηγαίνουν στη λίστα."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "Άδεια αποστολής"
 msgid "Permissions"
 msgstr "Δικαιώματα"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "Προτεραιότητα: {priority}"
 msgid "Privacy"
 msgstr "Απόρρητο"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "Προληπτικά μηνύματα"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "Αποδείχθηκε με την εγγραφή DNS στις {when}."
 msgid "Provider"
 msgstr "Πάροχος"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "Αφαίρεση του {email}"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "Αφαίρεση endpoint"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "Αφαίρεση endpoint…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "Αφαίρεση από τη λίστα"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "Ρύθμιση του μισθωτή…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "Συντόμευση"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Συντομεύστε την αναζήτηση ή αφαιρέστε ένα φίλτρο."
 
@@ -21071,8 +21122,6 @@ msgstr "Δείξτε μου"
 msgid "Show message text in the notification"
 msgstr "Εμφάνιση του κειμένου του μηνύματος στην ειδοποίηση"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "Εμφάνιση περισσότερων διπλοτύπων"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "Εμφάνιση στη σελίδα"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "Εμφάνιση στη σελίδα προτιμήσεων"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "Σε αναβολή μέχρι να γράψει ξανά η επαφή"
 msgid "Snoozed, back {when}"
 msgstr "Σε αναβολή, επιστρέφει {when}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "μέχρι τώρα"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Ώστε το Yuva να μαθαίνει αμέσως για μια αλλαγή. Στο Linear, ανοίξτε Settings › API › Webhooks › New webhook· επικολλήστε τη διεύθυνση, επιλέξτε Issues και επικολλήστε το μυστικό υπογραφής που δείχνει το Linear στην παραπάνω κάρτα."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "Ταξινόμηση κατά αυτή τη στήλη"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "Η σελίδα κατάστασης διαγράφηκε"
 msgid "Status page settings"
 msgstr "Ρυθμίσεις σελίδας κατάστασης"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "Συνδρομητές σελίδων κατάστασης"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "Σελίδες κατάστασης"
@@ -22375,8 +22435,6 @@ msgstr "Φόρμα εγγραφής"
 msgid "subscribed"
 msgstr "εγγράφηκε"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "Εγγεγραμμένος/η"
@@ -22394,7 +22452,10 @@ msgstr "Εγγράφηκε στη λίστα {list}"
 msgid "Subscribed to a list"
 msgstr "Εγγράφηκε σε μια λίστα"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "Συνδρομητής"
 
@@ -22410,6 +22471,10 @@ msgstr "Συνδρομητές"
 msgid "Subscribers added"
 msgstr "Συνδρομητές που προστέθηκαν"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "Οι συνδρομητές μπορούν να εγγραφούν και να αποχωρήσουν μόνοι τους"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Οι συνδρομητές επιβεβαιώνουν τη διεύθυνσή τους μέσω e-mail πριν λάβουν ειδοποιήσεις."
@@ -22417,6 +22482,10 @@ msgstr "Οι συνδρομητές επιβεβαιώνουν τη διεύθυ
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "Οι συνδρομητές επιβεβαιώνουν πρώτα τη διεύθυνσή τους με e-mail. Ο καθένας λαμβάνει μόνο τα στοιχεία που επέλεξε."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "Οι συνδρομητές επιβεβαιώνουν το e-mail τους"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "Το κανάλι e-mail που στέλνει τα e-mail επιβεβ�
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "το domain του email δεν έχει επαληθευτεί για αυτόν τον χώρο εργασίας"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "Οι συνδρομητές e-mail των σελίδων κατάστασης δεν εμφανίζονται εδώ· διαχειριστείτε τους σε κάθε σελίδα κατάστασης."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Τα στοιχεία χρησιμοποιούν τη διαδικτυακή συνομιλία του προϊόντος, και αυτό δεν έχει ακόμη."
@@ -23845,10 +23910,6 @@ msgstr "Ο σύνδεσμος της σελίδας της εφαρμογής σ
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "Η λίστα είναι πλέον ιδιωτική, οπότε η σελίδα δεν εμφανίζει τίποτα. Κάντε την δημόσια από τις ρυθμίσεις."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "Η λίστα στέλνει στο όνομα αυτών των εισερχομένων και οι απαντήσεις στα e-mail της καταλήγουν εκεί."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "Λαμβάνουν ειδοποίηση. Όποιος την εγκρί�
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "Δεν λαμβάνουν μηνύματα μέχρι να πατήσουν τον σύνδεσμο επιβεβαίωσης. Έτσι αποφεύγονται ανεπιθύμητες εγγραφές."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "Αυτά τα εισερχόμενα έχουν ήδη κέντρο βοήθειας."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "Αυτά τα εισερχόμενα έχουν ήδη λίστα με αυτό το όνομα."
@@ -26018,6 +26084,10 @@ msgstr "Δοκιμάστε τη συνομιλία εδώ"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "Δοκιμάστε τη συνομιλία εδώ: ένα μήνυμα που στέλνεται από εδώ μετρά ως το πρώτο μήνυμα"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "Δοκιμάστε να γράψετε ολόκληρη τη διεύθυνση."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "Νέα προσπάθεια"
@@ -26417,14 +26487,18 @@ msgstr "διέγραψε την εγγραφή"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "Διαγράφηκαν από τη λίστα"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "Διαγράφηκαν από τη λίστα"
 
@@ -26966,7 +27040,6 @@ msgstr "Προβολή της δημόσιας σελίδας"
 msgid "Views"
 msgstr "Προβολές"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Ορατότητα"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "σε αναμονή"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "σε αναμονή"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "Αναμονή"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "Αναμονή"
 
@@ -27816,6 +27892,10 @@ msgstr "Σε ποια email απαντά"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "Για ποιο προϊόν είναι;"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "Για ποιο προϊόν είναι η λίστα;"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

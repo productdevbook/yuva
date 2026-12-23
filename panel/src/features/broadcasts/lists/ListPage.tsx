@@ -6,12 +6,13 @@ import { useRoute, useRouter } from "@hamur/adapter-react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { Pill } from "@/components/Pill"
+import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { useBackAddress } from "@/features/broadcasts/BackToList"
 import { Figures } from "@/features/broadcasts/Figures"
-import { useGrowth, useList } from "@/features/broadcasts/listQueries"
+import { useList, useNewThisMonth } from "@/features/broadcasts/listQueries"
 import { Growth } from "@/features/broadcasts/lists/Growth"
 import { ListAside } from "@/features/broadcasts/lists/ListAside"
 import { useNumber } from "@/features/broadcasts/numbers"
@@ -89,19 +90,29 @@ function Notices({
 function ListFigures({ list }: { list: MailingList }) {
   const { t } = useLingui()
   const num = useNumber()
-  const days = useGrowth(list.id, 30).data?.days
-  const fresh = days && num(days.reduce((n, d) => n + d.new, 0))
+  const month = useNewThisMonth(list.id)
+  const fresh = month !== undefined && num(month)
   return (
     <Figures
       items={[
         {
           key: "subscribed",
-          label: t`Subscribed`,
+          label: t`Subscriber`,
           value: num(list.counts.subscribed),
-          note: fresh && <Trans>+{fresh} in the last 30 days</Trans>,
+          note: fresh && <Trans>+{fresh} this month</Trans>,
         },
-        { key: "pending", label: t`Waiting`, value: num(list.counts.pending) },
-        { key: "unsubscribed", label: t`Unsubscribed`, value: num(list.counts.unsubscribed) },
+        {
+          key: "pending",
+          label: t({ message: "Waiting", context: "column of people" }),
+          value: num(list.counts.pending),
+          note: <Trans>confirmation e-mail sent</Trans>,
+        },
+        {
+          key: "unsubscribed",
+          label: t({ message: "Unsubscribed", context: "column of people" }),
+          value: num(list.counts.unsubscribed),
+          note: <Trans>so far</Trans>,
+        },
       ]}
     />
   )
@@ -145,8 +156,12 @@ export function ListPage() {
   const tab = tabs.find(([v]) => v === params.get("tab"))?.[0] ?? "subscribers"
   const go = (v: Tab) => set({ tab: v === "subscribers" ? "" : v, import: "" })
   const mayAdd = canManage && !!l && !l.archived_at
-  const menu: PageAction[][] =
-    canManage && l
+  const sections: PageAction[] = tabs
+    .filter(([v]) => v !== "subscribers" && v !== tab)
+    .map(([v, label]) => ({ id: `list-open-${v}`, label, run: () => go(v) }))
+  const menu: PageAction[][] = [
+    ...(l ? [sections] : []),
+    ...(canManage && l
       ? [
           [
             ...(mayAdd ? [{ id: "list-import", label: t`Import CSV`, keys: "i", run: () => go("import") }] : []),
@@ -157,7 +172,8 @@ export function ListPage() {
             { id: "list-delete", label: t`Delete list`, run: askDelete, destructive: true },
           ],
         ]
-      : []
+      : []),
+  ]
   useHotkeys({ Escape: goBack }, tab !== "subscribers")
   usePageActions(
     {
@@ -165,7 +181,7 @@ export function ListPage() {
       actions: l
         ? [
             ...(mayAdd ? [{ id: "list-add", label: t`Add subscriber`, keys: "a", run: () => setLayer("add") }] : []),
-            ...menu.flat(),
+            ...menu.slice(1).flat(),
             ...tabs.map(([v, label], i) => ({
               id: `list-tab-${v}`,
               label,
@@ -177,18 +193,25 @@ export function ListPage() {
     },
     !layer
   )
-  const product = l && (products?.length ?? 0) > 1 ? productOf(products, l.inbox_id)?.inbox.name : undefined
-  const about = [product, l?.description].filter(Boolean).join(" · ")
+  const product = l ? productOf(products, l.inbox_id)?.inbox : undefined
+  const about = [product?.name, l?.description, l?.kind === "status" && t`Linked to the status page`]
+    .filter(Boolean)
+    .join(" · ")
   return (
     <Page
       title={l?.name ?? t`List`}
       crumbs={{
         trail: [{ label: t`Lists`, to: back }],
-        name: l?.name ?? t`List`,
+        name: (
+          <span className="flex min-w-0 items-center gap-3">
+            {l && <ProductMark inbox={product} />}
+            {l?.name ?? t`List`}
+          </span>
+        ),
         badges: l && (l.public ? <Pill tone="info">{t`Public`}</Pill> : <Pill>{t`Private`}</Pill>),
       }}
       sub={about && <span dir="auto">{about}</span>}
-      nav={l && <PageTabs label={t`List`} value={tab} tabs={labels} onChange={go} />}
+      nav={l && tab !== "subscribers" && <PageTabs label={t`List`} value={tab} tabs={labels} onChange={go} />}
       aside={
         l && (
           <ListAside
@@ -213,7 +236,7 @@ export function ListPage() {
               <Trans>Add subscriber</Trans>
             </Button>
           )}
-          {menu.length > 0 && <ActionMenu keys={!layer} groups={menu} />}
+          {menu.some((g) => g.length > 0) && <ActionMenu keys={!layer} groups={menu.filter((g) => g.length > 0)} />}
         </>
       }
     >

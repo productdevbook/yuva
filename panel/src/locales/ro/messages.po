@@ -1106,6 +1106,10 @@ msgstr "{n, plural, one {# ciornă așteaptă să fie trimisă, de {age}.} few {
 msgid "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {# hours after someone first signs in to {inbox}}}"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "{n, plural, one {# list} other {# lists}}"
+msgstr "{n, plural, one {# listă} few {# liste} other {# de liste}}"
+
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 msgid "{n, plural, one {# mail} other {# mails}}"
@@ -1144,6 +1148,10 @@ msgstr "{n, plural, one {# solicitare luna aceasta} few {# solicitări luna acea
 #: src/features/setup/SetupPreview.tsx
 msgid "{n, plural, one {# site} other {# sites}}"
 msgstr "{n, plural, one {# site} few {# site-uri} other {# de site-uri}}"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "{n, plural, one {# subscriber} other {# subscribers}}"
+msgstr "{n, plural, one {# abonat} few {# abonați} other {# de abonați}}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "{n, plural, one {# triggered e-mail} other {# triggered e-mails}}"
@@ -1923,8 +1931,8 @@ msgid "#{0} (private)"
 msgstr "#{0} (privat)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
-msgid "+{fresh} in the last 30 days"
-msgstr "+{fresh} în ultimele 30 de zile"
+msgid "+{fresh} this month"
+msgstr "+{fresh} luna aceasta"
 
 #. placeholder {0}: name || "—"
 #: src/features/setup/SetupPreview.tsx
@@ -2504,6 +2512,10 @@ msgstr "Un secret nou se arată o singură dată; webhook-urile GitHub sunt refu
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "A new secret is shown once; the old one keeps signing for 24 hours so no event is lost."
 msgstr "Un secret nou se arată o singură dată; cel vechi continuă să semneze 24 de ore, ca să nu se piardă niciun eveniment."
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "A new subscriber joins after clicking the confirmation link"
+msgstr "Un abonat nou intră după ce dă clic pe linkul de confirmare"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgid "A new version of the app is available with the latest improvements and fixes."
@@ -3354,7 +3366,6 @@ msgstr "adăugat"
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/import/Outcome.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Added"
 msgstr "Adăugat"
 
@@ -3449,7 +3460,6 @@ msgstr "Adresa lui {name}"
 msgid "Address of your {provider}"
 msgstr "Adresa {provider} al dvs."
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 msgid "Address or name"
 msgstr "Adresă sau nume"
@@ -4539,6 +4549,10 @@ msgstr "Arhivează lista în schimb, ca să păstrezi dovezile."
 msgid "Archived"
 msgstr "Arhivat"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Archived lists"
+msgstr "Liste arhivate"
+
 #: src/features/overview/ActivityCard.tsx
 #: src/features/overview/Trend.tsx
 msgid "Are we keeping up?"
@@ -5389,6 +5403,7 @@ msgstr "Mesaj în masă către această listă"
 #: src/app/places.ts
 #: src/features/broadcasts/BackToList.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Broadcasts"
@@ -6145,14 +6160,12 @@ msgstr "Șterge răspunsul"
 
 #: src/components/ListControls.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Șterge filtrele"
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "Clear the search"
-msgstr "Șterge căutarea"
 
 #: src/app/ShortcutSheet.tsx
 #: src/components/List.tsx
@@ -6482,9 +6495,9 @@ msgstr "Confirmă consimțământul ca să imporți fișierul."
 msgid "Confirm the warning and select <0>Create as a plugin</0>. ChatGPT registers itself with this server."
 msgstr "Confirmă avertismentul și selectează <0>Create as a plugin</0>. ChatGPT se înregistrează singur pe acest server."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Confirmation asked"
-msgstr "Confirmare cerută"
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "confirmation e-mail sent"
+msgstr "e-mail de confirmare trimis"
 
 #: src/lib/enums.ts
 msgid "Confirmation mail sent"
@@ -7364,6 +7377,7 @@ msgstr "Actualizarea bazei de date"
 #: src/components/SendLater.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/contact/import/ContactImports.tsx
 #: src/features/fields/value.ts
 msgid "Date"
@@ -8218,7 +8232,6 @@ msgstr "Gata"
 msgid "Done and snoozed leave your inbox; nothing is lost."
 msgstr "Cele finalizate și cele amânate ies din căsuța ta; nu se pierde nimic."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "Double opt-in"
 msgstr "Dublă confirmare"
@@ -8442,6 +8455,10 @@ msgstr "E-mail attribute"
 msgid "E-mail code"
 msgstr "Cod prin e-mail"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "E-mail confirmation"
+msgstr "Confirmare prin e-mail"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "E-mail contacts get a short e-mail with two links for the rating."
 msgstr "Contactele de e-mail primesc un e-mail scurt cu două linkuri pentru evaluare."
@@ -8469,6 +8486,10 @@ msgstr "Trimite-mi un e-mail când se termină copierea sau are nevoie de atenț
 #: src/features/settings/you/events.ts
 msgid "E-mail only"
 msgstr "Doar e-mail"
+
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "E-mail or name"
+msgstr "E-mail sau nume"
 
 #: src/features/status/NoticePreview.tsx
 msgid "E-mail preview"
@@ -8506,6 +8527,10 @@ msgstr "E-mail: {label}"
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "E-mails that go out on their own when someone does something."
 msgstr "E-mailuri care pleacă singure când cineva face ceva."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "e.g. Developer news"
+msgstr "de ex. Noutăți pentru dezvoltatori"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "e.g. February newsletter"
@@ -9493,8 +9518,6 @@ msgstr "Finalizat"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Alertele active opresc monitorul, cele rezolvate îl refac."
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 msgid "First {shown} shown"
 msgstr "Primele {shown} afișate"
@@ -9939,6 +9962,10 @@ msgstr "De la primul mesaj al contactului până la primul răspuns public."
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the start of the conversation to its first close."
 msgstr "De la începutul conversației până la prima închidere."
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "From where"
+msgstr "De unde"
 
 #: src/lib/enums.ts
 msgid "From your site or app"
@@ -11030,10 +11057,6 @@ msgstr "În acest fir"
 msgid "in turn"
 msgstr "pe rând"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "In use"
-msgstr "În uz"
-
 #: src/features/account/MemberAccount.tsx
 msgid "In working hours, with the panel open, you show as online in live chats. While away you never show as online."
 msgstr "În programul de lucru, cu panoul deschis, apari online în chaturile live. Cât ești plecat, nu apari niciodată online."
@@ -11052,7 +11075,6 @@ msgstr "În Zoho Mail, deschide Settings › Mail accounts › IMAP access și a
 
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
-#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11453,6 +11475,10 @@ msgstr "Se deschide ca ciornă; nimeni nu îl primește până nu îl trimiteți
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Se deschide atribuită ție; scrie acolo primul mesaj."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "It shows on the subscription form and the preferences page."
+msgstr "Apare în formularul de abonare și pe pagina de preferințe."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11919,7 +11945,6 @@ msgid "Last 3 months"
 msgstr "Ultimele 3 luni"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12359,6 +12384,10 @@ msgstr "Conversațiile selectate au fost legate de {title}"
 msgid "Linked to {title}"
 msgstr "Legată de {title}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "Linked to the status page"
+msgstr "Legată de pagina de stare"
+
 #: src/features/settings/products/ProductChannels.tsx
 msgid "Linking takes effect at once. To unlink, change the product on the mailbox's General page."
 msgstr "Legarea are efect imediat. Ca să o desfaci, schimbă produsul în pagina General a căsuței poștale."
@@ -12403,6 +12432,10 @@ msgstr "Listează cel mult 20 de originuri."
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List deleted"
 msgstr "Listă ștearsă"
+
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "List name"
+msgstr "Numele listei"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -13661,9 +13694,17 @@ msgstr "Numește-o Yuva. La <0>Connection</0> alege <1>Public endpoint</1> și l
 msgid "Name of the broadcast"
 msgstr "Numele mesajului în masă"
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Name of the list"
+msgstr "Numele listei"
+
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
 msgstr "Numele noii căsuțe"
+
+#: src/features/broadcasts/lists/SubscriberTable.tsx
+msgid "Name unknown"
+msgstr "Nume necunoscut"
 
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
@@ -13955,6 +13996,10 @@ msgstr "Răspuns salvat nou"
 msgid "New subscribers added"
 msgstr "Abonați noi adăugați"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "New subscribers show here once the subscription form is on your site."
+msgstr "Abonații noi apar aici după ce puneți formularul de abonare pe site."
+
 #: src/features/broadcasts/lists/ListsMonth.tsx
 msgid "new subscriptions"
 msgstr "abonări noi"
@@ -13971,6 +14016,10 @@ msgstr "Etichetă nouă"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Echipă nouă"
+
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgid "New this month"
+msgstr "Noi luna aceasta"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "New triggered e-mail"
@@ -14175,6 +14224,10 @@ msgstr "Niciun e-mail automat deschis."
 msgid "No blocked addresses"
 msgstr "Nicio adresă blocată"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "No broadcast has gone to this list yet."
+msgstr "Încă nu a plecat niciun mesaj în masă către această listă."
+
 #: src/features/broadcasts/BroadcastListPage.tsx
 msgid "No broadcast matches this filter"
 msgstr "Niciun mesaj în masă nu se potrivește cu acest filtru"
@@ -14248,10 +14301,6 @@ msgstr "Nicio companie nu se potrivește"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "No conditions: the rule runs for every conversation the trigger fits."
 msgstr "Nicio condiție: regula rulează pentru orice conversație la care se potrivește declanșatorul."
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No confirmation"
-msgstr "Fără confirmare"
 
 #: src/app/CommandMenu.tsx
 #: src/features/inbox/EmptyList.tsx
@@ -14473,9 +14522,10 @@ msgid "No limit"
 msgstr "Fără limită"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No list matches “{q}”."
-msgstr "Nicio listă nu se potrivește cu „{q}”."
+msgid "No list matches this filter"
+msgstr "Nicio listă nu se potrivește cu acest filtru"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "No list yet"
 msgstr "Încă nicio listă"
@@ -14496,10 +14546,6 @@ msgstr "Nu mai este în căsuță"
 #: src/features/migrations/Detection.tsx
 msgid "No mail server was found for {domain}. Pick your provider below, or “Other IMAP server” and enter the server on the next step."
 msgstr "Nu a fost găsit niciun server de e-mail pentru {domain}. Alege mai jos furnizorul tău sau „Alt server IMAP” și introdu serverul la pasul următor."
-
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "No mailing lists yet"
-msgstr "Încă nu există liste de corespondență"
 
 #: src/features/conversation/FindBar.tsx
 msgid "No matches"
@@ -14699,8 +14745,8 @@ msgid "No subscriber matched"
 msgstr "Niciun abonat nu corespunde"
 
 #: src/features/broadcasts/lists/Subscribers.tsx
-msgid "No subscribers yet"
-msgstr "Încă nu există abonați"
+msgid "No subscriber matches this search"
+msgstr "Niciun abonat nu se potrivește cu această căutare"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
@@ -14827,6 +14873,10 @@ msgstr "Încă nimeni aici"
 msgid "Nobody in {handles} sees this inbox, so no one there is notified."
 msgstr "Nimeni din {handles} nu vede această căsuță, deci nimeni de acolo nu este notificat."
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Nobody in this tab"
+msgstr "Nimeni în această filă"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Nobody is on the list of recipients yet."
 msgstr "Nimeni nu este încă pe lista destinatarilor."
@@ -14864,7 +14914,6 @@ msgstr "Nimeni nu s-a alăturat sau nu a plecat în acest interval."
 msgid "Nobody looks like a duplicate"
 msgstr "Nimeni nu pare un duplicat"
 
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/compose/NewConversation.tsx
@@ -16181,6 +16230,10 @@ msgstr "Deschide un incident ciornă"
 msgid "Open a GitHub or Linear issue from feedback and ideas, or link one that exists."
 msgstr "Deschide un issue GitHub sau Linear din feedback și idei sau leagă unul existent."
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Open a list, put the subscription form on your site or import the addresses you have."
+msgstr "Deschideți o listă, puneți formularul de abonare pe site sau importați adresele pe care le aveți."
+
 #: src/features/migrations/guides.ts
 msgid "Open Account security"
 msgstr "Deschide Securitatea contului"
@@ -17035,10 +17088,6 @@ msgstr "Persoanele intră dintr-un fișier CSV fără să se alăture unei liste
 msgid "People it already created or filled in stay."
 msgstr "Persoanele pe care le-a creat sau completat deja rămân."
 
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "People join it on your forms, by import or through the API. Each keeps a consent record."
-msgstr "Oamenii se înscriu prin formularele tale, prin import sau prin API. Acordul fiecăruia este înregistrat."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Persoanele aleg una dintre acestea când trimit feedback din aplicațiile și paginile {name}."
@@ -17046,10 +17095,6 @@ msgstr "Persoanele aleg una dintre acestea când trimit feedback din aplicațiil
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
-
-#: src/features/broadcasts/lists/Subscribers.tsx
-msgid "People subscribe on your site; broadcasts go to the list."
-msgstr "Oamenii se abonează pe site-ul tău; mesajele în masă merg către listă."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/lists/import/importText.ts
@@ -17146,7 +17191,6 @@ msgstr "Permisiune de trimitere"
 msgid "Permissions"
 msgstr "Permisiuni"
 
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -17696,7 +17740,6 @@ msgstr "Prioritate: {priority}"
 msgid "Privacy"
 msgstr "Confidențialitate"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Private"
@@ -17711,6 +17754,7 @@ msgid "Proactive messages"
 msgstr "Mesaje proactive"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -17847,7 +17891,6 @@ msgstr "Dovedită cu înregistrarea DNS la {when}."
 msgid "Provider"
 msgstr "Furnizor"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -18519,6 +18562,7 @@ msgstr "Elimină {email}"
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18588,6 +18632,11 @@ msgstr "Elimină endpointul"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Remove endpoint…"
 msgstr "Elimină endpoint-ul…"
+
+#: src/features/broadcasts/lists/SubscriberBulk.tsx
+msgctxt "bulk action"
+msgid "Remove from list"
+msgstr "Scoate din listă"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
@@ -20902,6 +20951,7 @@ msgstr "Se configurează tenantul…"
 #: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
@@ -20995,6 +21045,7 @@ msgid "Shortcut"
 msgstr "Comandă rapidă"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Scurtați căutarea sau eliminați un filtru."
 
@@ -21071,8 +21122,6 @@ msgstr "Arată-mi"
 msgid "Show message text in the notification"
 msgstr "Arată textul mesajului în notificare"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
@@ -21093,6 +21142,10 @@ msgstr "Arată mai multe duplicate"
 #: src/features/status/ComponentRow.tsx
 msgid "Show on the page"
 msgstr "Arată pe pagină"
+
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Show on the preferences page"
+msgstr "Arată pe pagina de preferințe"
 
 #: src/features/conversation/useActions.ts
 msgid "Show or hide quoted text"
@@ -21796,6 +21849,10 @@ msgstr "Amânată până când contactul scrie din nou"
 msgid "Snoozed, back {when}"
 msgstr "Amânată, revine {when}"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+msgid "so far"
+msgstr "până acum"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "So Yuva hears of a change at once. In Linear, open Settings › API › Webhooks › New webhook; paste the address, select Issues, then paste the signing secret Linear shows into the card above."
 msgstr "Ca Yuva să afle imediat de o schimbare. În Linear, deschide Settings › API › Webhooks › New webhook; lipește adresa, selectează Issues, apoi lipește secretul de semnare afișat de Linear în cardul de mai sus."
@@ -21942,7 +21999,6 @@ msgid "Sort by this column"
 msgstr "Sortează după această coloană"
 
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
-#: src/features/broadcasts/lists/SubscriberTable.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/FrameSide.tsx
 msgid "Source"
@@ -22245,6 +22301,10 @@ msgstr "Pagină de stare ștearsă"
 msgid "Status page settings"
 msgstr "Setările paginii de stare"
 
+#: src/features/broadcasts/lists/ListsPage.tsx
+msgid "Status page subscribers"
+msgstr "Abonații paginilor de stare"
+
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Status pages"
 msgstr "Pagini de stare"
@@ -22375,8 +22435,6 @@ msgstr "Formular de abonare"
 msgid "subscribed"
 msgstr "abonat"
 
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/lib/enums.ts
 msgid "Subscribed"
 msgstr "Abonat"
@@ -22394,7 +22452,10 @@ msgstr "Abonat la {list}"
 msgid "Subscribed to a list"
 msgstr "Abonat la o listă"
 
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/lists/SubscriberTable.tsx
 msgid "Subscriber"
 msgstr "Abonat"
 
@@ -22410,6 +22471,10 @@ msgstr "Abonați"
 msgid "Subscribers added"
 msgstr "Abonați adăugați"
 
+#: src/features/broadcasts/lists/ListAside.tsx
+msgid "Subscribers can join and leave this list themselves"
+msgstr "Abonații pot intra și ieși singuri din această listă"
+
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Abonații își confirmă adresa prin e-mail înainte de a primi notificări."
@@ -22417,6 +22482,10 @@ msgstr "Abonații își confirmă adresa prin e-mail înainte de a primi notific
 #: src/features/status/Reach.tsx
 msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
 msgstr "Abonații își confirmă mai întâi adresa prin e-mail. Fiecare primește doar componentele pe care le-a ales."
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Subscribers confirm their e-mail"
+msgstr "Abonații își confirmă e-mailul"
 
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 msgid "Subscribers see this at the end of each broadcast"
@@ -23431,10 +23500,6 @@ msgstr "Canalul de e-mail care trimite mesajele de confirmare și de bun venit. 
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "domeniul e-mailului nu este verificat pentru acest spațiu de lucru"
 
-#: src/features/broadcasts/lists/ListsPage.tsx
-msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
-msgstr "Abonații prin e-mail ai paginilor de stare nu sunt listați aici; gestionează-i pe fiecare pagină de stare."
-
 #: src/features/docs/ConnectSite.tsx
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Elementele folosesc chatul web al produsului, iar acesta nu are încă unul."
@@ -23845,10 +23910,6 @@ msgstr "Linkul paginii aplicației tale. Fără el, Yuva caută în App Store di
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "The list is private now, so the page shows nothing. Make it public in the settings."
 msgstr "Lista este acum privată, deci pagina nu arată nimic. Fă-o publică din setări."
-
-#: src/features/broadcasts/lists/NewListDialog.tsx
-msgid "The list sends in this inbox's name, and replies to its mail land there."
-msgstr "Lista trimite în numele acestei căsuțe, iar răspunsurile la e-mailul ei ajung acolo."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "The list that starts this e-mail was deleted. Choose another list, or stop this triggered e-mail and create a new one."
@@ -24871,6 +24932,10 @@ msgstr "Primesc o notificare. Cine îl aprobă îl programează."
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
 
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "They get no mail until they click the confirmation link. It keeps out sign-ups nobody asked for."
+msgstr "Nu primesc nimic până nu dau clic pe linkul de confirmare. Așa țineți departe înscrierile nedorite."
+
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 msgid "They get no more mail from this list, and it is recorded that the team unsubscribed them. Only they can subscribe again, by confirming a mail."
@@ -25213,6 +25278,7 @@ msgid "This inbox already has a help center."
 msgstr "Această căsuță are deja un centru de ajutor."
 
 #: src/features/broadcasts/lists/ListFields.tsx
+#: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/lib/errors.ts
 msgid "This inbox already has a list with this name."
 msgstr "Această căsuță are deja o listă cu acest nume."
@@ -26018,6 +26084,10 @@ msgstr "Încearcă chatul aici"
 msgid "Try the chat here: a message sent from here counts as the first message"
 msgstr "Încearcă chatul aici: un mesaj trimis de aici contează ca primul mesaj"
 
+#: src/features/broadcasts/lists/Subscribers.tsx
+msgid "Try typing the whole address."
+msgstr "Încercați să scrieți adresa completă."
+
 #: src/features/migrations/UploadProgress.tsx
 msgid "Trying again"
 msgstr "Se reîncearcă"
@@ -26417,14 +26487,18 @@ msgstr "dezabonat"
 #: src/features/broadcasts/audience.ts
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
+msgid "Unsubscribed"
+msgstr "Dezabonați"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Unsubscribed"
 msgstr "Dezabonați"
 
@@ -26966,7 +27040,6 @@ msgstr "Vezi pagina publică"
 msgid "Views"
 msgstr "Vizualizări"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 msgid "Visibility"
 msgstr "Vizibilitate"
@@ -27108,9 +27181,6 @@ msgid "waiting"
 msgstr "în așteptare"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/lists/ListPage.tsx
-#: src/features/broadcasts/lists/ListsTable.tsx
-#: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
@@ -27122,6 +27192,12 @@ msgstr "în așteptare"
 #: src/features/public/SummaryTable.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
+msgid "Waiting"
+msgstr "Așteaptă"
+
+#: src/features/broadcasts/lists/ListPage.tsx
+#: src/features/broadcasts/lists/ListsTable.tsx
+msgctxt "column of people"
 msgid "Waiting"
 msgstr "Așteaptă"
 
@@ -27816,6 +27892,10 @@ msgstr "La ce e-mailuri răspunde"
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"
 msgstr "Pentru ce produs este?"
+
+#: src/features/broadcasts/lists/NewListDialog.tsx
+msgid "Which product is the list for?"
+msgstr "Pentru ce produs este lista?"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Which tools work for {name}."

@@ -68,7 +68,7 @@ export function SubscriberBulk({
     <ListBulk selection={selection}>
       <Button variant="outline" size="sm" disabled={bulk.isPending} onClick={askUnsubscribe}>
         <MailMinusIcon data-icon="inline-start" />
-        <Trans>Unsubscribe</Trans>
+        <Trans context="bulk action">Remove from list</Trans>
       </Button>
       <Button variant="outline" size="sm" disabled={bulk.isPending} onClick={askDelete}>
         <Trash2Icon data-icon="inline-start" />

@@ -4,9 +4,8 @@ import { TriangleAlertIcon } from "lucide-react"
 import { ListTable, type ListColumn } from "@/components/List"
 import { Pill } from "@/components/Pill"
 import { ProductMark } from "@/components/ProductMark"
-import { Spark } from "@/components/Spark"
 import { Button } from "@/components/ui/button"
-import { useArchiveList, useGrowth } from "@/features/broadcasts/listQueries"
+import { useArchiveList, useNewThisMonth } from "@/features/broadcasts/listQueries"
 import { useNumber } from "@/features/broadcasts/numbers"
 import type { MailingList } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
@@ -16,14 +15,7 @@ import { toast } from "@/lib/toast"
 
 function Month({ list }: { list: MailingList }) {
   const num = useNumber()
-  const days = useGrowth(list.id, 30).data?.days ?? []
-  const fresh = days.reduce((n, d) => n + d.new, 0)
-  return (
-    <span className="flex items-center justify-end gap-3">
-      <Spark className="hidden h-5 w-16 xl:block" data={days.map((d) => d.new)} />
-      <span>{fresh > 0 ? `+${num(fresh)}` : "–"}</span>
-    </span>
-  )
+  return <span>+{num(useNewThisMonth(list.id) ?? 0)}</span>
 }
 
 function Restore({ list }: { list: MailingList }) {
@@ -46,12 +38,11 @@ function Restore({ list }: { list: MailingList }) {
   )
 }
 
-function Name({ list, many, archived }: { list: MailingList; many: boolean; archived: boolean }) {
-  const products = useProducts()
-  const product = many ? productOf(products, list.inbox_id) : undefined
+function Name({ list, archived }: { list: MailingList; archived: boolean }) {
+  const product = productOf(useProducts(), list.inbox_id)
   return (
     <span className="flex min-w-0 items-center gap-3">
-      {product && <ProductMark inbox={product.inbox} />}
+      <ProductMark inbox={product?.inbox} />
       <span className="flex min-w-0 flex-col">
         <span className="flex min-w-0 items-center gap-2">
           <span dir="auto" className="truncate font-medium">
@@ -79,28 +70,31 @@ export function ListsTable({
   to,
   cursorId,
   archived,
+  sort,
 }: {
   rows: MailingList[]
   to: (id: string) => string
   cursorId: string | null
   archived: boolean
+  sort?: (key: string) => ListColumn<MailingList>["sort"]
 }) {
   const { t } = useLingui()
   const num = useNumber()
   const { canManage } = useSession()
-  const many = (useProducts()?.length ?? 0) > 1
   const columns: ListColumn<MailingList>[] = [
     {
       key: "name",
       head: t`List`,
-      width: "minmax(240px,2.2fr)",
+      width: "minmax(240px,2fr)",
       main: true,
-      cell: (l) => <Name list={l} many={many} archived={archived} />,
+      sort: sort?.("name"),
+      cell: (l) => <Name list={l} archived={archived} />,
     },
     {
       key: "subscribed",
-      head: t`Subscribed`,
-      width: "minmax(80px,0.7fr)",
+      head: t`Subscriber`,
+      width: "100px",
+      sort: sort?.("subscribed"),
       num: true,
       end: true,
       cell: (l) => <span className="font-semibold">{num(l.counts.subscribed)}</span>,
@@ -110,17 +104,16 @@ export function ListsTable({
       : ([
           {
             key: "month",
-            head: t`Last 30 days`,
-            width: "minmax(96px,0.8fr)",
+            head: t`New this month`,
+            width: "100px",
             num: true,
             from: "md",
-            phone: false,
             cell: (l) => <Month list={l} />,
           },
           {
             key: "pending",
-            head: t`Waiting`,
-            width: "minmax(80px,0.7fr)",
+            head: t({ message: "Waiting", context: "column of people" }),
+            width: "120px",
             num: true,
             from: "lg",
             phone: false,
@@ -132,8 +125,8 @@ export function ListsTable({
           },
           {
             key: "left",
-            head: t`Unsubscribed`,
-            width: "minmax(80px,0.7fr)",
+            head: t({ message: "Unsubscribed", context: "column of people" }),
+            width: "90px",
             num: true,
             from: "lg",
             phone: false,
@@ -143,7 +136,8 @@ export function ListsTable({
     {
       key: "visibility",
       head: t`Visibility`,
-      width: "minmax(96px,0.8fr)",
+      width: "120px",
+      phone: false,
       cell: (l) => (l.public ? <Pill tone="info">{t`Public`}</Pill> : <Pill>{t`Private`}</Pill>),
     },
     ...(archived && canManage
