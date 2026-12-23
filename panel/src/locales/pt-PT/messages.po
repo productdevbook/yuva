@@ -1125,10 +1125,6 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# lista} other {# listas}}"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "{n, plural, one {# mail} other {# mails}}"
-msgstr "{n, plural, one {# e-mail} other {# e-mails}}"
-
 #: src/features/conversation/composer/useTriggers.ts
 msgid "{n, plural, one {# member} other {# members}}"
 msgstr "{n, plural, one {# membro} other {# membros}}"
@@ -1146,7 +1142,6 @@ msgid "{n, plural, one {# person will be notified} other {# people will be notif
 msgstr "{n, plural, one {# pessoa será notificada} other {# pessoas serão notificadas}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# pessoa} other {# pessoas}}"
@@ -1767,7 +1762,6 @@ msgstr "{sender}, domínio verificado"
 msgid "{sent} e-mails sent"
 msgstr "{sent} e-mails enviados"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{sent} de {all} concluídos"
@@ -5372,7 +5366,6 @@ msgid "Bottom right"
 msgstr "Embaixo à direita"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -6071,10 +6064,6 @@ msgstr "Verifique os campos acima."
 msgid "Check the installation"
 msgstr "Verificar a instalação"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Check the records"
-msgstr "Verificar os registos"
-
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Check the text"
@@ -6105,7 +6094,6 @@ msgstr "As caixas de seleção aparecem sempre."
 msgid "Checked"
 msgstr "Verificado"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "verificado {when}"
@@ -6292,7 +6280,6 @@ msgstr "Rastreamento de cliques"
 msgid "clicked"
 msgstr "clicou"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -6531,10 +6518,6 @@ msgstr "Empresa"
 #: src/features/settings/team/MemberPage.tsx
 msgid "Compare in the support report"
 msgstr "Comparar no relatório de suporte"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "compared with {prior}"
-msgstr "em comparação com {prior}"
 
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "Comparison of condition {n}"
@@ -8047,11 +8030,9 @@ msgid "Deliver replies at once"
 msgstr "Entregar as respostas de imediato"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/Deliverability.tsx
 msgid "Deliverability"
 msgstr "Entregabilidade"
@@ -8121,7 +8102,6 @@ msgstr "As notificações na área de trabalho estão bloqueadas para este site 
 
 #: src/features/account/AppsBox.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -9730,10 +9710,8 @@ msgstr "Visto pela primeira vez"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Fix"
@@ -10053,10 +10031,6 @@ msgstr "De {from}"
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "From {own}"
 msgstr "De {own}"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "from <0>{from}</0>"
-msgstr "de <0>{from}</0>"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "From 1 to 500, or empty for no limit. Assigning by hand ignores these settings."
@@ -12173,10 +12147,6 @@ msgstr "Visto por último primeiro"
 msgid "Last sent {last}."
 msgstr "Último envio {last}."
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "Last sent: {name}"
-msgstr "Último envio: {name}"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
 msgstr "Último teste"
@@ -12406,10 +12376,6 @@ msgstr "O Linear gera o segredo de assinatura; cole-o acima."
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Linear signing secret"
 msgstr "Linear signing secret"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "Lines show this product's last broadcasts; the last point is this one."
-msgstr "As linhas mostram os últimos envios deste produto; o último ponto é este."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -14514,10 +14480,6 @@ msgstr "Ainda não há discussões. Os leitores as iniciam sob suas páginas de 
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "Nenhuma assinatura DKIM passou, então os envios não podem sair. Configure o DKIM com seu fornecedor SMTP ou ative o DKIM do Yuva abaixo."
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "No DMARC record"
-msgstr "Sem registo DMARC"
-
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Nenhum rascunho a aguardar"
@@ -14531,7 +14493,6 @@ msgid "No e-mail address given"
 msgstr "Nenhum endereço de e-mail informado"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "No e-mail channel"
 msgstr "Nenhum canal de e-mail"
 
@@ -15193,10 +15154,6 @@ msgstr "Diferente do esperado"
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "De modo nenhum"
-
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Not checked yet"
-msgstr "Ainda não verificado"
 
 #: src/features/broadcasts/ContentCard.tsx
 msgid "Not chosen"
@@ -17116,7 +17073,6 @@ msgid "Paste these into your identity provider, or give it the metadata address.
 msgstr "Paste these into your identity provider, or give it the metadata address."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -18251,10 +18207,6 @@ msgstr "Pergunta de volta"
 msgid "Questions"
 msgstr "Perguntas"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Queue"
-msgstr "Fila"
-
 #: src/lib/enums.ts
 msgid "Queued"
 msgstr "Na fila"
@@ -18513,7 +18465,6 @@ msgstr "Lendo registos DNS…"
 msgid "Reads, 30 days"
 msgstr "Leituras, 30 dias"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
@@ -19103,7 +19054,6 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "respondeu"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -19323,7 +19273,6 @@ msgid "Replying to {name}"
 msgstr "A responder a {name}"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Report"
 msgstr "Relatório"
@@ -19360,7 +19309,6 @@ msgid "Reported a mail as spam"
 msgstr "Denunciou um e-mail como spam"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
@@ -19497,6 +19445,7 @@ msgid "Result"
 msgstr "Resultado"
 
 #: src/features/broadcasts/Report.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "Results"
 msgstr "Resultados"
 
@@ -19505,7 +19454,6 @@ msgid "Results are ignored and the component goes back to how you set it."
 msgstr "Os resultados são ignorados e o componente volta ao que você definiu."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -20759,10 +20707,6 @@ msgstr "Domínios de remetente"
 msgid "Sender identity"
 msgstr "Identidade do remetente"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
-msgstr "Remetente não está pronto: {name}, {problem}. O envio não pode começar até isto ser corrigido."
-
 #: src/features/broadcasts/ReadyCard.tsx
 msgid "Sender ready"
 msgstr "Remetente pronto"
@@ -20772,7 +20716,6 @@ msgid "Sender saved"
 msgstr "Remetente guardado"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20799,10 +20742,6 @@ msgstr "A enviar"
 msgctxt "SES tenant status"
 msgid "Sending"
 msgstr "A enviar"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "Sending and scheduled broadcasts, with what each waits for"
-msgstr "Envios em curso e agendados, com o que cada um aguarda"
 
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
@@ -20949,7 +20888,6 @@ msgid "Sent"
 msgstr "Enviado"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
@@ -26763,7 +26701,6 @@ msgid "unsubscribed"
 msgstr "cancelou a subscrição"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx

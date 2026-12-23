@@ -17,6 +17,7 @@ import {
 } from "@/components/ListControls"
 import { ListError } from "@/components/ListError"
 import { Page } from "@/components/Page"
+import type { BarMenuItem } from "@/components/PageBar"
 import { ScopeChip } from "@/components/ScopeChip"
 import { Button } from "@/components/ui/button"
 import { useBroadcasts } from "@/features/broadcasts/broadcastQueries"
@@ -62,7 +63,8 @@ export function BroadcastListPage<V extends string>({
   optional = [],
   intro,
   unit,
-  below,
+  notice,
+  menu,
 }: {
   kind: BroadcastKind
   label: string
@@ -79,7 +81,8 @@ export function BroadcastListPage<V extends string>({
   optional?: string[]
   intro?: string
   unit: (n: number) => string
-  below?: (items: Broadcast[]) => React.ReactNode
+  notice?: (items: Broadcast[]) => React.ReactNode
+  menu?: BarMenuItem[]
 }) {
   const { t } = useLingui()
   const { navigate } = useRouter()
@@ -204,14 +207,8 @@ export function BroadcastListPage<V extends string>({
       title={label}
       note={intro}
       scroller={scroller}
-      menu={
-        kind === "once"
-          ? [
-              { label: t`Deliverability`, onSelect: () => void navigate(at("/broadcasts/deliverability")) },
-              { label: t`Senders`, onSelect: () => void navigate(at("/broadcasts/senders")) },
-            ]
-          : undefined
-      }
+      menu={menu}
+      page={kind === "once" ? "Broadcasts" : "Triggered"}
       actions={
         !blank && (
           <>
@@ -227,6 +224,7 @@ export function BroadcastListPage<V extends string>({
       }
     >
       <StatusNotice />
+      {!blank && notice?.(items)}
       {broadcasts.error && !broadcasts.data ? (
         <ListError error={broadcasts.error} onRetry={() => void broadcasts.refetch()} />
       ) : blank ? (
@@ -311,7 +309,6 @@ export function BroadcastListPage<V extends string>({
           {!broadcasts.isPending && <ListPager pager={pager} count={unit} />}
         </ListFrame>
       )}
-      {!blank && below?.(items)}
       {creating && (
         <Suspense fallback={null}>
           <NewBroadcastDialog triggered={kind === "triggered"} onClose={() => setCreating(false)} />

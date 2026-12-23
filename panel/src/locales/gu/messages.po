@@ -1125,10 +1125,6 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# લિસ્ટ} other {# લિસ્ટ}}"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "{n, plural, one {# mail} other {# mails}}"
-msgstr "{n, plural, one {# મેઇલ} other {# મેઇલ}}"
-
 #: src/features/conversation/composer/useTriggers.ts
 msgid "{n, plural, one {# member} other {# members}}"
 msgstr "{n, plural, one {# સભ્ય} other {# સભ્યો}}"
@@ -1146,7 +1142,6 @@ msgid "{n, plural, one {# person will be notified} other {# people will be notif
 msgstr "{n, plural, one {# વ્યક્તિને જાણ કરવામાં આવશે} other {# લોકોને જાણ કરવામાં આવશે}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# વ્યક્તિ} other {# લોકો}}"
@@ -1767,7 +1762,6 @@ msgstr "{sender}, ડોમેન ચકાસાયેલ"
 msgid "{sent} e-mails sent"
 msgstr "{sent} ઇમેઇલ મોકલાયા"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{all} માંથી {sent} પૂર્ણ"
@@ -5372,7 +5366,6 @@ msgid "Bottom right"
 msgstr "નીચે જમણે"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -6071,10 +6064,6 @@ msgstr "ઉપરના ફીલ્ડ તપાસો."
 msgid "Check the installation"
 msgstr "ઇન્સ્ટૉલેશન તપાસો"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Check the records"
-msgstr "રેકોર્ડ તપાસો"
-
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Check the text"
@@ -6105,7 +6094,6 @@ msgstr "ચેકબૉક્સ હંમેશાં દેખાય છે."
 msgid "Checked"
 msgstr "તપાસ્યું"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "{when} તપાસ્યું"
@@ -6292,7 +6280,6 @@ msgstr "ક્લિક ટ્રૅકિંગ"
 msgid "clicked"
 msgstr "ક્લિક કર્યું"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -6531,10 +6518,6 @@ msgstr "કંપની"
 #: src/features/settings/team/MemberPage.tsx
 msgid "Compare in the support report"
 msgstr "સપોર્ટ રિપોર્ટમાં સરખાવો"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "compared with {prior}"
-msgstr "{prior} સાથે સરખામણી"
 
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "Comparison of condition {n}"
@@ -8047,11 +8030,9 @@ msgid "Deliver replies at once"
 msgstr "જવાબ તરત પહોંચાડો"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/Deliverability.tsx
 msgid "Deliverability"
 msgstr "ડિલિવરેબિલિટી"
@@ -8121,7 +8102,6 @@ msgstr "બ્રાઉઝરના સેટિંગ્સમાં આ સા
 
 #: src/features/account/AppsBox.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -9730,10 +9710,8 @@ msgstr "પહેલી વાર જોયું"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Fix"
@@ -10053,10 +10031,6 @@ msgstr "{from} તરફથી"
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "From {own}"
 msgstr "{own} તરફથી"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "from <0>{from}</0>"
-msgstr "<0>{from}</0> તરફથી"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "From 1 to 500, or empty for no limit. Assigning by hand ignores these settings."
@@ -12173,10 +12147,6 @@ msgstr "તાજેતરમાં જોયેલા પહેલા"
 msgid "Last sent {last}."
 msgstr "છેલ્લે {last} મોકલ્યું."
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "Last sent: {name}"
-msgstr "છેલ્લે મોકલ્યું: {name}"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
 msgstr "છેલ્લો ટેસ્ટ"
@@ -12406,10 +12376,6 @@ msgstr "Linear સાઇનિંગ સિક્રેટ બનાવે છ�
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Linear signing secret"
 msgstr "Linear signing secret"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "Lines show this product's last broadcasts; the last point is this one."
-msgstr "લાઇન આ ઉત્પાદનના છેલ્લા બ્રૉડકાસ્ટ બતાવે છે; છેલ્લો બિંદુ આ છે."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -14514,10 +14480,6 @@ msgstr "હજી કોઈ ચર્ચા નથી. વાચકો તેમ
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "કોઈ DKIM સહી પાસ થઈ નથી, તેથી બ્રૉડકાસ્ટ મોકલી શકાતા નથી. તમારા SMTP પ્રદાતા સાથે DKIM સેટ કરો, અથવા નીચે Yuva DKIM ચાલુ કરો."
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "No DMARC record"
-msgstr "DMARC રેકોર્ડ નથી"
-
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "કોઈ ડ્રાફ્ટ રાહ જોઈ રહ્યો નથી"
@@ -14531,7 +14493,6 @@ msgid "No e-mail address given"
 msgstr "ઇમેઇલ સરનામું આપ્યું નથી"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "No e-mail channel"
 msgstr "ઇમેઇલ ચેનલ નથી"
 
@@ -15193,10 +15154,6 @@ msgstr "અપેક્ષા મુજબ નથી"
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "બિલકુલ નહીં"
-
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Not checked yet"
-msgstr "હજી તપાસ્યું નથી"
 
 #: src/features/broadcasts/ContentCard.tsx
 msgid "Not chosen"
@@ -17116,7 +17073,6 @@ msgid "Paste these into your identity provider, or give it the metadata address.
 msgstr "Paste these into your identity provider, or give it the metadata address."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -18251,10 +18207,6 @@ msgstr "સામો પ્રશ્ન"
 msgid "Questions"
 msgstr "પ્રશ્નો"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Queue"
-msgstr "કતાર"
-
 #: src/lib/enums.ts
 msgid "Queued"
 msgstr "કતારમાં"
@@ -18513,7 +18465,6 @@ msgstr "DNS રેકોર્ડ વાંચી રહ્યા છીએ…"
 msgid "Reads, 30 days"
 msgstr "વાંચન, 30 દિવસ"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
@@ -19103,7 +19054,6 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "જવાબ આપ્યો"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -19323,7 +19273,6 @@ msgid "Replying to {name}"
 msgstr "{name} ને જવાબ આપી રહ્યા છો"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Report"
 msgstr "અહેવાલ"
@@ -19360,7 +19309,6 @@ msgid "Reported a mail as spam"
 msgstr "મેઇલને સ્પામ તરીકે જાણ કરી"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
@@ -19497,6 +19445,7 @@ msgid "Result"
 msgstr "પરિણામ"
 
 #: src/features/broadcasts/Report.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "Results"
 msgstr "પરિણામો"
 
@@ -19505,7 +19454,6 @@ msgid "Results are ignored and the component goes back to how you set it."
 msgstr "પરિણામો અવગણવામાં આવે છે અને કમ્પોનન્ટ તમે સેટ કર્યા પ્રમાણે પાછું જાય છે."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -20759,10 +20707,6 @@ msgstr "મોકલનાર ડોમેન"
 msgid "Sender identity"
 msgstr "મોકલનારની ઓળખ"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
-msgstr "મોકલનાર તૈયાર નથી: {name}, {problem}. તે સુધારાય નહીં ત્યાં સુધી મોકલવાનું શરૂ થઈ શકતું નથી."
-
 #: src/features/broadcasts/ReadyCard.tsx
 msgid "Sender ready"
 msgstr "મોકલનાર તૈયાર"
@@ -20772,7 +20716,6 @@ msgid "Sender saved"
 msgstr "મોકલનાર સાચવ્યો"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20799,10 +20742,6 @@ msgstr "મોકલાઈ રહ્યું છે"
 msgctxt "SES tenant status"
 msgid "Sending"
 msgstr "મોકલાઈ રહ્યું છે"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "Sending and scheduled broadcasts, with what each waits for"
-msgstr "મોકલાતા અને શેડ્યૂલ કરેલા બ્રૉડકાસ્ટ, દરેક શેની રાહ જુએ છે તે સાથે"
 
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
@@ -20949,7 +20888,6 @@ msgid "Sent"
 msgstr "મોકલ્યું"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
@@ -26763,7 +26701,6 @@ msgid "unsubscribed"
 msgstr "અનસબ્સ્ક્રાઇબ થયા"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx

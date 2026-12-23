@@ -1125,10 +1125,6 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# seznam} two {# seznama} few {# seznami} other {# seznamov}}"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "{n, plural, one {# mail} other {# mails}}"
-msgstr "{n, plural, one {# sporočilo} two {# sporočili} few {# sporočila} other {# sporočil}}"
-
 #: src/features/conversation/composer/useTriggers.ts
 msgid "{n, plural, one {# member} other {# members}}"
 msgstr "{n, plural, one {# član} two {# člana} few {# člani} other {# članov}}"
@@ -1146,7 +1142,6 @@ msgid "{n, plural, one {# person will be notified} other {# people will be notif
 msgstr "{n, plural, one {Obveščena bo # oseba} two {Obveščeni bosta # osebi} few {Obveščene bodo # osebe} other {Obveščenih bo # oseb}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# oseba} two {# osebi} few {# osebe} other {# oseb}}"
@@ -1767,7 +1762,6 @@ msgstr "{sender}, domena preverjena"
 msgid "{sent} e-mails sent"
 msgstr "Poslana e-sporočila: {sent}"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{sent} od {all} končano"
@@ -5372,7 +5366,6 @@ msgid "Bottom right"
 msgstr "Spodaj desno"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -6071,10 +6064,6 @@ msgstr "Preverite polja zgoraj."
 msgid "Check the installation"
 msgstr "Preveri namestitev"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Check the records"
-msgstr "Preveri zapise"
-
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Check the text"
@@ -6105,7 +6094,6 @@ msgstr "Potrditvena polja so vedno prikazana."
 msgid "Checked"
 msgstr "Preverjeno"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "preverjeno {when}"
@@ -6292,7 +6280,6 @@ msgstr "Sledenje klikom"
 msgid "clicked"
 msgstr "kliknil(a)"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -6531,10 +6518,6 @@ msgstr "Podjetje"
 #: src/features/settings/team/MemberPage.tsx
 msgid "Compare in the support report"
 msgstr "Primerjaj v poročilu podpore"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "compared with {prior}"
-msgstr "v primerjavi s {prior}"
 
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "Comparison of condition {n}"
@@ -8047,11 +8030,9 @@ msgid "Deliver replies at once"
 msgstr "Dostavi odgovore takoj"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/Deliverability.tsx
 msgid "Deliverability"
 msgstr "Dostavljivost"
@@ -8121,7 +8102,6 @@ msgstr "Obvestila na namizju so za to spletno mesto blokirana v nastavitvah brsk
 
 #: src/features/account/AppsBox.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -9730,10 +9710,8 @@ msgstr "Prvič viden"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Fix"
@@ -10053,10 +10031,6 @@ msgstr "Od {from}"
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "From {own}"
 msgstr "Od {own}"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "from <0>{from}</0>"
-msgstr "od <0>{from}</0>"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "From 1 to 500, or empty for no limit. Assigning by hand ignores these settings."
@@ -12173,10 +12147,6 @@ msgstr "Najprej nazadnje viden"
 msgid "Last sent {last}."
 msgstr "Zadnje pošiljanje {last}."
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "Last sent: {name}"
-msgstr "Zadnje poslano: {name}"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
 msgstr "Zadnji preizkus"
@@ -12406,10 +12376,6 @@ msgstr "Linear ustvari podpisno skrivnost; vi jo prilepite zgoraj."
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Linear signing secret"
 msgstr "Linear signing secret"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "Lines show this product's last broadcasts; the last point is this one."
-msgstr "Črte prikazujejo zadnja množična sporočila tega izdelka; zadnja pika je to."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -14514,10 +14480,6 @@ msgstr "Še ni razprav. Bralci jih začnejo pod stranmi vaše dokumentacije."
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "Noben podpis DKIM ni uspel, zato množičnih sporočil ni mogoče poslati. Nastavite DKIM pri svojem ponudniku SMTP ali spodaj vklopite Yuva DKIM."
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "No DMARC record"
-msgstr "Ni zapisa DMARC"
-
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Ni čakajočih osnutkov"
@@ -14531,7 +14493,6 @@ msgid "No e-mail address given"
 msgstr "E-poštni naslov ni naveden"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "No e-mail channel"
 msgstr "Ni e-poštnega kanala"
 
@@ -15193,10 +15154,6 @@ msgstr "Ni po pričakovanjih"
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "Sploh ne"
-
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Not checked yet"
-msgstr "Še ni preverjeno"
 
 #: src/features/broadcasts/ContentCard.tsx
 msgid "Not chosen"
@@ -17116,7 +17073,6 @@ msgid "Paste these into your identity provider, or give it the metadata address.
 msgstr "Paste these into your identity provider, or give it the metadata address."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -18251,10 +18207,6 @@ msgstr "Povratno vprašanje"
 msgid "Questions"
 msgstr "Vprašanja"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Queue"
-msgstr "Čakalna vrsta"
-
 #: src/lib/enums.ts
 msgid "Queued"
 msgstr "V čakalni vrsti"
@@ -18513,7 +18465,6 @@ msgstr "Branje zapisov DNS …"
 msgid "Reads, 30 days"
 msgstr "Branja, 30 dni"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
@@ -19103,7 +19054,6 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "odgovoril(a)"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -19323,7 +19273,6 @@ msgid "Replying to {name}"
 msgstr "Odgovor osebi {name}"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Report"
 msgstr "Poročilo"
@@ -19360,7 +19309,6 @@ msgid "Reported a mail as spam"
 msgstr "Prijavil(a) sporočilo kot vsiljeno pošto"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
@@ -19497,6 +19445,7 @@ msgid "Result"
 msgstr "Rezultat"
 
 #: src/features/broadcasts/Report.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "Results"
 msgstr "Rezultati"
 
@@ -19505,7 +19454,6 @@ msgid "Results are ignored and the component goes back to how you set it."
 msgstr "Rezultati se prezrejo in komponenta se vrne v stanje, ki ste ga nastavili."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -20759,10 +20707,6 @@ msgstr "Domene pošiljateljev"
 msgid "Sender identity"
 msgstr "Identiteta pošiljatelja"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
-msgstr "Pošiljatelj ni pripravljen: {name}, {problem}. Pošiljanje se ne more začeti, dokler ni popravljeno."
-
 #: src/features/broadcasts/ReadyCard.tsx
 msgid "Sender ready"
 msgstr "Pošiljatelj pripravljen"
@@ -20772,7 +20716,6 @@ msgid "Sender saved"
 msgstr "Pošiljatelj shranjen"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20799,10 +20742,6 @@ msgstr "Pošiljanje"
 msgctxt "SES tenant status"
 msgid "Sending"
 msgstr "Pošiljanje"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "Sending and scheduled broadcasts, with what each waits for"
-msgstr "Množična sporočila, ki se pošiljajo in so načrtovana, s tem, kaj vsako čaka"
 
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
@@ -20949,7 +20888,6 @@ msgid "Sent"
 msgstr "Poslano"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
@@ -26763,7 +26701,6 @@ msgid "unsubscribed"
 msgstr "odjavljen"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx

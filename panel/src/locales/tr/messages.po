@@ -1125,10 +1125,6 @@ msgstr "{n, plural, one {biri {inbox} ürününe ilk kez giriş yaptıktan # saa
 msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# liste} other {# liste}}"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "{n, plural, one {# mail} other {# mails}}"
-msgstr "{n, plural, one {# e-posta} other {# e-posta}}"
-
 #: src/features/conversation/composer/useTriggers.ts
 msgid "{n, plural, one {# member} other {# members}}"
 msgstr "{n, plural, other {# üye}}"
@@ -1146,7 +1142,6 @@ msgid "{n, plural, one {# person will be notified} other {# people will be notif
 msgstr "{n, plural, other {# kişiye bildirim gidecek}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# kişi} other {# kişi}}"
@@ -1767,7 +1762,6 @@ msgstr "{sender}, alan adı doğrulandı"
 msgid "{sent} e-mails sent"
 msgstr "{sent} e-posta gönderildi"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{all} alıcıdan {sent} tamamlandı"
@@ -5372,7 +5366,6 @@ msgid "Bottom right"
 msgstr "Sağ alt"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -6071,10 +6064,6 @@ msgstr "Yukarıdaki alanları kontrol edin."
 msgid "Check the installation"
 msgstr "Kurulumu kontrol et"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Check the records"
-msgstr "Kayıtları kontrol et"
-
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Check the text"
@@ -6105,7 +6094,6 @@ msgstr "Onay kutuları her zaman görünür."
 msgid "Checked"
 msgstr "Kontrol edildi"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "{when} kontrol edildi"
@@ -6292,7 +6280,6 @@ msgstr "Tıklama sayımı"
 msgid "clicked"
 msgstr "tıkladı"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -6531,10 +6518,6 @@ msgstr "Şirket"
 #: src/features/settings/team/MemberPage.tsx
 msgid "Compare in the support report"
 msgstr "Destek raporunda karşılaştır"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "compared with {prior}"
-msgstr "{prior} ile karşılaştırıldığında"
 
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "Comparison of condition {n}"
@@ -8047,11 +8030,9 @@ msgid "Deliver replies at once"
 msgstr "Yanıtları hemen ilet"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/Deliverability.tsx
 msgid "Deliverability"
 msgstr "Teslim edilebilirlik"
@@ -8121,7 +8102,6 @@ msgstr "Masaüstü bildirimleri bu site için tarayıcı ayarlarında engelli, b
 
 #: src/features/account/AppsBox.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -9730,10 +9710,8 @@ msgstr "İlk görülme"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Fix"
@@ -10053,10 +10031,6 @@ msgstr "Gönderen: {from}"
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "From {own}"
 msgstr "Gönderen: {own}"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "from <0>{from}</0>"
-msgstr "gönderen: <0>{from}</0>"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "From 1 to 500, or empty for no limit. Assigning by hand ignores these settings."
@@ -12173,10 +12147,6 @@ msgstr "Önce son görülenler"
 msgid "Last sent {last}."
 msgstr "Son gönderim: {last}."
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "Last sent: {name}"
-msgstr "Son gönderilen: {name}"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
 msgstr "Son deneme"
@@ -12406,10 +12376,6 @@ msgstr "İmzalama anahtarını Linear oluşturur; siz yukarıya yapıştırırs�
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Linear signing secret"
 msgstr "Linear imza gizli anahtarı"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "Lines show this product's last broadcasts; the last point is this one."
-msgstr "Çizgiler bu ürünün son bültenlerini gösterir; son nokta bu bültendir."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -14514,10 +14480,6 @@ msgstr "Henüz tartışma yok. Okuyucular tartışmaları dokümantasyon sayfala
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "Hiçbir DKIM imzası geçmedi, bu yüzden bülten gönderilemez. SMTP sağlayıcınızda DKIM kurun ya da aşağıdan Yuva DKIM'i açın."
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "No DMARC record"
-msgstr "DMARC kaydı yok"
-
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Bekleyen taslak yok"
@@ -14531,7 +14493,6 @@ msgid "No e-mail address given"
 msgstr "E-posta adresi verilmedi"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "No e-mail channel"
 msgstr "E-posta kanalı yok"
 
@@ -15193,10 +15154,6 @@ msgstr "Beklendiği gibi değil"
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "Hiç"
-
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Not checked yet"
-msgstr "Henüz kontrol edilmedi"
 
 #: src/features/broadcasts/ContentCard.tsx
 msgid "Not chosen"
@@ -17116,7 +17073,6 @@ msgid "Paste these into your identity provider, or give it the metadata address.
 msgstr "Bunları kimlik sağlayıcınıza yapıştırın ya da ona meta veri adresini verin."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -18251,10 +18207,6 @@ msgstr "Karşı soru"
 msgid "Questions"
 msgstr "Sorular"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Queue"
-msgstr "Sıradakiler"
-
 #: src/lib/enums.ts
 msgid "Queued"
 msgstr "Sırada"
@@ -18513,7 +18465,6 @@ msgstr "DNS kayıtları okunuyor…"
 msgid "Reads, 30 days"
 msgstr "Okunma, 30 gün"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
@@ -19103,7 +19054,6 @@ msgstr "Token'ı değiştir"
 msgid "replied"
 msgstr "yanıtladı"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -19323,7 +19273,6 @@ msgid "Replying to {name}"
 msgstr "{name} yanıtlanıyor"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Report"
 msgstr "Rapor"
@@ -19360,7 +19309,6 @@ msgid "Reported a mail as spam"
 msgstr "Bir e-postayı istenmeyen olarak bildirdi"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
@@ -19497,6 +19445,7 @@ msgid "Result"
 msgstr "Sonuç"
 
 #: src/features/broadcasts/Report.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "Results"
 msgstr "Sonuçlar"
 
@@ -19505,7 +19454,6 @@ msgid "Results are ignored and the component goes back to how you set it."
 msgstr "Sonuçlar yok sayılır ve bileşen sizin ayarladığınız duruma döner."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -20759,10 +20707,6 @@ msgstr "Gönderen alan adları"
 msgid "Sender identity"
 msgstr "Gönderen kimliği"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
-msgstr "Gönderen hazır değil: {name}, {problem}. Bu düzeltilene kadar gönderim başlayamaz."
-
 #: src/features/broadcasts/ReadyCard.tsx
 msgid "Sender ready"
 msgstr "Gönderen hazır"
@@ -20772,7 +20716,6 @@ msgid "Sender saved"
 msgstr "Gönderen kaydedildi"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20799,10 +20742,6 @@ msgstr "Gönderim"
 msgctxt "SES tenant status"
 msgid "Sending"
 msgstr "Gönderiyor"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "Sending and scheduled broadcasts, with what each waits for"
-msgstr "Gönderilmekte olan ve zamanlanmış bültenler, her birinin neyi beklediğiyle birlikte"
 
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
@@ -20949,7 +20888,6 @@ msgid "Sent"
 msgstr "Gönderilen"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
@@ -26763,7 +26701,6 @@ msgid "unsubscribed"
 msgstr "abonelikten çıktı"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx

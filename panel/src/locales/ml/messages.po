@@ -1125,10 +1125,6 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# ലിസ്റ്റ്} other {# ലിസ്റ്റുകൾ}}"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "{n, plural, one {# mail} other {# mails}}"
-msgstr "{n, plural, one {# മെയിൽ} other {# മെയിലുകൾ}}"
-
 #: src/features/conversation/composer/useTriggers.ts
 msgid "{n, plural, one {# member} other {# members}}"
 msgstr "{n, plural, one {# അംഗം} other {# അംഗങ്ങൾ}}"
@@ -1146,7 +1142,6 @@ msgid "{n, plural, one {# person will be notified} other {# people will be notif
 msgstr "{n, plural, one {# വ്യക്തിയെ അറിയിക്കും} other {# പേരെ അറിയിക്കും}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# വ്യക്തി} other {# ആളുകൾ}}"
@@ -1767,7 +1762,6 @@ msgstr "{sender}, ഡൊമെയ്ൻ സ്ഥിരീകരിച്ചു"
 msgid "{sent} e-mails sent"
 msgstr "{sent} ഇമെയിലുകൾ അയച്ചു"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{all}-ൽ {sent} പൂർത്തിയായി"
@@ -5372,7 +5366,6 @@ msgid "Bottom right"
 msgstr "താഴെ വലത്"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -6071,10 +6064,6 @@ msgstr "മുകളിലെ ഫീൽഡുകൾ പരിശോധിക്�
 msgid "Check the installation"
 msgstr "ഇൻസ്റ്റലേഷൻ പരിശോധിക്കുക"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Check the records"
-msgstr "റെക്കോർഡുകൾ പരിശോധിക്കുക"
-
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Check the text"
@@ -6105,7 +6094,6 @@ msgstr "ചെക്ക്ബോക്സുകൾ എപ്പോഴും ക�
 msgid "Checked"
 msgstr "പരിശോധിച്ചു"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "{when} പരിശോധിച്ചു"
@@ -6292,7 +6280,6 @@ msgstr "ക്ലിക്ക് ട്രാക്കിംഗ്"
 msgid "clicked"
 msgstr "ക്ലിക്ക് ചെയ്തു"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -6531,10 +6518,6 @@ msgstr "കമ്പനി"
 #: src/features/settings/team/MemberPage.tsx
 msgid "Compare in the support report"
 msgstr "സപ്പോർട്ട് റിപ്പോർട്ടിൽ താരതമ്യം ചെയ്യുക"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "compared with {prior}"
-msgstr "{prior}-നോട് താരതമ്യം"
 
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "Comparison of condition {n}"
@@ -8047,11 +8030,9 @@ msgid "Deliver replies at once"
 msgstr "മറുപടികൾ ഉടൻ എത്തിക്കുക"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/Deliverability.tsx
 msgid "Deliverability"
 msgstr "ഡെലിവറബിലിറ്റി"
@@ -8121,7 +8102,6 @@ msgstr "ബ്രൗസറിന്റെ ക്രമീകരണങ്ങള�
 
 #: src/features/account/AppsBox.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -9730,10 +9710,8 @@ msgstr "ആദ്യം കണ്ടത്"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Fix"
@@ -10053,10 +10031,6 @@ msgstr "{from} നിന്ന്"
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "From {own}"
 msgstr "{own}-ൽ നിന്ന്"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "from <0>{from}</0>"
-msgstr "<0>{from}</0>-ൽ നിന്ന്"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "From 1 to 500, or empty for no limit. Assigning by hand ignores these settings."
@@ -12173,10 +12147,6 @@ msgstr "അവസാനം കണ്ടത് ആദ്യം"
 msgid "Last sent {last}."
 msgstr "അവസാനം അയച്ചത് {last}."
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "Last sent: {name}"
-msgstr "അവസാനം അയച്ചത്: {name}"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
 msgstr "അവസാന ടെസ്റ്റ്"
@@ -12406,10 +12376,6 @@ msgstr "Linear സൈനിംഗ് സീക്രട്ട് ഉണ്ടാ
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Linear signing secret"
 msgstr "Linear signing secret"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "Lines show this product's last broadcasts; the last point is this one."
-msgstr "വരകൾ ഈ ഉൽപ്പന്നത്തിന്റെ അവസാന ബ്രോഡ്കാസ്റ്റുകൾ കാണിക്കുന്നു; അവസാന പോയിന്റ് ഇതാണ്."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -14514,10 +14480,6 @@ msgstr "ഇതുവരെ ചർച്ചകളില്ല. വായനക്
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "ഒരു DKIM സിഗ്നേച്ചറും വിജയിച്ചിട്ടില്ല, അതിനാൽ ബ്രോഡ്കാസ്റ്റുകൾ അയയ്ക്കാൻ കഴിയില്ല. നിങ്ങളുടെ SMTP ദാതാവിനൊപ്പം DKIM സജ്ജീകരിക്കുക, അല്ലെങ്കിൽ താഴെ Yuva DKIM ഓണാക്കുക."
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "No DMARC record"
-msgstr "DMARC റെക്കോർഡ് ഇല്ല"
-
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "കാത്തിരിക്കുന്ന ഡ്രാഫ്റ്റുകളൊന്നുമില്ല"
@@ -14531,7 +14493,6 @@ msgid "No e-mail address given"
 msgstr "ഇമെയിൽ വിലാസം നൽകിയിട്ടില്ല"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "No e-mail channel"
 msgstr "ഇ-മെയിൽ ചാനൽ ഇല്ല"
 
@@ -15193,10 +15154,6 @@ msgstr "പ്രതീക്ഷിച്ചതുപോലെയല്ല"
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "ഒട്ടുമില്ല"
-
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Not checked yet"
-msgstr "ഇതുവരെ പരിശോധിച്ചിട്ടില്ല"
 
 #: src/features/broadcasts/ContentCard.tsx
 msgid "Not chosen"
@@ -17116,7 +17073,6 @@ msgid "Paste these into your identity provider, or give it the metadata address.
 msgstr "Paste these into your identity provider, or give it the metadata address."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -18251,10 +18207,6 @@ msgstr "മറുചോദ്യം"
 msgid "Questions"
 msgstr "ചോദ്യങ്ങൾ"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Queue"
-msgstr "ക്യൂ"
-
 #: src/lib/enums.ts
 msgid "Queued"
 msgstr "ക്യൂവിലാണ്"
@@ -18513,7 +18465,6 @@ msgstr "DNS റെക്കോർഡുകൾ വായിക്കുന്ന�
 msgid "Reads, 30 days"
 msgstr "വായനകൾ, 30 ദിവസം"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
@@ -19103,7 +19054,6 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "മറുപടി നൽകി"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -19323,7 +19273,6 @@ msgid "Replying to {name}"
 msgstr "{name}-ന് മറുപടി നൽകുന്നു"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Report"
 msgstr "റിപ്പോർട്ട്"
@@ -19360,7 +19309,6 @@ msgid "Reported a mail as spam"
 msgstr "ഒരു മെയിൽ സ്പാം ആയി റിപ്പോർട്ട് ചെയ്തു"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
@@ -19497,6 +19445,7 @@ msgid "Result"
 msgstr "ഫലം"
 
 #: src/features/broadcasts/Report.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "Results"
 msgstr "ഫലങ്ങൾ"
 
@@ -19505,7 +19454,6 @@ msgid "Results are ignored and the component goes back to how you set it."
 msgstr "ഫലങ്ങൾ അവഗണിക്കപ്പെടുകയും ഘടകം നിങ്ങൾ സജ്ജമാക്കിയതുപോലെ തിരിച്ചുവരികയും ചെയ്യുന്നു."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -20759,10 +20707,6 @@ msgstr "അയയ്ക്കുന്ന ഡൊമെയ്‌നുകൾ"
 msgid "Sender identity"
 msgstr "അയയ്ക്കുന്നയാളുടെ ഐഡന്റിറ്റി"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
-msgstr "അയയ്ക്കുന്നയാൾ തയ്യാറല്ല: {name}, {problem}. ഇത് പരിഹരിക്കുന്നതുവരെ അയയ്ക്കൽ തുടങ്ങാനാകില്ല."
-
 #: src/features/broadcasts/ReadyCard.tsx
 msgid "Sender ready"
 msgstr "അയയ്ക്കുന്നയാൾ തയ്യാർ"
@@ -20772,7 +20716,6 @@ msgid "Sender saved"
 msgstr "അയയ്ക്കുന്നയാളെ സേവ് ചെയ്തു"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20799,10 +20742,6 @@ msgstr "അയയ്ക്കുന്നു"
 msgctxt "SES tenant status"
 msgid "Sending"
 msgstr "അയയ്ക്കുന്നു"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "Sending and scheduled broadcasts, with what each waits for"
-msgstr "അയയ്ക്കുന്നതും ഷെഡ്യൂൾ ചെയ്തതുമായ ബ്രോഡ്കാസ്റ്റുകൾ, ഓരോന്നും എന്തിനായി കാത്തിരിക്കുന്നു എന്നതോടെ"
 
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
@@ -20949,7 +20888,6 @@ msgid "Sent"
 msgstr "അയച്ചു"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
@@ -26763,7 +26701,6 @@ msgid "unsubscribed"
 msgstr "അൺസബ്സ്ക്രൈബ് ചെയ്തു"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx

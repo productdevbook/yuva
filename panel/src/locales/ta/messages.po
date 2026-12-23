@@ -1125,10 +1125,6 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# பட்டியல்} other {# பட்டியல்கள்}}"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "{n, plural, one {# mail} other {# mails}}"
-msgstr "{n, plural, one {# அஞ்சல்} other {# அஞ்சல்கள்}}"
-
 #: src/features/conversation/composer/useTriggers.ts
 msgid "{n, plural, one {# member} other {# members}}"
 msgstr "{n, plural, one {# உறுப்பினர்} other {# உறுப்பினர்கள்}}"
@@ -1146,7 +1142,6 @@ msgid "{n, plural, one {# person will be notified} other {# people will be notif
 msgstr "{n, plural, one {# நபருக்கு அறிவிக்கப்படும்} other {# பேருக்கு அறிவிக்கப்படும்}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# நபர்} other {# நபர்கள்}}"
@@ -1767,7 +1762,6 @@ msgstr "{sender}, டொமைன் சரிபார்க்கப்பட�
 msgid "{sent} e-mails sent"
 msgstr "{sent} மின்னஞ்சல்கள் அனுப்பப்பட்டன"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{all}-இல் {sent} முடிந்தது"
@@ -5372,7 +5366,6 @@ msgid "Bottom right"
 msgstr "கீழ் வலது"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -6071,10 +6064,6 @@ msgstr "மேலே உள்ள புலங்களைச் சரிபா
 msgid "Check the installation"
 msgstr "நிறுவலைச் சரிபார்க்கவும்"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Check the records"
-msgstr "பதிவுகளைச் சரிபார்க்கவும்"
-
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Check the text"
@@ -6105,7 +6094,6 @@ msgstr "தேர்வுப்பெட்டிகள் எப்போத�
 msgid "Checked"
 msgstr "சரிபார்க்கப்பட்டது"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "சரிபார்க்கப்பட்டது {when}"
@@ -6292,7 +6280,6 @@ msgstr "கிளிக் கண்காணிப்பு"
 msgid "clicked"
 msgstr "கிளிக் செய்தார்"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -6531,10 +6518,6 @@ msgstr "நிறுவனம்"
 #: src/features/settings/team/MemberPage.tsx
 msgid "Compare in the support report"
 msgstr "ஆதரவு அறிக்கையில் ஒப்பிடு"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "compared with {prior}"
-msgstr "{prior} உடன் ஒப்பிடுகையில்"
 
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "Comparison of condition {n}"
@@ -8047,11 +8030,9 @@ msgid "Deliver replies at once"
 msgstr "பதில்களை உடனே வழங்கு"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/Deliverability.tsx
 msgid "Deliverability"
 msgstr "விநியோகத் திறன்"
@@ -8121,7 +8102,6 @@ msgstr "உலாவியின் அமைப்புகளில் இந�
 
 #: src/features/account/AppsBox.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -9730,10 +9710,8 @@ msgstr "முதலில் பார்த்தது"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Fix"
@@ -10053,10 +10031,6 @@ msgstr "{from} இடமிருந்து"
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "From {own}"
 msgstr "{own} இலிருந்து"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "from <0>{from}</0>"
-msgstr "<0>{from}</0> இலிருந்து"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "From 1 to 500, or empty for no limit. Assigning by hand ignores these settings."
@@ -12173,10 +12147,6 @@ msgstr "கடைசியாகப் பார்த்தது முதல�
 msgid "Last sent {last}."
 msgstr "கடைசியாக அனுப்பப்பட்டது {last}."
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "Last sent: {name}"
-msgstr "கடைசியாக அனுப்பப்பட்டது: {name}"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
 msgstr "கடைசி சோதனை"
@@ -12406,10 +12376,6 @@ msgstr "Linear கையொப்ப ரகசியத்தை உருவா
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Linear signing secret"
 msgstr "Linear signing secret"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "Lines show this product's last broadcasts; the last point is this one."
-msgstr "கோடுகள் இந்தத் தயாரிப்பின் கடைசி ஒளிபரப்புகளைக் காட்டுகின்றன; கடைசிப் புள்ளி இதுவே."
 
 #: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -14514,10 +14480,6 @@ msgstr "இன்னும் விவாதங்கள் இல்லை. �
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "எந்த DKIM கையொப்பமும் தேர்ச்சி பெறவில்லை, எனவே ஒளிபரப்புகளை அனுப்ப முடியாது. உங்கள் SMTP வழங்குநருடன் DKIM-ஐ அமையுங்கள், அல்லது கீழே Yuva DKIM-ஐ இயக்குங்கள்."
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "No DMARC record"
-msgstr "DMARC பதிவு இல்லை"
-
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "காத்திருக்கும் வரைவுகள் இல்லை"
@@ -14531,7 +14493,6 @@ msgid "No e-mail address given"
 msgstr "மின்னஞ்சல் முகவரி கொடுக்கப்படவில்லை"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "No e-mail channel"
 msgstr "மின்னஞ்சல் சேனல் இல்லை"
 
@@ -15193,10 +15154,6 @@ msgstr "எதிர்பார்த்தபடி இல்லை"
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "இல்லவே இல்லை"
-
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Not checked yet"
-msgstr "இன்னும் சரிபார்க்கப்படவில்லை"
 
 #: src/features/broadcasts/ContentCard.tsx
 msgid "Not chosen"
@@ -17116,7 +17073,6 @@ msgid "Paste these into your identity provider, or give it the metadata address.
 msgstr "Paste these into your identity provider, or give it the metadata address."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -18251,10 +18207,6 @@ msgstr "எதிர்க் கேள்வி"
 msgid "Questions"
 msgstr "கேள்விகள்"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Queue"
-msgstr "வரிசை"
-
 #: src/lib/enums.ts
 msgid "Queued"
 msgstr "வரிசையில்"
@@ -18513,7 +18465,6 @@ msgstr "DNS பதிவுகளைப் படிக்கிறது…"
 msgid "Reads, 30 days"
 msgstr "வாசிப்புகள், 30 நாட்கள்"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
@@ -19103,7 +19054,6 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "பதிலளித்தார்"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -19323,7 +19273,6 @@ msgid "Replying to {name}"
 msgstr "{name} க்குப் பதிலளிக்கிறார்"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Report"
 msgstr "அறிக்கை"
@@ -19360,7 +19309,6 @@ msgid "Reported a mail as spam"
 msgstr "அஞ்சலை ஸ்பேம் எனப் புகாரளித்தனர்"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
@@ -19497,6 +19445,7 @@ msgid "Result"
 msgstr "முடிவு"
 
 #: src/features/broadcasts/Report.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "Results"
 msgstr "முடிவுகள்"
 
@@ -19505,7 +19454,6 @@ msgid "Results are ignored and the component goes back to how you set it."
 msgstr "முடிவுகள் புறக்கணிக்கப்படும், கூறு நீங்கள் அமைத்தபடியே திரும்பும்."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -20759,10 +20707,6 @@ msgstr "அனுப்புநர் களங்கள்"
 msgid "Sender identity"
 msgstr "அனுப்புநர் அடையாளம்"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
-msgstr "அனுப்புநர் தயாராகவில்லை: {name}, {problem}. சரிசெய்யும் வரை அனுப்புதலைத் தொடங்க முடியாது."
-
 #: src/features/broadcasts/ReadyCard.tsx
 msgid "Sender ready"
 msgstr "அனுப்புநர் தயார்"
@@ -20772,7 +20716,6 @@ msgid "Sender saved"
 msgstr "அனுப்புநர் சேமிக்கப்பட்டது"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20799,10 +20742,6 @@ msgstr "அனுப்புகிறது"
 msgctxt "SES tenant status"
 msgid "Sending"
 msgstr "அனுப்புகிறது"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "Sending and scheduled broadcasts, with what each waits for"
-msgstr "அனுப்பும் மற்றும் திட்டமிட்ட ஒளிபரப்புகள், ஒவ்வொன்றும் எதற்காகக் காத்திருக்கிறது என்பதுடன்"
 
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
@@ -20949,7 +20888,6 @@ msgid "Sent"
 msgstr "அனுப்பப்பட்டது"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
@@ -26763,7 +26701,6 @@ msgid "unsubscribed"
 msgstr "சந்தா நீக்கினார்"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
