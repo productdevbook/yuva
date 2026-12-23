@@ -3819,7 +3819,6 @@ msgstr "所有人"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "所有产品"
@@ -13958,7 +13957,6 @@ msgstr "需要审批"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "需要处理"
 
@@ -14831,10 +14829,6 @@ msgstr "还没有主动消息"
 msgid "No product"
 msgstr "无产品"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "没有匹配的产品。"
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "没有剩余的产品，此应用什么都看不到。"
@@ -15645,10 +15639,6 @@ msgstr "没有匹配此搜索的内容。"
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "这里没有符合你搜索的内容。"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "目前没有需要处理的事项。"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "搜索人员、操作或设置"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "搜索产品"
 
@@ -21270,7 +21259,6 @@ msgstr "正在设置租户…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "设置"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "设置(JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} 的设置"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "缩短搜索内容或移除一个筛选条件。"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

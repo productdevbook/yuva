@@ -3819,7 +3819,6 @@ msgstr "Όλα τα άτομα"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "Όλα τα προϊόντα"
@@ -13958,7 +13957,6 @@ msgstr "Χρειάζεται έγκριση"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "Χρειάζεται προσοχή"
 
@@ -14831,10 +14829,6 @@ msgstr "Δεν υπάρχουν ακόμη προληπτικά μηνύματα
 msgid "No product"
 msgstr "Κανένα προϊόν"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "Κανένα προϊόν δεν ταιριάζει."
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "Δεν έμεινε κανένα προϊόν, οπότε αυτή η εφαρμογή δεν βλέπει τίποτα."
@@ -15645,10 +15639,6 @@ msgstr "Τίποτα δεν ταιριάζει με αυτή την αναζήτ
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "Τίποτα δεν ταιριάζει με την αναζήτησή σας εδώ."
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "Αυτή τη στιγμή τίποτα δεν χρειάζεται προσοχή."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "Αναζήτηση ατόμων, ενεργειών ή ρυθμίσεων"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "Αναζήτηση προϊόντων"
 
@@ -21270,7 +21259,6 @@ msgstr "Ρύθμιση του μισθωτή…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "Ρυθμίσεις"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "Ρυθμίσεις (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "Ρυθμίσεις: {0}"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "Συντομεύστε την αναζήτηση ή αφαιρέστε �
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

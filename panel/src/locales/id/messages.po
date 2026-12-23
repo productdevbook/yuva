@@ -3819,7 +3819,6 @@ msgstr "Semua orang"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "Semua produk"
@@ -13958,7 +13957,6 @@ msgstr "Perlu persetujuan"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "Perlu perhatian"
 
@@ -14831,10 +14829,6 @@ msgstr "Belum ada pesan proaktif"
 msgid "No product"
 msgstr "Tanpa produk"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "Tidak ada produk yang cocok."
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "Tidak ada produk tersisa, jadi aplikasi ini tidak melihat apa pun."
@@ -15645,10 +15639,6 @@ msgstr "Tidak ada yang cocok dengan pencarian ini."
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "Tidak ada yang cocok dengan pencarian Anda di sini."
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "Saat ini tidak ada yang perlu perhatian."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "Cari orang, tindakan, atau pengaturan"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "Cari produk"
 
@@ -21270,7 +21259,6 @@ msgstr "Menyiapkan tenant…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "Pengaturan"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "Pengaturan (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "Pengaturan {0}"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "Persingkat pencarian atau hapus sebuah filter."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

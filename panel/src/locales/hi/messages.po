@@ -3819,7 +3819,6 @@ msgstr "सभी लोग"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "सभी उत्पाद"
@@ -13958,7 +13957,6 @@ msgstr "मंज़ूरी चाहिए"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "ध्यान चाहिए"
 
@@ -14831,10 +14829,6 @@ msgstr "अभी कोई प्रोएक्टिव संदेश न�
 msgid "No product"
 msgstr "कोई उत्पाद नहीं"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "कोई उत्पाद मेल नहीं खाता।"
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "कोई प्रोडक्ट नहीं बचा, इसलिए यह ऐप कुछ नहीं देख सकता।"
@@ -15645,10 +15639,6 @@ msgstr "इस खोज से कुछ मेल नहीं खाता।
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "आपकी खोज से यहाँ कुछ मेल नहीं खाता।"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "अभी किसी चीज़ पर ध्यान देने की ज़रूरत नहीं है।"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "लोग, कार्रवाइयाँ या सेटिंग खोजें"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "उत्पाद खोजें"
 
@@ -21270,7 +21259,6 @@ msgstr "टेनेंट सेट अप हो रहा है…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "सेटिंग"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "सेटिंग (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} की सेटिंग"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "खोज छोटी करें या कोई फ़िल्ट�
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

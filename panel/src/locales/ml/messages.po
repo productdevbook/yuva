@@ -3819,7 +3819,6 @@ msgstr "എല്ലാ ആളുകളും"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "എല്ലാ ഉൽപ്പന്നങ്ങളും"
@@ -13958,7 +13957,6 @@ msgstr "അംഗീകാരം വേണം"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "ശ്രദ്ധ വേണം"
 
@@ -14831,10 +14829,6 @@ msgstr "ഇതുവരെ മുൻകൂർ സന്ദേശങ്ങളി�
 msgid "No product"
 msgstr "ഉൽപ്പന്നമില്ല"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "ഒരു ഉൽപ്പന്നവും യോജിക്കുന്നില്ല."
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "ഉൽപ്പന്നങ്ങളൊന്നും ശേഷിക്കുന്നില്ല, അതിനാൽ ഈ ആപ്പിന് ഒന്നും കാണാനാകില്ല."
@@ -15645,10 +15639,6 @@ msgstr "ഈ തിരയലിന് ഒന്നും യോജിക്കു
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "നിങ്ങളുടെ തിരയലുമായി ഇവിടെ ഒന്നും പൊരുത്തപ്പെടുന്നില്ല."
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "ഇപ്പോൾ ഒന്നിനും ശ്രദ്ധ ആവശ്യമില്ല."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "ആളുകളെയോ പ്രവർത്തനങ്ങളെയോ ക്രമീകരണങ്ങളെയോ തിരയുക"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "ഉൽപ്പന്നങ്ങൾ തിരയുക"
 
@@ -21270,7 +21259,6 @@ msgstr "ടെനന്റ് സജ്ജീകരിക്കുന്നു�
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "ക്രമീകരണങ്ങൾ"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "ക്രമീകരണങ്ങൾ (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} ക്രമീകരണങ്ങൾ"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "തിരയൽ ചെറുതാക്കുക അല്ലെങ്�
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

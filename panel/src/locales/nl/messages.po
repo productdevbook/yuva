@@ -3819,7 +3819,6 @@ msgstr "Alle personen"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "Alle producten"
@@ -13958,7 +13957,6 @@ msgstr "Heeft goedkeuring nodig"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "Heeft aandacht nodig"
 
@@ -14831,10 +14829,6 @@ msgstr "Nog geen proactieve berichten"
 msgid "No product"
 msgstr "Geen product"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "Geen product komt overeen."
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "Geen producten meer over, dus deze app ziet niets."
@@ -15645,10 +15639,6 @@ msgstr "Niets komt overeen met deze zoekopdracht."
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "Niets komt hier overeen met je zoekopdracht."
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "Op dit moment heeft niets aandacht nodig."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "Mensen, acties of instellingen zoeken"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "Producten zoeken"
 
@@ -21270,7 +21259,6 @@ msgstr "De tenant instellen…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "Instellingen"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "Instellingen (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "Instellingen van {0}"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "Maak de zoekopdracht korter of haal een filter weg."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

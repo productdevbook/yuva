@@ -3819,7 +3819,6 @@ msgstr "ಎಲ್ಲಾ ಜನರು"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "ಎಲ್ಲ ಉತ್ಪನ್ನಗಳು"
@@ -13958,7 +13957,6 @@ msgstr "ಅನುಮೋದನೆ ಬೇಕು"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "ಗಮನ ಬೇಕು"
 
@@ -14831,10 +14829,6 @@ msgstr "ಇನ್ನೂ ಪೂರ್ವಭಾವಿ ಸಂದೇಶಗಳಿಲ�
 msgid "No product"
 msgstr "ಯಾವುದೇ ಉತ್ಪನ್ನವಿಲ್ಲ"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "ಯಾವ ಉತ್ಪನ್ನವೂ ಹೊಂದುವುದಿಲ್ಲ."
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "ಯಾವುದೇ ಉತ್ಪನ್ನ ಉಳಿದಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಆ್ಯಪ್‌ಗೆ ಏನೂ ಕಾಣುವುದಿಲ್ಲ."
@@ -15645,10 +15639,6 @@ msgstr "ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೂ ಹೊಂದು
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಇಲ್ಲಿ ಏನೂ ಹೊಂದುವುದಿಲ್ಲ."
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "ಸದ್ಯಕ್ಕೆ ಯಾವುದಕ್ಕೂ ಗಮನ ಬೇಕಿಲ್ಲ."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "ಜನರು, ಕ್ರಿಯೆಗಳು ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹುಡುಕಿ"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "ಉತ್ಪನ್ನಗಳನ್ನು ಹುಡುಕಿ"
 
@@ -21270,7 +21259,6 @@ msgstr "ಟೆನೆಂಟ್ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ�
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "ಹುಡುಕಾಟವನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ �
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

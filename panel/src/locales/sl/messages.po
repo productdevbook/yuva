@@ -3819,7 +3819,6 @@ msgstr "Vse osebe"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "Vsi izdelki"
@@ -13958,7 +13957,6 @@ msgstr "Potrebuje odobritev"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "Zahteva pozornost"
 
@@ -14831,10 +14829,6 @@ msgstr "Proaktivnih sporočil še ni"
 msgid "No product"
 msgstr "Brez izdelka"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "Noben izdelek ne ustreza."
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "Ni ostalo nobenega izdelka, zato ta aplikacija ne vidi ničesar."
@@ -15645,10 +15639,6 @@ msgstr "Nič ne ustreza temu iskanju."
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "Nič se tu ne ujema z vašim iskanjem."
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "Trenutno nič ne potrebuje pozornosti."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "Išči ljudi, dejanja ali nastavitve"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "Iskanje izdelkov"
 
@@ -21270,7 +21259,6 @@ msgstr "Nastavljanje najemnika …"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "Nastavitve"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "Nastavitve (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "Nastavitve: {0}"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "Skrajšajte iskanje ali odstranite filter."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

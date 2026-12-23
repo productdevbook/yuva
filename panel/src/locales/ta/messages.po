@@ -3819,7 +3819,6 @@ msgstr "அனைத்து நபர்கள்"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "எல்லாத் தயாரிப்புகளும்"
@@ -13958,7 +13957,6 @@ msgstr "ஒப்புதல் தேவை"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "கவனம் தேவை"
 
@@ -14831,10 +14829,6 @@ msgstr "இன்னும் முன்முயற்சி செய்த�
 msgid "No product"
 msgstr "தயாரிப்பு இல்லை"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "எந்தத் தயாரிப்பும் பொருந்தவில்லை."
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "தயாரிப்புகள் எதுவும் மீதமில்லை, எனவே இந்த ஆப்ஸ் எதையும் பார்க்காது."
@@ -15645,10 +15639,6 @@ msgstr "இந்தத் தேடலுக்கு எதுவும் ப
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "இங்கே உங்கள் தேடலுடன் எதுவும் பொருந்தவில்லை."
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "இப்போது எதற்கும் கவனம் தேவையில்லை."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "நபர்கள், செயல்கள் அல்லது அமைப்புகளைத் தேடு"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "தயாரிப்புகளைத் தேடு"
 
@@ -21270,7 +21259,6 @@ msgstr "டெனன்ட்டை அமைக்கிறது…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "அமைப்புகள்"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "அமைப்புகள் (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} இன் அமைப்புகள்"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "தேடலைச் சுருக்குங்கள் அல்�
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

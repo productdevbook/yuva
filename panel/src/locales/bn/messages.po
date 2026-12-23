@@ -3819,7 +3819,6 @@ msgstr "সব ব্যক্তি"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "সব পণ্য"
@@ -13958,7 +13957,6 @@ msgstr "অনুমোদন দরকার"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "মনোযোগ দরকার"
 
@@ -14831,10 +14829,6 @@ msgstr "এখনও কোনো প্রোঅ্যাকটিভ বার
 msgid "No product"
 msgstr "কোনো পণ্য নেই"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "কোনো পণ্য মেলেনি।"
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "কোনো পণ্য বাকি নেই, তাই এই অ্যাপ কিছুই দেখতে পায় না।"
@@ -15645,10 +15639,6 @@ msgstr "এই অনুসন্ধানে কিছু মেলেনি।
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "আপনার অনুসন্ধানের সঙ্গে এখানে কিছু মেলে না।"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "এই মুহূর্তে কিছুতেই মনোযোগ দরকার নেই।"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "মানুষ, কাজ বা সেটিংস অনুসন্ধান করুন"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "পণ্য খুঁজুন"
 
@@ -21270,7 +21259,6 @@ msgstr "টেন্যান্ট সেট আপ হচ্ছে…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "সেটিংস"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "সেটিংস (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0}-এর সেটিংস"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "সার্চ ছোট করুন বা একটি ফিল্�
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"

@@ -99,7 +99,7 @@ export function SettingsPage({
           </div>
         )}
         <div className="y-sx">
-          {side ? !narrow && <aside className="y-snav">{side}</aside> : <SettingsNav part={part} areas={areas} />}
+          {side ? !narrow && <aside className="min-w-0">{side}</aside> : <SettingsNav part={part} areas={areas} />}
           <div
             className={cn(
               "y-spg flex w-full min-w-0 flex-col gap-4",

@@ -3819,7 +3819,6 @@ msgstr "అందరు వ్యక్తులు"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "అన్ని ఉత్పత్తులు"
@@ -13958,7 +13957,6 @@ msgstr "ఆమోదం అవసరం"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "శ్రద్ధ అవసరం"
 
@@ -14831,10 +14829,6 @@ msgstr "ఇంకా ప్రోయాక్టివ్ సందేశాల�
 msgid "No product"
 msgstr "ఉత్పత్తి లేదు"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "ఏ ఉత్పత్తీ సరిపోలలేదు."
-
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
 msgstr "ఉత్పత్తులు ఏవీ మిగలలేదు, కాబట్టి ఈ యాప్‌కు ఏమీ కనిపించదు."
@@ -15645,10 +15639,6 @@ msgstr "ఈ శోధనకు ఏదీ సరిపోలలేదు."
 #: src/features/inbox/EmptyList.tsx
 msgid "Nothing matches your search here."
 msgstr "ఇక్కడ మీ శోధనకు ఏదీ సరిపోలడం లేదు."
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "ప్రస్తుతం దేనికీ శ్రద్ధ అవసరం లేదు."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
@@ -20361,7 +20351,6 @@ msgid "Search people, actions or settings"
 msgstr "వ్యక్తులు, చర్యలు లేదా సెట్టింగ్‌లను శోధించండి"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "ఉత్పత్తులను శోధించండి"
 
@@ -21270,7 +21259,6 @@ msgstr "టెనెంట్‌ను సెటప్ చేస్తోంద�
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21281,11 +21269,6 @@ msgstr "సెట్టింగ్‌లు"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "సెట్టింగ్‌లు (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} సెట్టింగ్‌లు"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21378,7 +21361,6 @@ msgstr "శోధనను చిన్నది చేయండి లేదా
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
 msgid "Show"
