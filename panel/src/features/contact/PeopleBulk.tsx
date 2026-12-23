@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { BanIcon, DownloadIcon, GitMergeIcon, TagIcon, TagsIcon, Trash2Icon } from "lucide-react"
+import { GitMergeIcon, Trash2Icon } from "lucide-react"
 import { Suspense, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
@@ -12,14 +12,14 @@ import type { Selection } from "@/hooks/use-selection"
 import type { Contact, ContactTag } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { lazy } from "@/lib/lazy"
+import type { PageAction } from "@/lib/pageActions"
 import { toast } from "@/lib/toast"
 
 const DeletePeople = lazy(() => import("@/features/contact/DeletePeople").then((m) => ({ default: m.DeletePeople })))
 const TagsDialog = lazy(() => import("@/features/contact/TagsDialog").then((m) => ({ default: m.TagsDialog })))
 
-export function PeopleBulk({ people, selection }: { people: Contact[]; selection: Selection }) {
+export function usePeopleBulk(people: Contact[], selection: Selection) {
   const { t } = useLingui()
-  const { navigate } = useRouter()
   const errorText = useErrorText()
   const block = useBlockContacts()
   const exporting = useExportPeople()
@@ -56,6 +56,45 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
         onError: (e) => toast(errorText(e)),
       }
     )
+  const menu: PageAction[] =
+    chosen.length === 0
+      ? []
+      : [
+          {
+            id: "people-bulk-block",
+            label: blocking ? t`Block` : t`Unblock`,
+            run: () => !block.isPending && toggleBlock(),
+          },
+          { id: "people-bulk-tag", label: t`Add tag`, run: () => !tagging.isPending && setPicking("add") },
+          ...(carried.length > 0
+            ? [{ id: "people-bulk-untag", label: t`Remove tag`, run: () => !tagging.isPending && setPicking("remove") }]
+            : []),
+          {
+            id: "people-bulk-export",
+            label: t`Export`,
+            run: () =>
+              chosen.length > max
+                ? toast(t`Select at most ${max} people to export them`)
+                : !exporting.isPending && exporting.mutate({ id: chosen.map((c) => c.id) }),
+          },
+        ]
+  const dialogs = picking && (
+    <Suspense fallback={null}>
+      <TagsDialog
+        title={picking === "add" ? t`Add tag` : t`Remove tag`}
+        only={picking === "remove" ? carried : undefined}
+        onPick={tagAll}
+        onClose={() => setPicking(null)}
+      />
+    </Suspense>
+  )
+  return { menu, dialogs }
+}
+
+export function PeopleBulk({ people, selection }: { people: Contact[]; selection: Selection }) {
+  const { t } = useLingui()
+  const { navigate } = useRouter()
+  const chosen = people.filter((c) => selection.has(c.id))
   return (
     <ListBulk selection={selection}>
       <Button
@@ -68,62 +107,16 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
         <GitMergeIcon data-icon="inline-start" />
         <Trans>Merge</Trans>
       </Button>
-      <Button variant="outline" size="sm" disabled={chosen.length === 0 || block.isPending} onClick={toggleBlock}>
-        <BanIcon data-icon="inline-start" />
-        {blocking ? <Trans>Block</Trans> : <Trans>Unblock</Trans>}
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={chosen.length === 0 || tagging.isPending}
-        onClick={() => setPicking("add")}
-      >
-        <TagIcon data-icon="inline-start" />
-        <Trans>Add tag</Trans>
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={carried.length === 0 || tagging.isPending}
-        onClick={() => setPicking("remove")}
-      >
-        <TagsIcon data-icon="inline-start" />
-        <Trans>Remove tag</Trans>
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        disabled={chosen.length === 0 || chosen.length > max || exporting.isPending}
-        onClick={() => exporting.mutate({ id: chosen.map((c) => c.id) })}
-      >
-        <DownloadIcon data-icon="inline-start" />
-        <Trans>Export</Trans>
-      </Button>
-      {chosen.length > max && (
-        <span className="text-sm text-muted-foreground">
-          <Trans>Select at most {max} people to export them</Trans>
-        </span>
-      )}
       <Suspense
         fallback={
-          <Button variant="outline" size="sm" className="text-destructive" disabled>
+          <Button variant="outline" size="sm" disabled>
             <Trash2Icon data-icon="inline-start" />
-            <Trans>Delete…</Trans>
+            <Trans>Delete</Trans>
           </Button>
         }
       >
         <DeletePeople people={people} selection={selection} />
       </Suspense>
-      {picking && (
-        <Suspense fallback={null}>
-          <TagsDialog
-            title={picking === "add" ? t`Add tag` : t`Remove tag`}
-            only={picking === "remove" ? carried : undefined}
-            onPick={tagAll}
-            onClose={() => setPicking(null)}
-          />
-        </Suspense>
-      )}
     </ListBulk>
   )
 }

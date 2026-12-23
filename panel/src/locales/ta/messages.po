@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# அறிவிப்பு} other {# அறி�
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# அனுமதி} other {# அனுமதிகள்}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# நபர் இரண்டு முறை பதிவு செய்யப்பட்டது போலத் தெரிகிறது} other {# பேர் இரண்டு முறை பதிவு செய்யப்பட்டது போலத் தெரிகிறது}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# நபருக்கு அறிவிக்கப�
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# நபர்} other {# நபர்கள்}}"
 
@@ -1465,10 +1462,6 @@ msgstr "{name} இன் அனுப்புநர் அடையாளம்
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "ஒவ்வொரு உறுப்பினருக்கும் {name} இன் அமைப்புகள்."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} ஒவ்வொருவருக்கும் இரண்டு பதிவுகள் உள்ளன. இணைத்தால் அவர்களின் உரையாடல்கள், முகவரிகள் மற்றும் குறிப்புகள் ஒரே நபரிடம் சேரும்."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{all}-இல் {sent} முடிந்தது"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} தவறியது"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{all} இல் {shown} காட்டப்படுகின்றன"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "மின்னஞ்சல் முகவரி மூலம் பங
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "பாஸ்கீ சேர்"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "நபரைச் சேர்"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "பதிலை அழி"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "வடிகட்டிகளை அழி"
@@ -7624,6 +7610,7 @@ msgstr "பிரதிநிதிகள்"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "உங்கள் கணக்கை நீக்கவா?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "{name} இல் உங்கள் தனிப்பட்ட அஞ்சல்பெட்டிகளை நீக்கவா?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "{least} முதல் {most} வரை முழு டாலர்க
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "ஒரே பெயருள்ள பதிவுகள் அருகருகே காட்டப்படும். “ஒன்றல்ல” என்றால் மீண்டும் கேட்கப்படாது."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "உள்ளீடு: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "வடிகட்டிகள் இந்த வரிசையில�
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "வடிகட்டிகள் வரும் அஞ்சலுக்கு உடனே நட்சத்திரமிடும், காப்பகப்படுத்தும், குப்பைக்கு அனுப்பும், லேபிளிடும் அல்லது ஓர் உறுப்பினரிடம் ஒப்படைக்கும்."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "நகல்களைக் கண்டறி"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "முடிந்தது"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "செயல்படும் எச்சரிக்கைகள் கண்காணிப்பை தோல்வியடையச் செய்யும், தீர்ந்தவை அதை மீட்டெடுக்கும்."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "முதல் {shown} காட்டப்படுகின்றன"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "லேபிள்கள் உரையாடல்களை பில�
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "இடதுபுறம் புதியது முதல் மா
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "மேலும்"
 
@@ -13663,10 +13637,6 @@ msgstr "ஒரு உறுப்பினருக்கு அதிகபட�
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "அதிக வாக்குகள்"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "நகர்த்து"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "மட்டும்:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "திறந்தவை"
 
@@ -19644,10 +19613,6 @@ msgstr "மதிப்பாய்வு செய்து அனுப்ப�
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "நகல்களை மதிப்பாய்வு செய்"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "இதை மதிப்பாய்வு செய்"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "இந்தப் பார்வையாளர்களைச் சேமி"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "சேமித்த கேள்விகள்"
 msgid "Saved replies"
 msgstr "சேமித்த பதில்கள்"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "உங்கள் பணியிடங்களைக் காண்�
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "கண்காணிப்பு பார்த்தது"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "தேர்ந்தெடு"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "குறுக்குவழி"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "தேடலைச் சுருக்குங்கள் அல்லது ஒரு வடிகட்டியை நீக்குங்கள்."
 
@@ -21392,10 +21352,6 @@ msgstr "புதிய பதிப்பு வெளிவரும்போ�
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "புதிய பதில்களின் முன்னோட்டத்தைக் காட்டு"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "அனைத்து நபர்களையும் காட்டு"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "எனக்குக் காட்டு"
 msgid "Show message text in the notification"
 msgstr "அறிவிப்பில் செய்தியின் உரையைக் காட்டு"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# اطلاع} other {# اطلاعات}}"
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# اجازت} other {# اجازتیں}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# فرد دو بار درج لگتا ہے} other {# افراد دو بار درج لگتے ہیں}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# شخص کو مطلع کیا جائے گا} other {# �
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# شخص} other {# لوگ}}"
 
@@ -1465,10 +1462,6 @@ msgstr "{name} کی بھیجنے والے کی شناخت"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "تمام ممبرز کے لیے {name} کی ترتیبات۔"
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} میں سے ہر ایک کی دو اندراجات ہیں۔ ضم کرنے سے ان کی گفتگوئیں، ایڈریس اور نوٹس ایک فرد میں یکجا ہو جاتے ہیں۔"
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{all} میں سے {sent} مکمل"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} چوکے"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{all} میں سے {shown} دکھائے گئے"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "ای میل پتے سے شریک کو شامل کریں"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "پاس کی شامل کریں"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "فرد شامل کریں"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "جواب صاف کریں"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "فلٹر صاف کریں"
@@ -7624,6 +7610,7 @@ msgstr "نمائندے"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "اپنا اکاؤنٹ حذف کریں؟"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "{name} میں اپنے ذاتی میل باکسز حذف کریں؟"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "{least} سے {most} تک پورے ڈالر درج کریں۔"
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "ایک ہی نام والے اندراجات ساتھ ساتھ دکھائے جاتے ہیں۔ «ایک ہی نہیں» کہیں تو دوبارہ نہیں پوچھا جاتا۔"
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "اندراج: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "فلٹرز اسی ترتیب سے چلتے ہیں؛ ایک فلٹر جو
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "فلٹر آنے والی میل کو فوراً ستارہ لگاتے، آرکائیو کرتے، ردی میں ڈالتے، لیبل لگاتے یا کسی رکن کو سونپتے ہیں۔"
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "ڈپلیکیٹ تلاش کریں"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "مکمل ہوا"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "فعال الرٹس مانیٹر کو ناکام کرتے ہیں، حل شدہ اسے بحال کرتے ہیں۔"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "پہلے {shown} دکھائے گئے"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "لیبلز گفتگوؤں کو موضوع کے مطابق ترتیب د�
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "مہینے بائیں طرف تازہ ترین سے"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "مزید"
 
@@ -13663,10 +13637,6 @@ msgstr "فی رکن زیادہ سے زیادہ کھلی گفتگوئیں"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "سب سے زیادہ ووٹ"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "منتقل کریں"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "صرف:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "کھلی"
 
@@ -19644,10 +19613,6 @@ msgstr "جائزہ اور بھیجیں"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "ڈپلیکیٹس کا جائزہ لیں"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "اس کا جائزہ لیں"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "یہ سامعین محفوظ کریں"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "محفوظ سوالات"
 msgid "Saved replies"
 msgstr "محفوظ جوابات"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "اپنی ورک اسپیسز دیکھیں"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "مانیٹر نے دیکھا"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "منتخب کریں"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "شارٹ کٹ"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "تلاش مختصر کریں یا کوئی فلٹر ہٹائیں۔"
 
@@ -21392,10 +21352,6 @@ msgstr "نیا ورژن آنے پر پیغام دکھائیں"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "نئے جوابات کا پیش منظر دکھائیں"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "تمام لوگ دکھائیں"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "مجھے دکھائیں"
 msgid "Show message text in the notification"
 msgstr "اطلاع میں پیغام کا متن دکھائیں"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

@@ -738,10 +738,6 @@ msgstr "{count, plural, other {# notifikasi}}"
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, other {# izin}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, other {# orang tampaknya tercatat dua kali}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, other {# orang akan diberi tahu}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, other {# orang}}"
 
@@ -1465,10 +1462,6 @@ msgstr "Identitas pengirim {name}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "Pengaturan {name} untuk setiap anggota."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} masing-masing memiliki dua entri. Penggabungan menyatukan percakapan, alamat, dan catatan mereka dalam satu orang."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} dari {all} selesai"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} terlewat"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{shown} dari {all} ditampilkan"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "Tambahkan peserta dengan alamat e-mail"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "Tambah passkey"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "tambah orang"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "Hapus jawaban"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Hapus filter"
@@ -7624,6 +7610,7 @@ msgstr "Delegasi"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "Hapus akun Anda?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "Hapus kotak surat pribadi Anda di {name}?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "Masukkan dolar bulat dari {least} hingga {most}."
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "Entri dengan nama yang sama ditampilkan berdampingan. Pilih “Bukan orang yang sama” dan Anda tidak akan ditanya lagi."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "Entri: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "Filter berjalan dalam urutan ini; yang diubah satu filter tidak pernah m
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "Filter memberi bintang, mengarsipkan, membuang, memberi label, atau menyerahkan email ke anggota begitu tiba."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "Cari duplikat"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "Selesai"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Peringatan yang aktif menjatuhkan monitor, yang sudah selesai memulihkannya."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "{shown} pertama ditampilkan"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "Label mengurutkan percakapan menurut topik, seperti penagihan atau bug."
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "Bulan dari yang terbaru di kiri"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Lainnya"
 
@@ -13663,10 +13637,6 @@ msgstr "Maksimum percakapan terbuka per anggota"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "Suara terbanyak"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "pindah"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "Hanya:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "terbuka"
 
@@ -19644,10 +19613,6 @@ msgstr "Tinjau dan kirim"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "Tinjau duplikat"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "Tinjau"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "Simpan audiens ini"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "Pertanyaan tersimpan"
 msgid "Saved replies"
 msgstr "Balasan tersimpan"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "Lihat ruang kerja Anda"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "Dilihat oleh monitor"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "pilih"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "Pintasan"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Persingkat pencarian atau hapus sebuah filter."
 
@@ -21392,10 +21352,6 @@ msgstr "Tampilkan pesan saat ada versi yang lebih baru"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Tampilkan pratinjau balasan baru"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "Tampilkan semua orang"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "Tampilkan"
 msgid "Show message text in the notification"
 msgstr "Tampilkan teks pesan di notifikasi"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# melding} other {# meldingen}}"
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# machtiging} other {# machtigingen}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# persoon lijkt dubbel te zijn geregistreerd} other {# mensen lijken dubbel te zijn geregistreerd}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# persoon krijgt een melding} other {# mensen krijgen e
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# persoon} other {# mensen}}"
 
@@ -1465,10 +1462,6 @@ msgstr "Afzenderidentiteit van {name}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "Instellingen van {name} voor elk lid."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} hebben elk twee vermeldingen. Samenvoegen brengt hun gesprekken, adressen en notities samen in één persoon."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} van {all} klaar"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} gemist"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{shown} van {all} getoond"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "Deelnemer toevoegen met e-mailadres"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "Passkey toevoegen"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "persoon toevoegen"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "Het antwoord wissen"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Filters wissen"
@@ -7624,6 +7610,7 @@ msgstr "Gemachtigden"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "Je account verwijderen?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "Je persoonlijke mailboxen in {name} verwijderen?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "Voer hele dollars in van {least} tot {most}."
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "Vermeldingen met dezelfde naam worden naast elkaar getoond. Zeg je “Niet dezelfde”, dan wordt het je niet opnieuw gevraagd."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "Item: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "Filters worden in deze volgorde uitgevoerd; wat het ene filter wijzigt, 
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "Filters markeren met een ster, archiveren, verwijderen, labelen of geven mail door aan een lid zodra die binnenkomt."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "Duplicaten zoeken"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "Afgerond"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Actieve alerts laten de monitor uitvallen, opgeloste herstellen hem."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "De eerste {shown} worden getoond"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "Labels sorteren gesprekken op onderwerp, zoals facturatie of bugs."
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "Maanden, de nieuwste links"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Meer"
 
@@ -13663,10 +13637,6 @@ msgstr "Maximaal aantal open gesprekken per lid"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "Meeste stemmen"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "verplaatsen"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "Alleen:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "open"
 
@@ -19644,10 +19613,6 @@ msgstr "Controleren en verzenden"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "Duplicaten beoordelen"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "Controleren"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "Deze doelgroep opslaan"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "Opgeslagen vragen"
 msgid "Saved replies"
 msgstr "Opgeslagen antwoorden"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "Je werkruimten bekijken"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "Gezien door de monitor"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "selecteren"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "Sneltoets"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Maak de zoekopdracht korter of haal een filter weg."
 
@@ -21392,10 +21352,6 @@ msgstr "Een bericht tonen als er een nieuwere versie is"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Een voorbeeld van nieuwe antwoorden tonen"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "Alle personen tonen"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "Toon mij"
 msgid "Show message text in the notification"
 msgstr "Berichttekst tonen in de melding"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

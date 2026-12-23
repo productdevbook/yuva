@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# varsel} other {# varsler}}"
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# tillatelse} other {# tillatelser}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# person ser ut til å være registrert to ganger} other {# personer ser ut til å være registrert to ganger}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# person får varsel} other {# personer får varsel}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# person} other {# personer}}"
 
@@ -1465,10 +1462,6 @@ msgstr "Avsenderidentiteten til {name}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "Innstillingene til {name} for alle medlemmer."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} har to oppføringer hver. Når du slår dem sammen, samles samtalene, adressene og notatene deres i én person."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} av {all} ferdige"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} overskredet"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{shown} av {all} vist"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "Legg til deltaker med e-postadresse"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "Legg til en passkey"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "legg til en person"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "Fjern svaret"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Fjern filtrene"
@@ -7624,6 +7610,7 @@ msgstr "Stedfortredere"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "Slette kontoen din?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "Slette de personlige postboksene dine i {name}?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "Skriv inn hele dollar fra {least} til {most}."
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "Oppføringer med samme navn vises side ved side. Si «Ikke den samme», så blir du ikke spurt igjen."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "Oppføring: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "Filtre kjører i denne rekkefølgen; det ett filter endrer, starter aldr
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "Filtre stjernemerker, arkiverer, kaster, merker eller gir e-post videre til et medlem straks den kommer."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "Finn duplikater"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "Fullført"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Utløste varsler feller monitoren, løste gjenoppretter den."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "De første {shown} vist"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "Etiketter sorterer samtaler etter emne, for eksempel fakturering eller f
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "Måneder med den nyeste til venstre"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Mer"
 
@@ -13663,10 +13637,6 @@ msgstr "Flest åpne samtaler per medlem"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "Flest stemmer"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "flytt"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "Bare:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "åpen"
 
@@ -19644,10 +19613,6 @@ msgstr "Gjennomgå og send"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "Gå gjennom duplikater"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "Gjennomgå den"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "Lagre denne målgruppen"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "Lagrede spørsmål"
 msgid "Saved replies"
 msgstr "Lagrede svar"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "Se arbeidsområdene dine"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "Sett av monitoren"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "velg"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "Hurtigtast"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Gjør søket kortere eller fjern et filter."
 
@@ -21392,10 +21352,6 @@ msgstr "Vis en melding når det finnes en nyere versjon"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Vis en forhåndsvisning av nye svar"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "Vis alle personer"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "Vis meg"
 msgid "Show message text in the notification"
 msgstr "Vis meldingsteksten i varselet"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

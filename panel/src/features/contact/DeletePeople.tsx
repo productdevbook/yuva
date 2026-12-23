@@ -44,15 +44,9 @@ export function DeletePeople({ people, selection }: { people: Contact[]; selecti
   useHotkeys({ [SHORTCUTS.deleteForever]: ask })
   return (
     <>
-      <Button
-        variant="outline"
-        size="sm"
-        className="text-destructive"
-        disabled={n === 0 || remove.isPending}
-        onClick={ask}
-      >
+      <Button variant="outline" size="sm" disabled={n === 0 || remove.isPending} onClick={ask}>
         <Trash2Icon data-icon="inline-start" />
-        <Trans>Delete…</Trans>
+        <Trans>Delete</Trans>
       </Button>
       {dialog}
       {failed.length > 0 && (

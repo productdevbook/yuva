@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# notificação} other {# notificações}}"
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# permissão} other {# permissões}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# pessoa parece estar registrada duas vezes} other {# pessoas parecem estar registradas duas vezes}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# pessoa será notificada} other {# pessoas serão noti
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# pessoa} other {# pessoas}}"
 
@@ -1465,10 +1462,6 @@ msgstr "Identidade de remetente de {name}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "Configurações de {name} para todos os membros."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} têm duas entradas cada. Mesclar reúne as conversas, endereços e notas em uma só pessoa."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} de {all} concluídos"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} perdidos"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{shown} de {all} exibidos"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "Adicionar participante por endereço de e-mail"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "Adicionar uma passkey"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "adicionar uma pessoa"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "Limpar a resposta"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Limpar os filtros"
@@ -7624,6 +7610,7 @@ msgstr "Delegados"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "Excluir sua conta?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "Excluir suas caixas pessoais em {name}?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "Digite dólares inteiros de {least} a {most}."
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "Entradas com o mesmo nome são mostradas lado a lado. Diga “Não é a mesma” e você não será perguntado de novo."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "Entrada: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "Os filtros rodam nesta ordem; o que um filtro altera nunca dispara outro
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "Filtros marcam com estrela, arquivam, mandam para a lixeira, rotulam ou passam para um membro o e-mail assim que ele chega."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "Encontrar duplicatas"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "Concluído"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Alertas disparados derrubam o monitor e os resolvidos o recuperam."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "Primeiros {shown} exibidos"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "Os rótulos organizam as conversas por assunto, como cobrança ou bugs."
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "Meses, do mais recente à esquerda"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Mais"
 
@@ -13663,10 +13637,6 @@ msgstr "Máximo de conversas abertas por membro"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "Mais votos"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "mover"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "Somente:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "aberta"
 
@@ -19644,10 +19613,6 @@ msgstr "Revisar e enviar"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "Revisar duplicatas"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "Revisar"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "Salvar este público"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "Perguntas salvas"
 msgid "Saved replies"
 msgstr "Respostas salvas"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "Ver seus espaços de trabalho"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "Visto pelo monitor"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "selecionar"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "Atalho"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Encurte a busca ou remova um filtro."
 
@@ -21392,10 +21352,6 @@ msgstr "Mostrar uma mensagem quando sair uma versão mais nova"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Mostrar uma prévia das novas respostas"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "Mostrar todas as pessoas"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "Mostrar"
 msgid "Show message text in the notification"
 msgstr "Mostrar o texto da mensagem na notificação"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

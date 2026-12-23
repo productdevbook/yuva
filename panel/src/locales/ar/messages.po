@@ -738,10 +738,6 @@ msgstr "{count, plural, one {إشعار واحد} two {إشعاران} few {# إ
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {إذن واحد} two {إذنان} few {# أذونات} many {# إذنًا} other {# إذن}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {يبدو أن شخصًا واحدًا مسجّل مرتين} two {يبدو أن شخصين مسجّلان مرتين} few {يبدو أن # أشخاص مسجّلون مرتين} many {يبدو أن # شخصًا مسجّلون مرتين} other {يبدو أن # شخص مسجّلون مرتين}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, zero {لن يُبلَّغ أحد} one {سيُبلَّغ شخ
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, zero {# شخص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
 
@@ -1465,10 +1462,6 @@ msgstr "هوية المرسل لدى {name}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "إعدادات {name} لكل الأعضاء."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "لدى {names} إدخالان لكل منهما. الدمج يجمع محادثاتهما وعناوينهما وملاحظاتهما في شخص واحد."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "تم {sent} من {all}"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} متأخرة"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "عُرض {shown} من {all}"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "إضافة مشارك بعنوان بريد إلكتروني"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "إضافة مفتاح مرور"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "إضافة شخص"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "مسح الإجابة"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "مسح عوامل التصفية"
@@ -7624,6 +7610,7 @@ msgstr "المفوَّضون"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "حذف حسابك؟"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "حذف صناديق بريدك الشخصية في {name}؟"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "أدخل مبلغًا صحيحًا بالدولار من {least} إلى 
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "تُعرض الإدخالات ذات الاسم نفسه جنبًا إلى جنب. اختر «ليسا الشخص نفسه» ولن يُطرح عليك السؤال مجددًا."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "الإدخال: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "تعمل المرشّحات بهذا الترتيب؛ وما يغيّر�
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "تضع المرشّحات نجمة على البريد أو تؤرشفه أو تحذفه أو تضيف إليه تسمية أو تسلّمه لعضو فور وصوله."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "البحث عن المكرّرات"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "انتهى"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "التنبيهات المُفعّلة تُسقط المراقب، والمحلولة تعيده."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "أول {shown} معروضة"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "تصنّف الوسوم المحادثات حسب الموضوع، مث�
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "الأشهر من الأحدث على اليسار"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "المزيد"
 
@@ -13663,10 +13637,6 @@ msgstr "أقصى عدد من المحادثات المفتوحة لكل عضو"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "الأكثر تصويتًا"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "نقل"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "فقط:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "مفتوحة"
 
@@ -19644,10 +19613,6 @@ msgstr "مراجعة وإرسال"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "مراجعة التكرارات"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "راجعها"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "حفظ هذا الجمهور"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "الأسئلة المحفوظة"
 msgid "Saved replies"
 msgstr "الردود المحفوظة"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "عرض مساحات عملك"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "رآه المراقب"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "تحديد"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "الاختصار"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "اختصر البحث أو أزل فلترًا."
 
@@ -21392,10 +21352,6 @@ msgstr "إظهار رسالة عند صدور إصدار أحدث"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "عرض معاينة للردود الجديدة"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "عرض كل الأشخاص"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "أرني"
 msgid "Show message text in the notification"
 msgstr "إظهار نص الرسالة في الإشعار"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

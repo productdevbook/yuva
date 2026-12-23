@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# അറിയിപ്പ്} other {# അറി�
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# അനുമതി} other {# അനുമതികൾ}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# വ്യക്തി രണ്ടുതവണ രേഖപ്പെടുത്തിയതായി തോന്നുന്നു} other {# പേർ രണ്ടുതവണ രേഖപ്പെടുത്തിയതായി തോന്നുന്നു}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# വ്യക്തിയെ അറിയിക്ക�
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# വ്യക്തി} other {# ആളുകൾ}}"
 
@@ -1465,10 +1462,6 @@ msgstr "{name}-ന്റെ അയയ്ക്കുന്നയാളുടെ 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "എല്ലാ അംഗങ്ങൾക്കുമുള്ള {name}-ന്റെ ക്രമീകരണങ്ങൾ."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} ഓരോരുത്തർക്കും രണ്ട് എൻട്രികൾ ഉണ്ട്. ലയിപ്പിക്കുമ്പോൾ അവരുടെ സംഭാഷണങ്ങളും വിലാസങ്ങളും കുറിപ്പുകളും ഒരാളിൽ ഒന്നിക്കും."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{all}-ൽ {sent} പൂർത്തിയായി"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} വൈകി"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{all}-ൽ {shown} കാണിക്കുന്നു"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "ഇമെയിൽ വിലാസം ഉപയോഗിച്ച് പ
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "ഒരു പാസ്‌കീ ചേർക്കുക"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "ഒരു വ്യക്തിയെ ചേർക്കുക"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "ഉത്തരം മായ്ക്കുക"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "ഫിൽട്ടറുകൾ നീക്കം ചെയ്യുക"
@@ -7624,6 +7610,7 @@ msgstr "പ്രതിനിധികൾ"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാ�
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "{name}-ലെ നിങ്ങളുടെ സ്വകാര്യ മെയിൽബോക്സുകൾ ഇല്ലാതാക്കണോ?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "{least} മുതൽ {most} വരെ പൂർണ്ണ ഡോളർ �
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "ഒരേ പേരുള്ള എൻട്രികൾ അടുത്തടുത്ത് കാണിക്കുന്നു. “ഒന്നല്ല” എന്ന് പറഞ്ഞാൽ വീണ്ടും ചോദിക്കില്ല."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "എൻട്രി: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "ഫിൽട്ടറുകൾ ഈ ക്രമത്തിൽ പ്ര
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "വരുന്ന മെയിലിന് ഫിൽട്ടറുകൾ ഉടൻ നക്ഷത്രമിടുന്നു, ആർക്കൈവ് ചെയ്യുന്നു, ട്രാഷിലാക്കുന്നു, ലേബൽ നൽകുന്നു അല്ലെങ്കിൽ ഒരു അംഗത്തെ ഏൽപ്പിക്കുന്നു."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "ഡ്യൂപ്ലിക്കേറ്റുകൾ കണ്ടെത്തുക"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "പൂർത്തിയായി"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "സജീവമായ അലേർട്ടുകൾ മോണിറ്ററിനെ പരാജയപ്പെടുത്തും, പരിഹരിച്ചവ അതിനെ വീണ്ടെടുക്കും."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "ആദ്യത്തെ {shown} കാണിക്കുന്നു"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "ലേബലുകൾ സംഭാഷണങ്ങളെ ബില്ല�
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "ഇടതുവശത്ത് ഏറ്റവും പുതിയത�
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "കൂടുതൽ"
 
@@ -13663,10 +13637,6 @@ msgstr "ഒരു അംഗത്തിന് പരമാവധി തുറന
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "ഏറ്റവും കൂടുതൽ വോട്ടുകൾ"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "നീക്കുക"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "മാത്രം:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "തുറന്നത്"
 
@@ -19644,10 +19613,6 @@ msgstr "അവലോകനം ചെയ്ത് അയയ്ക്കുക"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "ഡ്യൂപ്ലിക്കേറ്റുകൾ അവലോകനം ചെയ്യുക"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "ഇത് അവലോകനം ചെയ്യുക"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "ഈ പ്രേക്ഷകരെ സേവ് ചെയ്യുക"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "സംരക്ഷിച്ച ചോദ്യങ്ങൾ"
 msgid "Saved replies"
 msgstr "സംരക്ഷിച്ച മറുപടികൾ"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "നിങ്ങളുടെ വർക്ക്സ്പേസുകൾ �
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "മോണിറ്റർ കണ്ടു"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "തിരഞ്ഞെടുക്കുക"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "കുറുക്കുവഴി"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "തിരയൽ ചെറുതാക്കുക അല്ലെങ്കിൽ ഒരു ഫിൽട്ടർ നീക്കുക."
 
@@ -21392,10 +21352,6 @@ msgstr "പുതിയ പതിപ്പ് വരുമ്പോൾ സന്
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "പുതിയ മറുപടികളുടെ പ്രിവ്യൂ കാണിക്കുക"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "എല്ലാ ആളുകളെയും കാണിക്കുക"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "എനിക്ക് കാണിക്കുക"
 msgid "Show message text in the notification"
 msgstr "അറിയിപ്പിൽ സന്ദേശത്തിന്റെ ടെക്സ്റ്റ് കാണിക്കുക"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

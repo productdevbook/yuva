@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# ilmoitus} other {# ilmoitusta}}"
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# oikeus} other {# oikeutta}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# henkilö näyttää olevan tallennettu kahdesti} other {# henkilöä näyttää olevan tallennettu kahdesti}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# henkilö saa ilmoituksen} other {# henkilöä saa ilm
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# henkilö} other {# henkilöä}}"
 
@@ -1465,10 +1462,6 @@ msgstr "Lähettäjän tiedot: {name}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "{name}: asetukset kaikille jäsenille."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} on kummallakin kaksi merkintää. Yhdistäminen tuo heidän keskustelunsa, osoitteensa ja muistiinpanonsa yhteen henkilöön."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} / {all} valmis"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} myöhässä"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{shown} / {all} näkyvissä"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "Lisää osallistuja sähköpostiosoitteella"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "Lisää pääsyavain"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "lisää henkilö"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "Tyhjennä vastaus"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Tyhjennä suodattimet"
@@ -7624,6 +7610,7 @@ msgstr "Edustajat"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "Poistetaanko tilisi?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "Poistetaanko henkilökohtaiset postilaatikkosi työtilassa {name}?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "Anna kokonaisia dollareita väliltä {least}–{most}."
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "Samannimiset merkinnät näytetään rinnakkain. Valitse ”Ei sama”, niin sinulta ei kysytä uudelleen."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "Merkintä: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "Suodattimet ajetaan tässä järjestyksessä; se, mitä yksi suodatin mu
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "Suodattimet tähdittävät, arkistoivat, siirtävät roskakoriin, merkitsevät tai antavat jäsenelle postin heti sen saapuessa."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "Etsi kaksoiskappaleet"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "Päättynyt"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Lauenneet hälytykset kaatavat valvonnan, ratkenneet palauttavat sen."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "Ensimmäiset {shown} näkyvissä"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "Tunnisteet lajittelevat keskustelut aiheen mukaan, esimerkiksi laskutus 
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "Kuukaudet uusimmasta vasemmalta"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Lisää"
 
@@ -13663,10 +13637,6 @@ msgstr "Avoimia keskusteluja enintään jäsentä kohti"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "Eniten ääniä"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "siirrä"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "Vain:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "auki"
 
@@ -19644,10 +19613,6 @@ msgstr "Tarkista ja lähetä"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "Tarkista kaksoiskappaleet"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "Tarkista se"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "Tallenna tämä kohdeyleisö"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "Tallennetut kysymykset"
 msgid "Saved replies"
 msgstr "Tallennetut vastaukset"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "Näytä työtilasi"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "Valvonnan näkemä"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "valitse"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "Pikanäppäin"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Lyhennä hakua tai poista suodatin."
 
@@ -21392,10 +21352,6 @@ msgstr "Näytä viesti, kun uudempi versio on julkaistu"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Näytä esikatselu uusista vastauksista"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "Näytä kaikki henkilöt"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "Näytä minulle"
 msgid "Show message text in the notification"
 msgstr "Näytä viestin teksti ilmoituksessa"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

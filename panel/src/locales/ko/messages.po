@@ -738,10 +738,6 @@ msgstr "{count, plural, other {알림 #개}}"
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, other {권한 #개}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, other {#명이 중복 등록된 것으로 보입니다}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, other {#명에게 알림이 갑니다}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, other {#명}}"
 
@@ -1465,10 +1462,6 @@ msgstr "{name}의 발신자 정보"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "모든 멤버에 대한 {name}의 설정입니다."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names}은(는) 각각 항목이 두 개씩 있습니다. 병합하면 대화, 주소, 메모가 한 사람으로 합쳐집니다."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} / {all} 완료"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · 초과 {missed}"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{all}개 중 {shown}개 표시"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "이메일 주소로 참가자 추가"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "패스키 추가"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "사람 추가"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "답변 해제"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "필터 지우기"
@@ -7624,6 +7610,7 @@ msgstr "대리인"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "계정을 삭제할까요?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "{name}의 개인 메일함을 삭제할까요?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "{least}에서 {most} 사이의 정수 달러 금액을 입력하세요."
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "이름이 같은 항목은 나란히 표시됩니다. “같지 않음”을 선택하면 다시 묻지 않습니다."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "항목: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "필터는 이 순서대로 실행되며, 한 필터가 바꾼 내용이 
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "필터는 메일이 도착하는 즉시 별표, 보관, 휴지통 이동, 라벨 지정 또는 멤버에게 넘기기를 합니다."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "중복 찾기"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "완료됨"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "발생한 알림은 모니터를 다운시키고 해결된 알림은 복구합니다."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "처음 {shown}개 표시"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "레이블은 결제나 버그 같은 주제별로 대화를 분류합니
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "왼쪽이 최신인 월 단위"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "더보기"
 
@@ -13663,10 +13637,6 @@ msgstr "멤버당 열린 대화 최대 수"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "투표가 많은 순"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "이동"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "다음만:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "열림"
 
@@ -19644,10 +19613,6 @@ msgstr "검토 후 보내기"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "중복 검토"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "검토하기"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "이 대상 저장"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "저장된 질문"
 msgid "Saved replies"
 msgstr "저장된 답장"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "내 워크스페이스 보기"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "모니터가 확인함"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "선택"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "단축키"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "검색어를 줄이거나 필터를 하나 지우세요."
 
@@ -21392,10 +21352,6 @@ msgstr "새 버전이 나오면 메시지 표시"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "새 답장 미리보기 표시"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "모든 사람 표시"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "보기"
 msgid "Show message text in the notification"
 msgstr "알림에 메시지 내용 표시"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

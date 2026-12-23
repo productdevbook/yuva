@@ -1,22 +1,20 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { ListError } from "@/components/ListError"
 import { ListEmpty, ListFrame, ListSearch, ListTable, ListTools } from "@/components/List"
-import { ListColumnsButton, useHiddenColumns } from "@/components/ListControls"
+import { ListColumnsButton, ListPager, useHiddenColumns, usePager } from "@/components/ListControls"
 import { Page } from "@/components/Page"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Button } from "@/components/ui/button"
 import { useDirectory } from "@/features/contact/directory"
-import { DuplicatesBanner } from "@/features/contact/DuplicatesBanner"
-import { KeyHints } from "@/features/contact/KeyHints"
-import { useDuplicates } from "@/features/contact/pairs"
-import { PeopleFoot, PeopleHead } from "@/features/contact/PeopleHead"
+import { PeopleHead, type PeopleKind } from "@/features/contact/PeopleHead"
+import { usePeopleNames } from "@/features/contact/PeopleNav"
 import { useContactViewMutations, useContactViews, useExportPeople } from "@/features/contact/peopleQueries"
-import { filtersOf } from "@/features/contact/views"
-import { PeopleBulk } from "@/features/contact/PeopleBulk"
+import { filtersOf, viewLink } from "@/features/contact/views"
+import { PeopleBulk, usePeopleBulk } from "@/features/contact/PeopleBulk"
 import { ActiveFilters, PeopleFilter } from "@/features/contact/PeopleFilter"
 import { PeopleTable } from "@/features/contact/PeopleTable"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
@@ -25,9 +23,9 @@ import { MoreButton } from "@/features/inbox/MoreButton"
 import { useQueryString } from "@/hooks/use-query"
 import { useSelection } from "@/hooks/use-selection"
 import { lazy } from "@/lib/lazy"
-import { usePageActions } from "@/lib/pageActions"
+import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
-import { keyLabel, SHORTCUTS } from "@/lib/shortcuts"
+import { SHORTCUTS } from "@/lib/shortcuts"
 import { toast } from "@/lib/toast"
 
 const AddContactDialog = lazy(() =>
@@ -45,10 +43,9 @@ export function ContactsPage() {
   const { navigate, replace } = useRouter()
   const search = useQueryString()
   const directory = useDirectory()
+  const names = usePeopleNames()
   const { query, people, tab, set } = directory
-  const [hidden, setHidden] = useHiddenColumns("people", ["plan", "tags", "lists", "created"])
-  const duplicates = useDuplicates()
-  const pairs = duplicates.pairs
+  const [hidden, setHidden] = useHiddenColumns("people", ["language", "tags", "lists", "created"])
   const views = useContactViews().data ?? []
   const { remove: removeView } = useContactViewMutations()
   const [adding, setAdding] = useState(false)
@@ -88,9 +85,27 @@ export function ContactsPage() {
           : tab === "all"
             ? counts?.total
             : undefined
+  const kinds: PeopleKind[] = [
+    { key: "customers", to: at({ tab: "customers" }), label: names.customers, count: counts?.known },
+    { key: "visitors", to: at({ tab: "visitors" }), label: names.visitors, count: counts?.visitor },
+    { key: "recent", to: at({ tab: "recent" }), label: names.recent },
+    { key: "duplicates", to: at({ tab: "duplicates" }), label: names.duplicates },
+    { key: "companies", to: at({ tab: "companies" }), label: names.companies },
+  ]
+  const saved: PeopleKind[] = views.map((v) => ({ key: `view:${v.id}`, to: viewLink(v), label: v.name }))
+  const picked = [...kinds, ...saved].find((k) => k.key === current)
+  const pager = usePager(people, {
+    size: 10,
+    total,
+    more: !!query.hasNextPage,
+    loadMore: () => void query.fetchNextPage(),
+    scope: search,
+  })
+  const shown = pager.rows
   const open = (id: string) => void navigate(`/contacts/${id}${search}`)
-  const { cursorId, moveCursor, openCursor } = useListCursor(people, null, open, listing, scroller, true, true)
-  const selection = useSelection(canManage ? people.map((c) => c.id) : [], `${tab}${directory.q}`)
+  const { cursorId, moveCursor, openCursor } = useListCursor(shown, null, open, listing, scroller, true, true)
+  const selection = useSelection(canManage ? shown.map((c) => c.id) : [], `${search}${pager.page}`)
+  const bulk = usePeopleBulk(people, selection)
   const exporting = useExportPeople()
   const exportable = canManage && listing && !exporting.isPending
   const exportAll = () => exporting.mutate(directory.matching)
@@ -115,6 +130,48 @@ export function ContactsPage() {
         : []),
     ],
   })
+  const menu: PageAction[][] = [
+    bulk.menu,
+    kinds.map((k) => ({
+      id: `people-kind-${k.key}`,
+      label: k.label,
+      checked: current === k.key,
+      run: () => void navigate(current === k.key ? at({}) : k.to),
+    })),
+    [
+      ...saved.map((v) => ({
+        id: `people-${v.key}`,
+        label: v.label,
+        checked: current === v.key,
+        run: () => void navigate(v.to),
+      })),
+      ...(saveTo ? [{ id: "people-save-view", label: t`Save this filter`, run: () => void navigate(saveTo) }] : []),
+      ...(view
+        ? [
+            {
+              id: "people-delete-view",
+              label: t`Delete this view`,
+              run: () =>
+                removeView.mutate(view, {
+                  onSuccess: () => void replace("/contacts", { block: false }),
+                  onError: () => toast(t`Only who made the view, or an owner or admin, can delete it`),
+                }),
+            },
+          ]
+        : []),
+    ],
+    [
+      ...(canManage
+        ? [
+            { id: "people-import-menu", label: t`Import`, run: () => void navigate("/contacts/import") },
+            { id: "people-fields", label: t`Person fields`, run: () => void navigate("/settings/fields") },
+          ]
+        : []),
+      ...(exportable ? [{ id: "people-export-menu", label: t`Export all matching`, run: exportAll }] : []),
+    ],
+  ].filter((g) => g.length > 0)
+  const n = total ?? 0
+  const found = total === undefined ? undefined : <Plural value={n} one="# person" other="# people" />
   const tools = listing && (
     <>
       <ListTools>
@@ -129,6 +186,7 @@ export function ContactsPage() {
         <PeopleFilter directory={directory} />
         <ListColumnsButton
           columns={[
+            { key: "language", label: t`Language` },
             { key: "plan", label: t`Plan` },
             { key: "tags", label: t`People tags` },
             { key: "lists", label: t`Lists` },
@@ -138,109 +196,63 @@ export function ContactsPage() {
           onChange={setHidden}
         />
       </ListTools>
-      <ActiveFilters directory={directory} />
+      <ActiveFilters directory={directory} found={found} />
     </>
   )
+  const head = <PeopleHead current={current} at={at} counts={counts} picked={picked} />
   return (
     <Page
       title={t`People`}
       heading={t`People`}
       sub={<Trans>Everyone who writes to you, or signs in where your chat runs.</Trans>}
       scroller={scroller}
+      page="Contacts"
       actions={
         <>
+          <ActionMenu outline keys groups={menu} />
           <Button onClick={() => setAdding(true)}>
             <PlusIcon data-icon="inline-start" />
             <Trans>Add person</Trans>
           </Button>
-          <ActionMenu
-            keys
-            groups={[
-              [
-                {
-                  id: "people-duplicates",
-                  label: tab === "duplicates" ? t`Show all people` : t`Find duplicates`,
-                  run: () => set({ tab: tab === "duplicates" ? "" : "duplicates" }),
-                },
-                ...(canManage
-                  ? [
-                      { id: "people-import-menu", label: t`Import`, run: () => void navigate("/contacts/import") },
-                      { id: "people-fields", label: t`Person fields`, run: () => void navigate("/settings/fields") },
-                    ]
-                  : []),
-                ...(exportable ? [{ id: "people-export-menu", label: t`Export all matching`, run: exportAll }] : []),
-                ...(saveTo
-                  ? [{ id: "people-save-view", label: t`Save this filter`, run: () => void navigate(saveTo) }]
-                  : []),
-                ...(view
-                  ? [
-                      {
-                        id: "people-delete-view",
-                        label: t`Delete this view`,
-                        run: () =>
-                          removeView.mutate(view, {
-                            onSuccess: () => void replace("/contacts", { block: false }),
-                            onError: () => toast(t`Only who made the view, or an owner or admin, can delete it`),
-                          }),
-                      },
-                    ]
-                  : []),
-              ],
-            ]}
-          />
         </>
       }
     >
-      {tab === "all" && !directory.narrowed && <DuplicatesBanner pairs={pairs} to={at({ tab: "duplicates" })} />}
-      {!listing && (
-        <ListFrame>
-          <PeopleHead
-            current={current}
-            at={at}
-            counts={counts}
-            duplicates={pairs.length > 0 && duplicates.more ? `${pairs.length}+` : pairs.length}
-            views={views}
-            save={saveTo}
-          />
-        </ListFrame>
-      )}
-      {!listing && tools}
       {tab === "duplicates" ? (
-        <Suspense fallback={<RowSkeletons count={4} />}>
-          <Duplicates />
-        </Suspense>
-      ) : tab === "companies" ? (
-        query.error && !query.data ? (
-          <ListError error={directory.refused?.detail ?? query.error} onRetry={() => void query.refetch()} />
-        ) : query.isPending ? (
-          <RowSkeletons />
-        ) : (
+        <>
+          <ListFrame>{head}</ListFrame>
           <Suspense fallback={<RowSkeletons count={4} />}>
-            <Companies directory={directory} search={search} />
+            <Duplicates />
           </Suspense>
-        )
+        </>
+      ) : tab === "companies" ? (
+        <>
+          <ListFrame>{head}</ListFrame>
+          {query.error && !query.data ? (
+            <ListError error={directory.refused?.detail ?? query.error} onRetry={() => void query.refetch()} />
+          ) : query.isPending ? (
+            <RowSkeletons />
+          ) : (
+            <Suspense fallback={<RowSkeletons count={4} />}>
+              <Companies directory={directory} search={search} />
+            </Suspense>
+          )}
+          <MoreButton query={query} />
+        </>
       ) : (
         <ListFrame>
-          <PeopleHead
-            current={current}
-            at={at}
-            counts={counts}
-            duplicates={pairs.length > 0 && duplicates.more ? `${pairs.length}+` : pairs.length}
-            views={views}
-            save={saveTo}
-          />
+          {head}
           {tools}
           {query.error && !query.data ? (
-            <div className="border-t p-4">
+            <div className="y-cb">
               <ListError error={directory.refused?.detail ?? query.error} onRetry={() => void query.refetch()} />
             </div>
           ) : query.isPending ? (
             <ListTable label={t`People`} columns={[]} rows={[]} rowKey={String} loading />
           ) : people.length > 0 ? (
             <PeopleTable
-              foot={<PeopleFoot directory={directory} total={total} />}
-              bulk={canManage && <PeopleBulk people={people} selection={selection} />}
-              people={people}
+              foot={<ListPager pager={pager} count={(n) => <Plural value={n} one="# person" other="# people" />} />}
+              bulk={canManage && <PeopleBulk people={shown} selection={selection} />}
+              people={shown}
               hidden={hidden}
               cursorId={cursorId}
               selection={canManage ? selection : undefined}
@@ -255,6 +267,7 @@ export function ContactsPage() {
           ) : directory.narrowed ? (
             <ListEmpty
               title={<Trans>Nobody matches this filter</Trans>}
+              text={<Trans>Shorten the search or remove a filter.</Trans>}
               action={
                 <Button variant="outline" onClick={directory.clear}>
                   <Trans>Clear the filters</Trans>
@@ -269,17 +282,7 @@ export function ContactsPage() {
           )}
         </ListFrame>
       )}
-      {tab === "companies" && <MoreButton query={query} />}
-      {listing && people.length > 0 && (
-        <KeyHints
-          hints={[
-            [[...keyLabel(SHORTCUTS.next), ...keyLabel(SHORTCUTS.previous)], t`move`],
-            ...(canManage ? [[keyLabel(SHORTCUTS.select), t`select`] as [string[], string]] : []),
-            [["Enter"], t`open`],
-            [keyLabel(SHORTCUTS.newMail), t`add a person`],
-          ]}
-        />
-      )}
+      {bulk.dialogs}
       {saving && (
         <Suspense fallback={null}>
           <SaveViewDialog

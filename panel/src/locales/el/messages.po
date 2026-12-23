@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# ειδοποίηση} other {# ειδοποιήσ
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# δικαίωμα} other {# δικαιώματα}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# άτομο φαίνεται να έχει καταχωριστεί δύο φορές} other {# άτομα φαίνεται να έχουν καταχωριστεί δύο φορές}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# άτομο θα ειδοποιηθεί} other {# άτ
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# άτομο} other {# άτομα}}"
 
@@ -1465,10 +1462,6 @@ msgstr "Ταυτότητα αποστολέα του {name}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "Οι ρυθμίσεις του {name} για όλα τα μέλη."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "Οι {names} έχουν από δύο καταχωρίσεις. Η συγχώνευση φέρνει τις συνομιλίες, τις διευθύνσεις και τις σημειώσεις τους σε ένα άτομο."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} από {all} ολοκληρώθηκαν"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} εκπρόθεσμα"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "Εμφανίζονται {shown} από {all}"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "Προσθήκη συμμετέχοντα με διεύθυνση e-mail
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "Προσθήκη passkey"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "προσθήκη ατόμου"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "Διαγραφή της απάντησης"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Καθαρισμός φίλτρων"
@@ -7624,6 +7610,7 @@ msgstr "Εντεταλμένοι"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "Διαγραφή του λογαριασμού σας;"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "Διαγραφή των προσωπικών σας γραμματοκιβωτίων στο {name};"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "Εισαγάγετε ακέραια δολάρια από {least} έως
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "Οι καταχωρίσεις με το ίδιο όνομα εμφανίζονται δίπλα-δίπλα. Αν πείτε «Δεν είναι το ίδιο», δεν θα ρωτηθείτε ξανά."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "Εγγραφή: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "Τα φίλτρα εκτελούνται με αυτή τη σειρά·
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "Τα φίλτρα επισημαίνουν με αστέρι, αρχειοθετούν, διαγράφουν, βάζουν ετικέτα ή παραδίδουν σε μέλος τα μηνύματα μόλις φτάσουν."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "Εύρεση διπλότυπων"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "Ολοκληρώθηκε"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Οι ενεργοποιημένες ειδοποιήσεις ρίχνουν την παρακολούθηση, οι επιλυμένες την αποκαθιστούν."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "Εμφανίζονται τα πρώτα {shown}"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "Οι ετικέτες ταξινομούν τις συνομιλίες �
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "Μήνες με τον νεότερο αριστερά"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Περισσότερα"
 
@@ -13663,10 +13637,6 @@ msgstr "Μέγιστες ανοιχτές συνομιλίες ανά μέλος
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "Περισσότερες ψήφοι"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "μετακίνηση"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "Μόνο:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "ανοιχτό"
 
@@ -19644,10 +19613,6 @@ msgstr "Έλεγχος και αποστολή"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "Έλεγχος διπλοτύπων"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "Έλεγχος"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "Αποθήκευση αυτού του κοινού"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "Αποθηκευμένες ερωτήσεις"
 msgid "Saved replies"
 msgstr "Αποθηκευμένες απαντήσεις"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "Προβολή των χώρων εργασίας σας"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "Εμφανίστηκε στην παρακολούθηση"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "επιλογή"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "Συντόμευση"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Συντομεύστε την αναζήτηση ή αφαιρέστε ένα φίλτρο."
 
@@ -21392,10 +21352,6 @@ msgstr "Εμφάνιση μηνύματος όταν κυκλοφορεί νεό
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Εμφάνιση προεπισκόπησης νέων απαντήσεων"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "Εμφάνιση όλων των ατόμων"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "Δείξτε μου"
 msgid "Show message text in the notification"
 msgstr "Εμφάνιση του κειμένου του μηνύματος στην ειδοποίηση"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# నోటిఫికేషన్} other {# న�
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# అనుమతి} other {# అనుమతులు}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# వ్యక్తి రెండుసార్లు నమోదైనట్లు కనిపిస్తున్నారు} other {# మంది రెండుసార్లు నమోదైనట్లు కనిపిస్తున్నారు}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {# వ్యక్తికి తెలియజేయ�
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# వ్యక్తి} other {# మంది}}"
 
@@ -1465,10 +1462,6 @@ msgstr "{name} పంపినవారి గుర్తింపు"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "ప్రతి సభ్యునికి {name} సెట్టింగ్‌లు."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names}కు ఒక్కొక్కరికి రెండు ఎంట్రీలు ఉన్నాయి. విలీనం చేస్తే వారి సంభాషణలు, చిరునామాలు మరియు నోట్‌లు ఒకే వ్యక్తి వద్ద చేరతాయి."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{all} లో {sent} పూర్తయ్యాయి"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} తప్పినవి"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{all}లో {shown} చూపబడ్డాయి"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "ఇమెయిల్ చిరునామాతో పాల్గొ�
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "పాస్‌కీని జోడించండి"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "వ్యక్తిని జోడించండి"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "జవాబును క్లియర్ చేయండి"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "ఫిల్టర్‌లను క్లియర్ చేయండి"
@@ -7624,6 +7610,7 @@ msgstr "ప్రతినిధులు"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "మీ ఖాతాను తొలగించాలా?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "{name}లోని మీ వ్యక్తిగత మెయిల్‌బాక్స్‌లను తొలగించాలా?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "{least} నుండి {most} వరకు పూర్ణ డాలర
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "ఒకే పేరు ఉన్న ఎంట్రీలు పక్కపక్కనే చూపబడతాయి. “ఒకటి కాదు” అని చెబితే మళ్లీ అడగబడదు."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "ఎంట్రీ: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "ఫిల్టర్‌లు ఈ క్రమంలో నడుస్
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "ఫిల్టర్లు వచ్చిన మెయిల్‌కు వెంటనే నక్షత్రం పెడతాయి, ఆర్కైవ్ చేస్తాయి, ట్రాష్‌కు పంపుతాయి, లేబుల్ వేస్తాయి లేదా ఒక సభ్యుడికి అప్పగిస్తాయి."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "డూప్లికేట్‌లను కనుగొనండి"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "ముగిసింది"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "క్రియాశీల హెచ్చరికలు మానిటర్‌ను విఫలం చేస్తాయి, పరిష్కరించినవి దానిని పునరుద్ధరిస్తాయి."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "మొదటి {shown} చూపబడ్డాయి"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "లేబుల్‌లు సంభాషణలను బిల్ల�
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "నెలలు, కొత్తది ఎడమవైపు నుం�
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "మరిన్ని"
 
@@ -13663,10 +13637,6 @@ msgstr "ప్రతి సభ్యునికి గరిష్ఠ తెర
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "అత్యధిక ఓట్లు"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "తరలించు"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "మాత్రమే:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "తెరిచినవి"
 
@@ -19644,10 +19613,6 @@ msgstr "సమీక్షించి పంపండి"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "నకళ్లను సమీక్షించండి"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "దీనిని సమీక్షించండి"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "ఈ ప్రేక్షకులను సేవ్ చేయండి"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "సేవ్ చేసిన ప్రశ్నలు"
 msgid "Saved replies"
 msgstr "సేవ్ చేసిన సమాధానాలు"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "మీ వర్క్‌స్పేస్‌లను చూడండ�
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "మానిటర్ చూసింది"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "ఎంచుకోండి"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "షార్ట్‌కట్"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "శోధనను చిన్నది చేయండి లేదా ఒక ఫిల్టర్‌ను తీసివేయండి."
 
@@ -21392,10 +21352,6 @@ msgstr "కొత్త వెర్షన్ వచ్చినప్పుడ�
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "కొత్త జవాబుల ప్రివ్యూ చూపండి"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "అందరు వ్యక్తులను చూపండి"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "నాకు చూపండి"
 msgid "Show message text in the notification"
 msgstr "నోటిఫికేషన్‌లో సందేశం యొక్క వచనాన్ని చూపండి"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

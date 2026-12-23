@@ -738,10 +738,6 @@ msgstr "{count, plural, one {# obvestilo} two {# obvestili} few {# obvestila} ot
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# dovoljenje} two {# dovoljenji} few {# dovoljenja} other {# dovoljenj}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# oseba je videti zapisana dvakrat} two {# osebi sta videti zapisani dvakrat} few {# osebe so videti zapisane dvakrat} other {# oseb je videti zapisanih dvakrat}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, one {Obveščena bo # oseba} two {Obveščeni bosta # osebi}
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# oseba} two {# osebi} few {# osebe} other {# oseb}}"
 
@@ -1465,10 +1462,6 @@ msgstr "Identiteta pošiljatelja za {name}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "Nastavitve za {name} za vse člane."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} imajo po dva vnosa. Z združitvijo se njihovi pogovori, naslovi in opombe zberejo pri eni osebi."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} od {all} končano"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} zamujenih"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "Prikazano {shown} od {all}"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "Dodaj udeleženca z e-poštnim naslovom"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "Dodaj ključ za dostop"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "dodaj osebo"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "Počisti odgovor"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Počisti filtre"
@@ -7624,6 +7610,7 @@ msgstr "Pooblaščenci"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "Izbrisati vaš račun?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "Izbrisati vaše osebne poštne predale v {name}?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "Vnesite cele dolarje od {least} do {most}."
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "Vnosi z istim imenom so prikazani drug ob drugem. Izberite „Ni isto“ in ne bomo več spraševali."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "Vnos: {entry}"
@@ -9631,10 +9612,6 @@ msgstr "Filtri se izvajajo v tem vrstnem redu; kar spremeni en filter, ne sprož
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "Filtri dohodno pošto takoj označijo z zvezdico, arhivirajo, vržejo v koš, označijo z oznako ali predajo članu."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "Poišči dvojnike"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "Končano"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Sprožena opozorila monitor ustavijo, rešena ga obnovijo."
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "Prikazanih prvih {shown}"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "Oznake razvrščajo pogovore po temi, na primer obračunavanje ali napak
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "Meseci, najnovejši na levi"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Več"
 
@@ -13663,10 +13637,6 @@ msgstr "Največ odprtih pogovorov na člana"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "Največ glasov"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "premakni"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "Samo:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "odprto"
 
@@ -19644,10 +19613,6 @@ msgstr "Preglej in pošlji"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "Preglej dvojnike"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "Preglej"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "Shrani to občinstvo"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "Shranjena vprašanja"
 msgid "Saved replies"
 msgstr "Shranjeni odgovori"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "Poglej svoje delovne prostore"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "Videl monitor"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "izberi"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "Bližnjica"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Skrajšajte iskanje ali odstranite filter."
 
@@ -21392,10 +21352,6 @@ msgstr "Pokaži sporočilo, ko izide novejša različica"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Pokaži predogled novih odgovorov"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "Pokaži vse osebe"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "Pokaži mi"
 msgid "Show message text in the notification"
 msgstr "Prikaži besedilo sporočila v obvestilu"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx

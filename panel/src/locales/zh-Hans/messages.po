@@ -738,10 +738,6 @@ msgstr "{count, plural, other {# 条通知}}"
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, other {# 项权限}}"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, other {# 人似乎被重复记录}}"
-
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
 msgstr "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -1163,6 +1159,7 @@ msgstr "{n, plural, other {将通知 # 人}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
 #: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, other {# 人}}"
 
@@ -1465,10 +1462,6 @@ msgstr "{name}的发件人身份"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "{name}对所有成员的设置。"
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names}各有两条记录。合并会将他们的对话、地址和备注合并到一个人名下。"
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1794,10 +1787,6 @@ msgstr "{sent} / {all} 已完成"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · 超时 {missed}"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "显示 {shown} / {all}"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3103,10 +3092,6 @@ msgstr "通过电子邮件地址添加参与者"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "添加通行密钥"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "添加联系人"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -6296,6 +6281,7 @@ msgstr "清除回答"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "清除筛选"
@@ -7624,6 +7610,7 @@ msgstr "代理人"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7941,6 @@ msgstr "删除你的账号?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "删除你在{name}中的个人邮箱？"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -9105,10 +9090,6 @@ msgstr "请输入 {least} 到 {most} 之间的整数美元金额。"
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "同名条目会并排显示。选择“不是同一个人”后不会再次询问。"
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "条目:{entry}"
@@ -9631,10 +9612,6 @@ msgstr "筛选器按此顺序运行；一个筛选器所做的更改不会触发
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "筛选器会在邮件到达时立即加星标、归档、移到废纸篓、添加标签或交给成员。"
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "查找重复项"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9700,10 +9677,6 @@ msgstr "已完成"
 #: src/features/status/MonitorToken.tsx
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "触发的告警会让监控失败，已解决的告警会让它恢复。"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "显示前 {shown} 个"
 
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
@@ -12033,7 +12006,9 @@ msgstr "标签按主题整理对话，例如账单或缺陷。"
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -13597,7 +13572,6 @@ msgstr "月份从最新的开始，位于左侧"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "更多"
 
@@ -13663,10 +13637,6 @@ msgstr "每位成员的未结会话上限"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "票数最多"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "移动"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -16459,7 +16429,6 @@ msgid "Only:"
 msgstr "仅限："
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "未处理"
 
@@ -19644,10 +19613,6 @@ msgstr "审核并发送"
 msgid "Review and start"
 msgstr "Review and start"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "审查重复项"
-
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
 msgstr "去审核"
@@ -20021,7 +19986,6 @@ msgid "Save this audience"
 msgstr "保存此受众"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +20017,6 @@ msgstr "已保存的问题"
 msgid "Saved replies"
 msgstr "已保存的回复"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20484,10 +20447,6 @@ msgstr "查看你的工作区"
 #: src/features/status/IncidentAside.tsx
 msgid "Seen by the monitor"
 msgstr "被监控看到"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "选择"
 
 #: src/features/fields/value.ts
 msgid "Select"
@@ -21359,6 +21318,7 @@ msgstr "快捷键"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "缩短搜索内容或移除一个筛选条件。"
 
@@ -21392,10 +21352,6 @@ msgstr "有更新的版本时显示消息"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "显示新回复的预览"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "显示所有人"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21395,6 @@ msgstr "给我看看"
 msgid "Show message text in the notification"
 msgstr "在通知中显示消息内容"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
