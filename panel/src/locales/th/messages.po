@@ -26044,6 +26044,7 @@ msgid "Turn sending on again below once the server answers."
 msgstr "เปิดการส่งอีกครั้งด้านล่างเมื่อเซิร์ฟเวอร์ตอบ"
 
 #: src/features/public/OwnDomain.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Turned off"
 msgstr "ปิดอยู่"
 

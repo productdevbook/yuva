@@ -200,8 +200,8 @@ function BroadcastRows({ b, onEdit }: { b: WorkspaceBroadcasts; onEdit?: () => v
       value={
         <span className="flex flex-wrap items-center gap-2">
           {b.mode !== "off" && today}
-          {state}
-          {b.status_at && (
+          {b.mode === "off" ? <Dot tone="late">{t`Turned off`}</Dot> : state}
+          {b.mode !== "off" && b.status_at && (
             <span className="text-[13px] text-ink-quiet">
               <Trans>since {formatDate(b.status_at, i18n.locale)}</Trans>
             </span>
@@ -332,7 +332,7 @@ export function WorkspaceRows({ w }: { w: Workspace }) {
           <BroadcastRows b={w.broadcasts} onEdit={canManage ? () => setEditing("broadcasts") : undefined} />
         )}
       </SettingCard>
-      {w.broadcasts && w.broadcasts.status !== "allowed" && <StatusNotice />}
+      {w.broadcasts && (w.broadcasts.mode === "off" || w.broadcasts.status !== "allowed") && <StatusNotice />}
       <SettingCard label={t`Danger zone`}>
         <SettingRow
           name={<Trans>Delete workspace</Trans>}

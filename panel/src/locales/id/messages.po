@@ -26044,6 +26044,7 @@ msgid "Turn sending on again below once the server answers."
 msgstr "Aktifkan pengiriman lagi di bawah setelah server menjawab."
 
 #: src/features/public/OwnDomain.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Turned off"
 msgstr "Dimatikan"
 

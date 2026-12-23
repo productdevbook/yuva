@@ -26044,6 +26044,7 @@ msgid "Turn sending on again below once the server answers."
 msgstr "সার্ভার সাড়া দিলে নিচে আবার পাঠানো চালু করুন।"
 
 #: src/features/public/OwnDomain.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Turned off"
 msgstr "বন্ধ"
 

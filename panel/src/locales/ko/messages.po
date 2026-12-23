@@ -26044,6 +26044,7 @@ msgid "Turn sending on again below once the server answers."
 msgstr "서버가 응답하면 아래에서 발송을 다시 켜세요."
 
 #: src/features/public/OwnDomain.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Turned off"
 msgstr "꺼짐"
 

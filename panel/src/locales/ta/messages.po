@@ -26044,6 +26044,7 @@ msgid "Turn sending on again below once the server answers."
 msgstr "சேவையகம் பதிலளித்ததும் கீழே அனுப்புதலை மீண்டும் இயக்கவும்."
 
 #: src/features/public/OwnDomain.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Turned off"
 msgstr "அணைக்கப்பட்டது"
 

@@ -26044,6 +26044,7 @@ msgid "Turn sending on again below once the server answers."
 msgstr "Ενεργοποιήστε ξανά την αποστολή παρακάτω μόλις απαντήσει ο διακομιστής."
 
 #: src/features/public/OwnDomain.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Turned off"
 msgstr "Απενεργοποιημένο"
 
