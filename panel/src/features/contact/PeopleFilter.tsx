@@ -76,10 +76,16 @@ function TagFilters({ ids, onChange }: { ids: string[]; onChange: (ids: string[]
   })
 }
 
-export function ActiveFilters({ directory: { value, set, filters, matching } }: { directory: Directory }) {
+export function ActiveFilters({
+  directory: { value, set, filters, matching, narrowed, clear },
+  found,
+}: {
+  directory: Directory
+  found?: React.ReactNode
+}) {
   const names = useFilterNames()
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2 empty:hidden max-sm:px-3">
+    <div className="y-tl y-chips empty:hidden">
       <ScopeChip />
       {filters.map((f) => {
         const remove = () => set({ [f]: "" })
@@ -91,6 +97,14 @@ export function ActiveFilters({ directory: { value, set, filters, matching } }: 
           <AttributeChip key={f} name={f} value={value(f)} onRemove={remove} />
         )
       })}
+      {narrowed && (
+        <>
+          {found && <span className="y-s13 y-q">{found}</span>}
+          <button type="button" className="y-lk y-s13" onClick={clear}>
+            <Trans>Clear the filters</Trans>
+          </button>
+        </>
+      )}
     </div>
   )
 }

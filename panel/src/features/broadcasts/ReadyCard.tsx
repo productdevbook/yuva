@@ -109,22 +109,16 @@ export function ReadyCard({
   const ready = num(done)
   return (
     <Box title={<Trans>Before you send</Trans>} note={<Trans>{ready} / 5 ready</Trans>}>
-      <ul aria-label={t`Before you send`}>
+      <ul className="y-steps" aria-label={t`Before you send`}>
         {steps.map((s) => (
-          <li key={s.key} className="flex items-start gap-3 border-t px-4 py-3 first:border-t-0">
-            <span
-              aria-hidden
-              className={cn(
-                "grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] text-ink-quiet [&_svg]:size-3.5",
-                s.ok && "border-good bg-good text-background"
-              )}
-            >
-              <CheckIcon />
+          <li key={s.key}>
+            <span aria-hidden className={cn("y-tick", s.ok && "y-ok")}>
+              <CheckIcon size={14} />
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="font-medium">{s.name}</span>
+            <span className="y-grow min-w-0">
+              <b className="y-b5">{s.name}</b>
               <span className="sr-only">{s.ok ? t`Done` : t`Not done`}</span>
-              <span className="block truncate text-[13px] text-ink-quiet">{s.text}</span>
+              <span className="y-s13 y-q block truncate">{s.text}</span>
             </span>
             {!s.ok && editable && (
               <Button variant="outline" size="sm" onClick={() => onFix(s.spot)}>

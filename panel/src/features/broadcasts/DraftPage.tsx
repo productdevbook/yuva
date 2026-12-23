@@ -4,6 +4,7 @@ import { Suspense, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { Page } from "@/components/Page"
+import { SheetPage } from "@/components/SheetPage"
 import { useAddress } from "@/hooks/use-address"
 import { PanelDialog } from "@/components/PanelDialog"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -90,6 +91,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const version = tab && doc && versions(doc).indexOf(tab) > 0 ? tab : null
   const own = version ? d.translations[version] : undefined
   const [open, setOpen] = useState<"test" | "review" | "answer" | null>(null)
+  const [activity, setActivity] = useState(false)
   const signoff = useSignoff(b, draft && !triggered).data
   const withdraw = useWithdrawSignoff(b.id)
   const pending = !!signoff && signoff.state !== "none"
@@ -131,6 +133,9 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
     readOnly || !draft ? [] : [{ id: "broadcast-test", label: t`Send a test`, keys: "t", run: () => start("test") }]
   const remove: PageAction[] =
     readOnly || !draft ? [] : [{ id: "broadcast-delete", label: t`Delete draft`, run: askDelete, destructive: true }]
+  const activityAction: PageAction[] = once
+    ? [{ id: "broadcast-activity", label: t`Activity`, run: () => setActivity(true) }]
+    : []
   const reviewName = triggered ? t`Review and start` : once ? t`Send` : t`Review and send`
   const signoffActions: PageAction[] = [
     ...(answering
@@ -152,6 +157,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
       ...signoffActions,
       ...design,
       ...duplicate,
+      ...activityAction,
       ...remove,
     ],
   })
@@ -273,6 +279,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   if (once)
     return (
       <Page
+        page="Broadcast"
         title={d.name || t`Broadcast`}
         crumbs={{ trail, name: d.name || t`Broadcast`, badges: <BroadcastState b={b} /> }}
         sub={
@@ -291,9 +298,11 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
                 <Trans>Send</Trans>
               </Button>
             )}
-            {(editing.length > 0 || mine.length > 0 || design.length > 0 || duplicate.length > 0) && (
-              <ActionMenu keys groups={[[...editing, ...mine, ...design, ...duplicate], remove]} />
-            )}
+            <ActionMenu
+              outline
+              keys={!activity}
+              groups={[[...editing, ...mine, ...design, ...duplicate, ...activityAction], remove]}
+            />
           </>
         }
       >
@@ -344,8 +353,12 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
               canEditDesign={!readOnly}
               onEdit={readOnly ? undefined : () => setEdit(true)}
             />
-            <Activity b={b} />
           </>
+        )}
+        {activity && (
+          <SheetPage title={<Trans>Activity</Trans>} onClose={() => setActivity(false)}>
+            <Activity b={b} />
+          </SheetPage>
         )}
         {dialogs}
       </Page>

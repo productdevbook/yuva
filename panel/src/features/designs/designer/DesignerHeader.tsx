@@ -1,23 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import {
-  ChevronRightIcon,
-  CircleCheckIcon,
-  MonitorIcon,
-  MoonIcon,
-  PencilIcon,
-  Redo2Icon,
-  SendIcon,
-  SmartphoneIcon,
-  TriangleAlertIcon,
-  Undo2Icon,
-} from "lucide-react"
+import { ChevronRightIcon, MonitorIcon, MoonIcon, PencilIcon, SmartphoneIcon } from "lucide-react"
 import { Link, useRouter } from "@hamur/adapter-react"
 
-import { Choices } from "@/components/Choices"
-import { IconButton } from "@/components/IconButton"
+import { Seg } from "@/components/Seg"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Toggle } from "@/components/ui/toggle"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import type { SaveStatus } from "@/features/designs/designer/autosave"
 import type { useHistory } from "@/features/designs/designer/history"
@@ -93,85 +80,76 @@ export function DesignerHeader({
     ],
   })
   const modes: [DesignerMode, string, React.ReactNode][] = [
-    ["edit", t`Edit`, <PencilIcon key="i" />],
-    ["desktop", t`Desktop`, <MonitorIcon key="i" />],
-    ["phone", t`Phone`, <SmartphoneIcon key="i" />],
+    ["edit", t`Edit`, <PencilIcon key="i" size={16} />],
+    ["desktop", t`Desktop`, <MonitorIcon key="i" size={16} />],
+    ["phone", t`Phone`, <SmartphoneIcon key="i" size={16} />],
   ]
   const count = issues.length
+  const tools: PageAction[] = [
+    {
+      id: "design-undo",
+      label: `${t`Undo`} (${mod} Z)`,
+      quiet: true,
+      run: () => history.canUndo && !readOnly && history.undo(),
+    },
+    {
+      id: "design-redo",
+      label: `${t`Redo`} (⇧ ${mod} Z)`,
+      quiet: true,
+      run: () => history.canRedo && !readOnly && history.redo(),
+    },
+    { ...checks, label: count > 0 ? `${t`Checks`} (${count})` : t`Checks` },
+    ...(phone ? [test] : []),
+  ]
   return (
-    <header className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
-      <div className="flex min-w-40 flex-1 flex-col gap-0.5 max-sm:basis-full md:max-w-80">
-        <div className="flex min-w-0 items-center gap-1 text-[13px] text-ink-quiet">
-          <nav aria-label={t`Breadcrumb`} className="flex shrink-0 items-center gap-1 max-sm:hidden">
-            <Link
-              to={`/broadcasts/designs${search}`}
-              className="rounded outline-none hover:text-ink hover:underline focus-visible:underline"
-            >
-              <Trans>Designs</Trans>
-            </Link>
-            <ChevronRightIcon aria-hidden className="size-3.5 rtl:rotate-180" />
-          </nav>
+    <div className="y-dzh">
+      <div className="y-col y-grow min-w-40">
+        <nav aria-label={t`Breadcrumb`} className="y-crumb y-s13 m-0! flex min-w-0 items-center gap-1">
+          <Link to={`/broadcasts/designs${search}`} className="shrink-0">
+            <Trans>Designs</Trans>
+          </Link>
+          <ChevronRightIcon aria-hidden className="size-3.5 shrink-0 rtl:rotate-180" />
           <Input
             aria-label={t`Design name`}
-            className="h-7 min-w-0 flex-1 border-transparent px-1.5 text-[13px] font-medium text-ink shadow-none hover:border-input"
+            className="h-6 min-w-0 flex-1 border-transparent px-1 text-[13px] font-medium text-ink shadow-none hover:border-input"
             value={name}
             maxLength={200}
             readOnly={readOnly}
             onChange={(e) => onName(e.target.value)}
             onBlur={onNameDone}
           />
-        </div>
-        <SaveState status={status} onRetry={onRetry} onChecks={onChecks} />
+        </nav>
+        <span className="y-s12 y-q">
+          <SaveState status={status} onRetry={onRetry} onChecks={onChecks} />
+        </span>
       </div>
-      <div className="flex items-center gap-1 md:mx-auto">
-        <Choices
-          label={t`View`}
-          value={mode}
-          options={modes.map(([value, label, icon]) => [
-            value,
-            <span key={value} className="flex items-center gap-1.5" title={label}>
-              {icon}
-              <span className="sr-only">{label}</span>
-            </span>,
-          ])}
-          onChange={onMode}
-        />
-        <Toggle variant="outline" size="sm" pressed={dark} onPressedChange={onDark}>
-          <MoonIcon />
-          <Trans>Dark</Trans>
-        </Toggle>
-      </div>
-      <div className="ms-auto flex items-center gap-1 md:ms-0">
-        <IconButton label={`${t`Undo`} (${mod} Z)`} disabled={!history.canUndo || readOnly} onClick={history.undo}>
-          <Undo2Icon />
-        </IconButton>
-        <IconButton label={`${t`Redo`} (⇧ ${mod} Z)`} disabled={!history.canRedo || readOnly} onClick={history.redo}>
-          <Redo2Icon />
-        </IconButton>
-        {!phone && (
-          <>
-            <Button variant="ghost" onClick={onChecks}>
-              {count > 0 ? (
-                <TriangleAlertIcon data-icon="inline-start" className="text-warn" />
-              ) : (
-                <CircleCheckIcon data-icon="inline-start" className="text-good" />
-              )}
-              <Trans>Checks</Trans>
-              {count > 0 && <span className="tabular-nums">{count}</span>}
-            </Button>
-            <Button variant="outline" size="sm" onClick={onTest}>
-              <SendIcon data-icon="inline-start" />
-              <Trans>Send a test</Trans>
-            </Button>
-            {onSaveVersion && !readOnly && (
-              <Button size="sm" onClick={onSaveVersion}>
-                <Trans>Save version</Trans>
-              </Button>
-            )}
-          </>
-        )}
-        <ActionMenu keys groups={[phone ? [test, checks] : [], actions, ...rest, [back]]} />
-      </div>
-    </header>
+      <Seg
+        label={t`View`}
+        value={mode}
+        options={modes.map(([value, label, icon]) => [
+          value,
+          <span key={value} className="flex items-center" title={label}>
+            {icon}
+            <span className="y-vh">{label}</span>
+          </span>,
+        ])}
+        onChange={onMode}
+      />
+      <Button variant="outline" size="sm" aria-pressed={dark} onClick={onDark}>
+        <MoonIcon data-icon="inline-start" />
+        <Trans>Dark</Trans>
+      </Button>
+      {!phone && (
+        <Button variant="outline" size="sm" onClick={onTest}>
+          <Trans>Send a test</Trans>
+        </Button>
+      )}
+      {onSaveVersion && !readOnly && (
+        <Button size="sm" onClick={onSaveVersion}>
+          <Trans>Save version</Trans>
+        </Button>
+      )}
+      <ActionMenu keys groups={[tools, actions, ...rest, [back]]} />
+    </div>
   )
 }

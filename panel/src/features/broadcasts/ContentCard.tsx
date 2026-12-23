@@ -3,7 +3,6 @@ import { PencilIcon } from "lucide-react"
 import { Suspense } from "react"
 import { Link } from "@hamur/adapter-react"
 
-import { Facts } from "@/components/Facts"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Box } from "@/features/broadcasts/Box"
@@ -48,7 +47,7 @@ export function ContentCard({
       actions={
         <>
           {designId && canEditDesign && (
-            <Link to={at(designLink(designId))} className="text-[13px] text-link hover:underline">
+            <Link to={at(designLink(designId))} className="y-lk y-s13">
               <Trans>Edit design</Trans>
             </Link>
           )}
@@ -61,28 +60,17 @@ export function ContentCard({
         </>
       }
     >
-      <div className="p-4">
-        <Facts
-          rows={[
-            [
-              t`Subject`,
-              subject ? (
-                <span key="subject" dir="auto">
-                  {subject}
-                </span>
-              ) : (
-                <span key="none" className="text-ink-quiet">{t`No subject yet`}</span>
-              ),
-            ],
-            [
-              t`Design`,
-              design?.name ?? (designId ? "…" : <span key="none" className="text-ink-quiet">{t`Not chosen`}</span>),
-            ],
-            [t({ message: "Sender", context: "broadcast content" }), from || "—"],
-          ]}
-        />
-      </div>
-      <div className="mx-4 mb-4 overflow-hidden rounded-xl border bg-ground p-4">
+      <dl className="y-fa">
+        <dt>{t`Subject`}</dt>
+        <dd className={subject ? undefined : "y-q"} dir="auto">
+          {subject || t`No subject yet`}
+        </dd>
+        <dt>{t`Design`}</dt>
+        <dd className={design || designId ? undefined : "y-q"}>{design?.name ?? (designId ? "…" : t`Not chosen`)}</dd>
+        <dt>{t({ message: "Sender", context: "broadcast content" })}</dt>
+        <dd>{from || "—"}</dd>
+      </dl>
+      <div className="y-mailprev p-4">
         <Suspense fallback={<Skeleton className="h-96 w-full" />}>
           <MailPreview
             picked={!!designId}

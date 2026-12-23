@@ -11,7 +11,7 @@ import { isWarning, useBlockNames } from "@/features/designs/text"
 import { textOf } from "@/features/designs/versions"
 import { cn } from "@/lib/utils"
 
-const indent = (depth: number) => ({ paddingInlineStart: depth * 14 + 8 })
+const indent = (depth: number) => ({ paddingInlineStart: depth * 14 + 16 })
 
 function DropHere({ container, depth }: { container: string; depth: number }) {
   const { drop } = useDrag()
@@ -71,7 +71,7 @@ function Layer({
   const text = plainText(textOf(block)) || names[block.type]
   return (
     <>
-      <div className="group/layer flex items-center gap-0.5">
+      <div className="y-bl group/layer py-0! ps-0!" aria-current={d.selected === block.id || undefined}>
         <button
           ref={(el) => {
             drag.setNodeRef(el)
@@ -83,10 +83,7 @@ function Layer({
           role="button"
           aria-current={d.selected === block.id || undefined}
           style={indent(depth)}
-          className={cn(
-            "flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md pe-2 text-start text-sm outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
-            d.selected === block.id && "bg-muted font-medium"
-          )}
+          className="y-grow flex min-h-8 items-center gap-2 pe-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={() => {
             d.select(block.id)
             document

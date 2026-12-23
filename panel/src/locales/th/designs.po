@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF หรือ WebP ไม่เกิน 10 MB การ�
 msgid "Preferences link"
 msgstr "ลิงก์การตั้งค่า"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

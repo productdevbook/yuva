@@ -2,22 +2,28 @@ import { plural } from "@lingui/core/macro"
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { CircleAlertIcon, ZapIcon } from "lucide-react"
 
-import { LinkButton } from "@/components/LinkButton"
+import { Link } from "@hamur/adapter-react"
+import { Suspense, useState } from "react"
+
+import { SheetPage } from "@/components/SheetPage"
 import { Button } from "@/components/ui/button"
-import { Box } from "@/features/broadcasts/Box"
 import { useBroadcastAction } from "@/features/broadcasts/broadcastQueries"
 import { broadcastLink } from "@/features/broadcasts/link"
 import { useScoped } from "@/features/broadcasts/useScoped"
 import { useEnumText } from "@/lib/enums"
 import { useErrorText } from "@/lib/errors"
+import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
 
-import { TriggeredReportBox } from "@/features/broadcasts/TriggeredReportBox"
 import { BroadcastListPage } from "@/features/broadcasts/BroadcastListPage"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
 import { sentenceCase, useTriggerSentence } from "@/features/broadcasts/trigger"
 import type { Broadcast, BroadcastState } from "@/lib/api"
+
+const TriggeredReportBox = lazy(() =>
+  import("@/features/broadcasts/TriggeredReportBox").then((m) => ({ default: m.TriggeredReportBox }))
+)
 
 const STATES: Record<string, BroadcastState[]> = {
   active: ["active", "scheduled"],
@@ -37,28 +43,19 @@ function Paused({ items }: { items: Broadcast[] }) {
   const name = b.name
   const waiting = b.counts.waiting ?? 0
   return (
-    <Box
-      tone="late"
-      className="bg-late/5"
-      foot={
-        <LinkButton className="ms-auto" to={at(broadcastLink(b.id))}>
+    <div className="y-note">
+      <CircleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+      <p>
+        <b>
+          <Trans>{name} paused itself</Trans>
+        </b>{" "}
+        {text.pauseReason[b.pause_reason]}{" "}
+        {waiting > 0 && <Plural value={waiting} one="# person is waiting." other="# people are waiting." />}{" "}
+        <Link className="y-lk" to={at(broadcastLink(b.id))}>
           <Trans>Review</Trans>
-        </LinkButton>
-      }
-    >
-      <div className="flex items-start gap-3 p-4 text-sm">
-        <CircleAlertIcon className="mt-0.5 size-4 shrink-0 text-late" />
-        <p className="flex flex-col gap-1">
-          <span className="font-medium">
-            <Trans>{name} paused itself</Trans>
-          </span>
-          <span className="text-muted-foreground">
-            {text.pauseReason[b.pause_reason]}{" "}
-            {waiting > 0 && <Plural value={waiting} one="# person is waiting." other="# people are waiting." />}
-          </span>
-        </p>
-      </div>
-    </Box>
+        </Link>
+      </p>
+    </div>
   )
 }
 
@@ -83,6 +80,7 @@ function Switch({ b }: { b: Broadcast }) {
 
 export function TriggeredListPage() {
   const { t, i18n } = useLingui()
+  const [results, setResults] = useState(false)
   const num = useNumber()
   const percent = usePercent()
   const { canManage } = useSession()
@@ -97,90 +95,95 @@ export function TriggeredListPage() {
       </>
     )
   return (
-    <BroadcastListPage
-      kind="triggered"
-      label={t`Triggered e-mails`}
-      head={t`Triggered e-mail`}
-      intro={t`E-mails that go out on their own when someone does something.`}
-      unit={(n) => plural(n, { one: "# triggered e-mail", other: "# triggered e-mails" })}
-      below={(items) => (
-        <>
-          <Paused items={items} />
-          <TriggeredReportBox />
-        </>
+    <>
+      <BroadcastListPage
+        kind="triggered"
+        label={t`Triggered e-mails`}
+        head={t`Triggered e-mail`}
+        intro={t`E-mails that go out on their own when someone does something.`}
+        unit={(n) => plural(n, { one: "# triggered e-mail", other: "# triggered e-mails" })}
+        notice={(items) => <Paused items={items} />}
+        menu={[{ label: t`Results`, onSelect: () => setResults(true) }]}
+        create={t`New broadcast`}
+        search={t`Broadcast name`}
+        empty={{ icon: <ZapIcon />, title: <Trans>No triggered e-mails yet</Trans> }}
+        emptyText={<Trans>Paused broadcasts show here.</Trans>}
+        views={[
+          ["all", t`All`],
+          ["active", t`Active`],
+          ["paused", t`Paused`],
+        ]}
+        matches={(view, b) => view === "all" || STATES[view].includes(b.state)}
+        about={About}
+        optional={["waiting", "sent"]}
+        sorts={{
+          name: { by: (b) => b.name.toLocaleLowerCase(i18n.locale) },
+          enrolled: { by: (b) => b.counts.enrolled ?? 0, desc: true },
+        }}
+        figures={[
+          {
+            key: "enrolled",
+            head: t({ message: "Joined", context: "column of people" }),
+            width: "100px",
+            num: true,
+            cell: (b) => (started(b) ? plural(b.counts.enrolled ?? 0, { one: "# person", other: "# people" }) : dash),
+          },
+          {
+            key: "waiting",
+            head: t`Waiting`,
+            width: "minmax(72px,0.6fr)",
+            num: true,
+            from: "xl",
+            phone: false,
+            cell: (b) => (started(b) && b.state !== "cancelled" ? num(b.counts.waiting ?? 0) : dash),
+          },
+          {
+            key: "sent",
+            head: t({ message: "Sent", context: "broadcast state" }),
+            width: "minmax(72px,0.6fr)",
+            num: true,
+            from: "lg",
+            phone: false,
+            cell: (b) => (started(b) ? num(b.counts.sent) : dash),
+          },
+          {
+            key: "clicks",
+            head: t({ message: "Clicked", context: "column of people" }),
+            width: "110px",
+            num: true,
+            phone: false,
+            cell: (b) =>
+              b.click_tracking ? share(b, b.counts.clicked) : <span className="text-ink-quiet">{t`off`}</span>,
+          },
+          {
+            key: "replies",
+            head: t({ message: "Replied", context: "column of people" }),
+            width: "80px",
+            num: true,
+            from: "md",
+            phone: false,
+            cell: (b) => (started(b) && b.counts.sent > 0 ? num(b.counts.replied) : dash),
+          },
+          ...(canManage
+            ? [
+                {
+                  key: "switch",
+                  head: "",
+                  width: "120px",
+                  phone: false as const,
+                  cell: (b: Broadcast) => <Switch b={b} />,
+                },
+              ]
+            : []),
+        ]}
+      />
+      {results && (
+        <SheetPage title={<Trans>Results</Trans>} onClose={() => setResults(false)}>
+          <Suspense fallback={null}>
+            <TriggeredReportBox />
+          </Suspense>
+        </SheetPage>
       )}
-      create={t`New broadcast`}
-      search={t`Broadcast name`}
-      empty={{ icon: <ZapIcon />, title: <Trans>No triggered e-mails yet</Trans> }}
-      emptyText={<Trans>Paused broadcasts show here.</Trans>}
-      views={[
-        ["all", t`All`],
-        ["active", t`Active`],
-        ["paused", t`Paused`],
-      ]}
-      matches={(view, b) => view === "all" || STATES[view].includes(b.state)}
-      about={About}
-      optional={["waiting", "sent"]}
-      sorts={{
-        name: { by: (b) => b.name.toLocaleLowerCase(i18n.locale) },
-        enrolled: { by: (b) => b.counts.enrolled ?? 0, desc: true },
-      }}
-      figures={[
-        {
-          key: "enrolled",
-          head: t({ message: "Joined", context: "column of people" }),
-          width: "100px",
-          num: true,
-          cell: (b) => (started(b) ? plural(b.counts.enrolled ?? 0, { one: "# person", other: "# people" }) : dash),
-        },
-        {
-          key: "waiting",
-          head: t`Waiting`,
-          width: "minmax(72px,0.6fr)",
-          num: true,
-          from: "xl",
-          phone: false,
-          cell: (b) => (started(b) && b.state !== "cancelled" ? num(b.counts.waiting ?? 0) : dash),
-        },
-        {
-          key: "sent",
-          head: t({ message: "Sent", context: "broadcast state" }),
-          width: "minmax(72px,0.6fr)",
-          num: true,
-          from: "lg",
-          phone: false,
-          cell: (b) => (started(b) ? num(b.counts.sent) : dash),
-        },
-        {
-          key: "clicks",
-          head: t({ message: "Clicked", context: "column of people" }),
-          width: "110px",
-          num: true,
-          phone: false,
-          cell: (b) =>
-            b.click_tracking ? share(b, b.counts.clicked) : <span className="text-ink-quiet">{t`off`}</span>,
-        },
-        {
-          key: "replies",
-          head: t({ message: "Replied", context: "column of people" }),
-          width: "80px",
-          num: true,
-          from: "md",
-          phone: false,
-          cell: (b) => (started(b) && b.counts.sent > 0 ? num(b.counts.replied) : dash),
-        },
-        ...(canManage
-          ? [
-              {
-                key: "switch",
-                head: "",
-                width: "120px",
-                phone: false as const,
-                cell: (b: Broadcast) => <Switch b={b} />,
-              },
-            ]
-          : []),
-      ]}
-    />
+    </>
   )
 }

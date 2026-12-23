@@ -689,10 +689,6 @@ msgstr "{contact}s samtale er tildelt dig"
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "{contact}s samtale er tildelt dit team"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {Ingen samtaler.} one {# samtale.} other {# samtaler.}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -737,10 +733,6 @@ msgstr "{count, plural, one {# notifikation} other {# notifikationer}}"
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# tilladelse} other {# tilladelser}}"
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# person ser ud til at være registreret to gange} other {# personer ser ud til at være registreret to gange}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -992,10 +984,6 @@ msgstr "{goodN} på sporet, {badN} overskredet"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {# tidligere besked} other {# tidligere beskeder}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {# samtale mere} other {# samtaler mere}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {# ikke udgivet} other {# ikke udgivet}}"
@@ -1081,10 +1069,6 @@ msgstr "{leftLabel} slettes. Det kan ikke fortrydes."
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced} adresser afvist"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# listeabonnement.} other {# listeabonnementer.}}"
-
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
 msgstr "{mine} af dem af dig."
@@ -1141,10 +1125,6 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# liste} other {# lister}}"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "{n, plural, one {# mail} other {# mails}}"
-msgstr "{n, plural, one {# mail} other {# mails}}"
-
 #: src/features/conversation/composer/useTriggers.ts
 msgid "{n, plural, one {# member} other {# members}}"
 msgstr "{n, plural, one {# medlem} other {# medlemmer}}"
@@ -1162,7 +1142,7 @@ msgid "{n, plural, one {# person will be notified} other {# people will be notif
 msgstr "{n, plural, one {# person får besked} other {# personer får besked}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
-#: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# person} other {# personer}}"
 
@@ -1465,10 +1445,6 @@ msgstr "{name}s afsenderidentitet"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "{name}s indstillinger for hvert medlem."
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} har hver to poster. Når de flettes, samles deres samtaler, adresser og noter i én person."
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1786,7 +1762,6 @@ msgstr "{sender}, domæne bekræftet"
 msgid "{sent} e-mails sent"
 msgstr "{sent} e-mails sendt"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{sent} af {all} færdige"
@@ -1794,10 +1769,6 @@ msgstr "{sent} af {all} færdige"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} overskredet"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{shown} af {all} vist"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3020,7 +2991,11 @@ msgid "Active"
 msgstr "Aktiv"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
+#: src/features/broadcasts/DraftPage.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "Aktivitet"
 
@@ -3103,10 +3078,6 @@ msgstr "Tilføj deltager med e-mailadresse"
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "Tilføj en passkey"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "tilføj en person"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -3307,7 +3278,6 @@ msgstr "Tilføj note"
 msgid "Add one so customers can write to {name}."
 msgstr "Tilføj en, så kunder kan skrive til {name}."
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "Tilføj eller fjern tags"
@@ -4764,14 +4734,6 @@ msgstr "Bed administratoren af din mailserver om at videresende {address} til ad
 msgid "asked"
 msgstr "spurgte"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "Spurgt fordi de har samme navn og samme bruger-id i to produkter."
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "Spurgt fordi de har samme navn."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
 msgstr "Spurgt af"
@@ -5406,7 +5368,6 @@ msgid "Bottom right"
 msgstr "Nederst til højre"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -5492,7 +5453,7 @@ msgstr "Udsendelsens navn eller emne"
 msgid "Broadcast sending"
 msgstr "Masseudsendelse"
 
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Broadcast to this list"
 msgstr "Udsendelse til denne liste"
 
@@ -5797,10 +5758,6 @@ msgstr "Kan ikke fortrydes"
 msgid "Cannot send"
 msgstr "Kan ikke sende"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Cannot send yet"
-msgstr "Kan endnu ikke sende"
-
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Carries the first 300 characters of the message or note, which then leave Yuva for Slack. Off, a post carries only the subject, the contact’s name and a link."
 msgstr "Indeholder de første 300 tegn af beskeden eller noten, som så forlader Yuva mod Slack. Slået fra indeholder et indlæg kun emnet, kontaktens navn og et link."
@@ -5830,7 +5787,6 @@ msgstr "Certifikat"
 msgid "Certificate expires {date}"
 msgstr "Certifikatet udløber {date}"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -6105,10 +6061,6 @@ msgstr "Tjek felterne ovenfor."
 msgid "Check the installation"
 msgstr "Tjek installationen"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Check the records"
-msgstr "Tjek posterne"
-
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Check the text"
@@ -6139,7 +6091,6 @@ msgstr "Afkrydsningsfelter vises altid."
 msgid "Checked"
 msgstr "Tjekket"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "tjekket {when}"
@@ -6296,6 +6247,7 @@ msgstr "Ryd svaret"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "Ryd filtrene"
@@ -6325,7 +6277,6 @@ msgstr "Klikregistrering"
 msgid "clicked"
 msgstr "klikkede"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -6565,10 +6516,6 @@ msgstr "Virksomhed"
 msgid "Compare in the support report"
 msgstr "Sammenlign i supportrapporten"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "compared with {prior}"
-msgstr "sammenlignet med {prior}"
-
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "Comparison of condition {n}"
 msgstr "Sammenligning af betingelse {n}"
@@ -6802,7 +6749,6 @@ msgid "Connections"
 msgstr "Forbindelser"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Consent export"
 msgstr "Samtykkeeksport"
@@ -6815,8 +6761,7 @@ msgstr "Samtykke givet"
 msgid "Consent record"
 msgstr "Samtykkebevis"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "Samtykkeoptegnelser"
 
@@ -7313,7 +7258,6 @@ msgstr "Opret, ændr og slet brugerdefinerede felter"
 msgid "Create, change, reorder and delete automation rules"
 msgstr "Opret, ændr, omsortér og slet automatiseringsregler"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Created"
@@ -7624,6 +7568,7 @@ msgstr "Stedfortrædere"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7899,6 @@ msgstr "Slet din konto?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "Slet dine personlige postkasser i {name}?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -8081,11 +8024,9 @@ msgid "Deliver replies at once"
 msgstr "Lever svar med det samme"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/Deliverability.tsx
 msgid "Deliverability"
 msgstr "Leveringsevne"
@@ -8154,8 +8095,8 @@ msgid "Desktop notifications are blocked for this site in the browser's settings
 msgstr "Skrivebordsnotifikationer er blokeret for dette websted i browserens indstillinger, så kun lyden afspilles."
 
 #: src/features/account/AppsBox.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -9105,10 +9046,6 @@ msgstr "Angiv hele dollars fra {least} til {most}."
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "Poster med samme navn vises side om side. Siger du “Ikke den samme”, bliver du ikke spurgt igen."
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "Post: {entry}"
@@ -9631,10 +9568,6 @@ msgstr "Filtre kører i denne rækkefølge; hvad ét filter ændrer, starter ald
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "Filtre stjernemarkerer, arkiverer, sletter, mærker eller giver mail videre til et medlem, når den ankommer."
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "Find dubletter"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9701,10 +9634,6 @@ msgstr "Afsluttet"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Udløste alarmer fælder monitoren, løste genopretter den."
 
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "De første {shown} vises"
-
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
@@ -9751,10 +9680,6 @@ msgstr "Første svar {part} hurtigere: nu {a}, før {b}."
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "Første svar {part} langsommere: nu {a}, før {b}."
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "Første svar efter {reply}."
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "Første svar, 90. percentil"
@@ -9780,10 +9705,8 @@ msgstr "Først set"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Fix"
@@ -10103,10 +10026,6 @@ msgstr "Fra {from}"
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "From {own}"
 msgstr "Fra {own}"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "from <0>{from}</0>"
-msgstr "fra <0>{from}</0>"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "From 1 to 500, or empty for no limit. Assigning by hand ignores these settings."
@@ -10877,10 +10796,6 @@ msgstr "Identitetsudbyder: {provider}"
 msgid "Identity secret"
 msgstr "Identitetshemmelighed"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "Identitet verificeret"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "Inaktiv i {idle} min."
@@ -11079,10 +10994,6 @@ msgstr "Importer kører ét ad gangen i arbejdsområdet. Prøv igen, når det an
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "i {0}"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "I {where} med {address}, siden {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11971,10 +11882,6 @@ msgstr "Kendte personer, tomme felter udfyldt"
 msgid "Known since"
 msgstr "Kendt siden"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "Kendt siden {since}."
-
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
@@ -12033,7 +11940,9 @@ msgstr "Etiketter sorterer samtaler efter emne, fx fakturering eller fejl."
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -12117,6 +12026,7 @@ msgid "Last 3 months"
 msgstr "Seneste 3 måneder"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12232,10 +12142,6 @@ msgstr "Senest set først"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Last sent {last}."
 msgstr "Sidst sendt {last}."
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "Last sent: {name}"
-msgstr "Sidst sendt: {name}"
 
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
@@ -12467,10 +12373,6 @@ msgstr "Linear opretter signeringshemmeligheden; du indsætter den ovenfor."
 msgid "Linear signing secret"
 msgstr "Linear signing secret"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "Lines show this product's last broadcasts; the last point is this one."
-msgstr "Linjerne viser dette produkts seneste udsendelser; det sidste punkt er denne."
-
 #: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/conversation/composer/FormatRow.tsx
@@ -12595,7 +12497,6 @@ msgid "Links will point at this server’s link domain instead of your own. Spam
 msgstr "Links peger på denne servers linkdomæne i stedet for dit eget. Spamfiltre ser på linkdomæner."
 
 #: src/features/broadcasts/BroadcastFacts.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -13172,7 +13073,6 @@ msgstr "Markerede mail til {email} som spam"
 msgid "Marked your mail as spam on {date}"
 msgstr "Markerede din mail som spam den {date}"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13349,7 +13249,6 @@ msgstr "Flet med en anden"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "Flet…"
 
@@ -13364,10 +13263,6 @@ msgstr "Flettede {count} samtaler ind i “{subject}”"
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "Flettet ind i “{subject}”"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "Sammenfletning samler alt hos én person og sletter den anden post."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -13597,7 +13492,6 @@ msgstr "Måneder med den nyeste til venstre"
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "Mere"
 
@@ -13663,10 +13557,6 @@ msgstr "Flest åbne samtaler pr. medlem"
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "Flest stemmer"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "flyt"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -14327,6 +14217,10 @@ msgstr "Næste medlem"
 msgid "Next page"
 msgstr "Næste side"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "Næste opslag"
@@ -14353,7 +14247,6 @@ msgstr "Næste uge"
 msgid "Next, choose where they go."
 msgstr "Vælg derefter, hvor de skal hen."
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
@@ -14580,10 +14473,6 @@ msgstr "Ingen diskussioner endnu. Læsere starter dem under dine dokumentationss
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "Ingen DKIM-signatur blev bestået, så udsendelser kan ikke sendes. Opsæt DKIM hos din SMTP-udbyder, eller slå Yuva DKIM til nedenfor."
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "No DMARC record"
-msgstr "Ingen DMARC-post"
-
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Ingen kladder venter"
@@ -14597,13 +14486,8 @@ msgid "No e-mail address given"
 msgstr "Ingen e-mailadresse angivet"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "No e-mail channel"
 msgstr "Ingen e-mailkanal"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No e-mail channel yet."
-msgstr "Ingen e-mailkanal endnu."
 
 #: src/features/conversation/composer/EmojiPanel.tsx
 msgid "No emoji found."
@@ -15015,10 +14899,6 @@ msgstr "No tracker is connected yet. Ask an owner or admin to connect GitHub or 
 msgid "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
 msgstr "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No triggered e-mail starts when someone joins this list."
-msgstr "Ingen udløst e-mail starter, når nogen tilmelder sig denne liste."
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "No triggered e-mails yet"
 msgstr "Ingen udløste e-mails endnu"
@@ -15196,7 +15076,6 @@ msgstr "Ingen valgt"
 msgid "None waiting"
 msgstr "Ingen venter"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Ingen endnu"
@@ -15260,10 +15139,6 @@ msgstr "Ikke som forventet"
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "Slet ikke"
-
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Not checked yet"
-msgstr "Endnu ikke tjekket"
 
 #: src/features/broadcasts/ContentCard.tsx
 msgid "Not chosen"
@@ -15336,6 +15211,10 @@ msgstr "Ikke målt"
 #: src/features/migrations/SourceStep.tsx
 msgid "Not offered on this server"
 msgstr "Tilbydes ikke på denne server"
+
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
 
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
@@ -15431,7 +15310,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "Ikke den samme"
 
@@ -16133,10 +16011,6 @@ msgstr "Ét svar, skrevet én gang, går til hver åben tilknyttet samtale, som 
 msgid "One row per event, oldest first: who agreed or left, when, how, from which page and IP address, and the words they saw. Keep it as proof of consent (GDPR Art. 7, KVKK), to answer a person who asks what you hold, or to register consents with İYS yourself. Spreadsheet formulas in the CSV are made harmless."
 msgstr "Én række pr. hændelse, ældste først: hvem der sagde ja eller forlod, hvornår, hvordan, fra hvilken side og IP-adresse, og de ord, de så. Gem den som bevis for samtykke (GDPR art. 7, KVKK), for at svare en person, der spørger, hvad du har om dem, eller for selv at registrere samtykker hos İYS. Regnearksformler i CSV'en gøres uskadelige."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "One row per event: who agreed or left, when, how, from which page and what text they saw. Proof for GDPR and KVKK."
-msgstr "Én række pr. hændelse: hvem der gav samtykke eller forlod, hvornår, hvordan, fra hvilken side og hvilken tekst de så. Bevis for GDPR og KVKK."
-
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "One shortcut for a reply and what happens to the conversation when it is sent: labels, assignee, status and priority."
 msgstr "Én genvej til et svar og hvad der sker med samtalen, når det sendes: etiketter, ansvarlig, status og prioritet."
@@ -16387,6 +16261,7 @@ msgstr "Kun ejeren af denne personlige postkasse kan flette dens samtaler."
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "Kun personen selv kan tilmelde sig igen ved at bekræfte en mail."
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -16459,7 +16334,6 @@ msgid "Only:"
 msgstr "Kun:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "åben"
 
@@ -17180,7 +17054,6 @@ msgid "Paste these into your identity provider, or give it the metadata address.
 msgstr "Paste these into your identity provider, or give it the metadata address."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -17351,7 +17224,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17966,6 +17838,10 @@ msgstr "Forrige side"
 msgid "Previous period"
 msgstr "Forrige periode"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "Forrige opslag"
@@ -18312,10 +18188,6 @@ msgstr "Modspørgsmål"
 msgid "Questions"
 msgstr "Spørgsmål"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Queue"
-msgstr "Kø"
-
 #: src/lib/enums.ts
 msgid "Queued"
 msgstr "I kø"
@@ -18353,10 +18225,6 @@ msgstr "Vurderet dårlig"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "Vurderet god"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "Bedømt godt {good} af {rated, plural, one {# gang} other {# gange}}."
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -18578,7 +18446,6 @@ msgstr "Læser DNS-poster…"
 msgid "Reads, 30 days"
 msgstr "Visninger, 30 dage"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
@@ -18591,7 +18458,6 @@ msgstr "Klar"
 msgid "Ready to import"
 msgstr "Klar til import"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/sender.ts
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Ready to send"
@@ -19168,7 +19034,6 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "svarede"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -19388,7 +19253,6 @@ msgid "Replying to {name}"
 msgstr "Svarer til {name}"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Report"
 msgstr "Rapport"
@@ -19425,7 +19289,6 @@ msgid "Reported a mail as spam"
 msgstr "Rapporterede en mail som spam"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
@@ -19562,6 +19425,7 @@ msgid "Result"
 msgstr "Resultat"
 
 #: src/features/broadcasts/Report.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "Results"
 msgstr "Resultater"
 
@@ -19570,7 +19434,6 @@ msgid "Results are ignored and the component goes back to how you set it."
 msgstr "Resultater ignoreres, og komponenten vender tilbage til, som du satte den."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -19643,10 +19506,6 @@ msgstr "Gennemgå og send"
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Review and start"
 msgstr "Review and start"
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "Gennemgå dubletter"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
@@ -20021,7 +19880,6 @@ msgid "Save this audience"
 msgstr "Gem denne målgruppe"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +19911,6 @@ msgstr "Gemte spørgsmål"
 msgid "Saved replies"
 msgstr "Gemte svar"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20485,10 +20342,6 @@ msgstr "Se dine arbejdsområder"
 msgid "Seen by the monitor"
 msgstr "Set af monitoren"
 
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "vælg"
-
 #: src/features/fields/value.ts
 msgid "Select"
 msgstr "Valg"
@@ -20799,7 +20652,6 @@ msgstr "Send uden designet"
 msgid "Send yourself a test"
 msgstr "Send dig selv en test"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20834,10 +20686,6 @@ msgstr "Afsenderdomæner"
 msgid "Sender identity"
 msgstr "Afsenderidentitet"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
-msgstr "Afsender ikke klar: {name}, {problem}. Afsendelse kan ikke starte, før det er rettet."
-
 #: src/features/broadcasts/ReadyCard.tsx
 msgid "Sender ready"
 msgstr "Afsender klar"
@@ -20847,7 +20695,6 @@ msgid "Sender saved"
 msgstr "Afsender gemt"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20874,10 +20721,6 @@ msgstr "Sender"
 msgctxt "SES tenant status"
 msgid "Sending"
 msgstr "Sender"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "Sending and scheduled broadcasts, with what each waits for"
-msgstr "Igangværende og planlagte udsendelser, med hvad hver venter på"
 
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
@@ -21024,7 +20867,6 @@ msgid "Sent"
 msgstr "Sendt"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
@@ -21359,6 +21201,7 @@ msgstr "Genvej"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "Gør søgningen kortere, eller fjern et filter."
 
@@ -21392,10 +21235,6 @@ msgstr "Vis en besked, når der er en nyere version"
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Vis et uddrag af nye svar"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "Vis alle personer"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21278,6 @@ msgstr "Vis mig"
 msgid "Show message text in the notification"
 msgstr "Vis beskedens tekst i notifikationen"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -22514,10 +22352,6 @@ msgstr "Starts on {local}"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Starts on {start}"
 msgstr "Starter {start}"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Starts on joining"
-msgstr "Starter ved tilslutning"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/TriggerFields.tsx
@@ -25161,10 +24995,6 @@ msgstr "Så"
 msgid "There is already a team with this name."
 msgstr "Der findes allerede et team med dette navn."
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "Der er en anden <0>{person}</0>. Er det den samme person?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "Der er ingen adresse at sende denne samtale fra. Angiv en afsenderadresse på kanalens domæne, eller angiv kanalens afsenderadresse i postkassens indstillinger."
@@ -26387,7 +26217,7 @@ msgid "Triggered"
 msgstr "Udløst"
 
 #: src/features/broadcasts/DraftPage.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Triggered e-mail"
@@ -26846,7 +26676,6 @@ msgid "unsubscribed"
 msgstr "afmeldt"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -27359,10 +27188,6 @@ msgstr "verificeret {when}"
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "Verificerede domænet {domain} til single sign-on"
 
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "Verificeret med et identitetstoken, da de loggede ind"
-
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
@@ -27825,7 +27650,6 @@ msgstr "Ugentlig kommer om mandagen, månedlig den 1., kl. 08:00 i din tidszone.
 msgid "Weeks"
 msgstr "Uger"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "Welcome mail"
 msgstr "Welcome mail"
@@ -28752,7 +28576,6 @@ msgstr "skrev {ago}"
 msgid "Wrote: {title}"
 msgstr "Skrev: {title}"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts

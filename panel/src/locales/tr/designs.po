@@ -1041,6 +1041,7 @@ msgstr "10 MB'a kadar PNG, JPEG, GIF ya da WebP. Yüklenen görseller en fazla 1
 msgid "Preferences link"
 msgstr "Tercihler bağlantısı"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

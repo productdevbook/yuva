@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF ali WebP do 10 MB. Naložene slike se naredijo široke na
 msgid "Preferences link"
 msgstr "Povezava za nastavitve"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

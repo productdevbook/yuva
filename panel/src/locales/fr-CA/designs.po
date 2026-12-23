@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF ou WebP jusqu’à 10 Mo. Les images importées sont cré
 msgid "Preferences link"
 msgstr "Lien de préférences"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

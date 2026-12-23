@@ -51,12 +51,12 @@ export function Blocks({
   const [adding, setAdding] = useState(false)
   const count = doc.blocks.length
   return (
-    <aside aria-label={t`Blocks`} className="flex w-52 shrink-0 flex-col overflow-y-auto border-e lg:w-[260px]">
-      <div className="flex min-h-12 items-center gap-2 border-b px-4">
-        <h2 className="font-semibold">
+    <aside aria-label={t`Blocks`} className="y-side flex flex-col">
+      <div className="y-ch">
+        <h2>
           <Trans>Blocks</Trans>
         </h2>
-        <span className="text-[13px] text-ink-quiet tabular-nums">{count}</span>
+        <span className="y-n tabular-nums">{count}</span>
       </div>
       <div className="flex flex-col gap-3 p-2">
         <LayoutNote />

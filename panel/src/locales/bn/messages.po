@@ -689,10 +689,6 @@ msgstr "{contact}-এর কথোপকথন আপনাকে অ্যা�
 msgid "{contact}’s conversation was assigned to your team"
 msgstr "{contact}-এর কথোপকথন আপনার দলকে অ্যাসাইন করা হয়েছে"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
-msgstr "{conversations, plural, =0 {কোনো কথোপকথন নেই।} one {# টি কথোপকথন।} other {# টি কথোপকথন।}}"
-
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/overview/WaitingList.tsx
@@ -737,10 +733,6 @@ msgstr "{count, plural, one {# টি নোটিফিকেশন} other {# �
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "{count, plural, one {# permission} other {# permissions}}"
 msgstr "{count, plural, one {# টি অনুমতি} other {# টি অনুমতি}}"
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{count, plural, one {# person looks like they are recorded twice} other {# people look like they are recorded twice}}"
-msgstr "{count, plural, one {# জনকে মনে হচ্ছে দুইবার নথিভুক্ত হয়েছে} other {# জনকে মনে হচ্ছে দুইবার নথিভুক্ত হয়েছে}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {# person who signed in before gets it too.} other {# people who signed in before get it too.}}"
@@ -992,10 +984,6 @@ msgstr "{goodN} টি ঠিক পথে, {badN} টি মিস"
 msgid "{hidden, plural, one {# earlier message} other {# earlier messages}}"
 msgstr "{hidden, plural, one {#টি আগের বার্তা} other {#টি আগের বার্তা}}"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "{hidden, plural, one {# more conversation} other {# more conversations}}"
-msgstr "{hidden, plural, one {আরও # টি কথোপকথন} other {আরও # টি কথোপকথন}}"
-
 #: src/features/overview/Sections.tsx
 msgid "{hidden, plural, one {# not published} other {# not published}}"
 msgstr "{hidden, plural, one {#টি প্রকাশিত নয়} other {#টি প্রকাশিত নয়}}"
@@ -1081,10 +1069,6 @@ msgstr "{leftLabel} মুছে ফেলা হয়েছে। এটি �
 msgid "{leftShare} · {bounced} addresses bounced"
 msgstr "{leftShare} · {bounced}টি ঠিকানা ফেরত এসেছে"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
-msgstr "{lists, plural, one {# টি তালিকার সাবস্ক্রিপশন।} other {# টি তালিকার সাবস্ক্রিপশন।}}"
-
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
 msgstr "এর মধ্যে {mine} টি আপনার।"
@@ -1141,10 +1125,6 @@ msgstr "{n, plural, one {# hour after someone first signs in to {inbox}} other {
 msgid "{n, plural, one {# list} other {# lists}}"
 msgstr "{n, plural, one {# টি তালিকা} other {# টি তালিকা}}"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "{n, plural, one {# mail} other {# mails}}"
-msgstr "{n, plural, one {# টি মেইল} other {# টি মেইল}}"
-
 #: src/features/conversation/composer/useTriggers.ts
 msgid "{n, plural, one {# member} other {# members}}"
 msgstr "{n, plural, one {# জন সদস্য} other {# জন সদস্য}}"
@@ -1162,7 +1142,7 @@ msgid "{n, plural, one {# person will be notified} other {# people will be notif
 msgstr "{n, plural, one {# জনকে জানানো হবে} other {# জনকে জানানো হবে}}"
 
 #: src/features/broadcasts/AudienceSummary.tsx
-#: src/features/broadcasts/LastSent.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {#জন ব্যক্তি} other {#জন মানুষ}}"
 
@@ -1465,10 +1445,6 @@ msgstr "{name}-এর প্রেরকের পরিচয়"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{name}’s settings for every member."
 msgstr "সব সদস্যের জন্য {name}-এর সেটিংস।"
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "{names} each have two entries. Merging brings their conversations, addresses and notes together in one person."
-msgstr "{names} প্রত্যেকের দুটি করে এন্ট্রি আছে। মার্জ করলে তাদের কথোপকথন, ঠিকানা ও নোট এক ব্যক্তিতে একত্র হবে।"
 
 #: src/features/conversation/composer/useMentions.ts
 msgid "{names} will be notified"
@@ -1786,7 +1762,6 @@ msgstr "{sender}, ডোমেইন যাচাই করা"
 msgid "{sent} e-mails sent"
 msgstr "{sent}টি ইমেইল পাঠানো হয়েছে"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{all}-এর মধ্যে {sent} সম্পন্ন"
@@ -1794,10 +1769,6 @@ msgstr "{all}-এর মধ্যে {sent} সম্পন্ন"
 #: src/features/settings/inbox/SlaPage.tsx
 msgid "{share} · {missed} missed"
 msgstr "{share} · {missed} মিস"
-
-#: src/features/contact/PeopleHead.tsx
-msgid "{shown} of {all} shown"
-msgstr "{all} টির মধ্যে {shown} টি দেখানো হচ্ছে"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "{since} by {who}"
@@ -3020,7 +2991,11 @@ msgid "Active"
 msgstr "সক্রিয়"
 
 #: src/features/broadcasts/Activity.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
+#: src/features/broadcasts/DraftPage.tsx
+#: src/features/contact/ContactPage.tsx
 #: src/features/contact/PersonActivity.tsx
+#: src/features/contact/PersonActivityDrawer.tsx
 msgid "Activity"
 msgstr "কার্যকলাপ"
 
@@ -3103,10 +3078,6 @@ msgstr "ইমেল ঠিকানা দিয়ে অংশগ্রহণ
 #: src/features/settings/you/Passkeys.tsx
 msgid "Add a passkey"
 msgstr "পাসকি যোগ করুন"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "add a person"
-msgstr "ব্যক্তি যোগ করুন"
 
 #: src/app/NewItems.tsx
 #: src/features/contact/AddContactDialog.tsx
@@ -3307,7 +3278,6 @@ msgstr "নোট যোগ করুন"
 msgid "Add one so customers can write to {name}."
 msgstr "{name}-কে গ্রাহকেরা লিখতে পারেন, এমন একটি যোগ করুন।"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "Add or remove tags"
 msgstr "ট্যাগ যোগ করুন বা সরান"
@@ -4764,14 +4734,6 @@ msgstr "আপনার মেইল সার্ভারের অ্যাড
 msgid "asked"
 msgstr "জিজ্ঞেস করা হয়েছে"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name and the same user id in two products."
-msgstr "জিজ্ঞেস করা হচ্ছে কারণ দুটি পণ্যে একই নাম ও একই ব্যবহারকারী আইডি আছে।"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Asked because they have the same name."
-msgstr "জিজ্ঞেস করা হচ্ছে কারণ একই নাম আছে।"
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "Asked by"
 msgstr "যিনি জিজ্ঞেস করেছেন"
@@ -5406,7 +5368,6 @@ msgid "Bottom right"
 msgstr "নিচে ডানে"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -5492,7 +5453,7 @@ msgstr "ব্রডকাস্টের নাম বা বিষয়"
 msgid "Broadcast sending"
 msgstr "ব্রডকাস্ট পাঠানো"
 
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 msgid "Broadcast to this list"
 msgstr "এই তালিকায় ব্রডকাস্ট করুন"
 
@@ -5797,10 +5758,6 @@ msgstr "পূর্বাবস্থায় ফেরানো যায় 
 msgid "Cannot send"
 msgstr "পাঠাতে পারে না"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Cannot send yet"
-msgstr "এখনও পাঠাতে পারে না"
-
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Carries the first 300 characters of the message or note, which then leave Yuva for Slack. Off, a post carries only the subject, the contact’s name and a link."
 msgstr "বার্তা বা নোটের প্রথম 300 অক্ষর থাকে, যা তখন Yuva থেকে Slack-এ চলে যায়। বন্ধ থাকলে পোস্টে শুধু বিষয়, কনট্যাক্টের নাম ও একটি লিঙ্ক থাকে।"
@@ -5830,7 +5787,6 @@ msgstr "সার্টিফিকেট"
 msgid "Certificate expires {date}"
 msgstr "সার্টিফিকেট {date} তারিখে শেষ হবে"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -6105,10 +6061,6 @@ msgstr "উপরের ঘরগুলো দেখুন।"
 msgid "Check the installation"
 msgstr "ইনস্টলেশন যাচাই করুন"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Check the records"
-msgstr "রেকর্ড যাচাই করুন"
-
 #: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Check the text"
@@ -6139,7 +6091,6 @@ msgstr "চেকবক্স সবসময় দেখা যায়।"
 msgid "Checked"
 msgstr "যাচাই হয়েছে"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/AppUpdates.tsx
 msgid "checked {when}"
 msgstr "যাচাই {when}"
@@ -6296,6 +6247,7 @@ msgstr "উত্তর মুছে ফেলুন"
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/ContactsPage.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/public/ListFilter.tsx
 msgid "Clear the filters"
 msgstr "ফিল্টার মুছুন"
@@ -6325,7 +6277,6 @@ msgstr "ক্লিক ট্র্যাকিং"
 msgid "clicked"
 msgstr "ক্লিক করেছে"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -6565,10 +6516,6 @@ msgstr "কোম্পানি"
 msgid "Compare in the support report"
 msgstr "সাপোর্ট রিপোর্টে তুলনা করুন"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "compared with {prior}"
-msgstr "{prior}-এর তুলনায়"
-
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "Comparison of condition {n}"
 msgstr "শর্ত {n}-এর তুলনা"
@@ -6802,7 +6749,6 @@ msgid "Connections"
 msgstr "সংযোগ"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Consent export"
 msgstr "সম্মতি এক্সপোর্ট"
@@ -6815,8 +6761,7 @@ msgstr "সম্মতি দেওয়া হয়েছে"
 msgid "Consent record"
 msgstr "সম্মতির রেকর্ড"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/contact/PersonLists.tsx
+#: src/features/contact/ContactPage.tsx
 msgid "Consent records"
 msgstr "সম্মতির রেকর্ড"
 
@@ -7313,7 +7258,6 @@ msgstr "কাস্টম ফিল্ড তৈরি, পরিবর্ত�
 msgid "Create, change, reorder and delete automation rules"
 msgstr "অটোমেশন নিয়ম তৈরি, পরিবর্তন, ক্রম বদল ও মুছে ফেলা"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Created"
@@ -7624,6 +7568,7 @@ msgstr "প্রতিনিধি"
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
+#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/details/Notes.tsx
 #: src/features/docs/DiscussionBulk.tsx
@@ -7954,8 +7899,6 @@ msgstr "আপনার অ্যাকাউন্ট মুছবেন?"
 msgid "Delete your personal mailboxes in {name}?"
 msgstr "{name}-এ আপনার ব্যক্তিগত মেইলবক্স মুছবেন?"
 
-#: src/features/contact/DeletePeople.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -8081,11 +8024,9 @@ msgid "Deliver replies at once"
 msgstr "উত্তর সঙ্গে সঙ্গে পাঠান"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/reviewText.ts
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/Deliverability.tsx
 msgid "Deliverability"
 msgstr "ডেলিভারেবিলিটি"
@@ -8154,8 +8095,8 @@ msgid "Desktop notifications are blocked for this site in the browser's settings
 msgstr "ব্রাউজারের সেটিংসে এই সাইটের জন্য ডেস্কটপ নোটিফিকেশন ব্লক করা, তাই শুধু শব্দ বাজে।"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/lists/ConsentRecord.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
@@ -9105,10 +9046,6 @@ msgstr "{least} থেকে {most} পর্যন্ত পূর্ণ ডল
 msgid "Entity ID"
 msgstr "Entity ID"
 
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Entries with the same name are shown side by side. Say “Not the same” and you are not asked again."
-msgstr "একই নামের এন্ট্রি পাশাপাশি দেখানো হয়। “একই নয়” বললে আর জিজ্ঞেস করা হয় না।"
-
 #: src/lib/errors.ts
 msgid "Entry: {entry}"
 msgstr "এন্ট্রি: {entry}"
@@ -9631,10 +9568,6 @@ msgstr "ফিল্টার এই ক্রমে চলে; একটি ফ
 msgid "Filters star, archive, trash, label or hand over mail as it arrives."
 msgstr "ফিল্টার আসা মেইলে সঙ্গে সঙ্গে তারা দেয়, আর্কাইভ করে, ট্র্যাশে পাঠায়, লেবেল দেয় বা কোনো সদস্যকে দেয়।"
 
-#: src/features/contact/ContactsPage.tsx
-msgid "Find duplicates"
-msgstr "ডুপ্লিকেট খুঁজুন"
-
 #. placeholder {0}: company.name
 #: src/features/contact/Companies.tsx
 msgid "Find everyone at {0}"
@@ -9701,10 +9634,6 @@ msgstr "শেষ হয়েছে"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "সক্রিয় সতর্কতা মনিটরকে ব্যর্থ করে, সমাধান হওয়া সতর্কতা তাকে ফিরিয়ে আনে।"
 
-#: src/features/contact/PeopleHead.tsx
-msgid "First {shown} shown"
-msgstr "প্রথম {shown} টি দেখানো হচ্ছে"
-
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
@@ -9751,10 +9680,6 @@ msgstr "প্রথম উত্তর {part} দ্রুত: এখন {a}, �
 msgid "First reply {part} slower: now {a}, before {b}."
 msgstr "প্রথম উত্তর {part} ধীর: এখন {a}, আগে {b}।"
 
-#: src/features/contact/PersonConversations.tsx
-msgid "First reply after {reply}."
-msgstr "{reply} পরে প্রথম উত্তর।"
-
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
 msgstr "প্রথম উত্তর, ৯০তম পার্সেন্টাইল"
@@ -9780,10 +9705,8 @@ msgstr "প্রথম দেখা"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/Incomplete.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/settings/products/ProductChannels.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Fix"
@@ -10103,10 +10026,6 @@ msgstr "{from} থেকে"
 #: src/features/conversation/composer/ReplySummary.tsx
 msgid "From {own}"
 msgstr "{own} থেকে"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "from <0>{from}</0>"
-msgstr "<0>{from}</0> থেকে"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "From 1 to 500, or empty for no limit. Assigning by hand ignores these settings."
@@ -10877,10 +10796,6 @@ msgstr "আইডেন্টিটি প্রোভাইডার: {provider
 msgid "Identity secret"
 msgstr "আইডেন্টিটি সিক্রেট"
 
-#: src/features/contact/ContactPage.tsx
-msgid "Identity verified"
-msgstr "পরিচয় যাচাই হয়েছে"
-
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Idle for {idle} min"
 msgstr "{idle} মিনিট নিষ্ক্রিয়"
@@ -11079,10 +10994,6 @@ msgstr "ওয়ার্কস্পেসে ইমপোর্ট একব�
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "in {0}"
 msgstr "{0}-এ"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "In {where} with {address}, since {since}."
-msgstr "{where}-এ {address} দিয়ে, {since} থেকে।"
 
 #: src/features/settings/you/ProfilePage.tsx
 msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
@@ -11971,10 +11882,6 @@ msgstr "পরিচিত ব্যক্তি, খালি ফিল্ড �
 msgid "Known since"
 msgstr "থেকে পরিচিত"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Known since {since}."
-msgstr "{since} থেকে পরিচিত।"
-
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
@@ -12033,7 +11940,9 @@ msgstr "লেবেল কথোপকথনকে বিষয় অনুয
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/TestForm.tsx
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/merge/rows.ts
+#: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
@@ -12117,6 +12026,7 @@ msgid "Last 3 months"
 msgstr "গত ৩ মাস"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
+#: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/public/SummaryReaders.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/reports/period.ts
@@ -12232,10 +12142,6 @@ msgstr "সর্বশেষ দেখা আগে"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Last sent {last}."
 msgstr "শেষ পাঠানো {last}।"
-
-#: src/features/broadcasts/LastSent.tsx
-msgid "Last sent: {name}"
-msgstr "শেষ পাঠানো: {name}"
 
 #: src/features/broadcasts/Details.tsx
 msgid "Last test"
@@ -12467,10 +12373,6 @@ msgstr "Linear সাইনিং সিক্রেট তৈরি করে; 
 msgid "Linear signing secret"
 msgstr "Linear signing secret"
 
-#: src/features/broadcasts/LastSent.tsx
-msgid "Lines show this product's last broadcasts; the last point is this one."
-msgstr "রেখাগুলো এই পণ্যের শেষ ব্রডকাস্টগুলো দেখায়; শেষ বিন্দুটি এটি।"
-
 #: src/app/ShortcutSheet.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/conversation/composer/FormatRow.tsx
@@ -12595,7 +12497,6 @@ msgid "Links will point at this server’s link domain instead of your own. Spam
 msgstr "লিংক আপনার নিজের না হয়ে এই সার্ভারের লিংক ডোমেনের দিকে যাবে। স্প্যাম ফিল্টার লিংক ডোমেন দেখে।"
 
 #: src/features/broadcasts/BroadcastFacts.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
 #: src/features/broadcasts/ReportGoal.tsx
@@ -13172,7 +13073,6 @@ msgstr "{email}-এ পাঠানো মেইল স্প্যাম হি
 msgid "Marked your mail as spam on {date}"
 msgstr "{date} তারিখে আপনার মেইল স্প্যাম হিসেবে চিহ্নিত করেছে"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13349,7 +13249,6 @@ msgstr "অন্যটির সঙ্গে মার্জ করুন"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Merge…"
 msgstr "মার্জ করুন…"
 
@@ -13364,10 +13263,6 @@ msgstr "{count} টি কথোপকথন “{subject}”-এ মার্জ
 #: src/features/conversation/merge/MergeDialog.tsx
 msgid "Merged into “{subject}”"
 msgstr "“{subject}”-এ মার্জ করা হয়েছে"
-
-#: src/features/contact/PersonDuplicate.tsx
-msgid "Merging brings everything to one person and deletes the other entry."
-msgstr "মার্জ করলে সবকিছু এক ব্যক্তিতে আসে এবং অন্য এন্ট্রি মুছে যায়।"
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "Mert"
@@ -13597,7 +13492,6 @@ msgstr "বাম দিক থেকে সবচেয়ে নতুন ম�
 
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
-#: src/features/contact/PeopleHead.tsx
 msgid "More"
 msgstr "আরও"
 
@@ -13663,10 +13557,6 @@ msgstr "প্রতি সদস্যের সর্বোচ্চ খোল
 #: src/features/docs/DocsPage.tsx
 msgid "Most votes"
 msgstr "সবচেয়ে বেশি ভোট"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "move"
-msgstr "সরান"
 
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Move"
@@ -14327,6 +14217,10 @@ msgstr "পরবর্তী সদস্য"
 msgid "Next page"
 msgstr "পরের পৃষ্ঠা"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Next person"
+msgstr "Next person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
 msgstr "পরের পোস্ট"
@@ -14353,7 +14247,6 @@ msgstr "আগামী সপ্তাহ"
 msgid "Next, choose where they go."
 msgstr "এরপর, তারা কোথায় যাবে বেছে নিন।"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
@@ -14580,10 +14473,6 @@ msgstr "এখনও কোনো আলোচনা নেই। পাঠক�
 msgid "No DKIM signature passed, so broadcasts cannot be sent. Set up DKIM with your SMTP provider, or turn on Yuva DKIM below."
 msgstr "কোনো DKIM সিগনেচার পাস করেনি, তাই ব্রডকাস্ট পাঠানো যায় না। আপনার SMTP প্রদানকারীর কাছে DKIM সেট আপ করুন, বা নিচে Yuva DKIM চালু করুন।"
 
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "No DMARC record"
-msgstr "DMARC রেকর্ড নেই"
-
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "কোনো ড্রাফট অপেক্ষায় নেই"
@@ -14597,13 +14486,8 @@ msgid "No e-mail address given"
 msgstr "কোনো ই-মেইল ঠিকানা দেওয়া হয়নি"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
-#: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "No e-mail channel"
 msgstr "ইমেইল চ্যানেল নেই"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No e-mail channel yet."
-msgstr "এখনও কোনো ইমেইল চ্যানেল নেই।"
 
 #: src/features/conversation/composer/EmojiPanel.tsx
 msgid "No emoji found."
@@ -15015,10 +14899,6 @@ msgstr "No tracker is connected yet. Ask an owner or admin to connect GitHub or 
 msgid "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
 msgstr "No tracker is connected yet. Connect GitHub or Linear in <0>the settings</0>."
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "No triggered e-mail starts when someone joins this list."
-msgstr "কেউ এই তালিকায় যোগ দিলে কোনো ট্রিগার করা ইমেইল শুরু হয় না।"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "No triggered e-mails yet"
 msgstr "এখনও কোনো ট্রিগার ইমেইল নেই"
@@ -15196,7 +15076,6 @@ msgstr "কোনোটি বেছে নেওয়া হয়নি"
 msgid "None waiting"
 msgstr "কেউ অপেক্ষায় নেই"
 
-#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "এখনও কিছু নেই"
@@ -15260,10 +15139,6 @@ msgstr "প্রত্যাশামতো নয়"
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "একেবারেই না"
-
-#: src/features/broadcasts/sending/SendingSummary.tsx
-msgid "Not checked yet"
-msgstr "এখনও যাচাই হয়নি"
 
 #: src/features/broadcasts/ContentCard.tsx
 msgid "Not chosen"
@@ -15336,6 +15211,10 @@ msgstr "পরিমাপ হয়নি"
 #: src/features/migrations/SourceStep.tsx
 msgid "Not offered on this server"
 msgstr "এই সার্ভারে দেওয়া হয় না"
+
+#: src/features/contact/PersonLists.tsx
+msgid "Not on any list yet."
+msgstr "Not on any list yet."
 
 #: src/features/public/PageList.tsx
 #: src/features/public/PageMeta.tsx
@@ -15431,7 +15310,6 @@ msgid "Not subscribed to the lists"
 msgstr "Not subscribed to the lists"
 
 #: src/features/contact/Duplicates.tsx
-#: src/features/contact/PersonDuplicate.tsx
 msgid "Not the same"
 msgstr "একই নয়"
 
@@ -16133,10 +16011,6 @@ msgstr "একবার লেখা একটি উত্তর প্রত�
 msgid "One row per event, oldest first: who agreed or left, when, how, from which page and IP address, and the words they saw. Keep it as proof of consent (GDPR Art. 7, KVKK), to answer a person who asks what you hold, or to register consents with İYS yourself. Spreadsheet formulas in the CSV are made harmless."
 msgstr "প্রতিটি ইভেন্টের জন্য একটি সারি, পুরোনো আগে: কে রাজি হয়েছে বা ছেড়েছে, কখন, কীভাবে, কোন পেজ ও IP ঠিকানা থেকে, এবং তারা কী শব্দ দেখেছে। এটি সম্মতির প্রমাণ হিসেবে রাখুন (GDPR Art. 7, KVKK), যে জিজ্ঞেস করে তাকে জানাতে আপনার কাছে কী আছে, বা নিজে İYS-এ সম্মতি নিবন্ধন করতে। CSV-র স্প্রেডশিট ফর্মুলা নিরীহ করে দেওয়া হয়।"
 
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "One row per event: who agreed or left, when, how, from which page and what text they saw. Proof for GDPR and KVKK."
-msgstr "প্রতি ইভেন্টে একটি সারি: কে সম্মতি দিয়েছেন বা ছেড়েছেন, কখন, কীভাবে, কোন পেজ থেকে এবং কোন লেখা দেখেছেন। GDPR ও KVKK-র প্রমাণ।"
-
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "One shortcut for a reply and what happens to the conversation when it is sent: labels, assignee, status and priority."
 msgstr "একটি উত্তরের জন্য একটি শর্টকাট, আর পাঠানোর পর কথোপকথনের কী হয়: লেবেল, অ্যাসাইনি, স্ট্যাটাস ও অগ্রাধিকার।"
@@ -16387,6 +16261,7 @@ msgstr "শুধু এই ব্যক্তিগত মেলবক্সে
 msgid "Only the person can subscribe again, by confirming a mail."
 msgstr "শুধু ব্যক্তি নিজে আবার সাবস্ক্রাইব করতে পারে, একটি মেইল নিশ্চিত করে।"
 
+#: src/features/contact/PersonNotes.tsx
 #: src/features/conversation/messages/Forward.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Only the team sees this"
@@ -16459,7 +16334,6 @@ msgid "Only:"
 msgstr "শুধু:"
 
 #: src/app/CommandMenu.tsx
-#: src/features/contact/ContactsPage.tsx
 msgid "open"
 msgstr "খোলা"
 
@@ -17180,7 +17054,6 @@ msgid "Paste these into your identity provider, or give it the metadata address.
 msgstr "Paste these into your identity provider, or give it the metadata address."
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -17351,7 +17224,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/contact/PeopleFilter.tsx
 #: src/features/contact/PeopleFilterFields.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/contact/PersonTags.tsx
 #: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/useActions.ts
@@ -17966,6 +17838,10 @@ msgstr "আগের পৃষ্ঠা"
 msgid "Previous period"
 msgstr "আগের সময়কাল"
 
+#: src/features/contact/ContactPage.tsx
+msgid "Previous person"
+msgstr "Previous person"
+
 #: src/features/discussions/Thread.tsx
 msgid "Previous post"
 msgstr "আগের পোস্ট"
@@ -18312,10 +18188,6 @@ msgstr "পাল্টা প্রশ্ন"
 msgid "Questions"
 msgstr "প্রশ্ন"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Queue"
-msgstr "সারি"
-
 #: src/lib/enums.ts
 msgid "Queued"
 msgstr "সারিতে"
@@ -18353,10 +18225,6 @@ msgstr "খারাপ রেট করেছে"
 #: src/features/conversation/rating.tsx
 msgid "Rated good"
 msgstr "ভালো রেট করেছে"
-
-#: src/features/contact/PersonConversations.tsx
-msgid "Rated good {good} of {rated, plural, one {# time} other {# times}}."
-msgstr "{rated, plural, one {# বারের} other {# বারের}} মধ্যে {good} বার ভালো রেট করা হয়েছে।"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Rated the conversation bad"
@@ -18578,7 +18446,6 @@ msgstr "DNS রেকর্ড পড়া হচ্ছে…"
 msgid "Reads, 30 days"
 msgstr "পড়া, ৩০ দিন"
 
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
@@ -18591,7 +18458,6 @@ msgstr "প্রস্তুত"
 msgid "Ready to import"
 msgstr "ইমপোর্টের জন্য প্রস্তুত"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/sender.ts
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Ready to send"
@@ -19168,7 +19034,6 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "উত্তর দিয়েছেন"
 
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
@@ -19388,7 +19253,6 @@ msgid "Replying to {name}"
 msgstr "{name}-কে উত্তর দিচ্ছেন"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Report"
 msgstr "রিপোর্ট"
@@ -19425,7 +19289,6 @@ msgid "Reported a mail as spam"
 msgstr "একটি মেইল স্প্যাম হিসেবে রিপোর্ট করেছে"
 
 #: src/features/broadcasts/BroadcastAside.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
@@ -19562,6 +19425,7 @@ msgid "Result"
 msgstr "ফলাফল"
 
 #: src/features/broadcasts/Report.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "Results"
 msgstr "ফলাফল"
 
@@ -19570,7 +19434,6 @@ msgid "Results are ignored and the component goes back to how you set it."
 msgstr "ফলাফল উপেক্ষা করা হয় এবং কম্পোনেন্ট আপনার সেট করা অবস্থায় ফিরে যায়।"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/CopyStep.tsx
@@ -19643,10 +19506,6 @@ msgstr "পর্যালোচনা করে পাঠান"
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Review and start"
 msgstr "Review and start"
-
-#: src/features/contact/DuplicatesBanner.tsx
-msgid "Review duplicates"
-msgstr "ডুপ্লিকেট পর্যালোচনা করুন"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Review it"
@@ -20021,7 +19880,6 @@ msgid "Save this audience"
 msgstr "এই শ্রোতা সংরক্ষণ করুন"
 
 #: src/features/contact/ContactsPage.tsx
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
 msgid "Save this filter"
@@ -20053,7 +19911,6 @@ msgstr "সংরক্ষিত প্রশ্ন"
 msgid "Saved replies"
 msgstr "সংরক্ষিত উত্তর"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ViewMenuItems.tsx
@@ -20485,10 +20342,6 @@ msgstr "আপনার ওয়ার্কস্পেসগুলো দে�
 msgid "Seen by the monitor"
 msgstr "মনিটর দেখেছে"
 
-#: src/features/contact/ContactsPage.tsx
-msgid "select"
-msgstr "বেছে নিন"
-
 #: src/features/fields/value.ts
 msgid "Select"
 msgstr "নির্বাচন"
@@ -20799,7 +20652,6 @@ msgstr "ডিজাইন ছাড়া পাঠান"
 msgid "Send yourself a test"
 msgstr "নিজেকে একটি টেস্ট পাঠান"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SenderField.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20834,10 +20686,6 @@ msgstr "প্রেরকের ডোমেইন"
 msgid "Sender identity"
 msgstr "প্রেরকের পরিচয়"
 
-#: src/features/broadcasts/Queue.tsx
-msgid "Sender not ready: {name}, {problem}. Sending cannot start until it is fixed."
-msgstr "প্রেরক প্রস্তুত নয়: {name}, {problem}। ঠিক না হওয়া পর্যন্ত পাঠানো শুরু করা যাবে না।"
-
 #: src/features/broadcasts/ReadyCard.tsx
 msgid "Sender ready"
 msgstr "প্রেরক প্রস্তুত"
@@ -20847,7 +20695,6 @@ msgid "Sender saved"
 msgstr "প্রেরক সংরক্ষিত"
 
 #: src/app/places.ts
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -20874,10 +20721,6 @@ msgstr "পাঠানো হচ্ছে"
 msgctxt "SES tenant status"
 msgid "Sending"
 msgstr "পাঠানো হচ্ছে"
-
-#: src/features/broadcasts/Queue.tsx
-msgid "Sending and scheduled broadcasts, with what each waits for"
-msgstr "পাঠানো ও শিডিউল করা ব্রডকাস্ট, প্রতিটি কিসের অপেক্ষায় আছে তাসহ"
 
 #: src/features/conversation/messages/Delivery.tsx
 msgid "Sending by e-mail…"
@@ -21024,7 +20867,6 @@ msgid "Sent"
 msgstr "পাঠানো হয়েছে"
 
 #: src/features/broadcasts/Enrolled.tsx
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
@@ -21359,6 +21201,7 @@ msgstr "শর্টকাট"
 
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
+#: src/features/contact/ContactsPage.tsx
 msgid "Shorten the search or remove a filter."
 msgstr "সার্চ ছোট করুন বা একটি ফিল্টার সরান।"
 
@@ -21392,10 +21235,6 @@ msgstr "নতুন সংস্করণ এলে বার্তা দে�
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "নতুন উত্তরের প্রিভিউ দেখান"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Show all people"
-msgstr "সব ব্যক্তি দেখান"
 
 #: src/components/ScopeChip.tsx
 msgid "Show all products, not only {name}"
@@ -21439,7 +21278,6 @@ msgstr "আমাকে দেখান"
 msgid "Show message text in the notification"
 msgstr "বিজ্ঞপ্তিতে বার্তার লেখা দেখান"
 
-#: src/features/contact/PeopleHead.tsx
 #: src/features/docs/Discussions.tsx
 #: src/features/inbox/MoreButton.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -22514,10 +22352,6 @@ msgstr "Starts on {local}"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Starts on {start}"
 msgstr "{start} থেকে শুরু"
-
-#: src/features/broadcasts/lists/ListAside.tsx
-msgid "Starts on joining"
-msgstr "যোগ দিলেই শুরু হয়"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/TriggerFields.tsx
@@ -25161,10 +24995,6 @@ msgstr "তখন"
 msgid "There is already a team with this name."
 msgstr "এই নামে ইতিমধ্যে একটি টিম আছে।"
 
-#: src/features/contact/PersonDuplicate.tsx
-msgid "There is another <0>{person}</0>. Are they the same person?"
-msgstr "আরেকজন <0>{person}</0> আছেন। তারা কি একই ব্যক্তি?"
-
 #: src/lib/errors.ts
 msgid "There is no address to send this conversation from. Enter a From address on the channel's domain, or set the channel's From address in the inbox settings."
 msgstr "এই কথোপকথন পাঠানোর মতো কোনো ঠিকানা নেই। চ্যানেলের ডোমেইনের একটি প্রেরকের ঠিকানা দিন, অথবা ইনবক্স সেটিংসে চ্যানেলের প্রেরকের ঠিকানা সেট করুন।"
@@ -26387,7 +26217,7 @@ msgid "Triggered"
 msgstr "ট্রিগার হয়েছে"
 
 #: src/features/broadcasts/DraftPage.tsx
-#: src/features/broadcasts/lists/ListAside.tsx
+#: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 msgid "Triggered e-mail"
@@ -26846,7 +26676,6 @@ msgid "unsubscribed"
 msgstr "সাবস্ক্রিপশন বাতিল করেছেন"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/lists/Growth.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
 #: src/features/broadcasts/Report.tsx
@@ -27359,10 +27188,6 @@ msgstr "যাচাই করা হয়েছে {when}"
 msgid "Verified the domain {domain} for single sign-on"
 msgstr "সিঙ্গল সাইন-অনের জন্য ডোমেন {domain} যাচাই করেছেন"
 
-#: src/features/contact/PersonFacts.tsx
-msgid "Verified with an identity token when they signed in"
-msgstr "সাইন ইন করার সময় আইডেন্টিটি টোকেন দিয়ে যাচাই করা হয়েছে"
-
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
@@ -27825,7 +27650,6 @@ msgstr "সাপ্তাহিক সোমবার আসে, মাসি�
 msgid "Weeks"
 msgstr "সপ্তাহ"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "Welcome mail"
 msgstr "Welcome mail"
@@ -28752,7 +28576,6 @@ msgstr "লিখেছেন {ago}"
 msgid "Wrote: {title}"
 msgstr "লিখেছেন: {title}"
 
-#: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts

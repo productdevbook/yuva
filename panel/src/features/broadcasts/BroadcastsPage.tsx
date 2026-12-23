@@ -3,10 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { MegaphoneIcon } from "lucide-react"
 
 import { BroadcastListPage } from "@/features/broadcasts/BroadcastListPage"
-import { LastSent } from "@/features/broadcasts/LastSent"
 import { useNumber, usePercent } from "@/features/broadcasts/numbers"
-import { Queue } from "@/features/broadcasts/Queue"
-import { SendingSummary } from "@/features/broadcasts/sending/SendingSummary"
 import { inView, VIEWS, whenOf, type BroadcastView } from "@/features/broadcasts/state"
 import type { Broadcast } from "@/lib/api"
 import { formatDateTime, formatShort } from "@/lib/format"
@@ -55,13 +52,6 @@ export function BroadcastsPage() {
         clicks: { by: (b) => (sent(b) ? b.counts.clicked : -1), desc: true },
         when: { by: (b) => whenOf(b) ?? "", desc: true },
       }}
-      below={(items) => (
-        <>
-          <Queue items={items} />
-          <LastSent items={items} />
-          <SendingSummary />
-        </>
-      )}
       figures={[
         {
           key: "people",

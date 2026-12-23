@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF oder WebP bis 10 MB. Uploads werden höchstens 1.200 Pixe
 msgid "Preferences link"
 msgstr "Einstellungs-Link"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

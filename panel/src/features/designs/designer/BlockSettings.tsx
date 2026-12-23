@@ -9,7 +9,6 @@ import { BlockFields } from "@/features/designs/designer/BlockFields"
 import { ColorField } from "@/features/designs/designer/ColorField"
 import { useDesigner } from "@/features/designs/designer/context"
 import { NumberField, Part, PickField } from "@/features/designs/designer/controls"
-import { BlockIcon } from "@/features/designs/designer/icons"
 import { LayoutNote } from "@/features/designs/designer/LayoutNote"
 import { TranslationFields } from "@/features/designs/designer/TranslationFields"
 import type { Block } from "@/features/designs/doc"
@@ -117,18 +116,19 @@ export function BlockSettings({ block }: { block: Block }) {
   )
   return (
     <div className="flex flex-col">
-      <header className="flex h-12 shrink-0 items-center gap-1 px-4">
-        <BlockIcon type={block.type} />
-        <h2 className="ms-1 me-auto truncate font-medium">{names[block.type]}</h2>
-        {!d.locked && (
-          <>
-            {tool(t`Move up`, `${alt} ↑`, <ArrowUpIcon />, (id) => d.nudge(id, -1))}
-            {tool(t`Move down`, `${alt} ↓`, <ArrowDownIcon />, (id) => d.nudge(id, 1))}
-            {tool(t`Duplicate`, `${mod} D`, <CopyIcon />, d.duplicate)}
-            {tool(t`Delete block`, keyLabel("Delete")[0], <Trash2Icon />, d.remove)}
-          </>
-        )}
-      </header>
+      <div className="y-ch">
+        <h2 className="truncate">{names[block.type]}</h2>
+        <span className="y-ac">
+          {!d.locked && (
+            <>
+              {tool(t`Move up`, `${alt} ↑`, <ArrowUpIcon />, (id) => d.nudge(id, -1))}
+              {tool(t`Move down`, `${alt} ↓`, <ArrowDownIcon />, (id) => d.nudge(id, 1))}
+              {tool(t`Duplicate`, `${mod} D`, <CopyIcon />, d.duplicate)}
+              {tool(t`Delete block`, keyLabel("Delete")[0], <Trash2Icon />, d.remove)}
+            </>
+          )}
+        </span>
+      </div>
       <Issues id={block.id} />
       {d.locale ? (
         <>

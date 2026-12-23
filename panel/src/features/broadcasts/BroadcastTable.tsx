@@ -13,17 +13,17 @@ export type Figure = Omit<ListColumn<Broadcast>, "main" | "end">
 function Name({ b, about: About }: { b: Broadcast; about: React.ComponentType<{ b: Broadcast }> }) {
   const product = productOf(useProducts(), b.inbox_id)
   return (
-    <span className="flex min-w-0 items-center gap-3">
+    <div className="y-who">
       <ProductMark inbox={product?.inbox} />
-      <span className="flex min-w-0 flex-col">
-        <span dir="auto" className="truncate font-medium">
+      <span className="y-col">
+        <b dir="auto" className="y-b5 y-el">
           {b.name}
-        </span>
-        <span dir="auto" className="truncate text-[13px] text-ink-quiet">
+        </b>
+        <small dir="auto">
           <About b={b} />
-        </span>
+        </small>
       </span>
-    </span>
+    </div>
   )
 }
 

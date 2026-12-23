@@ -1,5 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { ChevronLeftIcon, MessageSquarePlusIcon } from "lucide-react"
+import { useQueryClient } from "@tanstack/react-query"
+import { BanIcon, ChevronLeftIcon, ChevronRightIcon, MailIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 import { useRoute, useRouter } from "@hamur/adapter-react"
 
@@ -7,28 +8,24 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
 import { Page } from "@/components/Page"
 import { PersonAvatar } from "@/components/PersonAvatar"
-import { Alert, AlertAction, AlertDescription } from "@/components/ui/alert"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Pill } from "@/components/Pill"
 import { Skeleton } from "@/components/ui/skeleton"
 import { usePersonName } from "@/features/contact/name"
-import { PersonActivity } from "@/features/contact/PersonActivity"
 import { PersonConversations } from "@/features/contact/PersonConversations"
-import { PersonDevice } from "@/features/contact/PersonDevice"
-import { PersonDuplicate } from "@/features/contact/PersonDuplicate"
 import { PersonFacts, PersonProduct, PersonTotals } from "@/features/contact/PersonFacts"
-import { PersonLists } from "@/features/contact/PersonLists"
+import { PersonLists, useConsentRecords } from "@/features/contact/PersonLists"
 import { PersonMeta } from "@/features/contact/PersonMeta"
 import { PersonNotes } from "@/features/contact/PersonNotes"
-import { PersonTags } from "@/features/contact/PersonTags"
-import { PersonVisits } from "@/features/contact/PersonVisits"
-import { useContact, useContactVisits, useUpdateContact } from "@/features/contact/queries"
+import { useContact, useUpdateContact } from "@/features/contact/queries"
+import { queryOf } from "@/features/contact/views"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useQueryString } from "@/hooks/use-query"
 import type { Contact } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
+import { keys } from "@/lib/keys"
 import { lazy } from "@/lib/lazy"
 import { usePageActions, type PageAction } from "@/lib/pageActions"
+import { useProduct } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
 import { toast } from "@/lib/toast"
@@ -48,7 +45,11 @@ const PersonTagsDialog = lazy(() =>
   import("@/features/contact/TagsDialog").then((m) => ({ default: m.PersonTagsDialog }))
 )
 
-type PersonDialog = "edit" | "tags" | "merge" | "export" | "delete"
+const PersonActivityDrawer = lazy(() =>
+  import("@/features/contact/PersonActivityDrawer").then((m) => ({ default: m.PersonActivityDrawer }))
+)
+
+type PersonDialog = "edit" | "tags" | "merge" | "export" | "delete" | "activity"
 
 export function usePersonActions(contact: Contact, name: string, open: (what: PersonDialog) => void) {
   const { t } = useLingui()
@@ -101,44 +102,94 @@ export function usePersonActions(contact: Contact, name: string, open: (what: Pe
   return { actions, unblock: () => setBlocked(false) }
 }
 
-function Chips({ contact }: { contact: Contact }) {
+function Badges({ contact }: { contact: Contact }) {
   const open = contact.activity?.open_conversations ?? 0
-  const verified = contact.external_ids.some((x) => x.verified)
   return (
     <>
       {open > 0 && (
-        <Badge variant="outline" className="font-medium">
+        <Pill tone="warn">
           <Plural value={open} one="# open conversation" other="# open conversations" />
-        </Badge>
+        </Pill>
       )}
       {contact.blocked && (
-        <Badge variant="destructive">
+        <Pill tone="bad">
           <Trans>Blocked</Trans>
-        </Badge>
-      )}
-      {verified && (
-        <Badge variant="outline" className="gap-1.5 font-normal">
-          <span aria-hidden className="size-1.5 rounded-full bg-good" />
-          <Trans>Identity verified</Trans>
-        </Badge>
+        </Pill>
       )}
     </>
+  )
+}
+
+function useNeighbours(id: string, search: string) {
+  const { t } = useLingui()
+  const { navigate } = useRouter()
+  const { workspaceId: ws } = useSession()
+  const product = useProduct().id
+  const query = { ...queryOf(new URLSearchParams(search)), product_inbox_id: product || undefined }
+  const list = useQueryClient().getQueryData<{ pages: { items: Contact[] }[] }>([
+    ...keys.contactSearch(ws),
+    "directory",
+    query,
+  ])
+  const items = list?.pages.flatMap((p) => p.items) ?? []
+  const i = items.findIndex((c) => c.id === id)
+  const link = (c: Contact | undefined) => c && `/contacts/${c.id}${search}`
+  const prev = link(i > 0 ? items[i - 1] : undefined)
+  const next = link(i >= 0 ? items[i + 1] : undefined)
+  const actions: PageAction[] = [
+    ...(prev
+      ? [{ id: "person-previous", label: t`Previous person`, keys: SHORTCUTS.previous, run: () => void navigate(prev) }]
+      : []),
+    ...(next
+      ? [{ id: "person-next", label: t`Next person`, keys: SHORTCUTS.next, run: () => void navigate(next) }]
+      : []),
+  ]
+  return { prev, next, actions }
+}
+
+function Step({ to, label, keys: key, next }: { to?: string; label: string; keys: string; next?: boolean }) {
+  const Icon = next ? ChevronRightIcon : ChevronLeftIcon
+  return (
+    <LinkButton
+      variant="outline"
+      size="icon"
+      to={to ?? ""}
+      aria-label={label}
+      title={`${label} (${key})`}
+      aria-disabled={!to || undefined}
+      className={to ? undefined : "pointer-events-none opacity-50"}
+    >
+      <Icon className="rtl:rotate-180" />
+    </LinkButton>
   )
 }
 
 function Person({ contact, search }: { contact: Contact; search: string }) {
   const { t } = useLingui()
   const { navigate } = useRouter()
+  const { canManage } = useSession()
   const name = usePersonName()(contact)
   const [dialog, setDialog] = useState<PersonDialog | null>(null)
   const write = `/inbox?new=conversation&contact=${contact.id}`
   const { actions, unblock } = usePersonActions(contact, name, setDialog)
-  const visits = (useContactVisits(contact.id).data?.pages[0]?.items.length ?? 0) > 0
+  const near = useNeighbours(contact.id, search)
+  const consent = useConsentRecords(contact.id)
   const close = () => setDialog(null)
+  const more: PageAction[] = [
+    { id: "person-activity", label: t`Activity`, run: () => setDialog("activity") },
+    ...(canManage
+      ? (["csv", "json"] as const).map((format) => ({
+          id: `person-consent-${format}`,
+          label: `${t`Consent records`} (${format.toUpperCase()})`,
+          run: () => !consent.isPending && consent.mutate(format),
+        }))
+      : []),
+  ]
   usePageActions({
     title: name,
     actions: [
       { id: "person-write", label: t`New conversation`, keys: SHORTCUTS.newMail, run: () => void navigate(write) },
+      ...near.actions,
       ...actions,
     ],
   })
@@ -147,28 +198,32 @@ function Person({ contact, search }: { contact: Contact; search: string }) {
       crumbs={{
         trail: [{ label: <Trans>People</Trans>, to: `/contacts${search}` }],
         name,
+        badges: <Badges contact={contact} />,
       }}
       title={
-        <span className="flex flex-wrap items-center gap-3">
+        <>
           <PersonAvatar name={name} size="lg" />
           <span className="min-w-0">{name}</span>
-          <span className="flex flex-wrap items-center gap-2 text-sm">
-            <Chips contact={contact} />
-          </span>
-        </span>
+        </>
       }
       meta={<PersonMeta contact={contact} />}
+      page="Contact"
       actions={
         <>
+          {(near.prev || near.next) && (
+            <>
+              <Step to={near.prev} label={t`Previous person`} keys={SHORTCUTS.previous} />
+              <Step to={near.next} label={t`Next person`} keys={SHORTCUTS.next} next />
+            </>
+          )}
           <ActionMenu
+            outline
             keys={!dialog}
-            groups={[actions.filter((a) => !a.destructive), actions.filter((a) => a.destructive)]}
+            groups={[actions.filter((a) => !a.destructive), more, actions.filter((a) => a.destructive)]}
           />
           <LinkButton to={write}>
-            <MessageSquarePlusIcon data-icon="inline-start" />
-            <span className="max-sm:sr-only">
-              <Trans>New conversation</Trans>
-            </span>
+            <MailIcon data-icon="inline-start" />
+            <Trans>New conversation</Trans>
           </LinkButton>
         </>
       }
@@ -177,35 +232,30 @@ function Person({ contact, search }: { contact: Contact; search: string }) {
           <PersonFacts contact={contact} />
           <PersonProduct contact={contact} />
           <PersonTotals contact={contact} />
-          <PersonTags contact={contact} onEdit={() => setDialog("tags")} />
-          {contact.client_info && <PersonDevice info={contact.client_info} />}
         </>
       }
     >
       {contact.blocked && (
-        <Alert>
-          <AlertDescription>
-            <Trans>Blocked. Their mail is refused and nothing new reaches the inbox.</Trans>
-          </AlertDescription>
-          <AlertAction>
-            <Button variant="outline" size="xs" onClick={unblock}>
+        <div className="y-note y-ba">
+          <BanIcon aria-hidden className="y-i mt-0.5" size={16} />
+          <p>
+            <Trans>Blocked. Their mail is refused and nothing new reaches the inbox.</Trans>{" "}
+            <button type="button" className="y-lk" onClick={unblock}>
               <Trans>Unblock</Trans>
-            </Button>
-          </AlertAction>
-        </Alert>
+            </button>
+          </p>
+        </div>
       )}
-      <PersonDuplicate contact={contact} />
       <PersonConversations contact={contact} />
-      <PersonNotes contactId={contact.id} boxed />
-      <PersonLists contactId={contact.id} boxed />
-      <PersonActivity contact={contact} />
-      {visits && <PersonVisits contactId={contact.id} />}
+      <PersonNotes contactId={contact.id} />
+      <PersonLists contactId={contact.id} />
       <Suspense fallback={null}>
         {dialog === "edit" && <EditPersonDialog contact={contact} onClose={close} />}
         {dialog === "tags" && <PersonTagsDialog contactId={contact.id} onClose={close} />}
         {dialog === "merge" && <MergeDialog target={contact} onClose={close} />}
         {dialog === "export" && <DataExportDialog contactId={contact.id} onClose={close} />}
         {dialog === "delete" && <DeletePersonDialog id={contact.id} name={name} onClose={close} />}
+        {dialog === "activity" && <PersonActivityDrawer contact={contact} onClose={close} />}
       </Suspense>
     </Page>
   )

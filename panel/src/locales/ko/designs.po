@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF 또는 WebP, 최대 10MB. 업로드는 너비 최대 1,20
 msgid "Preferences link"
 msgstr "수신 설정 링크"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

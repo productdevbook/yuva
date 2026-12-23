@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF or WebP up to 10 MB. Uploads are made at most 1,200 pixel
 msgid "Preferences link"
 msgstr "Preferences link"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

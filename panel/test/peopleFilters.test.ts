@@ -27,7 +27,8 @@ const { keys } = await import("@/lib/keys")
 const { exportPeople } = await import("@/features/contact/peopleQueries")
 const { PeopleFilterFields } = await import("@/features/contact/PeopleFilterFields")
 const { ActiveFilters } = await import("@/features/contact/PeopleFilter")
-const { PeopleBulk } = await import("@/features/contact/PeopleBulk")
+const { usePeopleBulk } = await import("@/features/contact/PeopleBulk")
+const { connectToasts } = await import("@/lib/toast")
 const { useTagContacts } = await import("@/features/contact/queries")
 const { useYesNoChoice } = await import("@/features/fields/value")
 const { useDirectory } = await import("@/features/contact/directory")
@@ -170,15 +171,21 @@ test("the picked tags have a chip each and are checked in the filter", async () 
   assert.match(html, /<label[^>]*for="people-tag-tg_2"/)
 })
 
+async function bulkMenu(people: Contact[]) {
+  const selection = { count: people.length, has: () => true, stop: () => {} } as unknown as Selection
+  let menu: ReturnType<typeof usePeopleBulk>["menu"] = []
+  await render("/contacts", () => {
+    menu = usePeopleBulk(people, selection).menu
+    return null
+  })
+  return menu
+}
+
 test("a tag can be taken off only when somebody chosen carries one", async () => {
-  const bar = (tag_ids: string[]) => {
-    const people = [{ id: "ct_1", blocked: false, tag_ids } as unknown as Contact]
-    const selection = { count: 1, has: () => true, stop: () => {} } as unknown as Selection
-    return render("/contacts", () => h(PeopleBulk, { people, selection }))
-  }
-  const button = (html: string) => html.match(/<button[^>]*>(?:(?!<\/button>).)*Remove tag<\/button>/s)?.[0] ?? ""
-  assert.match(button(await bar([])), /^<button[^>]*disabled/)
-  assert.doesNotMatch(button(await bar(["tg_1"])), /^<button[^>]*disabled=/)
+  const ids = async (tag_ids: string[]) =>
+    (await bulkMenu([{ id: "ct_1", blocked: false, tag_ids } as unknown as Contact])).map((a) => a.id)
+  assert.ok(!(await ids([])).includes("people-bulk-untag"))
+  assert.ok((await ids(["tg_1"])).includes("people-bulk-untag"))
 })
 
 test("tags are changed for 100 people at a time", async () => {
@@ -193,15 +200,21 @@ test("tags are changed for 100 people at a time", async () => {
   assert.deepEqual(sent, [{ contact_ids: ids.slice(0, 100), add: ["tg_1"] }])
 })
 
-test("the selection bar says why more than 100 people cannot be exported", async () => {
-  const bar = (n: number) => {
+test("the selection menu says why more than 100 people cannot be exported", async () => {
+  const shown: string[] = []
+  const stop = connectToasts((text) => shown.push(text))
+  const exportFor = async (n: number) => {
     const people = Array.from(
       { length: n },
       (_, i) => ({ id: `ct_${i}`, blocked: false, tag_ids: [] as string[] }) as unknown as Contact
     )
-    const selection = { count: n, has: () => true, stop: () => {} } as unknown as Selection
-    return render("/contacts", () => h(PeopleBulk, { people, selection }))
+    shown.length = 0
+    requests.length = 0
+    ;(await bulkMenu(people)).find((a) => a.id === "people-bulk-export")?.run()
+    return [...shown]
   }
-  assert.match(await bar(101), />Select at most 100 people to export them</)
-  assert.doesNotMatch(await bar(100), /Select at most/)
+  assert.deepEqual(await exportFor(101), ["Select at most 100 people to export them"])
+  assert.equal(requests.length, 0)
+  assert.doesNotMatch((await exportFor(100)).join(" "), /Select at most/)
+  stop()
 })

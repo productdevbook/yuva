@@ -77,6 +77,7 @@ function DesignList() {
   })
   return (
     <Page
+      page="Designs"
       title={t`Designs`}
       note={t`How broadcasts and replies look in e-mail. Owners and admins edit them.`}
       scroller={scroller}
@@ -134,26 +135,15 @@ function DesignList() {
               onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
             />
             {designs.data && !designs.hasNextPage && (
-              <span className="text-[13px] text-ink-quiet tabular-nums">
-                {plural(found, { one: "# design", other: "# designs" })}
-              </span>
+              <span className="y-s13 y-q tabular-nums">{plural(found, { one: "# design", other: "# designs" })}</span>
             )}
             <ScopeChip />
           </ListTools>
           {selection.count > 0 && <ArchiveDesigns designs={rows} selection={selection} />}
           {designs.isPending ? (
-            <div className="p-4">
-              <DesignGridSkeleton />
-            </div>
+            <DesignGridSkeleton />
           ) : rows.length > 0 ? (
-            <div className="p-4">
-              <DesignGrid
-                rows={rows}
-                cursorId={cursorId}
-                selection={archived ? undefined : selection}
-                search={search}
-              />
-            </div>
+            <DesignGrid rows={rows} cursorId={cursorId} selection={archived ? undefined : selection} search={search} />
           ) : (
             <ListEmpty
               title={query ? <Trans>No design matches this search</Trans> : <Trans>No designs match.</Trans>}

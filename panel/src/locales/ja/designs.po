@@ -1041,6 +1041,7 @@ msgstr "PNG、JPEG、GIF、WebP で最大 10 MB。アップロードは幅最大
 msgid "Preferences link"
 msgstr "配信設定のリンク"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

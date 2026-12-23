@@ -1041,6 +1041,7 @@ msgstr "10 MB পর্যন্ত PNG, JPEG, GIF বা WebP। আপলো�
 msgid "Preferences link"
 msgstr "পছন্দের লিংক"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

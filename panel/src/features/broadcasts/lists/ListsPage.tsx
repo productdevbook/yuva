@@ -10,10 +10,9 @@ import { ListError } from "@/components/ListError"
 import { Page } from "@/components/Page"
 import { PanelDialog } from "@/components/PanelDialog"
 import { ScopeChip } from "@/components/ScopeChip"
+import { SheetPage } from "@/components/SheetPage"
 import { Button } from "@/components/ui/button"
-import { Box } from "@/features/broadcasts/Box"
 import { SENDERS } from "@/features/broadcasts/CampaignNav"
-import { LinkButton } from "@/components/LinkButton"
 import { ListsMonth } from "@/features/broadcasts/lists/ListsMonth"
 import { useScoped } from "@/features/broadcasts/useScoped"
 import { useSort } from "@/features/broadcasts/useSort"
@@ -80,7 +79,7 @@ export function ListsPage() {
   const lists = useLists(inbox, archived, tab === "status" ? "status" : "list")
   const inUse = useLists(inbox, false)
   const statusLists = useLists(inbox, false, "status")
-  const [layer, setLayer] = useState<"new" | "import" | null>(params.get("new") ? "new" : null)
+  const [layer, setLayer] = useState<"new" | "import" | "month" | null>(params.get("new") ? "new" : null)
   const scroller = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const items = lists.data?.pages.flatMap((p) => p.items) ?? []
@@ -161,8 +160,10 @@ export function ListsPage() {
       scroller={scroller}
       menu={[
         ...(mayImport ? [{ label: t`Import CSV`, onSelect: startImport }] : []),
+        ...(importable.length > 0 ? [{ label: t`Last 30 days`, onSelect: () => setLayer("month") }] : []),
         { label: t`Archived lists`, onSelect: () => set({ tab: "archived" }) },
       ]}
+      page="Lists"
       actions={
         canManage && (
           <Button onClick={() => setLayer("new")} title={`${t`New list`} (c)`}>
@@ -172,6 +173,28 @@ export function ListsPage() {
         )
       }
     >
+      {stuck && canManage && (
+        <div className="y-note">
+          <TriangleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+          <p className="y-grow">
+            <b>
+              <Trans>{stuck.name} cannot send confirmation e-mails</Trans>
+            </b>{" "}
+            <Trans>
+              It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a
+              welcome mail.
+            </Trans>{" "}
+            <Trans>Unconfirmed subscriptions are deleted after 30 days.</Trans>{" "}
+            <Link to={to(stuck.id, "settings")} className="y-lk">
+              <Trans>Pick a sender</Trans>
+            </Link>
+            {" · "}
+            <Link to={at(SENDERS)} className="y-lk">
+              <Trans>Senders</Trans>
+            </Link>
+          </p>
+        </div>
+      )}
       {lists.error && !lists.data ? (
         <ListError error={lists.error} onRetry={() => void lists.refetch()} />
       ) : (
@@ -282,40 +305,10 @@ export function ListsPage() {
           )}
         </ListFrame>
       )}
-      {tab === "lists" && importable.length > 0 && <ListsMonth lists={importable} />}
-      {stuck && canManage && (
-        <Box
-          tone="warn"
-          className="bg-warn/5"
-          foot={
-            <>
-              <span className="me-auto">
-                <Trans>Unconfirmed subscriptions are deleted after 30 days.</Trans>
-              </span>
-              <LinkButton to={to(stuck.id, "settings")}>
-                <Trans>Pick a sender</Trans>
-              </LinkButton>
-            </>
-          }
-        >
-          <div className="flex items-start gap-3 p-4 text-sm">
-            <TriangleAlertIcon className="mt-0.5 size-4 shrink-0 text-warn" />
-            <p className="flex flex-col gap-1">
-              <span className="font-medium">
-                <Trans>{stuck.name} cannot send confirmation e-mails</Trans>
-              </span>
-              <span className="text-muted-foreground">
-                <Trans>
-                  It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody
-                  gets a welcome mail.
-                </Trans>{" "}
-                <Link to={at(SENDERS)} className="underline underline-offset-4">
-                  <Trans>Senders</Trans>
-                </Link>
-              </span>
-            </p>
-          </div>
-        </Box>
+      {layer === "month" && (
+        <SheetPage title={<Trans>Last 30 days</Trans>} onClose={() => setLayer(null)}>
+          <ListsMonth lists={importable} />
+        </SheetPage>
       )}
       {layer === "new" && (
         <Suspense fallback={null}>

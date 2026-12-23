@@ -11,7 +11,7 @@ import type { Broadcast } from "@/lib/api"
 export const ASIDE_KEYS: DetailKey[] = ["lists", "from", "pace", "hours", "started", "finished"]
 const PEOPLE_KEYS: DetailKey[] = ["created", "scheduled", "test"]
 
-export function BroadcastAside({ b, all }: { b: Broadcast; all?: boolean }) {
+export function BroadcastAside({ b, all, rest }: { b: Broadcast; all?: boolean; rest?: boolean }) {
   const { t } = useLingui()
   const details = useDetails(b)
   const triggered = b.kind === "triggered"
@@ -21,7 +21,7 @@ export function BroadcastAside({ b, all }: { b: Broadcast; all?: boolean }) {
   const limits = useWorkspaceRates().data?.limits
   return (
     <>
-      {triggered ? (
+      {rest ? null : triggered ? (
         rows.map(([label, value]) => (
           <Side key={label} title={label}>
             <div className="wrap-anywhere">{value}</div>

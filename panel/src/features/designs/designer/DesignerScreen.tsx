@@ -6,7 +6,6 @@ import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { SheetPage } from "@/components/SheetPage"
-import { Alert, AlertDescription } from "@/components/ui/alert"
 import { useAutosave } from "@/features/designs/designer/autosave"
 import type { Boot } from "@/features/designs/designer/boot"
 import { Blocks } from "@/features/designs/designer/Blocks"
@@ -36,6 +35,7 @@ import { useIsMobile } from "@/hooks/use-mobile"
 import type { EmailDesign, EmailDesignIssue } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
+import { cn } from "@/lib/utils"
 import { useInboxes } from "@/lib/workspace"
 
 const ConflictDialog = lazy(() =>
@@ -134,12 +134,20 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
 
   return (
     <DesignerContext.Provider value={designer}>
-      <div className="flex min-h-0 flex-1 flex-col">
+      <div className="y-mn y-full flex min-h-0 flex-1 flex-col" data-page="Designer">
         <DragContext.Provider value={dragging.drag}>
           <DndContext {...dragging.handlers}>
-            <div className="flex min-h-0 flex-1">
+            <div
+              className={cn(
+                "y-dz y-v-c h-auto! min-h-0 flex-1 grid-rows-[minmax(0,1fr)] max-[760px]:flex! max-[760px]:flex-col",
+                (mode !== "edit" || phone) && "grid-cols-[minmax(0,1fr)]!"
+              )}
+            >
               {mode === "edit" && !phone && <Blocks list={palette} onAdd={add} />}
-              <main className="flex min-w-0 flex-1 flex-col">
+              <section
+                aria-label={t`Preview`}
+                className="y-mid max-[760px]:flex! max-[760px]:min-h-0 max-[760px]:flex-1"
+              >
                 <DesignerHeader
                   name={state.name}
                   onName={(name) => commit({ ...state, name }, "name")}
@@ -192,14 +200,14 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
                 />
                 <LanguageBar onEdit={readOnly || phone ? undefined : () => setPanel("languages")} />
                 {readOnly && (
-                  <Alert className="m-3 w-auto">
-                    <TriangleAlertIcon />
-                    <AlertDescription>
+                  <div className="y-note m-3">
+                    <TriangleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0" />
+                    <p>
                       <Trans>
                         A newer version of Yuva made this design. You can look at it here, but not change it.
                       </Trans>
-                    </AlertDescription>
-                  </Alert>
+                    </p>
+                  </div>
                 )}
                 {save.status === "invalid" && save.errors.length === 0 && (
                   <ErrorAlert error={save.problem} className="m-3 w-auto" />
@@ -217,12 +225,12 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
                 ) : mode === "edit" ? (
                   <>
                     {!readOnly && <TextTools owner={selected} />}
-                    <div className="min-h-0 flex-1 overflow-y-auto">
+                    <div className="y-canvas min-h-0 p-0!">
                       <Canvas />
                     </div>
                   </>
                 ) : (
-                  <div className="min-h-0 flex-1 overflow-y-auto">
+                  <div className="y-canvas min-h-0 p-0!">
                     <Preview
                       html={render.data?.html}
                       width={doc.theme.width}
@@ -233,20 +241,22 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
                     />
                   </div>
                 )}
-              </main>
+              </section>
               {mode === "edit" && !phone && (
-                <aside aria-label={t`Settings`} className="w-64 shrink-0 overflow-y-auto border-s lg:w-[300px]">
+                <aside aria-label={t`Settings`} className="y-props">
                   {block ? (
                     <BlockSettings key={`${block.id}${locale}`} block={block} />
                   ) : (
-                    <p className="px-4 py-8 text-center text-sm text-ink-quiet">
-                      <Trans>Select a block to edit it.</Trans>
-                    </p>
+                    <div className="y-empty">
+                      <p>
+                        <Trans>Select a block to edit it.</Trans>
+                      </p>
+                    </div>
                   )}
-                  <section aria-labelledby="designer-design" className="border-t">
-                    <h2 id="designer-design" className="flex h-12 items-center px-4 font-semibold">
+                  <section aria-labelledby="designer-design" className="y-sec">
+                    <h3 id="designer-design">
                       <Trans>Design</Trans>
-                    </h2>
+                    </h3>
                     <MailSettings state={state} onState={(s) => commit(s)} />
                   </section>
                 </aside>
