@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# inbox} few {# inboxuri} other {# de inboxuri}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# incident} few {# incidente} other {# de incidente}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# etichetă} few {# etichete} other {# de etichete}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {Ștergeți # mesaj în masă?} few {Ștergeți # mesaje
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Șterge # mesaj în masă} few {Șterge # mesaje în masă} other {Șterge # de mesaje în masă}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Ștergi # ciornă?} few {Ștergi # ciorne?} other {Ștergi # de ciorne?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Ștergi # monitor?} few {Ștergi # monitoare?} other {Ștergi # de monitoare?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} a fost aprobat"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Webhook {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, ultimele {days} zile"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Răspunsul lui {who} către {contact} nu a fost livrat"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Adaugă membru"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Adaugă monitor"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Toate"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "Certificat"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Certificatul expiră la {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Clienții o văd imediat pe pagină."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Clienții văd numele și culoarea produsului în chat, în aplicațiile tale și în e-mailuri."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Clienții văd aceste stări pe pagină. Un monitor schimbă singur starea componentei sale."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Clienții văd acest nume în chat, în aplicațiile tale și în e-mailuri."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Timp de funcționare zilnic"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Timp de funcționare zilnic, 30 de zile"
 
@@ -7651,7 +7629,6 @@ msgstr "Delegați"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Șterge…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Șters"
@@ -8416,7 +8392,6 @@ msgstr "Termină editarea"
 msgid "Double opt-in"
 msgstr "Dublă confirmare"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Căzut"
@@ -8514,6 +8489,10 @@ msgstr "Ciornă cu AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Ciorne"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Toate încercările eșuează din {since}; dacă tot eșuează, Yuva opr
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Toate încercările eșuează"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Toate componentele funcționează."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Are o conversație deschisă"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Are atașamente"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "nu au confirmat"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Nicio semnătură DKIM nu a trecut, deci mesajele în masă nu pot fi tr
 msgid "No DMARC record"
 msgstr "Fără înregistrare DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Nicio ciornă în așteptare"
@@ -14768,10 +14743,6 @@ msgstr "Niciun membru nu se potrivește."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Încă nu există mesaje"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Niciun monitor nu se potrivește filtrului."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Nefolosit"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Nu funcționează"
 
@@ -15551,10 +15521,6 @@ msgstr "Încă nu s-a întâmplat nimic."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Încă nu este nimic aici."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Nu e nimic aici."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "deschisă"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Deschis"
@@ -17136,10 +17101,6 @@ msgstr "Parolă setată"
 msgid "past"
 msgstr "depășit"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Trecute"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "După miezul nopții, se termină dimineața următoare; orele sunt în {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Plan"
 msgid "Plan maintenance"
 msgstr "Planifică mentenanța"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planificat"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Verificări recente"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Notificări recente"
 
@@ -19524,10 +19485,6 @@ msgstr "Țintele de timp de răspuns au fost depășite de {a} ori; înainte, de
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Timpi de răspuns"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Răspuns, 24 de ore"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Scurtați căutarea sau eliminați un filtru."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Arată"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (portul 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Stare"
@@ -22778,10 +22731,6 @@ msgstr "Abonații pot intra și ieși singuri din această listă"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Abonații își confirmă adresa prin e-mail înainte de a primi notificări."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Abonații își confirmă mai întâi adresa prin e-mail. Fiecare primește doar componentele pe care le-a ales."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "S-au înscris pe site-ul nostru și și-au confirmat adresa."
 msgid "They stop reading this mailbox at once."
 msgstr "Nu mai citesc această căsuță imediat."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Nu au fost afișate niciodată pe pagină."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Ei lucrează aici doar după ce se conectează prin furnizorul tău. Proprietarii sunt scutiți, așa că un furnizor defect nu te blochează niciodată."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Dezabonezi abonații selectați ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "dezabonat"
 
@@ -26946,7 +26890,6 @@ msgstr "Mesaj în masă fără titlu"
 msgid "Untitled conversation"
 msgstr "Conversație fără titlu"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Activ"
@@ -27897,7 +27840,6 @@ msgstr "Ce conține fiecare coloană"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Ce s-a întâmplat"
 

@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# εισερχόμενα} other {# εισερχόμενα}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# συμβάν} other {# συμβάντα}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# ετικέτα} other {# ετικέτες}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {Διαγραφή # μαζικής αποστολής;} 
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Διαγραφή # μαζικής αποστολής} other {Διαγραφή # μαζικών αποστολών}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Διαγραφή # πρόχειρου;} other {Διαγραφή # πρόχειρων;}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Διαγραφή # παρακολούθησης;} other {Διαγραφή # παρακολουθήσεων;}}"
@@ -1449,10 +1440,6 @@ msgstr "Το {name} εγκρίθηκε"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Webhook {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, τελευταίες {days} ημέρες"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Η απάντηση του/της {who} προς τον/την {contact} δεν παραδόθηκε"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Προσθήκη μέλους"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Προσθήκη παρακολούθησης"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Όλα"
 
@@ -5833,10 +5820,6 @@ msgstr "Κοιν."
 msgid "Certificate"
 msgstr "Πιστοποιητικό"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Το πιστοποιητικό λήγει στις {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Οι πελάτες το βλέπουν αμέσως στη σελίδα
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Οι πελάτες βλέπουν το όνομα και το χρώμα του προϊόντος στη συνομιλία, στις εφαρμογές σας και στα e-mail."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Οι πελάτες βλέπουν αυτές τις καταστάσεις στη σελίδα. Μια παρακολούθηση αλλάζει μόνη της την κατάσταση του στοιχείου της."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Οι πελάτες βλέπουν αυτό το όνομα στη συνομιλία, στις εφαρμογές σας και στα e-mail."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Ημερήσια διαθεσιμότητα"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Ημερήσια διαθεσιμότητα, 30 ημέρες"
 
@@ -7651,7 +7629,6 @@ msgstr "Εντεταλμένοι"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Διαγραφή…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Διαγράφηκε"
@@ -8416,7 +8392,6 @@ msgstr "Τέλος επεξεργασίας"
 msgid "Double opt-in"
 msgstr "Διπλή επιβεβαίωση"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Εκτός λειτουργίας"
@@ -8514,6 +8489,10 @@ msgstr "Πρόχειρο με ΤΝ"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Πρόχειρα"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Κάθε προσπάθεια αποτυγχάνει από {since}· α
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Κάθε προσπάθεια αποτυγχάνει"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Όλα τα στοιχεία λειτουργούν."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Έχει ανοιχτή συνομιλία"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Έχει συνημμένα"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "δεν έχουν επιβεβαιώσει"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Καμία υπογραφή DKIM δεν πέρασε, οπότε δεν 
 msgid "No DMARC record"
 msgstr "Καμία εγγραφή DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Κανένα πρόχειρο σε αναμονή"
@@ -14768,10 +14743,6 @@ msgstr "Κανένα μέλος δεν ταιριάζει."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Κανένα μήνυμα ακόμη"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Καμία παρακολούθηση δεν ταιριάζει με αυτό το φίλτρο."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Δεν χρησιμοποιείται"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Δεν λειτουργεί"
 
@@ -15551,10 +15521,6 @@ msgstr "Δεν έχει συμβεί τίποτα ακόμη."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Δεν υπάρχει τίποτα εδώ ακόμη."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Δεν υπάρχει τίποτα εδώ."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "ανοιχτό"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Ανοιχτό"
@@ -17136,10 +17101,6 @@ msgstr "Ο κωδικός ορίστηκε"
 msgid "past"
 msgstr "παρελθόν"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Παλαιότερα"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Μετά τα μεσάνυχτα λήγουν το επόμενο πρωί· οι ώρες είναι σε {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Πρόγραμμα"
 msgid "Plan maintenance"
 msgstr "Προγραμματισμός συντήρησης"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Προγραμματισμένο"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Πρόσφατοι έλεγχοι"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Πρόσφατες ειδοποιήσεις"
 
@@ -19524,10 +19485,6 @@ msgstr "Οι στόχοι χρόνου απάντησης παραβιάστηκ
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Χρόνοι απάντησης"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Απόκριση, 24 ώρες"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Συντομεύστε την αναζήτηση ή αφαιρέστε �
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Εμφάνιση"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (θύρα 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Κατάσταση"
@@ -22778,10 +22731,6 @@ msgstr "Οι συνδρομητές μπορούν να εγγραφούν κα�
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Οι συνδρομητές επιβεβαιώνουν τη διεύθυνσή τους μέσω e-mail πριν λάβουν ειδοποιήσεις."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Οι συνδρομητές επιβεβαιώνουν πρώτα τη διεύθυνσή τους με e-mail. Ο καθένας λαμβάνει μόνο τα στοιχεία που επέλεξε."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "Εγγράφηκαν στον ιστότοπό μας και επιβε�
 msgid "They stop reading this mailbox at once."
 msgstr "Σταματούν να διαβάζουν αυτό το γραμματοκιβώτιο αμέσως."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Δεν εμφανίστηκαν ποτέ στη σελίδα."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Εργάζονται εδώ μόνο αφού συνδεθούν μέσω του παρόχου σας. Οι ιδιοκτήτες εξαιρούνται, ώστε ένας πάροχος που δεν λειτουργεί να μη σας κλειδώσει ποτέ έξω."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Κατάργηση συνδρομής των επιλεγμένων συνδρομητών ({n});"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "διέγραψε την εγγραφή"
 
@@ -26946,7 +26890,6 @@ msgstr "Μαζική αποστολή χωρίς τίτλο"
 msgid "Untitled conversation"
 msgstr "Συνομιλία χωρίς τίτλο"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Σε λειτουργία"
@@ -27897,7 +27840,6 @@ msgstr "Τι περιέχει κάθε στήλη"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Τι συνέβη"
 

@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# इनबॉक्स}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# घटना} other {# घटना}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# लेबल} other {# लेबल}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {# ब्रॉडकास्ट हटवायचे?
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {# ब्रॉडकास्ट हटवा} other {# ब्रॉडकास्ट हटवा}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {# मसुदा हटवायचा?} other {# मसुदे हटवायचे?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {# मॉनिटर हटवायचा?} other {# मॉनिटर हटवायचे?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} मंजूर झाले"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "{name} वेबहूक"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, गेले {days} दिवस"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{contact} ला {who} चे उत्तर पोहोचले नाही"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "सदस्य जोडा"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "मॉनिटर जोडा"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "सर्व"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "प्रमाणपत्र"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "प्रमाणपत्र {date} रोजी संपते"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "ग्राहकांना ते पेजवर लगेच द�
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "ग्राहकांना चॅटमध्ये, तुमच्या अॅप्समध्ये आणि ईमेलवर उत्पादनाचे नाव आणि रंग दिसतो."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "ग्राहकांना पेजवर ही स्थिती दिसते. मॉनिटर त्याच्या घटकाची स्थिती स्वतः बदलतो."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "ग्राहक हे नाव चॅटमध्ये, तुमच्या ॲप्समध्ये आणि ई-मेलवर पाहतात."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "दैनिक अपटाइम"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "दैनिक अपटाइम, ३० दिवस"
 
@@ -7651,7 +7629,6 @@ msgstr "प्रतिनिधी"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "हटवा…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "हटवले"
@@ -8416,7 +8392,6 @@ msgstr "संपादन पूर्ण करा"
 msgid "Double opt-in"
 msgstr "डबल ऑप्ट-इन"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "बंद"
@@ -8514,6 +8489,10 @@ msgstr "AI ने ड्राफ्ट"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "ड्राफ्ट"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "{since} पासून प्रत्येक प्रयत्न �
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "प्रत्येक प्रयत्न अयशस्वी होत आहे"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "प्रत्येक घटक काम करतो."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "खुले संभाषण आहे"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "अटॅचमेंट आहेत"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "पुष्टी केलेली नाही"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "कोणतेही DKIM सिग्नेचर पास झाल�
 msgid "No DMARC record"
 msgstr "DMARC रेकॉर्ड नाही"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "कोणतेही ड्राफ्ट प्रतीक्षेत नाहीत"
@@ -14768,10 +14743,6 @@ msgstr "कोणताही सदस्य जुळत नाही."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "अजून संदेश नाहीत"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "या फिल्टरशी जुळणारा कोणताही मॉनिटर नाही."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "वापरले जात नाही"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "काम करत नाही"
 
@@ -15551,10 +15521,6 @@ msgstr "अजून काहीही झालेले नाही."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "इथे अजून काहीही नाही."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "इथे काहीच नाही."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "खुले"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "उघडा"
@@ -17136,10 +17101,6 @@ msgstr "पासवर्ड सेट केला"
 msgid "past"
 msgstr "भूतकाळ"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "मागील"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "मध्यरात्रीनंतरच्या वेळा दुसऱ्या दिवशी सकाळी संपतात; वेळा {zoneName} मध्ये आहेत."
@@ -17784,7 +17745,6 @@ msgstr "प्लॅन"
 msgid "Plan maintenance"
 msgstr "देखभालीचे नियोजन करा"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planned"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "अलीकडील तपासण्या"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "अलीकडील सूचना"
 
@@ -19524,10 +19485,6 @@ msgstr "उत्तराच्या वेळेची लक्ष्ये 
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "उत्तराच्या वेळा"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "प्रतिसाद, 24 तास"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "शोध लहान करा किंवा एखादा फि�
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "दाखवा"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (पोर्ट 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "अवस्था"
@@ -22778,10 +22731,6 @@ msgstr "सबस्क्रायबर स्वतः या लिस्ट
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "सूचना मिळण्यापूर्वी सबस्क्रायबर मेलद्वारे त्यांच्या पत्त्याची पुष्टी करतात."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "सबस्क्रायबर आधी मेलने त्यांचा पत्ता पुष्टी करतात. प्रत्येकाला फक्त त्याने निवडलेले घटक मिळतात."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "त्यांनी आमच्या वेबसाइटवर स
 msgid "They stop reading this mailbox at once."
 msgstr "ते हा मेलबॉक्स वाचणे लगेच थांबवतात."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "ते पेजवर कधीच दाखवले गेले नाहीत."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "ते तुमच्या प्रोव्हायडरद्वारे साइन इन केल्यावरच येथे काम करतात. मालकांना सूट आहे, त्यामुळे बिघडलेला प्रोव्हायडर तुम्हाला कधीही बाहेर काढत नाही."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "निवडलेल्या सदस्यांचे ({n}) सदस्यत्व रद्द करायचे?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "सबस्क्रिप्शन रद्द केले"
 
@@ -26946,7 +26890,6 @@ msgstr "शीर्षकहीन ब्रॉडकास्ट"
 msgid "Untitled conversation"
 msgstr "शीर्षकहीन संभाषण"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "चालू"
@@ -27897,7 +27840,6 @@ msgstr "प्रत्येक कॉलममध्ये काय आहे
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "काय झाले"
 

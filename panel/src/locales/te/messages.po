@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# ఇన్‌బాక్స్} other {# ఇన్‌బాక్స్‌లు}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# సంఘటన} other {# సంఘటనలు}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# లేబుల్} other {# లేబుల్‌లు}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {# బ్రాడ్‌కాస్ట్‌ను త�
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {# బ్రాడ్‌కాస్ట్‌ను తొలగించు} other {# బ్రాడ్‌కాస్ట్‌లను తొలగించు}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {# డ్రాఫ్ట్‌ను తొలగించాలా?} other {# డ్రాఫ్ట్‌లను తొలగించాలా?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {# మానిటర్‌ను తొలగించాలా?} other {# మానిటర్లను తొలగించాలా?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} ఆమోదించబడింది"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "{name} వెబ్‌హుక్"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, గత {days} రోజులు"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{contact}కు {who} ఇచ్చిన జవాబు చేరలేదు"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "సభ్యుడిని జోడించండి"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "మానిటర్ జోడించండి"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "అన్నీ"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "సర్టిఫికేట్"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "సర్టిఫికెట్ {date}న ముగుస్తుంది"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "కస్టమర్లు పేజీలో వెంటనే చూ
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "కస్టమర్‌లు ఉత్పత్తి పేరు మరియు రంగును చాట్‌లో, మీ యాప్‌లలో మరియు ఇ-మెయిల్‌లలో చూస్తారు."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "కస్టమర్‌లు ఈ స్థితులను పేజీలో చూస్తారు. మానిటర్ దాని భాగం స్థితిని తనంతట తానే మారుస్తుంది."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "కస్టమర్‌లు ఈ పేరును చాట్‌లో, మీ యాప్‌లలో మరియు ఇమెయిల్‌లపై చూస్తారు."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "రోజువారీ అప్‌టైమ్"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "రోజువారీ అప్‌టైమ్, 30 రోజులు"
 
@@ -7651,7 +7629,6 @@ msgstr "ప్రతినిధులు"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "తొలగించండి…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "తొలగించబడింది"
@@ -8416,7 +8392,6 @@ msgstr "సవరణ ముగించండి"
 msgid "Double opt-in"
 msgstr "డబుల్ ఆప్ట్-ఇన్"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "నిలిచిపోయింది"
@@ -8514,6 +8489,10 @@ msgstr "AIతో డ్రాఫ్ట్"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "డ్రాఫ్ట్‌లు"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "{since} నుండి ప్రతి ప్రయత్నం వి�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "ప్రతి ప్రయత్నం విఫలమవుతోంది"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "ప్రతి భాగం పనిచేస్తోంది."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "తెరిచి ఉన్న సంభాషణ ఉంది"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "అటాచ్‌మెంట్‌లు ఉన్నాయి"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "నిర్ధారించలేదు"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "ఏ DKIM సంతకం పాస్ కాలేదు, కాబట�
 msgid "No DMARC record"
 msgstr "DMARC రికార్డ్ లేదు"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "వేచి ఉన్న డ్రాఫ్ట్‌లు లేవు"
@@ -14768,10 +14743,6 @@ msgstr "ఏ సభ్యుడూ సరిపోలలేదు."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "ఇంకా సందేశాలు లేవు"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "ఈ ఫిల్టర్‌కు సరిపోలే మానిటర్ లేదు."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "వాడటం లేదు"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "పనిచేయడం లేదు"
 
@@ -15551,10 +15521,6 @@ msgstr "ఇంకా ఏదీ జరగలేదు."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "ఇక్కడ ఇంకా ఏదీ లేదు."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "ఇక్కడ ఏమీ లేదు."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "తెరిచినవి"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "తెరవండి"
@@ -17136,10 +17101,6 @@ msgstr "పాస్‌వర్డ్ సెట్ చేయబడింది"
 msgid "past"
 msgstr "గతం"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "గత"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "అర్ధరాత్రి దాటితే, అవి మరుసటి ఉదయం ముగుస్తాయి; సమయాలు {zoneName}లో ఉన్నాయి."
@@ -17784,7 +17745,6 @@ msgstr "ప్లాన్"
 msgid "Plan maintenance"
 msgstr "నిర్వహణను ప్లాన్ చేయండి"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planned"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "ఇటీవలి తనిఖీలు"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "ఇటీవలి నోటీసులు"
 
@@ -19524,10 +19485,6 @@ msgstr "జవాబు సమయ లక్ష్యాలు {a} సార్�
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "జవాబు సమయాలు"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "ప్రతిస్పందన, 24 గంటలు"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "శోధనను చిన్నది చేయండి లేదా
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "చూపండి"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (పోర్ట్ 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "స్థితి"
@@ -22778,10 +22731,6 @@ msgstr "సబ్‌స్క్రైబర్లు స్వయంగా ఈ 
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "సబ్‌స్క్రైబర్‌లు నోటీసులు అందుకునే ముందు మెయిల్ ద్వారా తమ చిరునామాను నిర్ధారించాలి."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "సబ్‌స్క్రైబర్‌లు ముందు మెయిల్ ద్వారా తమ చిరునామాను నిర్ధారిస్తారు. ప్రతి ఒక్కరికి వారు ఎంచుకున్న భాగాలు మాత్రమే వస్తాయి."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "వారు మా వెబ్‌సైట్‌లో సైన్ �
 msgid "They stop reading this mailbox at once."
 msgstr "వారు వెంటనే ఈ మెయిల్‌బాక్స్ చదవడం ఆపేస్తారు."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "అవి పేజీలో ఎప్పుడూ చూపబడలేదు."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "మీ ప్రొవైడర్ ద్వారా సైన్ ఇన్ అయిన తర్వాత మాత్రమే వారు ఇక్కడ పని చేస్తారు. యజమానులకు మినహాయింపు ఉంది, కాబట్టి చెడిపోయిన ప్రొవైడర్ మిమ్మల్ని ఎప్పుడూ లాక్ చేయదు."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "ఎంచుకున్న చందాదారుల ({n}) చందాను రద్దు చేయాలా?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "సబ్‌స్క్రిప్షన్ రద్దు చేశారు"
 
@@ -26946,7 +26890,6 @@ msgstr "పేరులేని బ్రాడ్‌కాస్ట్"
 msgid "Untitled conversation"
 msgstr "శీర్షిక లేని సంభాషణ"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "పనిచేస్తోంది"
@@ -27897,7 +27840,6 @@ msgstr "ప్రతి నిలువు వరుస కలిగి ఉన�
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "ఏమి జరిగింది"
 

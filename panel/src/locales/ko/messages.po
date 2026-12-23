@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {받은편지함 #개}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, other {인시던트 #건}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {레이블 #개}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, other {일괄 발송 #건을 삭제할까요?}}"
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, other {일괄 발송 #건 삭제}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, other {초안 #개를 삭제할까요?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, other {모니터 #개를 삭제할까요?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} 승인됨"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "{name} 웹훅"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, 최근 {days}일"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{who}님이 {contact}님에게 보낸 답장이 전달되지 않았습니다"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "멤버 추가"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "모니터 추가"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "전체"
 
@@ -5833,10 +5820,6 @@ msgstr "참조"
 msgid "Certificate"
 msgstr "인증서"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "인증서 만료: {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "고객에게는 페이지에 즉시 표시됩니다."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "고객은 채팅, 앱, 이메일에서 제품의 이름과 색상을 보게 됩니다."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "고객은 페이지에서 이 상태를 보게 됩니다. 모니터는 구성 요소의 상태를 자동으로 변경합니다."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "고객은 채팅, 앱, 이메일에서 이 이름을 봅니다."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "일일 가동률"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "일일 가동률, 30일"
 
@@ -7651,7 +7629,6 @@ msgstr "대리인"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "삭제…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "삭제됨"
@@ -8416,7 +8392,6 @@ msgstr "편집 마치기"
 msgid "Double opt-in"
 msgstr "이중 옵트인"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "다운"
@@ -8514,6 +8489,10 @@ msgstr "AI로 초안 작성"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "초안"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "{since}부터 모든 시도가 실패했습니다. 계속 실패하면 Y
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "모든 시도가 실패하고 있습니다"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "모든 구성 요소가 정상입니다."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "열린 대화 있음"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "첨부 파일 있음"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "확인하지 않음"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "통과한 DKIM 서명이 없어 일괄 발송을 보낼 수 없습니다
 msgid "No DMARC record"
 msgstr "DMARC 레코드 없음"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "대기 중인 초안이 없습니다"
@@ -14768,10 +14743,6 @@ msgstr "일치하는 멤버가 없습니다."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "이 필터와 일치하는 모니터가 없습니다."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "사용 안 함"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "작동하지 않음"
 
@@ -15551,10 +15521,6 @@ msgstr "아직 아무 일도 일어나지 않았습니다."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "아직 여기에 아무것도 없습니다."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "여기에 아무것도 없습니다."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "열림"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "열림"
@@ -17136,10 +17101,6 @@ msgstr "비밀번호를 설정했습니다"
 msgid "past"
 msgstr "지남"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "지난 항목"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "자정이 지나면 다음 날 아침에 종료되며, 시간은 {zoneName} 기준입니다."
@@ -17784,7 +17745,6 @@ msgstr "플랜"
 msgid "Plan maintenance"
 msgstr "점검 계획"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "계획됨"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "최근 확인"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "최근 공지"
 
@@ -19524,10 +19485,6 @@ msgstr "응답 시간 목표를 {a}회 초과했습니다. 이전은 {b}회입�
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "응답 시간"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "응답, 24시간"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "검색어를 줄이거나 필터를 하나 지우세요."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "보기"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS(포트 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "상태"
@@ -22778,10 +22731,6 @@ msgstr "구독자가 직접 이 리스트에 가입하고 나갈 수 있습니�
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "구독자는 알림을 받기 전에 메일로 주소를 확인합니다."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "구독자는 먼저 메일로 주소를 확인합니다. 각자 선택한 구성 요소만 받습니다."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "우리 웹사이트에서 가입하고 주소를 확인했습니다."
 msgid "They stop reading this mailbox at once."
 msgstr "이 메일함을 즉시 읽을 수 없게 됩니다."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "페이지에 한 번도 표시되지 않았습니다."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "제공업체를 통해 로그인한 후에만 여기서 작업할 수 있습니다. 소유자는 예외이므로 제공업체에 문제가 있어도 잠기지 않습니다."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "선택한 구독자({n})의 구독을 해지할까요?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "구독 취소함"
 
@@ -26946,7 +26890,6 @@ msgstr "제목 없는 일괄 발송"
 msgid "Untitled conversation"
 msgstr "제목 없는 대화"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "업"
@@ -27897,7 +27840,6 @@ msgstr "각 열에 들어 있는 것"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "일어난 일"
 

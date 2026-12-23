@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# hộp thư}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, other {# sự cố}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {# nhãn}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, other {Xóa # thư hàng loạt?}}"
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, other {Xóa # thư hàng loạt}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, other {Xóa # bản nháp?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, other {Xóa # trình giám sát?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} đã được duyệt"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Webhook {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, {days} ngày qua"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Phản hồi của {who} cho {contact} không đến được nơi nhận"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Thêm thành viên"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Thêm trình giám sát"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Tất cả"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "Chứng chỉ"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Chứng chỉ hết hạn {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Khách hàng thấy ngay trên trang."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Khách hàng thấy tên và màu của sản phẩm trong chat, trong ứng dụng và e-mail của bạn."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Khách hàng thấy các trạng thái này trên trang. Bộ giám sát tự đổi trạng thái của thành phần của nó."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Khách hàng thấy tên này trong chat, trong ứng dụng của bạn và trên email."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Thời gian hoạt động hằng ngày"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Thời gian hoạt động hằng ngày, 30 ngày"
 
@@ -7651,7 +7629,6 @@ msgstr "Người được ủy quyền"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Xóa…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Đã xóa"
@@ -8416,7 +8392,6 @@ msgstr "Xong chỉnh sửa"
 msgid "Double opt-in"
 msgstr "Xác nhận kép"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Ngừng hoạt động"
@@ -8514,6 +8489,10 @@ msgstr "Soạn nháp bằng AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Bản nháp"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Mọi lần thử đều lỗi từ {since}; nếu tiếp tục lỗi, Y
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Mọi lần thử đều lỗi"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Mọi thành phần đều hoạt động."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Có cuộc trò chuyện đang mở"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Có tệp đính kèm"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "chưa xác nhận"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Không có chữ ký DKIM nào đạt, nên không thể gửi thư hàn
 msgid "No DMARC record"
 msgstr "Không có bản ghi DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Không có bản nháp nào đang chờ"
@@ -14768,10 +14743,6 @@ msgstr "Không có thành viên nào khớp."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Chưa có tin nhắn"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Không có trình giám sát nào khớp bộ lọc này."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Không dùng"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Không hoạt động"
 
@@ -15551,10 +15521,6 @@ msgstr "Chưa có gì xảy ra."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Chưa có gì ở đây."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Không có gì ở đây."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "đang mở"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Mở"
@@ -17136,10 +17101,6 @@ msgstr "Đã đặt mật khẩu"
 msgid "past"
 msgstr "đã qua"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Đã qua"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Qua nửa đêm, chúng kết thúc vào sáng hôm sau; giờ theo {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Gói"
 msgid "Plan maintenance"
 msgstr "Lên lịch bảo trì"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Đã lên kế hoạch"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Các lần kiểm tra gần đây"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Thông báo gần đây"
 
@@ -19524,10 +19485,6 @@ msgstr "Mục tiêu thời gian phản hồi bị vi phạm {a} lần; trước 
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Thời gian phản hồi"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Phản hồi, 24 giờ"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Rút ngắn tìm kiếm hoặc bỏ một bộ lọc."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Hiện"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (cổng 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Trạng thái"
@@ -22778,10 +22731,6 @@ msgstr "Người đăng ký có thể tự tham gia và rời danh sách này"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Người đăng ký xác nhận địa chỉ qua thư trước khi nhận thông báo."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Người đăng ký xác nhận địa chỉ qua thư trước. Mỗi người chỉ nhận các thành phần họ đã chọn."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "Họ đã đăng ký trên trang web của chúng tôi và xác nhận �
 msgid "They stop reading this mailbox at once."
 msgstr "Họ ngừng đọc hộp thư này ngay lập tức."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Chúng chưa bao giờ được hiển thị trên trang."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Họ chỉ làm việc ở đây sau khi đăng nhập qua nhà cung cấp của bạn. Chủ sở hữu được miễn, nên nhà cung cấp hỏng không bao giờ khóa bạn ra ngoài."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Hủy đăng ký của các người đăng ký đã chọn ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "đã hủy đăng ký"
 
@@ -26946,7 +26890,6 @@ msgstr "Thư hàng loạt chưa có tiêu đề"
 msgid "Untitled conversation"
 msgstr "Cuộc trò chuyện chưa đặt tên"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Hoạt động"
@@ -27897,7 +27840,6 @@ msgstr "Mỗi cột chứa gì"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Đã xảy ra gì"
 

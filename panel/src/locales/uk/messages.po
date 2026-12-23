@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# скринька} few {# скриньки} many {# скриньок} other {# скриньки}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# інцидент} few {# інциденти} many {# інцидентів} other {# інциденту}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# мітка} few {# мітки} many {# міток} other {# мітки}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {Видалити # розсилку?} few {Видали
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Видалити # розсилку} few {Видалити # розсилки} many {Видалити # розсилок} other {Видалити # розсилки}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Видалити # чернетку?} few {Видалити # чернетки?} many {Видалити # чернеток?} other {Видалити # чернетки?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Видалити # монітор?} few {Видалити # монітори?} many {Видалити # моніторів?} other {Видалити # монітора?}}"
@@ -1449,10 +1440,6 @@ msgstr "Схвалено: {name}"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Вебхук {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, останні {days} дн."
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Відповідь для {contact}, яку написав(ла) {who}, не доставлено"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Додати учасника"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Додати монітор"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Усі"
 
@@ -5833,10 +5820,6 @@ msgstr "Копія"
 msgid "Certificate"
 msgstr "Сертифікат"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Сертифікат спливає {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Клієнти бачать це на сторінці одразу."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Клієнти бачать назву та колір продукту в чаті, у ваших застосунках і в листах."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Клієнти бачать ці стани на сторінці. Монітор сам змінює стан свого компонента."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Клієнти бачать цю назву в чаті, у ваших застосунках і в листах."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Щоденна доступність"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Щоденна доступність, 30 днів"
 
@@ -7651,7 +7629,6 @@ msgstr "Делеговані"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Видалити…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Видалено"
@@ -8416,7 +8392,6 @@ msgstr "Завершити редагування"
 msgid "Double opt-in"
 msgstr "Подвійне підтвердження"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Не працює"
@@ -8514,6 +8489,10 @@ msgstr "Чернетка з ШІ"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Чернетки"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Усі спроби завершилися помилкою з {since}; 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Усі спроби завершуються помилкою"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Усі компоненти працюють."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Є відкрита розмова"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Є вкладення"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "не підтвердили"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Жоден підпис DKIM не пройшов, тож розсилк�
 msgid "No DMARC record"
 msgstr "Немає запису DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Немає чернеток в очікуванні"
@@ -14768,10 +14743,6 @@ msgstr "Немає відповідних учасників."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Повідомлень поки немає"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Жоден монітор не відповідає фільтру."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Не використовується"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Не працює"
 
@@ -15551,10 +15521,6 @@ msgstr "Поки нічого не сталося."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Тут поки нічого немає."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Тут нічого немає."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "відкрито"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Відкрито"
@@ -17136,10 +17101,6 @@ msgstr "Пароль задано"
 msgid "past"
 msgstr "минуле"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Минулі"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Після опівночі вони закінчуються наступного ранку; час указано в {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Тариф"
 msgid "Plan maintenance"
 msgstr "Запланувати обслуговування"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Заплановано"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Останні перевірки"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Нещодавні сповіщення"
 
@@ -19524,10 +19485,6 @@ msgstr "Цілі щодо часу відповіді порушено {a} ра�
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Час відповіді"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Відповідь, 24 години"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Скоротіть запит або приберіть фільтр."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Показати"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (порт 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Стан"
@@ -22778,10 +22731,6 @@ msgstr "Підписники можуть самі приєднуватися д
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Підписники підтверджують адресу листом, перш ніж отримувати сповіщення."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Підписники спочатку підтверджують адресу поштою. Кожен отримує лише вибрані ним компоненти."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "Вони зареєструвалися на нашому сайті й 
 msgid "They stop reading this mailbox at once."
 msgstr "Вони одразу перестають читати цю скриньку."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Їх ніколи не показували на сторінці."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Тут вони працюють лише після входу через вашого провайдера. Власники звільнені, тому зламаний провайдер ніколи не заблокує вас."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Відписати вибраних підписників ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "відписаний(-на)"
 
@@ -26946,7 +26890,6 @@ msgstr "Розсилка без назви"
 msgid "Untitled conversation"
 msgstr "Розмова без назви"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Працює"
@@ -27897,7 +27840,6 @@ msgstr "Що містить кожен стовпець"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Що сталося"
 

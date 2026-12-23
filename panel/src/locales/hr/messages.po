@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# pretinac} few {# pretinca} other {# pretinaca}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# incident} few {# incidenta} other {# incidenata}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# oznaka} few {# oznake} other {# oznaka}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {Izbrisati # masovnu poruku?} few {Izbrisati # masovne p
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Izbriši # masovnu poruku} few {Izbriši # masovne poruke} other {Izbriši # masovnih poruka}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Izbrisati # skicu?} few {Izbrisati # skice?} other {Izbrisati # skica?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Izbrisati # monitor?} few {Izbrisati # monitora?} other {Izbrisati # monitora?}}"
@@ -1449,10 +1440,6 @@ msgstr "Odobreno: {name}"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Webhook {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, zadnjih {days} dana"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Odgovor za {contact} koji je poslao/la {who} nije isporučen"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Dodaj člana"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Dodaj monitor"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Sve"
 
@@ -5833,10 +5820,6 @@ msgstr "Kopija"
 msgid "Certificate"
 msgstr "Certifikat"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Certifikat istječe {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Korisnici to odmah vide na stranici."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Klijenti vide naziv i boju proizvoda u chatu, u vašim aplikacijama i u e-porukama."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Klijenti vide ova stanja na stranici. Monitor sam mijenja stanje svoje komponente."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Klijenti vide ovo ime u chatu, u vašim aplikacijama i u e-porukama."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Dnevna dostupnost"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Dnevna dostupnost, 30 dana"
 
@@ -7651,7 +7629,6 @@ msgstr "Opunomoćenici"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Izbriši…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Izbrisano"
@@ -8416,7 +8392,6 @@ msgstr "Završi uređivanje"
 msgid "Double opt-in"
 msgstr "Dvostruka potvrda"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Ne radi"
@@ -8514,6 +8489,10 @@ msgstr "Skica s AI-jem"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Skice"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Svi pokušaji ne uspijevaju od {since}; ako se tako nastavi, Yuva isklju
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Svi pokušaji ne uspijevaju"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Sve komponente rade."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Ima otvoren razgovor"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Ima privitke"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "nisu potvrdili"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Nijedan DKIM potpis nije prošao pa se masovne poruke ne mogu slati. Pos
 msgid "No DMARC record"
 msgstr "Nema DMARC zapisa"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Nema skica na čekanju"
@@ -14768,10 +14743,6 @@ msgstr "Nijedan član ne odgovara."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Još nema poruka"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Nijedan monitor ne odgovara filtru."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Ne koristi se"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Ne radi"
 
@@ -15551,10 +15521,6 @@ msgstr "Još se ništa nije dogodilo."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Ovdje još nema ničega."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Ovdje nema ničega."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "otvoreno"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Otvoreno"
@@ -17136,10 +17101,6 @@ msgstr "Lozinka postavljena"
 msgid "past"
 msgstr "prošlost"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Prošli"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Nakon ponoći završavaju sljedeće jutro; vremena su u {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Paket"
 msgid "Plan maintenance"
 msgstr "Planiraj održavanje"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planirano"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Nedavne provjere"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Nedavne obavijesti"
 
@@ -19524,10 +19485,6 @@ msgstr "Ciljevi vremena odgovora prekršeni su {a} puta; prije {b}."
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Vremena odgovora"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Odgovor, 24 sata"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Skratite pretragu ili uklonite filtar."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Prikaži"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (port 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Stanje"
@@ -22778,10 +22731,6 @@ msgstr "Pretplatnici se sami mogu pridružiti ovom popisu i napustiti ga"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Pretplatnici potvrđuju adresu e-poštom prije nego počnu primati obavijesti."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Pretplatnici prvo potvrđuju adresu e-poštom. Svatko dobiva samo komponente koje je odabrao."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "Registrirali su se na našem web-mjestu i potvrdili svoju adresu."
 msgid "They stop reading this mailbox at once."
 msgstr "Odmah prestaju čitati ovaj sandučić."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Nikad nisu prikazani na stranici."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Ovdje rade tek nakon prijave putem vašeg pružatelja. Vlasnici su izuzeti pa vas pokvareni pružatelj nikad ne zaključava."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Odjaviti odabrane pretplatnike ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "odjavljen"
 
@@ -26946,7 +26890,6 @@ msgstr "Masovna poruka bez naslova"
 msgid "Untitled conversation"
 msgstr "Razgovor bez naslova"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Radi"
@@ -27897,7 +27840,6 @@ msgstr "Što svaki stupac sadrži"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Što se dogodilo"
 

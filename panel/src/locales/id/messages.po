@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# kotak masuk}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, other {# insiden}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {# label}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, other {Hapus # siaran massal?}}"
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, other {Hapus # siaran massal}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, other {Hapus # draf?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, other {Hapus # monitor?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} telah disetujui"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Webhook {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, {days} hari terakhir"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Balasan {who} ke {contact} tidak sampai"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Tambah anggota"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Tambah monitor"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Semua"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "Sertifikat"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Sertifikat berakhir {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Pelanggan langsung melihatnya di halaman."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Pelanggan melihat nama dan warna produk di chat, di aplikasi Anda, dan di e-mail."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Pelanggan melihat status ini di halaman. Monitor mengubah status komponennya sendiri."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Pelanggan melihat nama ini di obrolan, di aplikasi Anda, dan di email."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Uptime harian"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Uptime harian, 30 hari"
 
@@ -7651,7 +7629,6 @@ msgstr "Delegasi"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Hapus…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Dihapus"
@@ -8416,7 +8392,6 @@ msgstr "Selesai mengedit"
 msgid "Double opt-in"
 msgstr "Opt-in ganda"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Mati"
@@ -8514,6 +8489,10 @@ msgstr "Draf dengan AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Draf"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Setiap percobaan gagal sejak {since}; jika terus gagal, Yuva menonaktifk
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Setiap percobaan gagal"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Semua komponen berfungsi."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Punya percakapan terbuka"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Memiliki lampiran"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "belum mengonfirmasi"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Tidak ada tanda tangan DKIM yang lulus, sehingga siaran massal tidak dap
 msgid "No DMARC record"
 msgstr "Tidak ada rekaman DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Tidak ada draf yang menunggu"
@@ -14768,10 +14743,6 @@ msgstr "Tidak ada anggota yang cocok."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Belum ada pesan"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Tidak ada monitor yang cocok dengan filter ini."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Tidak dipakai"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Tidak berfungsi"
 
@@ -15551,10 +15521,6 @@ msgstr "Belum ada yang terjadi."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Belum ada apa pun di sini."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Tidak ada apa-apa di sini."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "terbuka"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Terbuka"
@@ -17136,10 +17101,6 @@ msgstr "Kata sandi diatur"
 msgid "past"
 msgstr "lewat"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Lampau"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Lewat tengah malam, berakhir keesokan paginya; waktu dalam {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Paket"
 msgid "Plan maintenance"
 msgstr "Rencanakan pemeliharaan"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Direncanakan"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Pemeriksaan terbaru"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Pemberitahuan terbaru"
 
@@ -19524,10 +19485,6 @@ msgstr "Target waktu respons terlewat {a} kali; sebelumnya {b}."
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Waktu respons"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Respons, 24 jam"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Persingkat pencarian atau hapus sebuah filter."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Tampilkan"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (port 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Status"
@@ -22778,10 +22731,6 @@ msgstr "Pelanggan dapat bergabung dan keluar dari milis ini sendiri"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Pelanggan mengonfirmasi alamatnya lewat email sebelum menerima pemberitahuan."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Pelanggan mengonfirmasi alamatnya lewat e-mail dulu. Setiap orang hanya menerima komponen yang dipilihnya."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "Mereka mendaftar di situs web kami dan mengonfirmasi alamat mereka."
 msgid "They stop reading this mailbox at once."
 msgstr "Mereka langsung berhenti membaca kotak surat ini."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Tidak pernah ditampilkan di halaman."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Hanya bekerja di sini setelah masuk lewat penyedia Anda. Pemilik dikecualikan, sehingga penyedia yang rusak tidak pernah mengunci Anda."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Berhentikan langganan pelanggan yang dipilih ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "berhenti berlangganan"
 
@@ -26946,7 +26890,6 @@ msgstr "Siaran tanpa judul"
 msgid "Untitled conversation"
 msgstr "Percakapan tanpa judul"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Aktif"
@@ -27897,7 +27840,6 @@ msgstr "Isi setiap kolom"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Apa yang terjadi"
 

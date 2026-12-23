@@ -1,7 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleCheckIcon, TriangleAlertIcon, WrenchIcon } from "lucide-react"
 
-import { Box } from "@/components/Box"
 import { LinkButton } from "@/components/LinkButton"
 import { useGo } from "@/features/public/useGo"
 import { IncidentState, startOf } from "@/features/status/IncidentState"
@@ -21,17 +20,17 @@ function Running({ page, incident: i }: { page: StatusPage; incident: StatusInci
   const names = i.components.map((c) => parts.find((p) => p.id === c.component_id)?.name).filter(Boolean)
   const since = formatShort(startOf(i), i18n.locale)
   return (
-    <Box
-      label={i.title}
-      title={i.title}
-      head={<IncidentState incident={i} />}
-      text={[since, ...names].join(" · ")}
-      actions={
-        <LinkButton size="sm" to={at(`/status-pages/${page.id}/incidents/${i.id}`)}>
-          <Trans>Post an update</Trans>
-        </LinkButton>
-      }
-    >
+    <section className="y-cd" aria-label={i.title}>
+      <div className="y-ch">
+        <h2 dir="auto">{i.title}</h2>
+        <IncidentState incident={i} />
+        <span className="y-ac">
+          <LinkButton size="sm" to={at(`/status-pages/${page.id}/incidents/${i.id}`)}>
+            <Trans>Post an update</Trans>
+          </LinkButton>
+        </span>
+      </div>
+      <p className="y-s13 y-q px-4 py-2">{[since, ...names].join(" · ")}</p>
       <ol>
         {i.updates
           .toSorted((a, b) => b.created_at.localeCompare(a.created_at))
@@ -39,10 +38,10 @@ function Running({ page, incident: i }: { page: StatusPage; incident: StatusInci
             const member = u.author_member_id ? members.get(u.author_member_id) : undefined
             const author = member ? memberName(member) : u.author_api_key_id ? t`API key` : t`Automatic`
             return (
-              <li key={u.id} className="border-t px-4 py-3 first:border-t-0">
-                <p className="text-[13px] leading-[18px]">
-                  <span className="font-semibold">{text.incident[u.state]}</span>{" "}
-                  <span className="text-ink-quiet">
+              <li key={u.id} className="y-upd">
+                <p className="y-s13">
+                  <b className="y-b6">{text.incident[u.state]}</b>{" "}
+                  <span className="y-q">
                     ·{" "}
                     <time dateTime={u.created_at} title={formatDateTime(u.created_at, i18n.locale)}>
                       {formatShort(u.created_at, i18n.locale)}
@@ -51,7 +50,7 @@ function Running({ page, incident: i }: { page: StatusPage; incident: StatusInci
                   </span>
                 </p>
                 {u.body && (
-                  <p className="mt-1 break-words whitespace-pre-line" dir="auto">
+                  <p className="y-mt4 break-words whitespace-pre-line" dir="auto">
                     {u.body}
                   </p>
                 )}
@@ -59,7 +58,7 @@ function Running({ page, incident: i }: { page: StatusPage; incident: StatusInci
             )
           })}
       </ol>
-    </Box>
+    </section>
   )
 }
 
@@ -76,21 +75,24 @@ export function Now({ page }: { page: StatusPage }) {
       </>
     )
   return (
-    <div
-      className={cn(
-        "flex items-start gap-3 rounded-xl px-4 py-3 text-[13px] leading-[18px] [&_svg]:mt-px [&_svg]:size-4 [&_svg]:shrink-0",
-        state === "operational" ? "bg-good-tint text-good-ink" : "bg-warn-tint text-warn"
-      )}
-    >
-      {state === "operational" ? <CircleCheckIcon /> : state === "maintenance" ? <WrenchIcon /> : <TriangleAlertIcon />}
+    <div className={cn("y-note", state === "operational" ? "y-ok" : state === "maintenance" && "y-in")}>
       {state === "operational" ? (
-        <p>
+        <CircleCheckIcon aria-hidden className="y-i" size={16} />
+      ) : state === "maintenance" ? (
+        <WrenchIcon aria-hidden className="y-i" size={16} />
+      ) : (
+        <TriangleAlertIcon aria-hidden className="y-i" size={16} />
+      )}
+      {state === "operational" ? (
+        <p className="y-s13">
           <Trans>
-            <b className="font-semibold">Everything works.</b> No incident is running.
+            <b>Everything works.</b> No incident is running.
           </Trans>
         </p>
       ) : (
-        <p className="font-semibold">{text.component[state]}</p>
+        <p className="y-s13">
+          <b>{text.component[state]}</b>
+        </p>
       )}
     </div>
   )

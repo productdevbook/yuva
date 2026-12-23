@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# boîte} other {# boîtes}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# incident} other {# incidents}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# étiquette} other {# étiquettes}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {Supprimer # envoi en masse ?} other {Supprimer # envois
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Supprimer # envoi en masse} other {Supprimer # envois en masse}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Supprimer # brouillon ?} many {Supprimer # brouillons ?} other {Supprimer # brouillons ?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Supprimer # moniteur ?} many {Supprimer # moniteurs ?} other {Supprimer # moniteurs ?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} a été approuvé"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Webhook {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, {days} derniers jours"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who} : {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "La réponse de {who} à {contact} n’a pas été distribuée"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Ajouter un membre"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Ajouter une sonde"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Tout"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "Certificat"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Le certificat expire le {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Les clients le voient aussitôt sur la page."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Les clients voient le nom et la couleur du produit dans le chat, dans vos applications et sur les e-mails."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Les clients voient ces états sur la page. Une sonde change seule l’état de son composant."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Les clients voient ce nom dans le chat, dans vos apps et sur les e-mails."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Disponibilité quotidienne"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Disponibilité quotidienne, 30 jours"
 
@@ -7651,7 +7629,6 @@ msgstr "Délégués"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Supprimer…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Supprimé"
@@ -8416,7 +8392,6 @@ msgstr "Terminer la modification"
 msgid "Double opt-in"
 msgstr "Double opt-in"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Hors service"
@@ -8514,6 +8489,10 @@ msgstr "Brouillon avec l’IA"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Brouillons"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Toutes les tentatives échouent depuis {since} ; si cela continue, Yuva 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Toutes les tentatives échouent"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Tous les composants fonctionnent."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "A une conversation ouverte"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "A des pièces jointes"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "n’ont pas confirmé"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Aucune signature DKIM n’est validée, donc les envois en masse ne peuv
 msgid "No DMARC record"
 msgstr "Aucun enregistrement DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Aucun brouillon en attente"
@@ -14768,10 +14743,6 @@ msgstr "Aucun membre ne correspond."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Aucun message pour l’instant"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Aucune sonde ne correspond à ce filtre."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Non utilisé"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Ne fonctionne pas"
 
@@ -15551,10 +15521,6 @@ msgstr "Rien ne s’est encore passé."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Rien ici pour l’instant."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Rien ici."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "ouvertes"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Ouvertes"
@@ -17136,10 +17101,6 @@ msgstr "Mot de passe défini"
 msgid "past"
 msgstr "passé"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Passés"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Passé minuit, ils se terminent le lendemain matin ; les heures sont en {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Formule"
 msgid "Plan maintenance"
 msgstr "Planifier une maintenance"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planifié"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Vérifications récentes"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Avis récents"
 
@@ -19524,10 +19485,6 @@ msgstr "Les objectifs de délai de réponse ont été dépassés {a} fois ; avan
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Délais de réponse"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Réponse, 24 heures"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Raccourcissez la recherche ou retirez un filtre."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Afficher"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (port 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "État"
@@ -22778,10 +22731,6 @@ msgstr "Les abonnés peuvent rejoindre et quitter cette liste eux-mêmes"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Les abonnés confirment leur adresse par e-mail avant de recevoir des avis."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Les abonnés confirment d’abord leur adresse par e-mail. Chacun ne reçoit que les composants qu’il a choisis."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "Ils se sont inscrits sur notre site web et ont confirmé leur adresse."
 msgid "They stop reading this mailbox at once."
 msgstr "Ils cessent aussitôt de lire cette boîte."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Ils n’ont jamais été affichés sur la page."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Ils ne travaillent ici qu’après s’être connectés via votre fournisseur. Les propriétaires en sont exemptés, afin qu’un fournisseur défaillant ne vous bloque jamais."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Désabonner les abonnés sélectionnés ({n}) ?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "désabonné"
 
@@ -26946,7 +26890,6 @@ msgstr "Envoi en masse sans titre"
 msgid "Untitled conversation"
 msgstr "Conversation sans titre"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "En service"
@@ -27897,7 +27840,6 @@ msgstr "Ce que contient chaque colonne"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Ce qui s’est passé"
 

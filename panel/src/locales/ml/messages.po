@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# ഇൻബോക്സുകൾ}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# സംഭവം} other {# സംഭവങ്ങൾ}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# ലേബൽ} other {# ലേബലുകൾ}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {# ബ്രോഡ്കാസ്റ്റ് ഇല്�
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {# ബ്രോഡ്കാസ്റ്റ് ഇല്ലാതാക്കുക} other {# ബ്രോഡ്കാസ്റ്റുകൾ ഇല്ലാതാക്കുക}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {# ഡ്രാഫ്റ്റ് ഇല്ലാതാക്കണോ?} other {# ഡ്രാഫ്റ്റുകൾ ഇല്ലാതാക്കണോ?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {# മോണിറ്റർ ഇല്ലാതാക്കണോ?} other {# മോണിറ്ററുകൾ ഇല്ലാതാക്കണോ?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} അംഗീകരിച്ചു"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "{name} വെബ്ഹുക്ക്"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, കഴിഞ്ഞ {days} ദിവസം"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{contact}-ന് {who} നൽകിയ മറുപടി എത്തിയില്ല"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "അംഗത്തെ ചേർക്കുക"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "മോണിറ്റർ ചേർക്കുക"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "എല്ലാം"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "സർട്ടിഫിക്കറ്റ്"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "സർട്ടിഫിക്കറ്റ് {date}-ന് കാലഹരണപ്പെടും"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "ഉപഭോക്താക്കൾ ഇത് ഉടൻ പേജിൽ
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "ഉപഭോക്താക്കൾ ചാറ്റിലും നിങ്ങളുടെ ആപ്പുകളിലും ഇ-മെയിലുകളിലും ഉൽപ്പന്നത്തിന്റെ പേരും നിറവും കാണുന്നു."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "ഉപഭോക്താക്കൾ പേജിൽ ഈ അവസ്ഥകൾ കാണുന്നു. ഒരു മോണിറ്റർ അതിന്റെ ഘടകത്തിന്റെ അവസ്ഥ സ്വയം മാറ്റുന്നു."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "ഉപഭോക്താക്കൾ ഈ പേര് ചാറ്റിലും നിങ്ങളുടെ ആപ്പുകളിലും ഇമെയിലുകളിലും കാണുന്നു."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "ദിവസേനയുള്ള അപ്ടൈം"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "ദിവസേനയുള്ള അപ്ടൈം, 30 ദിവസം"
 
@@ -7651,7 +7629,6 @@ msgstr "പ്രതിനിധികൾ"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "ഇല്ലാതാക്കുക…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "ഇല്ലാതാക്കി"
@@ -8416,7 +8392,6 @@ msgstr "എഡിറ്റിംഗ് പൂർത്തിയാക്കു�
 msgid "Double opt-in"
 msgstr "ഡബിൾ ഓപ്റ്റ്-ഇൻ"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "നിലച്ചു"
@@ -8514,6 +8489,10 @@ msgstr "AI ഉപയോഗിച്ച് ഡ്രാഫ്റ്റ്"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "ഡ്രാഫ്റ്റുകൾ"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "{since} മുതൽ എല്ലാ ശ്രമങ്ങളും പ�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "എല്ലാ ശ്രമങ്ങളും പരാജയപ്പെടുന്നു"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "എല്ലാ ഘടകങ്ങളും പ്രവർത്തിക്കുന്നു."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "തുറന്ന സംഭാഷണം ഉണ്ട്"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "അറ്റാച്ച്മെന്റുകൾ ഉണ്ട്"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "സ്ഥിരീകരിച്ചിട്ടില്ല"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "ഒരു DKIM സിഗ്നേച്ചറും വിജയിച�
 msgid "No DMARC record"
 msgstr "DMARC റെക്കോർഡ് ഇല്ല"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "കാത്തിരിക്കുന്ന ഡ്രാഫ്റ്റുകളൊന്നുമില്ല"
@@ -14768,10 +14743,6 @@ msgstr "ഒരു അംഗവും യോജിക്കുന്നില്�
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "ഇതുവരെ സന്ദേശങ്ങളില്ല"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "ഈ ഫിൽട്ടറുമായി പൊരുത്തപ്പെടുന്ന മോണിറ്റർ ഇല്ല."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "ഉപയോഗിക്കുന്നില്ല"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "പ്രവർത്തിക്കുന്നില്ല"
 
@@ -15551,10 +15521,6 @@ msgstr "ഇതുവരെ ഒന്നും സംഭവിച്ചിട്�
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "ഇവിടെ ഇതുവരെ ഒന്നുമില്ല."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "ഇവിടെ ഒന്നുമില്ല."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "തുറന്നത്"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "തുറക്കുക"
@@ -17136,10 +17101,6 @@ msgstr "പാസ്‌വേഡ് സജ്ജമാക്കി"
 msgid "past"
 msgstr "കഴിഞ്ഞത്"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "കഴിഞ്ഞവ"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "അർദ്ധരാത്രി കഴിഞ്ഞാൽ അവ അടുത്ത പ്രഭാതത്തിൽ അവസാനിക്കുന്നു; സമയങ്ങൾ {zoneName}-ൽ."
@@ -17784,7 +17745,6 @@ msgstr "പ്ലാൻ"
 msgid "Plan maintenance"
 msgstr "അറ്റകുറ്റപ്പണി ആസൂത്രണം ചെയ്യുക"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planned"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "സമീപകാല പരിശോധനകൾ"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "സമീപകാല അറിയിപ്പുകൾ"
 
@@ -19524,10 +19485,6 @@ msgstr "പ്രതികരണ സമയ ലക്ഷ്യങ്ങൾ {a} �
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "പ്രതികരണ സമയങ്ങൾ"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "പ്രതികരണം, 24 മണിക്കൂർ"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "തിരയൽ ചെറുതാക്കുക അല്ലെങ്�
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "കാണിക്കുക"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (പോർട്ട് 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "അവസ്ഥ"
@@ -22778,10 +22731,6 @@ msgstr "സബ്സ്ക്രൈബർമാർക്ക് സ്വയം �
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "അറിയിപ്പുകൾ ലഭിക്കുന്നതിന് മുമ്പ് സബ്സ്ക്രൈബർമാർ മെയിൽ വഴി അവരുടെ വിലാസം സ്ഥിരീകരിക്കുന്നു."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "സബ്സ്ക്രൈബർമാർ ആദ്യം മെയിൽ വഴി അവരുടെ വിലാസം സ്ഥിരീകരിക്കുന്നു. എല്ലാവർക്കും അവർ തിരഞ്ഞെടുത്ത ഘടകങ്ങൾ മാത്രം ലഭിക്കുന്നു."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "അവർ ഞങ്ങളുടെ വെബ്സൈറ്റിൽ സ
 msgid "They stop reading this mailbox at once."
 msgstr "അവർ ഉടൻ ഈ മെയിൽബോക്സ് വായിക്കുന്നത് നിർത്തും."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "അവ ഒരിക്കലും പേജിൽ കാണിച്ചിട്ടില്ല."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "നിങ്ങളുടെ ദാതാവ് വഴി സൈൻ ഇൻ ചെയ്തതിന് ശേഷം മാത്രമേ അവർ ഇവിടെ പ്രവർത്തിക്കൂ. ഉടമകൾക്ക് ഇളവുണ്ട്, അതിനാൽ തകരാറിലായ ദാതാവ് നിങ്ങളെ ഒരിക്കലും പുറത്താക്കില്ല."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "തിരഞ്ഞെടുത്ത സബ്സ്ക്രൈബർമാരുടെ ({n}) സബ്സ്ക്രിപ്ഷൻ റദ്ദാക്കണോ?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "അൺസബ്സ്ക്രൈബ് ചെയ്തു"
 
@@ -26946,7 +26890,6 @@ msgstr "പേരില്ലാത്ത ബ്രോഡ്കാസ്റ്�
 msgid "Untitled conversation"
 msgstr "പേരില്ലാത്ത സംഭാഷണം"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "പ്രവർത്തനത്തിൽ"
@@ -27897,7 +27840,6 @@ msgstr "ഓരോ കോളവും എന്താണ് ഉൾക്കൊള
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "എന്ത് സംഭവിച്ചു"
 

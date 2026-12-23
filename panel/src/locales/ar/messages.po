@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {صناديق الوارد: #}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {حادثة واحدة} two {حادثتان} few {# حوادث} many {# حادثة} other {# حادثة}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {وسم واحد} two {وسمان} few {# وسوم} many {# وسمًا} other {# وسم}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, zero {حذف # رسالة جماعية؟} one {حذف رسا
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, zero {حذف # رسالة جماعية} one {حذف رسالة جماعية واحدة} two {حذف رسالتين جماعيتين} few {حذف # رسائل جماعية} many {حذف # رسالة جماعية} other {حذف # رسالة جماعية}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {حذف # مسودة؟} two {حذف # مسودتين؟} few {حذف # مسودات؟} many {حذف # مسودة؟} other {حذف # مسودة؟}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {حذف # مراقب؟} two {حذف # مراقبين؟} few {حذف # مراقبين؟} many {حذف # مراقبًا؟} other {حذف # مراقب؟}}"
@@ -1449,10 +1440,6 @@ msgstr "تمت الموافقة على {name}"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "webhook الخاص بـ {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}، آخر {days} يومًا"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "لم يُسلَّم ردّ {who} إلى {contact}"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "إضافة عضو"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "إضافة مراقب"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "الكل"
 
@@ -5833,10 +5820,6 @@ msgstr "نسخة"
 msgid "Certificate"
 msgstr "الشهادة"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "تنتهي صلاحية الشهادة في {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "يراها العملاء في الصفحة فورًا."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "يرى العملاء اسم المنتج ولونه في الدردشة وفي تطبيقاتك وفي رسائل البريد."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "يرى العملاء هذه الحالات في الصفحة. وتغيّر المراقبة حالة مكوّنها تلقائيًا."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "يرى العملاء هذا الاسم في الدردشة وتطبيقاتك ورسائل البريد."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "مدة التشغيل اليومية"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "مدة التشغيل اليومية، 30 يومًا"
 
@@ -7651,7 +7629,6 @@ msgstr "المفوَّضون"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "حذف…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "محذوف"
@@ -8416,7 +8392,6 @@ msgstr "إنهاء التعديل"
 msgid "Double opt-in"
 msgstr "تأكيد مزدوج"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "متوقف"
@@ -8514,6 +8489,10 @@ msgstr "مسودة بالذكاء الاصطناعي"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "المسودات"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "فشلت كل المحاولات منذ {since}؛ وإن استمر ال
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "كل المحاولات تفشل"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "كل المكوّنات تعمل."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "لديه محادثة مفتوحة"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "يحتوي على مرفقات"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "لم يؤكدوا"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "لم ينجح أي توقيع DKIM، لذا لا يمكن إرسال ا�
 msgid "No DMARC record"
 msgstr "لا يوجد سجل DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "لا توجد مسودات بالانتظار"
@@ -14768,10 +14743,6 @@ msgstr "لا يوجد عضو مطابق."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "لا رسائل بعد"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "لا يوجد مراقب يطابق هذا المرشح."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "غير مستخدم"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "لا يعمل"
 
@@ -15551,10 +15521,6 @@ msgstr "لم يحدث شيء بعد."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "لا شيء هنا بعد."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "لا شيء هنا."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "مفتوحة"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "مفتوحة"
@@ -17136,10 +17101,6 @@ msgstr "تم تعيين كلمة المرور"
 msgid "past"
 msgstr "سابق"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "السابقة"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "بعد منتصف الليل تنتهي صباح اليوم التالي؛ والأوقات بتوقيت {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "الخطة"
 msgid "Plan maintenance"
 msgstr "جدولة صيانة"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planned"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "الفحوصات الأخيرة"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "الإشعارات الأخيرة"
 
@@ -19524,10 +19485,6 @@ msgstr "تم تجاوز أهداف وقت الاستجابة {a} مرة؛ وقب
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "أوقات الاستجابة"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "الاستجابة، 24 ساعة"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "اختصر البحث أو أزل فلترًا."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "إظهار"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (المنفذ 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "الحالة"
@@ -22778,10 +22731,6 @@ msgstr "يمكن للمشتركين الانضمام إلى هذه القائم�
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "يؤكد المشتركون عنوانهم عبر البريد قبل أن تصلهم الإشعارات."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "يؤكد المشتركون عنوانهم بالبريد أولًا. يحصل كل واحد على المكوّنات التي اختارها فقط."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "سجّلوا في موقعنا وأكّدوا عنوانهم."
 msgid "They stop reading this mailbox at once."
 msgstr "يتوقفون عن قراءة هذا الصندوق فورًا."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "لم تُعرض قط في الصفحة."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "يعملون هنا بعد تسجيل الدخول عبر مزوّدك فقط. المالكون مستثنون، فلا يقفلك مزوّد معطّل أبدًا."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "إلغاء اشتراك المشتركين المحددين ({n})؟"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "ألغى الاشتراك"
 
@@ -26946,7 +26890,6 @@ msgstr "رسالة جماعية بلا عنوان"
 msgid "Untitled conversation"
 msgstr "محادثة بلا عنوان"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "يعمل"
@@ -27897,7 +27840,6 @@ msgstr "ما يحتويه كل عمود"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "ما حدث"
 

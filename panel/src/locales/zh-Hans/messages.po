@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# 个收件箱}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, other {# 个事件}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {# 个标签}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, other {删除 # 个群发？}}"
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, other {删除 # 个群发}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, other {删除 # 份草稿?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, other {删除 # 个监控?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} 已获批准"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "{name} Webhook"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name},最近 {days} 天"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}：{targets}。"
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{who} 给 {contact} 的回复未能送达"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "添加成员"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "添加监控"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "全部"
 
@@ -5833,10 +5820,6 @@ msgstr "抄送"
 msgid "Certificate"
 msgstr "证书"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "证书到期时间:{date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "客户会立即在页面上看到。"
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "客户会在聊天、你的应用和邮件中看到产品的名称和颜色。"
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "客户会在页面上看到这些状态。监控会自动更改其组件的状态。"
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "客户会在聊天、你的应用和邮件中看到这个名称。"
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "每日正常运行时间"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "每日正常运行时间，30 天"
 
@@ -7651,7 +7629,6 @@ msgstr "代理人"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "删除…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "已删除"
@@ -8416,7 +8392,6 @@ msgstr "完成编辑"
 msgid "Double opt-in"
 msgstr "双重确认订阅"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "故障"
@@ -8514,6 +8489,10 @@ msgstr "用 AI 起草"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "草稿"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "自 {since} 起每次尝试都失败；如果持续失败，Yuva 会停�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "每次尝试都失败"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "所有组件运行正常。"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "有未关闭的对话"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "有附件"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "尚未确认"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "没有通过的 DKIM 签名,因此无法发送群发。请在你的 SMTP
 msgid "No DMARC record"
 msgstr "没有 DMARC 记录"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "没有待处理的草稿"
@@ -14768,10 +14743,6 @@ msgstr "没有匹配的成员。"
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "还没有消息"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "没有符合此筛选条件的监控。"
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "不使用"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "未生效"
 
@@ -15551,10 +15521,6 @@ msgstr "还没有发生任何事。"
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "这里还没有内容。"
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "这里什么都没有。"
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "未处理"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "未关闭"
@@ -17136,10 +17101,6 @@ msgstr "已设置密码"
 msgid "past"
 msgstr "已过"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "过往"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "跨过午夜的，会在次日早晨结束；时间采用{zoneName}。"
@@ -17784,7 +17745,6 @@ msgstr "套餐"
 msgid "Plan maintenance"
 msgstr "计划维护"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "已计划"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "最近的检查"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "最近的通知"
 
@@ -19524,10 +19485,6 @@ msgstr "响应时间目标超时 {a} 次；此前 {b} 次。"
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "响应时间"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "响应,24 小时"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "缩短搜索内容或移除一个筛选条件。"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "显示"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS(端口 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "状态"
@@ -22778,10 +22731,6 @@ msgstr "订阅者可以自行加入和退出此列表"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "订阅者需先通过邮件确认地址,才会收到通知。"
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "订阅者会先通过邮件确认地址。每个人只会收到自己所选的组件。"
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "他们在我们的网站上注册并确认了地址。"
 msgid "They stop reading this mailbox at once."
 msgstr "他们会立即停止阅读此邮箱。"
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "它们从未显示在页面上。"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "他们只有通过你的身份提供商登录后才能在这里工作。所有者不受此限，因此提供商出问题时你不会被锁在外面。"
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "取消所选订阅者({n})的订阅?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "已退订"
 
@@ -26946,7 +26890,6 @@ msgstr "未命名群发"
 msgid "Untitled conversation"
 msgstr "无标题对话"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "正常运行"
@@ -27897,7 +27840,6 @@ msgstr "每列包含什么"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "发生了什么"
 

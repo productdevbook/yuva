@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# innboks} other {# innbokser}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# hendelse} other {# hendelser}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# etikett} other {# etiketter}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {Slette # utsendelse?} other {Slette # utsendelser?}}"
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Slett # utsendelse} other {Slett # utsendelser}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Slette # utkast?} other {Slette # utkast?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Slette # overvåker?} other {Slette # overvåkere?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} ble godkjent"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Webhook for {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, siste {days} dager"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Svaret fra {who} til {contact} ble ikke levert"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Legg til medlem"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Legg til monitor"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Alle"
 
@@ -5833,10 +5820,6 @@ msgstr "Kopi"
 msgid "Certificate"
 msgstr "Sertifikat"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Sertifikatet utløper {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Kundene ser det på siden med en gang."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Kundene ser navnet og fargen til produktet i chatten, i appene dine og på e-poster."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Kundene ser disse tilstandene på siden. En overvåker endrer tilstanden til komponenten sin selv."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Kunder ser dette navnet i chatten, i appene dine og på e-poster."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Daglig oppetid"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Daglig oppetid, 30 dager"
 
@@ -7651,7 +7629,6 @@ msgstr "Stedfortredere"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Slett…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Slettet"
@@ -8416,7 +8392,6 @@ msgstr "Ferdig med å redigere"
 msgid "Double opt-in"
 msgstr "Dobbel opt-in"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Nede"
@@ -8514,6 +8489,10 @@ msgstr "Utkast med AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Utkast"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Alle forsøk har mislyktes siden {since}; hvis det fortsetter å feile, 
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Alle forsøk mislykkes"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Alle komponenter fungerer."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Har en åpen samtale"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Har vedlegg"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "har ikke bekreftet"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Ingen DKIM-signatur bestod, så utsendelser kan ikke sendes. Sett opp DK
 msgid "No DMARC record"
 msgstr "Ingen DMARC-post"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Ingen utkast venter"
@@ -14768,10 +14743,6 @@ msgstr "Ingen medlemmer passer."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Ingen meldinger ennå"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Ingen monitor samsvarer med filteret."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Ikke brukt"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Virker ikke"
 
@@ -15551,10 +15521,6 @@ msgstr "Ingenting har skjedd ennå."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Ingenting her ennå."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Her er det ingenting."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "åpen"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Åpne"
@@ -17136,10 +17101,6 @@ msgstr "Passord satt"
 msgid "past"
 msgstr "forbi"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Tidligere"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Etter midnatt slutter de neste morgen; tidene er i {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Plan"
 msgid "Plan maintenance"
 msgstr "Planlegg vedlikehold"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planlagt"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Siste kontroller"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Siste meldinger"
 
@@ -19524,10 +19485,6 @@ msgstr "Svartidsmålene ble brutt {a} ganger; før {b}."
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Svartider"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Respons, 24 timer"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Gjør søket kortere eller fjern et filter."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Vis"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (port 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Tilstand"
@@ -22778,10 +22731,6 @@ msgstr "Abonnenter kan selv bli med i og forlate denne listen"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Abonnenter bekrefter adressen sin på e-post før de får varsler."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Abonnenter bekrefter adressen sin på e-post først. Alle får bare komponentene de valgte."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "De registrerte seg på nettstedet vårt og bekreftet adressen sin."
 msgid "They stop reading this mailbox at once."
 msgstr "De slutter å lese denne postboksen med en gang."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "De ble aldri vist på siden."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "De virker her først etter at de har logget inn gjennom leverandøren din. Eiere er unntatt, så en ødelagt leverandør aldri låser deg ute."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Melde av de valgte abonnentene ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "meldt seg av"
 
@@ -26946,7 +26890,6 @@ msgstr "Utsendelse uten tittel"
 msgid "Untitled conversation"
 msgstr "Samtale uten tittel"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Oppe"
@@ -27897,7 +27840,6 @@ msgstr "Hva hver kolonne inneholder"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Hva skjedde"
 

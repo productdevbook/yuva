@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# gelen kutusu}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# olay} other {# olay}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# etiket} other {# etiket}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {# bülten silinsin mi?} other {# bülten silinsin mi?}}
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {# bülteni sil} other {# bülteni sil}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {# taslak silinsin mi?} other {# taslak silinsin mi?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {# monitör silinsin mi?} other {# monitör silinsin mi?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} onaylandı"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "{name} webhook'u"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, son {days} gün"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{who} adlı kişinin {contact} için yanıtı teslim edilemedi"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} çalışıyor"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Üye ekle"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Monitör ekle"
@@ -3722,9 +3712,6 @@ msgstr "Deniz Arslan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Tümü"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "Sertifika"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Sertifikanın süresi {date} tarihinde doluyor"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Müşteriler bunu sayfada hemen görür."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Müşteriler ürünün adını ve rengini sohbette, uygulamalarınızda ve e-postalarda görür."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Müşteriler bu durumları sayfada görür. Bir monitör, bileşeninin durumunu kendiliğinden değiştirir."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Müşteriler bu adı sohbette, uygulamalarınızda ve e-postalarda görür."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Günlük çalışma süresi"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Günlük çalışma süresi, 30 gün"
 
@@ -7651,7 +7629,6 @@ msgstr "Vekiller"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Sil…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Silindi"
@@ -8416,7 +8392,6 @@ msgstr "Düzenlemeyi bitir"
 msgid "Double opt-in"
 msgstr "Çift onay"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Çalışmıyor"
@@ -8514,6 +8489,10 @@ msgstr "Yapay zekâ ile taslak"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Taslaklar"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Taslaklar ve süresi dolan sertifikalar"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "{since} tarihinden beri her deneme başarısız oldu; başarısız olmay
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Her deneme başarısız oluyor"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Tüm bileşenler çalışıyor."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Açık konuşması olan"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Eki var"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "onaylamadı"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Hiçbir DKIM imzası geçmedi, bu yüzden bülten gönderilemez. SMTP sa
 msgid "No DMARC record"
 msgstr "DMARC kaydı yok"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "Taslak olay yok ve yakında süresi dolacak sertifika yok."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Bekleyen taslak yok"
@@ -14768,10 +14743,6 @@ msgstr "Eşleşen üye yok."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Henüz mesaj yok"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Bu filtreyle eşleşen monitör yok."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Kullanılmıyor"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Çalışmıyor"
 
@@ -15551,10 +15521,6 @@ msgstr "Henüz bir şey olmadı."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Burada henüz bir şey yok."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Burada bir şey yok."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "aç"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Açık"
@@ -17136,10 +17101,6 @@ msgstr "Kayıtlı"
 msgid "past"
 msgstr "aşıldı"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Geçmiş"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Gece yarısını geçerse ertesi sabah biter; saatler {zoneName} saat dilimindedir."
@@ -17784,7 +17745,6 @@ msgstr "Plan"
 msgid "Plan maintenance"
 msgstr "Bakım planla"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planlandı"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Son kontroller"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Son duyurular"
 
@@ -19524,10 +19485,6 @@ msgstr "Yanıt süresi hedefleri {a} kez aşıldı; önceki dönem {b}."
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Yanıt süreleri"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Yanıt süresi, 24 saat"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Aramayı kısaltın ya da bir filtreyi kaldırın."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Göster"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (port 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Durum"
@@ -22778,10 +22731,6 @@ msgstr "Aboneler bu listeye kendileri katılıp ayrılabilir"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Aboneler bildirim almadan önce adreslerini e-postayla onaylar."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Aboneler önce adreslerini e-postayla onaylar. Herkes yalnızca seçtiği bileşenlerin duyurularını alır."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "Sitemizde kaydolup adreslerini onayladılar."
 msgid "They stop reading this mailbox at once."
 msgstr "Bu posta kutusunu hemen okumayı bırakırlar."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Sayfada hiç gösterilmediler."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Burada ancak sağlayıcınız üzerinden oturum açtıktan sonra çalışabilirler. Sahipler bundan muaftır; böylece bozuk bir sağlayıcı sizi asla dışarıda bırakmaz."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Seçili aboneler için abonelik sonlandırılsın mı ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "abonelikten çıktı"
 
@@ -26946,7 +26890,6 @@ msgstr "Adsız bülten"
 msgid "Untitled conversation"
 msgstr "Başlıksız konuşma"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Çalışıyor"
@@ -27897,7 +27840,6 @@ msgstr "Her sütunda ne var"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Neler oldu"
 

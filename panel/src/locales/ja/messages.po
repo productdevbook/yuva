@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {#件の受信箱}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, other {# 件のインシデント}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, other {# 件のラベル}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, other {# 件の一斉配信を削除しますか？}}"
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, other {# 件の一斉配信を削除}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, other {# 件の下書きを削除しますか?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, other {# 件のモニターを削除しますか?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} が承認されました"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "{name} の Webhook"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}、過去 {days} 日間"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}：{targets}。"
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{who} の {contact} さんへの返信は配信されませんでした"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "メンバーを追加"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "モニターを追加"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "すべて"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "証明書"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "証明書の有効期限: {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "顧客にはページ上で即座に表示されます。"
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "お客様には、チャット、アプリ、メールで製品の名前と色が表示されます。"
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "お客様にはページ上でこれらの状態が表示されます。モニターはコンポーネントの状態を自動的に変更します。"
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "この名前は、チャット、アプリ、メールでお客様に表示されます。"
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "日別の稼働率"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "日別の稼働率（30 日間）"
 
@@ -7651,7 +7629,6 @@ msgstr "代理人"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "削除…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "削除済み"
@@ -8416,7 +8392,6 @@ msgstr "編集を終える"
 msgid "Double opt-in"
 msgstr "ダブルオプトイン"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "ダウン"
@@ -8514,6 +8489,10 @@ msgstr "AI でドラフト"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "ドラフト"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "{since} からすべての試行が失敗しています。失敗が続�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "すべての試行が失敗しています"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "すべてのコンポーネントが正常です。"
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "未完了の会話あり"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "添付ファイルあり"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "未確認"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "DKIM 署名が合格していないため、一斉配信は送信でき�
 msgid "No DMARC record"
 msgstr "DMARC レコードなし"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "待機中のドラフトはありません"
@@ -14768,10 +14743,6 @@ msgstr "一致するメンバーはいません。"
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "メッセージはまだありません"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "このフィルターに一致するモニターはありません。"
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "使わない"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "動作していません"
 
@@ -15551,10 +15521,6 @@ msgstr "まだ何も起きていません。"
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "ここにはまだ何もありません。"
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "何もありません。"
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "未解決"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "未完了"
@@ -17136,10 +17101,6 @@ msgstr "パスワードを設定しました"
 msgid "past"
 msgstr "過去"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "過去"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "午前 0 時を過ぎる場合は翌朝に終了します。時刻は {zoneName} です。"
@@ -17784,7 +17745,6 @@ msgstr "プラン"
 msgid "Plan maintenance"
 msgstr "メンテナンスを計画"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "計画済み"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "最近のチェック"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "最近の通知"
 
@@ -19524,10 +19485,6 @@ msgstr "応答時間の目標を {a} 回超過しました。以前は {b} 回�
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "応答時間"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "応答(24 時間)"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "検索を短くするか、フィルターを外してください。"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "表示"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS(ポート 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "状態"
@@ -22778,10 +22731,6 @@ msgstr "購読者は自分でこのリストに参加・退出できます"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "購読者は、通知を受け取る前にメールでアドレスを確認します。"
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "購読者は、まずメールでアドレスを確認します。各自が選んだコンポーネントの通知のみが届きます。"
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "当社のウェブサイトで登録し、アドレスを確認しまし
 msgid "They stop reading this mailbox at once."
 msgstr "このメールボックスはすぐに読めなくなります。"
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "ページには一度も表示されていませんでした。"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "ここでは、プロバイダー経由でサインインした場合のみ作業できます。プロバイダーの障害で締め出されないよう、オーナーは対象外です。"
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "選択した購読者 ({n}) の購読を解除しますか?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "購読解除"
 
@@ -26946,7 +26890,6 @@ msgstr "無題の一斉配信"
 msgid "Untitled conversation"
 msgstr "無題の会話"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "アップ"
@@ -27897,7 +27840,6 @@ msgstr "各列の内容"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "起きたこと"
 

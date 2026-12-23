@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {תיבות דואר: #}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {תקלה אחת} other {# תקלות}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {תווית #} other {# תוויות}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {למחוק שליחה המונית אחת?} two {למח
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {מחיקת שליחה המונית אחת} two {מחיקת # שליחות המוניות} other {מחיקת # שליחות המוניות}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {למחוק טיוטה #?} two {למחוק # טיוטות?} other {למחוק # טיוטות?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {למחוק מוניטור #?} two {למחוק # מוניטורים?} other {למחוק # מוניטורים?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} אושר"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "webhook של {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, {days} הימים האחרונים"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "התשובה של {who} אל {contact} לא נמסרה"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "הוספת חבר צוות"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "הוספת מוניטור"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "הכול"
 
@@ -5833,10 +5820,6 @@ msgstr "עותק"
 msgid "Certificate"
 msgstr "אישור"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "התעודה פגה ב-{date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "הלקוחות רואים זאת בדף מיד."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "הלקוחות רואים את שם המוצר והצבע שלו בצ׳אט, באפליקציות שלכם ובהודעות דוא״ל."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "הלקוחות רואים את המצבים האלה בעמוד. ניטור משנה את מצב הרכיב שלו מעצמו."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "הלקוחות רואים את השם הזה בצ׳אט, באפליקציות שלך ובאימיילים."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "זמינות יומית"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "זמינות יומית, 30 ימים"
 
@@ -7651,7 +7629,6 @@ msgstr "נציגים"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "מחיקה…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "נמחק"
@@ -8416,7 +8392,6 @@ msgstr "סיום עריכה"
 msgid "Double opt-in"
 msgstr "אישור כפול"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "מושבת"
@@ -8514,6 +8489,10 @@ msgstr "טיוטה עם AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "טיוטות"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "כל הניסיונות נכשלו מאז {since}; אם הכשלים י�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "כל הניסיונות נכשלים"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "כל הרכיבים פועלים."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "יש לו שיחה פתוחה"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "יש קבצים מצורפים"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "לא אישרו"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "אף חתימת DKIM לא עברה, ולכן אי אפשר לשלוח ש
 msgid "No DMARC record"
 msgstr "אין רשומת DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "אין טיוטות ממתינות"
@@ -14768,10 +14743,6 @@ msgstr "אין חבר צוות תואם."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "עדיין אין הודעות"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "אין מוניטור התואם למסנן."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "לא בשימוש"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "לא עובד"
 
@@ -15551,10 +15521,6 @@ msgstr "עדיין לא קרה דבר."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "עדיין אין כאן דבר."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "אין כאן כלום."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "פתוחות"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "פתוחות"
@@ -17136,10 +17101,6 @@ msgstr "הסיסמה נקבעה"
 msgid "past"
 msgstr "עבר"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "קודמים"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "אחרי חצות הם מסתיימים למחרת בבוקר; השעות לפי {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "תוכנית"
 msgid "Plan maintenance"
 msgstr "תכנון תחזוקה"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planned"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "בדיקות אחרונות"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "הודעות אחרונות"
 
@@ -19524,10 +19485,6 @@ msgstr "יעדי זמן התגובה נחצו {a} פעמים; קודם {b}."
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "זמני תגובה"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "תגובה, 24 שעות"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "קצרו את החיפוש או הסירו מסנן."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "הצגה"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (פורט 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "מצב"
@@ -22778,10 +22731,6 @@ msgstr "מנויים יכולים להצטרף לרשימה ולעזוב אות�
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "המנויים מאשרים את כתובתם בדוא״ל לפני שהם מקבלים הודעות."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "מנויים מאשרים את הכתובת שלהם בדואר קודם. כל אחד מקבל רק את הרכיבים שבחר."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "הם נרשמו באתר שלנו ואישרו את הכתובת שלה�
 msgid "They stop reading this mailbox at once."
 msgstr "הם מפסיקים לקרוא את התיבה הזו מיד."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "הם מעולם לא הוצגו בדף."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "הם עובדים כאן רק אחרי התחברות דרך הספק שלכם. בעלים פטורים, כך שספק תקול לא נועל אתכם בחוץ."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "לבטל את המנוי של המנויים שנבחרו ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "בוטל מנוי"
 
@@ -26946,7 +26890,6 @@ msgstr "שליחה המונית ללא כותרת"
 msgid "Untitled conversation"
 msgstr "שיחה ללא כותרת"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "פעיל"
@@ -27897,7 +27840,6 @@ msgstr "מה כל עמודה מכילה"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "מה קרה"
 

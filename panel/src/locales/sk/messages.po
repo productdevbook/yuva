@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# schránka} few {# schránky} many {# schránky} other {# schránok}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# incident} few {# incidenty} many {# incidentu} other {# incidentov}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# štítok} few {# štítky} many {# štítka} other {# štítkov}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {Vymazať # hromadnú správu?} few {Vymazať # hromadn�
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {Vymazať # hromadnú správu} few {Vymazať # hromadné správy} many {Vymazať # hromadnej správy} other {Vymazať # hromadných správ}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {Vymazať # koncept?} few {Vymazať # koncepty?} many {Vymazať # konceptu?} other {Vymazať # konceptov?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {Vymazať # monitor?} few {Vymazať # monitory?} many {Vymazať # monitora?} other {Vymazať # monitorov?}}"
@@ -1449,10 +1440,6 @@ msgstr "Schválené: {name}"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "Webhook {name}"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, posledných {days} dní"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "Odpoveď pre {contact}, ktorú napísal(a) {who}, nebola doručená"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "Pridať člena"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "Pridať monitor"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "Všetko"
 
@@ -5833,10 +5820,6 @@ msgstr "Kópia"
 msgid "Certificate"
 msgstr "Certifikát"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "Certifikát vyprší {date}"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "Zákazníci to na stránke uvidia okamžite."
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "Zákazníci vidia názov a farbu produktu v chate, vo vašich aplikáciách a v e-mailoch."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "Zákazníci tieto stavy vidia na stránke. Monitor mení stav svojho komponentu sám."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Zákazníci vidia toto meno v chate, vo vašich aplikáciách a v e-mailoch."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "Denná dostupnosť"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Denná dostupnosť, 30 dní"
 
@@ -7651,7 +7629,6 @@ msgstr "Zástupcovia"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "Vymazať…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "Vymazané"
@@ -8416,7 +8392,6 @@ msgstr "Dokončiť úpravy"
 msgid "Double opt-in"
 msgstr "Dvojité potvrdenie"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "Nefunguje"
@@ -8514,6 +8489,10 @@ msgstr "Koncept s AI"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Koncepty"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "Každý pokus zlyháva od {since}; ak to bude pokračovať, Yuva koncov�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "Každý pokus zlyháva"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "Všetky komponenty fungujú."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "Má otvorenú konverzáciu"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "Má prílohy"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "nepotvrdili"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "Neprešiel žiadny podpis DKIM, takže hromadné správy nemožno odosla
 msgid "No DMARC record"
 msgstr "Žiadny záznam DMARC"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "Žiadne čakajúce koncepty"
@@ -14768,10 +14743,6 @@ msgstr "Žiadny člen nezodpovedá."
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Zatiaľ žiadne správy"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "Filtru nezodpovedá žiadny monitor."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "Nepoužíva sa"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Nefunguje"
 
@@ -15551,10 +15521,6 @@ msgstr "Zatiaľ sa nič nestalo."
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "Zatiaľ tu nič nie je."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "Nič tu nie je."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "otvorené"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "Otvorené"
@@ -17136,10 +17101,6 @@ msgstr "Heslo nastavené"
 msgid "past"
 msgstr "po termíne"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "Minulé"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "Po polnoci končia nasledujúce ráno; časy sú v {zoneName}."
@@ -17784,7 +17745,6 @@ msgstr "Plán"
 msgid "Plan maintenance"
 msgstr "Naplánovať údržbu"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Plánované"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "Posledné kontroly"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "Nedávne oznámenia"
 
@@ -19524,10 +19485,6 @@ msgstr "Ciele času odpovede boli porušené {a}-krát; predtým {b}."
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "Časy odpovede"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "Odpoveď, 24 hodín"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "Skráťte hľadanie alebo odstráňte filter."
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "Zobraziť"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (port 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "Stav"
@@ -22778,10 +22731,6 @@ msgstr "Odberatelia sa do tohto zoznamu môžu sami prihlásiť aj odhlásiť"
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "Odberatelia pred prvým upozornením potvrdia svoju adresu e-mailom."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "Odberatelia najprv potvrdia svoju adresu e-mailom. Každý dostane len komponenty, ktoré si vybral."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "Zaregistrovali sa na našom webe a potvrdili svoju adresu."
 msgid "They stop reading this mailbox at once."
 msgstr "Okamžite prestanú čítať túto schránku."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "Na stránke sa nikdy nezobrazili."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "Tu pracujú až po prihlásení cez vášho poskytovateľa. Vlastníci sú vynatí, takže vás nefunkčný poskytovateľ nikdy nezamkne."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "Odhlásiť vybraných odberateľov ({n})?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "odhlásený(á) z odberu"
 
@@ -26946,7 +26890,6 @@ msgstr "Hromadná správa bez názvu"
 msgid "Untitled conversation"
 msgstr "Konverzácia bez názvu"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "Funguje"
@@ -27897,7 +27840,6 @@ msgstr "Čo obsahuje každý stĺpec"
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Čo sa stalo"
 

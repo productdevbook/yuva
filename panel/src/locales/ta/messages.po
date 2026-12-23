@@ -206,11 +206,6 @@ msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# இன்பாக்ஸ்} other {# இன்பாக்ஸ்கள்}}"
 
 #. placeholder {0}: rows.length
-#: src/features/status/Incidents.tsx
-msgid "{0, plural, one {# incident} other {# incidents}}"
-msgstr "{0, plural, one {# சம்பவம்} other {# சம்பவங்கள்}}"
-
-#. placeholder {0}: rows.length
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "{0, plural, one {# label} other {# labels}}"
 msgstr "{0, plural, one {# லேபிள்} other {# லேபிள்கள்}}"
@@ -1198,10 +1193,6 @@ msgstr "{n, plural, one {# ஒளிபரப்பை நீக்கவா?} o
 msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
 msgstr "{n, plural, one {# ஒளிபரப்பை நீக்கு} other {# ஒளிபரப்புகளை நீக்கு}}"
 
-#: src/features/status/Incidents.tsx
-msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
-msgstr "{n, plural, one {# வரைவை நீக்கவா?} other {# வரைவுகளை நீக்கவா?}}"
-
 #: src/features/status/Monitors.tsx
 msgid "{n, plural, one {Delete # monitor?} other {Delete # monitors?}}"
 msgstr "{n, plural, one {# கண்காணிப்பை நீக்கவா?} other {# கண்காணிப்புகளை நீக்கவா?}}"
@@ -1449,10 +1440,6 @@ msgstr "{name} ஒப்புதல் பெற்றது"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "{name} webhook"
 msgstr "{name} வெப்ஹூக்"
-
-#: src/features/status/ComponentRow.tsx
-msgid "{name}, last {days} days"
-msgstr "{name}, கடந்த {days} நாட்கள்"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{name}: {problem}"
@@ -1997,6 +1984,10 @@ msgstr "{who}: {targets}."
 #: src/features/notifications/feedText.ts
 msgid "{who}’s reply to {contact} was not delivered"
 msgstr "{contact} க்கு {who} அனுப்பிய பதில் சென்றடையவில்லை"
+
+#: src/features/status/Components.tsx
+msgid "{working} / {total} working"
+msgstr "{working} / {total} working"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -3296,7 +3287,6 @@ msgid "Add member"
 msgstr "உறுப்பினரைச் சேர்"
 
 #: src/features/status/MonitorForm.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add monitor"
 msgstr "கண்காணிப்பைச் சேர்"
@@ -3722,9 +3712,6 @@ msgstr "Alex Morgan"
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 msgid "All"
 msgstr "அனைத்தும்"
 
@@ -5833,10 +5820,6 @@ msgstr "Cc"
 msgid "Certificate"
 msgstr "சான்றிதழ்"
 
-#: src/features/status/Monitors.tsx
-msgid "Certificate expires {date}"
-msgstr "சான்றிதழ் {date} அன்று காலாவதியாகிறது"
-
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
@@ -7448,10 +7431,6 @@ msgstr "வாடிக்கையாளர்கள் அதை உடனட�
 msgid "Customers see the product's name and colour in the chat, in your apps and on e-mails."
 msgstr "வாடிக்கையாளர்கள் அரட்டை, உங்கள் ஆப்கள் மற்றும் மின்னஞ்சல்களில் தயாரிப்பின் பெயரையும் நிறத்தையும் காண்கிறார்கள்."
 
-#: src/features/status/Components.tsx
-msgid "Customers see these states on the page. A monitor changes its component's state by itself."
-msgstr "வாடிக்கையாளர்கள் இந்த நிலைகளைப் பக்கத்தில் காண்கிறார்கள். கண்காணிப்பி தன் கூறின் நிலையைத் தானாக மாற்றும்."
-
 #: src/features/setup/AddChannelPage.tsx
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "வாடிக்கையாளர்கள் இந்தப் பெயரை அரட்டையிலும் உங்கள் ஆப்களிலும் மின்னஞ்சல்களிலும் பார்ப்பார்கள்."
@@ -7494,7 +7473,6 @@ msgid "Daily uptime"
 msgstr "தினசரி இயக்க நேரம்"
 
 #: src/features/status/MonitorDays.tsx
-#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "தினசரி இயக்க நேரம், 30 நாட்கள்"
 
@@ -7651,7 +7629,6 @@ msgstr "பிரதிநிதிகள்"
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
 #: src/features/status/Monitors.tsx
 msgid "Delete"
@@ -7974,7 +7951,6 @@ msgstr "நீக்கு…"
 
 #: src/features/contact/merge/MergeValues.tsx
 #: src/features/docs/DiscussionBulk.tsx
-#: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
 msgid "Deleted"
 msgstr "நீக்கப்பட்டது"
@@ -8416,7 +8392,6 @@ msgstr "திருத்தத்தை முடி"
 msgid "Double opt-in"
 msgstr "இரட்டை ஒப்புதல்"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Down"
 msgstr "செயலிழப்பு"
@@ -8514,6 +8489,10 @@ msgstr "AI மூலம் வரைவு"
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "வரைவுகள்"
+
+#: src/features/status/StatusPage.tsx
+msgid "Drafts and expiring certificates"
+msgstr "Drafts and expiring certificates"
 
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
@@ -9166,10 +9145,6 @@ msgstr "{since} முதல் ஒவ்வொரு முயற்சிய�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt is failing"
 msgstr "ஒவ்வொரு முயற்சியும் தோல்வியடைகிறது"
-
-#: src/features/status/Components.tsx
-msgid "Every component works."
-msgstr "ஒவ்வொரு கூறும் செயல்படுகிறது."
 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Every conversation"
@@ -10452,10 +10427,6 @@ msgstr "திறந்த உரையாடல் உள்ளது"
 #: src/features/inbox/ConversationRow.tsx
 msgid "Has attachments"
 msgstr "இணைப்புகள் உள்ளன"
-
-#: src/features/status/Reach.tsx
-msgid "have not confirmed"
-msgstr "உறுதிப்படுத்தவில்லை"
 
 #: src/features/status/HttpFields.tsx
 msgid "Header name"
@@ -14584,6 +14555,10 @@ msgstr "எந்த DKIM கையொப்பமும் தேர்ச்�
 msgid "No DMARC record"
 msgstr "DMARC பதிவு இல்லை"
 
+#: src/features/status/StatusPage.tsx
+msgid "No draft incident, and no certificate expires soon."
+msgstr "No draft incident, and no certificate expires soon."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "No drafts are waiting"
 msgstr "காத்திருக்கும் வரைவுகள் இல்லை"
@@ -14768,10 +14743,6 @@ msgstr "எந்த உறுப்பினரும் பொருந்த�
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "இன்னும் செய்திகள் இல்லை"
-
-#: src/features/status/Monitors.tsx
-msgid "No monitor matches this filter."
-msgstr "இந்த வடிகட்டியுடன் பொருந்தும் கண்காணிப்பு இல்லை."
 
 #: src/app/StatusItems.tsx
 msgid "No new conversations are assigned to you; you are notified only about your own"
@@ -15448,7 +15419,6 @@ msgid "Not used"
 msgstr "பயன்படுத்தப்படவில்லை"
 
 #: src/features/settings/ai/Connected.tsx
-#: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "செயல்படவில்லை"
 
@@ -15551,10 +15521,6 @@ msgstr "இன்னும் எதுவும் நடக்கவில்�
 #: src/features/contact/PersonActivity.tsx
 msgid "Nothing here yet."
 msgstr "இங்கே இன்னும் எதுவும் இல்லை."
-
-#: src/features/status/Incidents.tsx
-msgid "Nothing here."
-msgstr "இங்கே எதுவும் இல்லை."
 
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Nothing in the conversation changes."
@@ -16465,7 +16431,6 @@ msgstr "திறந்தவை"
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Open"
 msgstr "திற"
@@ -17136,10 +17101,6 @@ msgstr "கடவுச்சொல் அமைக்கப்பட்டத�
 msgid "past"
 msgstr "கடந்தது"
 
-#: src/features/status/Incidents.tsx
-msgid "Past"
-msgstr "கடந்தவை"
-
 #: src/features/settings/you/QuietHours.tsx
 msgid "Past midnight, they end the next morning; times are in {zoneName}."
 msgstr "நள்ளிரவைத் தாண்டினால் அவை அடுத்த காலையில் முடியும்; நேரங்கள் {zoneName} இல்."
@@ -17784,7 +17745,6 @@ msgstr "திட்டம்"
 msgid "Plan maintenance"
 msgstr "பராமரிப்பைத் திட்டமிடு"
 
-#: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
 msgid "Planned"
 msgstr "Planned"
@@ -18617,6 +18577,7 @@ msgid "Recent checks"
 msgstr "சமீபத்திய சோதனைகள்"
 
 #: src/features/status/RecentNotices.tsx
+#: src/features/status/StatusPage.tsx
 msgid "Recent notices"
 msgstr "சமீபத்திய அறிவிப்புகள்"
 
@@ -19524,10 +19485,6 @@ msgstr "பதில் நேர இலக்குகள் {a} முறை �
 #: src/features/reports/SupportTabs.tsx
 msgid "Response times"
 msgstr "பதில் நேரங்கள்"
-
-#: src/features/status/Monitors.tsx
-msgid "Response, 24 hours"
-msgstr "பதில், 24 மணிநேரம்"
 
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -21368,8 +21325,6 @@ msgstr "தேடலைச் சுருக்குங்கள் அல்�
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/settings/products/ProductsPage.tsx
-#: src/features/status/Components.tsx
-#: src/features/status/Incidents.tsx
 msgid "Show"
 msgstr "காட்டு"
 
@@ -22528,8 +22483,6 @@ msgstr "STARTTLS (போர்ட் 587)"
 #: src/features/migrations/FrameSide.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
-#: src/features/status/Incidents.tsx
-#: src/features/status/Monitors.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "State"
 msgstr "நிலை"
@@ -22778,10 +22731,6 @@ msgstr "சந்தாதாரர்கள் தாங்களே இந்�
 #: src/features/status/EmailSubscribers.tsx
 msgid "Subscribers confirm their address by mail before they get notices."
 msgstr "அறிவிப்புகளைப் பெறுவதற்கு முன், சந்தாதாரர்கள் தங்கள் முகவரியை அஞ்சல் மூலம் உறுதிப்படுத்துகிறார்கள்."
-
-#: src/features/status/Reach.tsx
-msgid "Subscribers confirm their address by mail first. Everyone gets only the components they chose."
-msgstr "சந்தாதாரர்கள் முதலில் அஞ்சல் மூலம் தங்கள் முகவரியை உறுதிப்படுத்துகிறார்கள். ஒவ்வொருவரும் தாங்கள் தேர்ந்தெடுத்த கூறுகளை மட்டுமே பெறுவர்."
 
 #: src/features/broadcasts/lists/NewListDialog.tsx
 msgid "Subscribers confirm their e-mail"
@@ -25284,10 +25233,6 @@ msgstr "அவர்கள் எங்கள் இணையதளத்தி�
 msgid "They stop reading this mailbox at once."
 msgstr "அவர்கள் உடனே இந்த அஞ்சல் பெட்டியைப் படிப்பதை நிறுத்துகிறார்கள்."
 
-#: src/features/status/Incidents.tsx
-msgid "They were never shown on the page."
-msgstr "அவை பக்கத்தில் ஒருபோதும் காட்டப்படவில்லை."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "They work here only after signing in through your provider. Owners are exempt, so a broken provider never locks you out."
 msgstr "உங்கள் வழங்குநர் வழியாக உள்நுழைந்த பிறகே அவர்கள் இங்கே வேலை செய்ய முடியும். உரிமையாளர்களுக்கு விலக்கு உண்டு, எனவே பழுதான வழங்குநர் உங்களை ஒருபோதும் பூட்டாது."
@@ -26830,7 +26775,6 @@ msgid "Unsubscribe the selected subscribers ({n})?"
 msgstr "தேர்ந்தெடுத்த சந்தாதாரர்களின் ({n}) சந்தாவை ரத்து செய்யவா?"
 
 #: src/features/broadcasts/lists/ListsMonth.tsx
-#: src/features/status/Reach.tsx
 msgid "unsubscribed"
 msgstr "சந்தா நீக்கினார்"
 
@@ -26946,7 +26890,6 @@ msgstr "தலைப்பில்லா ஒளிபரப்பு"
 msgid "Untitled conversation"
 msgstr "தலைப்பு இல்லாத உரையாடல்"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/text.ts
 msgid "Up"
 msgstr "இயங்குகிறது"
@@ -27897,7 +27840,6 @@ msgstr "ஒவ்வொரு நெடுவரிசையும் கொண�
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/status/IncidentPage.tsx
-#: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "என்ன நடந்தது"
 
