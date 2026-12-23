@@ -306,10 +306,6 @@ msgstr "AI ಸಹಾಯಕರು"
 msgid "Alerts and reports"
 msgstr "ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು ವರದಿಗಳು"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "ಎಲ್ಲಾ"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "ಎಲ್ಲಾ ಈವೆಂಟ್‌ಗಳು"
@@ -506,7 +502,6 @@ msgstr "ಒಪ್ಪಿದ ಸಂದರ್ಶಕರು ನಿರಂತರ ಐಡ
 msgid "Consented visitors keep a persistent id."
 msgstr "ಒಪ್ಪಿದ ಸಂದರ್ಶಕರು ನಿರಂತರ ಐಡಿ ಉಳಿಸಿಕೊಳ್ಳುತ್ತಾರೆ."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "ಒಪ್ಪಿದ ಸಂದರ್ಶಕರು ಮಾತ್ರ"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "ಈವೆಂಟ್ {event}, {key} = {value} ಜೊತೆ"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "ಹೊಸ {kind}: {value}, {count} ರೊಂದಿಗೆ, ಹೋಲಿ�
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "ಹೊಸ {kind}: {value}. {metric}: {now}, ಹೋಲಿಸಿದ ದಿನಗಳಲ್ಲಿ ಇಲ್ಲ."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "ಹೊಸ ಮತ್ತು ಮರಳಿದವರು"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "ವರದಿ"
 msgid "Report pages"
 msgstr "ವರದಿ ಪುಟಗಳು"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "ಉಳಿಕೆ"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "ವಾರಗಳು"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "ಏನು ಬದಲಾಯಿತು"
 

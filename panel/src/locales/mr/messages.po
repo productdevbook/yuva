@@ -551,9 +551,9 @@ msgstr "{0} प्रतीक्षेत"
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
 #: src/components/ChartBlock.tsx
-#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/reports/Figs.tsx
 msgid "{0}, so far"
 msgstr "{0}, आतापर्यंत"
 
@@ -21322,12 +21322,12 @@ msgid "Show all products, not only {name}"
 msgstr "फक्त {name} नव्हे, सर्व प्रॉडक्ट दाखवा"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a chart"
 msgstr "चार्ट म्हणून दाखवा"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a table"
 msgstr "तक्ता म्हणून दाखवा"
 

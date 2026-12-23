@@ -306,10 +306,6 @@ msgstr "AI உதவியாளர்கள்"
 msgid "Alerts and reports"
 msgstr "எச்சரிக்கைகளும் அறிக்கையும்"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "அனைத்தும்"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "அனைத்து நிகழ்வுகள்"
@@ -506,7 +502,6 @@ msgstr "ஒப்புக்கொண்ட பார்வையாளர்�
 msgid "Consented visitors keep a persistent id."
 msgstr "ஒப்புக்கொண்ட பார்வையாளர்கள் நிலையான ID-ஐ வைத்திருப்பர்."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "ஒப்புக்கொண்ட பார்வையாளர்கள் மட்டும்"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "{key} = {value} உடன் நிகழ்வு {event}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "புதிய {kind}: {value}, {count} உடன், ஒப்பி�
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "புதிய {kind}: {value}. {metric}: {now}, ஒப்பிட்ட நாட்களில் எதுவும் இல்லை."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "புதியவர்களும் திரும்பி வருபவர்களும்"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "அறிக்கை"
 msgid "Report pages"
 msgstr "அறிக்கைப் பக்கங்கள்"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "தக்கவைப்பு"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "வாரங்கள்"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "என்ன மாறியது"
 

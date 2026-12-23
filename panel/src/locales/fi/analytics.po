@@ -306,10 +306,6 @@ msgstr "Tekoälyavustajat"
 msgid "Alerts and reports"
 msgstr "Hälytykset ja raportit"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "Kaikki"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "Kaikki tapahtumat"
@@ -506,7 +502,6 @@ msgstr "Suostuneet kävijät säilyttävät pysyvän tunnuksen, ja kirjautuneet 
 msgid "Consented visitors keep a persistent id."
 msgstr "Suostuneet kävijät säilyttävät pysyvän tunnuksen."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "Vain suostuneet kävijät"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Tapahtuma {event}, jossa {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "Uusi {kind}: {value}, {count}, ei yhtään verrattuina päivinä."
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "Uusi {kind}: {value}. {metric}: {now}, ei yhtään verrattuina päivinä."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "Uudet ja palaavat"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "Raportti"
 msgid "Report pages"
 msgstr "Raporttisivut"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "Säilyvyys"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "Viikot"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "Mikä muuttui"
 

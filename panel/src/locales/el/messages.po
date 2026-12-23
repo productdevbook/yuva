@@ -551,9 +551,9 @@ msgstr "{0} σε αναμονή"
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
 #: src/components/ChartBlock.tsx
-#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/reports/Figs.tsx
 msgid "{0}, so far"
 msgstr "{0}, μέχρι στιγμής"
 
@@ -21322,12 +21322,12 @@ msgid "Show all products, not only {name}"
 msgstr "Εμφάνιση όλων των προϊόντων, όχι μόνο του {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a chart"
 msgstr "Εμφάνιση ως γράφημα"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a table"
 msgstr "Εμφάνιση ως πίνακα"
 

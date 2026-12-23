@@ -306,10 +306,6 @@ msgstr "ผู้ช่วย AI"
 msgid "Alerts and reports"
 msgstr "การแจ้งเตือนและรายงาน"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "ทั้งหมด"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "เหตุการณ์ทั้งหมด"
@@ -506,7 +502,6 @@ msgstr "ผู้เข้าชมที่ยินยอมมีรหัส
 msgid "Consented visitors keep a persistent id."
 msgstr "ผู้เข้าชมที่ยินยอมมีรหัสถาวร"
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "เฉพาะผู้เข้าชมที่ยินยอม"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "เหตุการณ์ {event} ที่ {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "{kind} ใหม่: {value} ที่ {count} ไม่มีในว�
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "{kind} ใหม่: {value} {metric}: {now} ไม่มีในวันที่เปรียบเทียบ"
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "ใหม่และกลับมา"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "รายงาน"
 msgid "Report pages"
 msgstr "หน้ารายงาน"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "การเก็บรักษาผู้เข้าชม"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "สัปดาห์"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "สิ่งที่เปลี่ยน"
 

@@ -306,10 +306,6 @@ msgstr "AI ସହାୟକ"
 msgid "Alerts and reports"
 msgstr "ଆଲର୍ଟ ଓ ରିପୋର୍ଟ"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "ସମସ୍ତ"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "ସମସ୍ତ ଇଭେଣ୍ଟ"
@@ -506,7 +502,6 @@ msgstr "ସମ୍ମତି ଦେଇଥିବା ପରିଦର୍ଶକ ସ୍
 msgid "Consented visitors keep a persistent id."
 msgstr "ସମ୍ମତି ଦେଇଥିବା ପରିଦର୍ଶକ ସ୍ଥାୟୀ ID ରଖନ୍ତି।"
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "କେବଳ ସମ୍ମତି ଦେଇଥିବା ପରିଦର୍ଶକ"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "{key} = {value} ସହ ଇଭେଣ୍ଟ {event}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "ନୂଆ {kind}: {value}, {count} ସହ, ତୁଳନା କରାଯ�
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "ନୂଆ {kind}: {value}। {metric}: {now}, ତୁଳନା କରାଯାଇଥିବା ଦିନରେ କିଛି ନାହିଁ।"
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "ନୂଆ ଓ ଫେରୁଥିବା"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "ରିପୋର୍ଟ"
 msgid "Report pages"
 msgstr "ରିପୋର୍ଟ ପୃଷ୍ଠା"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "ରିଟେନସନ୍"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "ସପ୍ତାହ"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "କ'ଣ ବଦଳିଲା"
 

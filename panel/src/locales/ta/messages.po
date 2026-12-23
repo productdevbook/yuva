@@ -551,9 +551,9 @@ msgstr "{0} காத்திருக்கின்றன"
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
 #: src/components/ChartBlock.tsx
-#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
+#: src/features/reports/Figs.tsx
 msgid "{0}, so far"
 msgstr "{0}, இதுவரை"
 
@@ -21322,12 +21322,12 @@ msgid "Show all products, not only {name}"
 msgstr "{name} மட்டுமல்ல, அனைத்துத் தயாரிப்புகளையும் காட்டு"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a chart"
 msgstr "விளக்கப்படமாகக் காட்டு"
 
 #: src/components/ChartBlock.tsx
-#: src/components/FigureCard.tsx
+#: src/features/reports/Figs.tsx
 msgid "Show as a table"
 msgstr "அட்டவணையாகக் காட்டு"
 

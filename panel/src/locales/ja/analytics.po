@@ -306,10 +306,6 @@ msgstr "AI アシスタント"
 msgid "Alerts and reports"
 msgstr "アラートとレポート"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "すべて"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "すべてのイベント"
@@ -506,7 +502,6 @@ msgstr "同意した訪問者は永続 ID を保持し、サインイン済み�
 msgid "Consented visitors keep a persistent id."
 msgstr "同意した訪問者は永続 ID を保持します。"
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "同意した訪問者のみ"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "イベント {event}({key} = {value})"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "新しい {kind}: {value}({count} 件)、比較した日にはありま�
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "新しい {kind}: {value}。{metric}: {now}、比較した日にはありません。"
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "新規とリピート"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "レポート"
 msgid "Report pages"
 msgstr "レポートのページ"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "リテンション"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "週"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "変更点"
 

@@ -306,10 +306,6 @@ msgstr "MI-asszisztensek"
 msgid "Alerts and reports"
 msgstr "Riasztások és jelentések"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "Összes"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "Minden esemény"
@@ -506,7 +502,6 @@ msgstr "A beleegyező látogatók tartós azonosítót kapnak, a bejelentkezett 
 msgid "Consented visitors keep a persistent id."
 msgstr "A beleegyező látogatók tartós azonosítót kapnak."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "Csak a beleegyező látogatók"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "{event} esemény, {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "Új {kind}: {value} {count} értékkel, egy sem az összehasonlított na
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "Új {kind}: {value}. {metric}: {now}, egy sem az összehasonlított napokon."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "Új és visszatérő"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "Jelentés"
 msgid "Report pages"
 msgstr "Jelentésoldalak"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "Megtartás"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "Hetek"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "Mi változott"
 

@@ -306,10 +306,6 @@ msgstr "AI അസിസ്റ്റന്റുകൾ"
 msgid "Alerts and reports"
 msgstr "അലേർട്ടുകളും റിപ്പോർട്ടുകളും"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "എല്ലാം"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "എല്ലാ ഇവന്റുകളും"
@@ -506,7 +502,6 @@ msgstr "സമ്മതിച്ച സന്ദർശകർ സ്ഥിരം 
 msgid "Consented visitors keep a persistent id."
 msgstr "സമ്മതിച്ച സന്ദർശകർ സ്ഥിരം ഐഡി നിലനിർത്തുന്നു."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "സമ്മതിച്ച സന്ദർശകർ മാത്രം"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "ഇവന്റ് {event}, {key} = {value} സഹിതം"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "പുതിയ {kind}: {value}, {count} സഹിതം, താരത�
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "പുതിയ {kind}: {value}. {metric}: {now}, താരതമ്യം ചെയ്ത ദിവസങ്ങളിൽ ഒന്നുമില്ല."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "പുതിയതും തിരിച്ചുവരുന്നതും"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "റിപ്പോർട്ട്"
 msgid "Report pages"
 msgstr "റിപ്പോർട്ട് പേജുകൾ"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "നിലനിർത്തൽ"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "ആഴ്ചകൾ"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "എന്ത് മാറി"
 

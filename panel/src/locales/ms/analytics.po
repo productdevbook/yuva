@@ -306,10 +306,6 @@ msgstr "Pembantu AI"
 msgid "Alerts and reports"
 msgstr "Amaran dan laporan"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "Semua"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "Semua peristiwa"
@@ -506,7 +502,6 @@ msgstr "Pelawat yang bersetuju mengekalkan id berterusan, dan pengguna yang log 
 msgid "Consented visitors keep a persistent id."
 msgstr "Pelawat yang bersetuju mengekalkan id berterusan."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "Pelawat yang bersetuju sahaja"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "Peristiwa {event} dengan {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "{kind} baharu: {value} dengan {count}, tiada pada hari yang dibandingkan
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "{kind} baharu: {value}. {metric}: {now}, tiada pada hari yang dibandingkan."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "Baharu dan kembali"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "Laporan"
 msgid "Report pages"
 msgstr "Halaman laporan"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "Pengekalan"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "Minggu"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "Apa yang berubah"
 

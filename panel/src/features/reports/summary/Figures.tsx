@@ -1,7 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
-import { FigureBars, type FigureBar } from "@/components/FigureBars"
-import { FigureCard, type Figure } from "@/components/FigureCard"
+import { FigureBars, type FigureBar, FigureCard, type Figure } from "@/features/reports/Figs"
 import { beforeIn, useBucketNames } from "@/features/reports/bucket"
 import { Delta } from "@/features/reports/Delta"
 import { daysBetween } from "@/features/reports/data"

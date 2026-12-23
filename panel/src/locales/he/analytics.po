@@ -306,10 +306,6 @@ msgstr "עוזרי בינה מלאכותית"
 msgid "Alerts and reports"
 msgstr "התראות ודוחות"
 
-#: src/features/analytics/Box.tsx
-msgid "All"
-msgstr "הכול"
-
 #: src/features/analytics/Events.tsx
 msgid "All events"
 msgstr "כל האירועים"
@@ -506,7 +502,6 @@ msgstr "מבקרים שהסכימו שומרים מזהה קבוע, ומשתמש
 msgid "Consented visitors keep a persistent id."
 msgstr "מבקרים שהסכימו שומרים מזהה קבוע."
 
-#: src/features/analytics/Overview.tsx
 #: src/features/analytics/Retention.tsx
 msgid "Consented visitors only"
 msgstr "רק מבקרים שהסכימו"
@@ -871,7 +866,6 @@ msgid "Event {event} with {key} = {value}"
 msgstr "אירוע {event} עם {key} = {value}"
 
 #: src/features/analytics/Events.tsx
-#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/settings/Install.tsx
 #: src/features/analytics/shareText.ts
 #: src/features/analytics/text.ts
@@ -1381,10 +1375,6 @@ msgstr "{kind} חדש: {value} עם {count}, אפס בימים שהושוו."
 #: src/features/analytics/insightText.ts
 msgid "New {kind}: {value}. {metric}: {now}, none in the compared days."
 msgstr "{kind} חדש: {value}. {metric}: {now}, אפס בימים שהושוו."
-
-#: src/features/analytics/Overview.tsx
-msgid "New and returning"
-msgstr "חדשים וחוזרים"
 
 #: src/features/analytics/FunnelDialog.tsx
 #: src/features/analytics/Funnels.tsx
@@ -1973,7 +1963,7 @@ msgstr "דיווח"
 msgid "Report pages"
 msgstr "עמודי דוחות"
 
-#: src/features/analytics/Overview.tsx
+#: src/features/analytics/PropertyPage.tsx
 #: src/features/analytics/views.ts
 msgid "Retention"
 msgstr "שימור"
@@ -2666,6 +2656,7 @@ msgid "Weeks"
 msgstr "שבועות"
 
 #: src/features/analytics/Insights.tsx
+#: src/features/analytics/PropertyPage.tsx
 msgid "What changed"
 msgstr "מה השתנה"
 
