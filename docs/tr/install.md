@@ -190,6 +190,31 @@ kubectl -n yuva exec deploy/yuva -c yuva -- \
 
 Veritabanı geçişleri her pod başlamadan önce bir init container içinde çalışır. Ekler varsayılan olarak bir birimde tutulur; bu yalnızca tek kopyaya izin verir. Birden çok kopya için S3 kullanın (`storage.driver: s3` ve `YUVA_S3_*` [ayarları](configuration.md)). Yük dengeleyiciniz yapışkan oturum (sticky session) çerezi koyuyorsa `service.analytics.separateService: true` yapın; böylece analitik betiği ve uç noktası hiç çerez almaz. Tüm değerler chart'ın [README](https://github.com/productdevbook/yuva/blob/main/deploy/helm/yuva/README.md) dosyasındadır.
 
+## Neon üzerinde Postgres
+
+[Neon](https://neon.com) Postgres'i sizin yerinize çalıştırır; Compose ile de Kubernetes ile de kullanılır.
+
+1. Postgres 16 veya üstüyle, Yuva sunucunuza en yakın bölgede bir Neon projesi oluşturun. Her sorgu bu
+   mesafeyi gidip gelir.
+2. Projede **Connect** penceresini açın, **Connection pooling** seçeneğini kapatın ve bağlantı adresini
+   kopyalayın. Sunucu adında `-pooler` geçmemelidir: Yuva canlı güncellemeler için `LISTEN` ve oturum
+   kilitleri kullanır, havuzlu bağlantı bunları desteklemez. Yuva onunla da başlar, ama canlı güncellemeler
+   çalışmaz.
+3. Compose kullanıyorsanız `compose.yaml` dosyasından `db` servisini, `db` volume'unu, `depends_on`
+   bölümünü ve `environment` altındaki `YUVA_DATABASE_URL` satırını silin. `.env` dosyasında
+   `POSTGRES_PASSWORD` yerine şunu yazın:
+
+   ```sh
+   YUVA_DATABASE_URL=postgresql://<user>:<password>@ep-example-123456.eu-central-1.aws.neon.tech/neondb?sslmode=require
+   ```
+
+   Kubernetes'te bu adresi [Secret](#1-secret-oluşturun) içinde `YUVA_DATABASE_URL` olarak kullanın.
+4. Yuva'yı yukarıdaki gibi başlatın. İlk başlatma tabloları ve `pg_trgm` eklentisini oluşturur; veritabanı
+   uzaktaysa birkaç dakika sürebilir.
+
+Yuva bir bağlantıyı açık tutar ve sürekli iş olup olmadığına bakar, bu yüzden veritabanı sıfıra ölçeklenmez.
+İşlem saatleri bütün aya yeten bir plan seçin; Free planı Yuva'yı denemeye yeter.
+
 ## Başvuru
 
 ### Gereksinimler
