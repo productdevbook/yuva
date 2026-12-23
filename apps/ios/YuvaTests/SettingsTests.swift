@@ -287,7 +287,7 @@ struct SettingsTests {
         await gate.open()
         try await signOut.value
         #expect(settings.apps.value?.map(\.id) == ["g1"])
-        #expect(settings.accountPage.absoluteString == "https://support.example.com/account")
+        #expect(settings.accountPage.absoluteString == "https://support.example.com/account?tab=settings")
     }
 
     @Test func anAppThatIsSignedOutAlreadyLeavesTheList() async throws {
