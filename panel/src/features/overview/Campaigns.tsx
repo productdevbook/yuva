@@ -12,15 +12,12 @@ type Line = { id: string; name: string; sub: React.ReactNode; tone: PillTone; st
 
 function Item({ line }: { line: Line }) {
   return (
-    <Link
-      to={`/broadcasts/${line.id}`}
-      className="flex min-h-[52px] items-center gap-3 border-t px-4 py-2 outline-none first:border-t-0 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-    >
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate font-medium" dir="auto">
+    <Link to={`/broadcasts/${line.id}`} className="y-li">
+      <span className="y-grow min-w-0">
+        <span className="y-t y-el block" dir="auto">
           {line.name}
         </span>
-        <span className="truncate text-[13px] text-ink-quiet">{line.sub}</span>
+        <span className="y-sub y-el block">{line.sub}</span>
       </span>
       <Pill tone={line.tone}>{line.state}</Pill>
     </Link>
@@ -88,7 +85,7 @@ export function Campaigns({ home, products, productId = "" }: { home: Home; prod
       label={t`Campaigns`}
       title={<Trans>Campaigns</Trans>}
       actions={
-        <Link to={scoped("/broadcasts", productId)} className="text-[13px] font-medium text-link hover:underline">
+        <Link to={scoped("/broadcasts", productId)} className="y-lk y-s13">
           <Trans>Broadcasts</Trans>
         </Link>
       }
@@ -96,9 +93,11 @@ export function Campaigns({ home, products, productId = "" }: { home: Home; prod
       {lines.length ? (
         lines.map((line) => <Item key={line.id} line={line} />)
       ) : (
-        <p className="px-4 py-8 text-center text-ink-quiet">
-          <Trans>Nothing sent yet.</Trans>
-        </p>
+        <div className="y-empty">
+          <p>
+            <Trans>Nothing sent yet.</Trans>
+          </p>
+        </div>
       )}
     </Box>
   )

@@ -27,28 +27,23 @@ function WaitRow({ c, products }: { c: ConversationListItem; products: Product[]
   const name = contactName(c, channel, c.contact.name, c.contact.email)
   const kind = c.channel_kind ?? channel?.kind
   return (
-    <Link
-      to={`/inbox/${c.id}`}
-      className="grid min-h-14 grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-3 border-t px-4 py-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-    >
+    <Link to={`/inbox/${c.id}`} className="y-wrow">
       <PersonAvatar name={name} />
-      <span className="flex min-w-0 flex-col">
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="truncate font-medium" dir="auto">
+      <span className="y-col min-w-0">
+        <span className="y-row min-w-0">
+          <b className="y-b5 y-el" dir="auto">
             {name}
-          </span>
+          </b>
           {c.sla && <SlaBadge sla={c.sla} />}
         </span>
-        <span className="flex min-w-0 items-center gap-1 text-[13px] text-ink-quiet">
-          {product && <ProductMark inbox={product} size="xs" />}
-          <span className="truncate" dir="auto">
-            {[product?.name, kind && source[kind], c.subject || t`No subject`].filter(Boolean).join(" · ")}
-          </span>
+        <span className="y-s13 y-q y-el" dir="auto">
+          {product && <ProductMark inbox={product} size="xs" className="me-1 inline-grid align-[-3px]" />}
+          {[product?.name, kind && source[kind], c.subject || t`No subject`].filter(Boolean).join(" · ")}
         </span>
       </span>
-      <span className="flex flex-col items-end">
-        {c.waiting_since && <Wait since={c.waiting_since} className="text-sm font-semibold" />}
-        <span className="text-xs text-ink-quiet">{member ? memberName(member) : t`Unassigned`}</span>
+      <span className="y-col items-end">
+        {c.waiting_since && <Wait since={c.waiting_since} className="y-w text-sm" />}
+        <span className="y-s12 y-q">{member ? memberName(member) : t`Unassigned`}</span>
       </span>
     </Link>
   )
@@ -86,7 +81,7 @@ export function WaitingList({ home, products }: { home: Home; products: Product[
       foot={
         <>
           {late > 0 && (
-            <span className="font-medium text-late">
+            <span className="y-s13 y-tn-ba y-b5">
               <Plural
                 value={late}
                 one="# conversation is past its reply target"
@@ -94,9 +89,11 @@ export function WaitingList({ home, products }: { home: Home; products: Product[
               />
             </span>
           )}
-          <Link to="/inbox" className="ms-auto font-medium text-link hover:underline">
-            <Trans>Open the inbox</Trans>
-          </Link>
+          <span className="y-ac">
+            <Link to="/inbox" className="y-lk">
+              <Trans>Open the inbox</Trans>
+            </Link>
+          </span>
         </>
       }
     >
@@ -106,13 +103,15 @@ export function WaitingList({ home, products }: { home: Home; products: Product[
         ))}
       </div>
       {page && rows.length === 0 && (
-        <p className="px-4 py-12 text-center text-ink-quiet">
-          {who === "mine" ? (
-            <Trans>No conversation assigned to you is waiting for a reply.</Trans>
-          ) : (
-            <Trans>Nobody is waiting for your reply.</Trans>
-          )}
-        </p>
+        <div className="y-empty">
+          <p>
+            {who === "mine" ? (
+              <Trans>No conversation assigned to you is waiting for a reply.</Trans>
+            ) : (
+              <Trans>Nobody is waiting for your reply.</Trans>
+            )}
+          </p>
+        </div>
       )}
     </Box>
   )

@@ -42,14 +42,11 @@ function Item({
   sub?: React.ReactNode
 }) {
   return (
-    <Link
-      to={to}
-      className="flex min-h-[52px] items-center gap-3 border-t px-4 py-2 outline-none first:border-t-0 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-    >
+    <Link to={to} className="y-li">
       {lead}
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate font-medium">{title}</span>
-        {sub && <span className="truncate text-[13px] text-ink-quiet">{sub}</span>}
+      <span className="y-grow min-w-0">
+        <span className="y-t y-el block">{title}</span>
+        {sub && <span className="y-sub y-el block">{sub}</span>}
       </span>
     </Link>
   )
@@ -73,7 +70,12 @@ export function Published({ home, productId = "" }: { home: Home; productId?: st
           <Item
             key={p.id}
             to={`/status-pages/${p.id}`}
-            lead={<Pill tone={TONE[p.state]}>{stateText[p.state]}</Pill>}
+            lead={
+              <Pill tone={TONE[p.state]}>
+                <span className="y-dt" />
+                {stateText[p.state]}
+              </Pill>
+            }
             title={p.name}
             sub={down.map((c) => `${c.name}: ${stateText[c.state]}`).join(" · ") || undefined}
           />

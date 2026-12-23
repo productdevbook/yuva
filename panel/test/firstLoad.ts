@@ -27,7 +27,7 @@ const totals = { conversations: 12, closed: 9, first_replies: 9, good: 4, bad: 1
 const routes = {
   "/": {
     heading: /^Overview/,
-    parts: [`a[href="/inbox/${waiting[0].id}"]`, '[data-slot="chart"] svg', '[aria-label="Period"]'],
+    parts: [`a[href="/inbox/${waiting[0].id}"]`, '[data-slot="chart"] svg', '[aria-label="Waiting by product"]'],
   },
   "/inbox": { heading: /^Inbox/, parts: waiting.map((c) => `[data-row-id="${c.id}"]`) },
 }

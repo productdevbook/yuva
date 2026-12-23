@@ -50,9 +50,11 @@ export function Team({ home }: { home: Home }) {
               one="# conversation is not assigned to anyone"
               other="# conversations are not assigned to anyone"
             />
-            <Link to="/inbox?assignee=unassigned" className="ms-auto font-medium text-link hover:underline">
-              <Trans>Assign</Trans>
-            </Link>
+            <span className="y-ac">
+              <Link to="/inbox?assignee=unassigned" className="y-lk y-s13">
+                <Trans>Assign</Trans>
+              </Link>
+            </span>
           </>
         )
       }
@@ -61,18 +63,14 @@ export function Team({ home }: { home: Home }) {
         const away = member.availability === "away"
         const n = replied(member.id)
         return (
-          <Link
-            key={member.id}
-            to={`/team/${member.id}`}
-            className="flex min-h-[52px] items-center gap-3 border-t px-4 py-2 outline-none first:border-t-0 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-          >
+          <Link key={member.id} to={`/team/${member.id}`} className="y-li">
             <PersonAvatar name={memberName(member)} online={member.online && !away} src={member.avatar_url} />
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate font-medium">
+            <span className="y-grow min-w-0">
+              <span className="y-t y-el block">
                 {memberName(member)}
                 {member.id === me ? ` ${t`(you)`}` : away ? ` · ${t`Away`}` : ""}
               </span>
-              <span className="text-[13px] text-ink-quiet tabular-nums">
+              <span className="y-sub block">
                 <Load open={i18n.number(open)} replies={n === undefined ? undefined : i18n.number(n)} />
               </span>
             </span>

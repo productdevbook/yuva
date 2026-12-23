@@ -13,15 +13,10 @@ import { formatShort } from "@/lib/format"
 import { productOf, type Product } from "@/lib/products"
 import { memberName, useMemberMap } from "@/lib/workspace"
 
-const line = "flex min-h-[52px] items-start gap-3 border-t px-4 py-2.5 first:border-t-0"
-const link = "outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+const line = "y-li items-start"
 
 function Mark({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-good-tint text-good-ink [&>svg]:size-3.5">
-      {children}
-    </span>
-  )
+  return <span className="y-av y-s24 y-t2">{children}</span>
 }
 
 export function Asked({ home, products }: { home: Home; products: Product[] }) {
@@ -38,25 +33,23 @@ export function Asked({ home, products }: { home: Home; products: Product[] }) {
         const product = name(p.inbox_id) || p.name
         return (
           <div key={p.id} className={line}>
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-warn-tint text-warn">
-              <ActivityIcon aria-hidden className="size-3.5" />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="font-medium">
+            <ActivityIcon aria-hidden className="y-i y-tn-wa mt-0.5 shrink-0" size={16} />
+            <span className="y-grow min-w-0">
+              <span className="y-t block">
                 {p.published ? (
                   <Trans>{product} reports a problem</Trans>
                 ) : (
                   <Trans>The status page of {product} is not published</Trans>
                 )}
               </span>
-              <span className="text-[13px] text-ink-quiet">
+              <span className="y-sub block">
                 {p.published ? (
                   <Trans>Keep the status page up to date until it is solved</Trans>
                 ) : (
                   <Trans>Customers read about outages there once it is</Trans>
                 )}
               </span>
-              <LinkButton to={scoped("/status", p.inbox_id)} variant="outline" size="sm" className="mt-2 w-fit">
+              <LinkButton to={scoped("/status", p.inbox_id)} variant="outline" size="sm" className="y-mt8 w-fit">
                 {p.published ? <Trans>Post an update</Trans> : <Trans>Open status page</Trans>}
               </LinkButton>
             </span>
@@ -68,13 +61,13 @@ export function Asked({ home, products }: { home: Home; products: Product[] }) {
         const who = author ? memberName(author) : t`A teammate`
         const contact = conversation.contact.name || conversation.contact.email
         return (
-          <Link key={note.id} to={`/inbox/${conversation.id}`} className={`${line} ${link}`}>
+          <Link key={note.id} to={`/inbox/${conversation.id}`} className={line}>
             <PersonAvatar name={who} size="sm" src={author?.avatar_url} />
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="font-medium">
+            <span className="y-grow min-w-0">
+              <span className="y-t block">
                 <Trans>{who} mentioned you</Trans>
               </span>
-              <span className="truncate text-[13px] text-ink-quiet" dir="auto">
+              <span className="y-sub y-el block" dir="auto">
                 {[contact, conversation.subject, formatShort(note.created_at, i18n.locale)].filter(Boolean).join(" · ")}
               </span>
             </span>
@@ -82,24 +75,26 @@ export function Asked({ home, products }: { home: Home; products: Product[] }) {
         )
       })}
       {unanswered > 0 && (
-        <Link to="/docs" className={`${line} ${link}`}>
+        <Link to="/docs" className={line}>
           <Mark>
-            <MessagesSquareIcon aria-hidden />
+            <MessagesSquareIcon aria-hidden className="y-i" size={14} />
           </Mark>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="font-medium">
+          <span className="y-grow min-w-0">
+            <span className="y-t block">
               <Plural value={unanswered} one="# discussion has no answer" other="# discussions have no answer" />
             </span>
-            <span className="text-[13px] text-ink-quiet">
+            <span className="y-sub block">
               <Trans>Docs</Trans>
             </span>
           </span>
         </Link>
       )}
       {count === 0 && (
-        <p className="px-4 py-6 text-ink-quiet">
-          <Trans>Nothing is waiting for you. Everyone has an answer.</Trans>
-        </p>
+        <div className="y-empty">
+          <p>
+            <Trans>Nothing is waiting for you. Everyone has an answer.</Trans>
+          </p>
+        </div>
       )}
     </Box>
   )

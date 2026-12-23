@@ -41,28 +41,22 @@ function Chart({ today, yesterday, at, label }: { today: number[]; yesterday: nu
   }).format(new Date(2000, 0, 2, 0))
   return (
     <>
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="none"
-        className="block h-40 w-full overflow-visible"
-        role="img"
-        aria-label={label}
-      >
-        <line x1="0" y1={H} x2={W} y2={H} stroke="var(--line)" vectorEffect="non-scaling-stroke" />
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-40" role="img" aria-label={label}>
+        <line x1="0" y1={H} x2={W} y2={H} stroke="var(--c)" vectorEffect="non-scaling-stroke" />
         <path
           d={before}
           fill="none"
-          stroke="var(--line-strong)"
+          stroke="var(--c2)"
           strokeWidth="2"
           strokeDasharray="4 4"
           vectorEffect="non-scaling-stroke"
         />
-        <path d={`${now} L${end} ${H} L0 ${H} Z`} fill="var(--brand-tint)" stroke="none" />
-        <path d={now} fill="none" stroke="var(--brand)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+        <path d={`${now} L${end} ${H} L0 ${H} Z`} fill="var(--acz)" stroke="none" />
+        <path d={now} fill="none" stroke="var(--b)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div aria-hidden className="flex gap-2 pt-1 text-xs text-ink-quiet tabular-nums">
+      <div aria-hidden className="y-clabels px-0">
         {[...hours, midnight].map((h, i) => (
-          <span key={i} className="min-w-0 flex-1 text-center first:text-start last:text-end">
+          <span key={i} className="first:text-start last:text-end">
             {h}
           </span>
         ))}
@@ -77,10 +71,10 @@ function Before({ value }: { value: string }) {
 
 function Measure({ label, value, foot }: { label: React.ReactNode; value: string; foot: React.ReactNode }) {
   return (
-    <div className="flex flex-col">
-      <dt className="text-[13px] text-ink-quiet">{label}</dt>
-      <dd className="text-base leading-[22px] font-semibold tabular-nums">{value}</dd>
-      <dd className="text-xs text-ink-quiet">{foot}</dd>
+    <div>
+      <dt className="y-s13 y-q">{label}</dt>
+      <dd className="y-s16 y-b6">{value}</dd>
+      <dd className="y-s12 y-q">{foot}</dd>
     </div>
   )
 }
@@ -134,19 +128,17 @@ export function Today() {
   const shownYesterday = number(openedYesterday)
   return (
     <Box label={t`Today`}>
-      <div className="flex flex-wrap items-end gap-8 p-4">
-        <div className="flex flex-col">
-          <p className="text-ink-quiet">
+      <div className="y-cb flex flex-wrap items-end gap-8">
+        <div>
+          <p className="y-q">
             <Trans>Today, so far</Trans>
           </p>
-          <p className="text-5xl leading-[56px] font-semibold tracking-[-0.02em] tabular-nums max-sm:text-[32px] max-sm:leading-10">
-            {shownOpened}
-          </p>
+          <p className="y-big">{shownOpened}</p>
           <p>
             <Trans>new conversations · yesterday at this time {shownBefore}</Trans>
           </p>
         </div>
-        <dl className="ms-auto flex flex-wrap gap-8">
+        <dl className="y-row y-wrap ms-auto gap-8">
           <Measure
             label={<Trans>Finished</Trans>}
             value={number(day.closed)}
@@ -164,23 +156,23 @@ export function Today() {
           />
         </dl>
       </div>
-      <div className="px-4 pb-4">
+      <div className="y-chart pt-0" data-slot="chart">
         <Chart
           today={todayLine}
           yesterday={yesterdayLine}
           at={hour + now.getMinutes() / 60}
           label={t`New conversations by hour, added up: today ${shownOpened}, yesterday at this time ${shownBefore}, yesterday in total ${shownYesterday}`}
         />
-        <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-ink-quiet">
-          <span className="flex items-center gap-1">
-            <i aria-hidden className="inline-block h-0.5 w-4 bg-brand" />
+        <div className="y-legend y-mt8 flex-wrap">
+          <span>
+            <i aria-hidden />
             <Trans>Today</Trans>
           </span>
-          <span className="flex items-center gap-1">
-            <i aria-hidden className="inline-block w-4 border-t-2 border-dashed border-line-strong" />
+          <span>
+            <i aria-hidden className="y-y" />
             <Trans>Yesterday, {shownYesterday} in total</Trans>
           </span>
-          <Link to="/reports" className="ms-auto text-sm font-medium text-link hover:underline">
+          <Link to="/reports" className="y-lk ms-auto">
             <Trans>Support report</Trans>
           </Link>
         </div>

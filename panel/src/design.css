@@ -565,7 +565,7 @@ button.y-fig[aria-selected=true]::after { content:"";position:absolute;left:0;ri
 }
 .y-app svg.y-i { stroke-width:1.8 }
 .y-bt:disabled { color:var(--m2);background:var(--noz);cursor:not-allowed;filter:none;border-color:var(--c) }
-:is(.flex,.grid)>.y-cd+.y-cd { margin-top:0 }
+:is(.flex,.grid,.y-grid2,.y-grid3)>.y-cd+.y-cd { margin-top:0 }
 @media (min-width:1280px) {
   [data-page~="Inbox"] .y-ibx:not(:has(>.y-ibd)) { grid-template-columns:360px minmax(0,1fr) }
 }
