@@ -3000,6 +3000,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "कृती"
 
@@ -8535,10 +8536,6 @@ msgstr "ड्राफ्ट, कधीही इम्पोर्ट के�
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "फिल्टरला त्याच्या हँडलने ओढा, किंवा त्याचा मेनू वापरा; स्विच तो लगेच चालू किंवा बंद करतो. जास्तीत जास्त १०० फिल्टर."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "रो हँडलने ओढा, किंवा तिचा मेनू वापरा; बंद असलेले धोरण वगळले जाते. जास्तीत जास्त १००."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."

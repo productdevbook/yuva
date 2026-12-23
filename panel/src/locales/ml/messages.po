@@ -3000,6 +3000,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "പ്രവർത്തനങ്ങൾ"
 
@@ -8535,10 +8536,6 @@ msgstr "ഡ്രാഫ്റ്റുകൾ, ഒരിക്കലും ഇറ
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "ഹാൻഡിൽ ഉപയോഗിച്ച് ഫിൽട്ടർ വലിച്ചിടുക, അല്ലെങ്കിൽ അതിന്റെ മെനു ഉപയോഗിക്കുക; സ്വിച്ച് അത് ഉടൻ ഓണാക്കുകയോ ഓഫാക്കുകയോ ചെയ്യുന്നു. പരമാവധി 100 ഫിൽട്ടറുകൾ."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "ഹാൻഡിൽ ഉപയോഗിച്ച് വരി വലിച്ചിടുക, അല്ലെങ്കിൽ അതിന്റെ മെനു ഉപയോഗിക്കുക; ഓഫാക്കിയ നയം ഒഴിവാക്കപ്പെടും. പരമാവധി 100."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."

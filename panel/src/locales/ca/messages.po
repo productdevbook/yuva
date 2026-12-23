@@ -3000,6 +3000,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "Accions"
 
@@ -8535,10 +8536,6 @@ msgstr "Esborranys, mai importats"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "Arrossega un filtre per la seva nansa, o fes servir el seu menú; l’interruptor l’activa o desactiva a l’instant. Com a màxim 100 filtres."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "Arrossega una fila per la seva nansa, o fes servir el seu menú; una política desactivada s’omet. Com a màxim 100."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."

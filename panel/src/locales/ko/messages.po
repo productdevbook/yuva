@@ -3000,6 +3000,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "동작"
 
@@ -8535,10 +8536,6 @@ msgstr "초안(가져오지 않음)"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "핸들로 필터를 끌어 놓거나 메뉴를 사용하세요. 스위치로 즉시 켜고 끌 수 있습니다. 필터는 최대 100개입니다."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "핸들로 행을 끌어 놓거나 메뉴를 사용하세요. 꺼진 정책은 건너뜁니다. 최대 100개입니다."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."

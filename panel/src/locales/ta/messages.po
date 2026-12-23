@@ -3000,6 +3000,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "செயல்கள்"
 
@@ -8535,10 +8536,6 @@ msgstr "வரைவுகள், ஒருபோதும் இறக்கு
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "வடிகட்டியை அதன் கைப்பிடியால் இழுக்கவும், அல்லது அதன் மெனுவைப் பயன்படுத்தவும்; சுவிட்ச் உடனே அதை இயக்கும் அல்லது அணைக்கும். அதிகபட்சம் 100 வடிகட்டிகள்."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "வரிசையை அதன் கைப்பிடியால் இழுக்கவும், அல்லது அதன் மெனுவைப் பயன்படுத்தவும்; அணைக்கப்பட்ட கொள்கை தவிர்க்கப்படும். அதிகபட்சம் 100."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."

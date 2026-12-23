@@ -66,6 +66,7 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
   return (
     <SettingsPage
       part="sla"
+      page="Sla"
       back={{ label: t`Reply times`, to: LIST }}
       title={policy.name}
       meta={
@@ -152,7 +153,7 @@ function NewPolicy() {
     keys.conversationLists(ws)
   )
   return (
-    <SettingsPage part="sla" back={{ label: t`Reply times`, to: LIST }} title={t`New policy`}>
+    <SettingsPage part="sla" page="Sla" back={{ label: t`Reply times`, to: LIST }} title={t`New policy`}>
       <CardStack>
         <SaveCard
           title={<Trans>New policy</Trans>}
@@ -193,7 +194,7 @@ export function PolicyPage() {
   const at = rows.findIndex((p) => p.id === policyId)
   if (at < 0)
     return (
-      <SettingsPage part="sla" back={{ label: t`Reply times`, to: LIST }}>
+      <SettingsPage part="sla" page="Sla" back={{ label: t`Reply times`, to: LIST }}>
         <Loaded query={policies}>
           {() => (
             <Note>
