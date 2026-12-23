@@ -270,7 +270,7 @@ msgstr "Adaugă un site sau o aplicație"
 msgid "Add and install"
 msgstr "Adaugă și instalează"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Adaugă notă"
 
@@ -478,7 +478,7 @@ msgstr "Compară cu"
 msgid "Compare with the days"
 msgstr "Compară cu zilele"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Zile comparate"
 
@@ -610,7 +610,7 @@ msgstr "Evenimente personalizate și încorporate."
 msgid "Custom range…"
 msgstr "Interval personalizat…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Zilnic"
 
@@ -1073,7 +1073,7 @@ msgstr "Obiective"
 msgid "Goals in the last 30 minutes"
 msgstr "Obiective în ultimele 30 de minute"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Grupează după"
 
@@ -1109,7 +1109,7 @@ msgstr "Gazdă"
 msgid "Host or app"
 msgstr "Gazdă sau aplicație"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Orar"
 
@@ -1464,6 +1464,7 @@ msgstr "Încă niciun link de partajare. Le creează proprietarii și administra
 msgid "Nobody reached the first step in this range."
 msgstr "Nimeni nu a ajuns la primul pas în acest interval."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Niciunul"
@@ -1504,7 +1505,7 @@ msgstr "Nimic"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Nimic numărat în acest interval."
 
@@ -1777,21 +1778,9 @@ msgstr "Clienți plătitori din Germania"
 msgid "Per 1,000 views"
 msgstr "La 1.000 de vizualizări"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "pe zi"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Pe zi"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "pe oră"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "pe săptămână"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Randează componenta o dată, în layoutul rădăcină. Nu randează nim
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Raport"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Pagini de rapoarte"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Primul eveniment a sosit la {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Obiectivele unei pâlnii șterse rămân; dispare doar acest raport."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Bara hașurată nu este încă completă."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Cheia este publică, precum o cheie de chat: fiecare pagină o poartă și funcționează doar pe domeniile proprietății."
@@ -2400,6 +2397,10 @@ msgstr "Anul acesta"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Trei exporturi rulează deja în acest spațiu de lucru. Încearcă din nou când se termină unul."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Oră"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Site sau aplicație"
 msgid "Week {i}"
 msgstr "Săptămâna {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Săptămânal"
 

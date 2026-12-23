@@ -3,7 +3,7 @@ import { CheckIcon } from "lucide-react"
 import { Fragment, useEffect, useRef } from "react"
 import { Link } from "@hamur/adapter-react"
 
-import { PageBar } from "@/components/PageBar"
+import { PageHead, pageFrame } from "@/components/Page"
 import { FrameSide } from "@/features/migrations/FrameSide"
 import { StateBadge } from "@/features/migrations/parts"
 import { isFile, reachable, STEPS, type StepKey } from "@/features/migrations/steps"
@@ -46,8 +46,8 @@ function Stepper({ step, m }: { step: StepKey; m?: Migration }) {
   const steps = shownSteps(m)
   const at = steps.indexOf(step)
   return (
-    <nav aria-label={t`Import steps`} className="relative overflow-x-auto border-b px-4">
-      <ol className="mx-auto flex w-max items-center gap-2 py-2.5 text-sm">
+    <nav aria-label={t`Import steps`} className="relative -mx-1 overflow-x-auto px-1 [scrollbar-width:none]">
+      <ol className="flex w-max items-center gap-2 py-1 text-sm">
         {steps.map((s, i) => {
           const done = i < at
           const open = !!m && s !== step && reachable(s, m)
@@ -55,9 +55,9 @@ function Stepper({ step, m }: { step: StepKey; m?: Migration }) {
             <>
               <span
                 className={cn(
-                  "grid size-5 shrink-0 place-items-center rounded-full border text-[11px] tabular-nums",
-                  done && "border-good bg-good text-white",
-                  i === at && "border-primary bg-primary text-primary-foreground"
+                  "grid size-6 shrink-0 place-items-center rounded-full border border-line-strong text-xs font-medium tabular-nums",
+                  done && "border-good text-good",
+                  i === at && "border-brand text-brand"
                 )}
               >
                 {done ? <CheckIcon className="size-3" /> : i + 1}
@@ -67,20 +67,20 @@ function Stepper({ step, m }: { step: StepKey; m?: Migration }) {
           )
           return (
             <Fragment key={s}>
-              {i > 0 && <li aria-hidden className="w-3 border-t sm:w-8" />}
+              {i > 0 && <li aria-hidden className="w-3 border-t border-line-strong sm:w-6" />}
               <li
                 aria-current={i === at ? "step" : undefined}
-                className={cn("flex items-center", i > at && "text-muted-foreground", i === at && "font-medium")}
+                className={cn("flex items-center", i !== at && "text-ink-quiet", i === at && "font-semibold")}
               >
                 {open ? (
                   <Link
                     to={`/migrations/${m.id}/${s}`}
-                    className="flex items-center gap-1.5 rounded-sm hover:underline"
+                    className="flex items-center gap-2 rounded-sm hover:text-ink hover:underline"
                   >
                     {body}
                   </Link>
                 ) : (
-                  <span className="flex items-center gap-1.5">{body}</span>
+                  <span className="flex items-center gap-2">{body}</span>
                 )}
               </li>
             </Fragment>
@@ -144,46 +144,36 @@ export function Frame({
   const { t } = useLingui()
   const { name } = useStepText()
   const heading = useRef<HTMLHeadingElement>(null)
-  const n = shownSteps(m).indexOf(step) + 1
   useEffect(() => {
     const active = document.activeElement
     if (!active || active === document.body) heading.current?.focus({ preventScroll: true })
   }, [step])
   return (
-    <>
-      <PageBar
-        trail={[
-          { label: <Trans>Settings</Trans>, to: "/settings" },
-          { label: <Trans>Imports</Trans>, to: "/settings/migrations" },
-        ]}
-        name={m?.source_address ?? t`New import`}
-        badges={m && <StateBadge m={m} />}
-      />
-      <div className="min-h-0 flex-1 overflow-y-auto">
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className={cn(pageFrame, "gap-4")}>
+        <PageHead
+          title={m?.source_address ?? t`New import`}
+          badges={m && <StateBadge m={m} />}
+          trail={[{ label: <Trans>Imports</Trans>, to: "/settings/migrations" }]}
+        />
         <Stepper step={step} m={m} />
-        <div className="mx-auto grid w-full max-w-6xl items-start gap-6 p-4 lg:grid-cols-[minmax(0,1fr)_296px] lg:p-6">
+        <div className="grid w-full items-start gap-6 lg:grid-cols-[minmax(0,720px)_296px]">
           <div className="flex min-w-0 flex-col gap-4">
             <Around step={step} m={m} />
-            <section className="overflow-hidden rounded-xl border bg-card">
-              <header className="flex items-center gap-2 border-b bg-band px-4 py-2.5 text-sm sm:px-5">
-                <span className="grid size-5 place-items-center rounded-full bg-primary text-[11px] text-primary-foreground tabular-nums">
-                  {n}
-                </span>
-                <span className="font-medium">{name[step]}</span>
-              </header>
-              <div className="flex flex-col gap-5 p-4 sm:p-5">
+            <section aria-label={name[step]} className="overflow-hidden rounded-xl border bg-card">
+              <div className="flex flex-col gap-5 p-4">
                 <header className="flex flex-col gap-1">
-                  <h2 ref={heading} tabIndex={-1} className="text-lg font-medium outline-none">
+                  <h2 ref={heading} tabIndex={-1} className="text-base leading-[22px] font-semibold outline-none">
                     {title}
                   </h2>
-                  {text && <p className="text-sm text-muted-foreground">{text}</p>}
+                  {text && <p className="text-[13px] text-ink-quiet">{text}</p>}
                 </header>
                 {children}
               </div>
             </section>
             <Around step={step} m={m} after />
             {m && (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-[13px] text-ink-quiet">
                 <Trans>You can close this page; the import goes on from where it is in the Imports list.</Trans>
               </p>
             )}
@@ -195,6 +185,6 @@ export function Frame({
           )}
         </div>
       </div>
-    </>
+    </div>
   )
 }

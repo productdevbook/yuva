@@ -1,5 +1,5 @@
 export function Sentence({ children }: { children: React.ReactNode }) {
-  return <p className="text-[15px] leading-relaxed text-pretty">{children}</p>
+  return <p className="text-base leading-relaxed text-pretty">{children}</p>
 }
 
 export function Value({ children }: { children: React.ReactNode }) {

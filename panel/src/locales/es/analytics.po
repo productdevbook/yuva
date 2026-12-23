@@ -270,7 +270,7 @@ msgstr "Añadir un sitio web o una app"
 msgid "Add and install"
 msgstr "Añadir e instalar"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Añadir nota"
 
@@ -478,7 +478,7 @@ msgstr "Comparar con"
 msgid "Compare with the days"
 msgstr "Comparar con los días"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Días comparados"
 
@@ -610,7 +610,7 @@ msgstr "Eventos personalizados e integrados."
 msgid "Custom range…"
 msgstr "Periodo personalizado…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Diario"
 
@@ -1073,7 +1073,7 @@ msgstr "Objetivos"
 msgid "Goals in the last 30 minutes"
 msgstr "Objetivos en los últimos 30 minutos"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Agrupar por"
 
@@ -1109,7 +1109,7 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host o app"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Por horas"
 
@@ -1464,6 +1464,7 @@ msgstr "Aún no hay enlaces para compartir. Los crean los propietarios y adminis
 msgid "Nobody reached the first step in this range."
 msgstr "Nadie llegó al primer paso en este periodo."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Ninguno"
@@ -1504,7 +1505,7 @@ msgstr "Nada"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "No se contó nada en este periodo."
 
@@ -1777,21 +1778,9 @@ msgstr "Clientes de pago de Alemania"
 msgid "Per 1,000 views"
 msgstr "Por 1000 vistas"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "por día"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Por día"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "por hora"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "por semana"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Renderiza el componente una vez, en el layout raíz. No renderiza nada; 
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Informe"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Páginas de informes"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "El primer evento llegó a las {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Los objetivos de un embudo eliminado se quedan; solo se va este informe."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "La barra rayada aún no está completa."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "La clave es pública, como una clave de chat: la lleva cada página y solo funciona en los dominios de la propiedad."
@@ -2400,6 +2397,10 @@ msgstr "Este año"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Ya hay tres exportaciones en curso en este espacio de trabajo. Inténtalo de nuevo cuando termine una."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Hora"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Sitio web o app"
 msgid "Week {i}"
 msgstr "Semana {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Semanal"
 

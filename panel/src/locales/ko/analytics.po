@@ -270,7 +270,7 @@ msgstr "웹사이트 또는 앱 추가"
 msgid "Add and install"
 msgstr "추가하고 설치"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "메모 추가"
 
@@ -478,7 +478,7 @@ msgstr "비교 대상"
 msgid "Compare with the days"
 msgstr "비교할 날"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "비교한 날"
 
@@ -610,7 +610,7 @@ msgstr "사용자 지정 이벤트와 기본 제공 이벤트."
 msgid "Custom range…"
 msgstr "사용자 지정 범위…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "일별"
 
@@ -1073,7 +1073,7 @@ msgstr "목표"
 msgid "Goals in the last 30 minutes"
 msgstr "최근 30분간 목표"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "그룹화"
 
@@ -1109,7 +1109,7 @@ msgstr "호스트"
 msgid "Host or app"
 msgstr "호스트 또는 앱"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "시간별"
 
@@ -1464,6 +1464,7 @@ msgstr "아직 공유 링크가 없습니다. 소유자와 관리자가 만듭�
 msgid "Nobody reached the first step in this range."
 msgstr "이 범위에서 첫 단계에 도달한 사람이 없습니다."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "없음"
@@ -1504,7 +1505,7 @@ msgstr "없음"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "이 범위에 집계된 것이 없습니다."
 
@@ -1777,21 +1778,9 @@ msgstr "독일의 유료 고객"
 msgid "Per 1,000 views"
 msgstr "1,000회 조회당"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "일별"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "일별"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "시간별"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "주별"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "루트 레이아웃에서 컴포넌트를 한 번 렌더링하세요. �
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "보고서"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "페이지 보고"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "첫 이벤트가 {at}에 도착했습니다."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "삭제된 퍼널의 목표는 남으며 이 보고서만 사라집니다."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "빗금 친 막대는 아직 완료되지 않았습니다."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "키는 채팅 키처럼 공개됩니다. 모든 페이지에 포함되며 속성의 도메인에서만 작동합니다."
@@ -2400,6 +2397,10 @@ msgstr "올해"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "이 워크스페이스에서 이미 내보내기 세 건이 실행 중입니다. 하나가 끝난 뒤 다시 시도하세요."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "시간"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "웹사이트 또는 앱"
 msgid "Week {i}"
 msgstr "{i}주째"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "주별"
 

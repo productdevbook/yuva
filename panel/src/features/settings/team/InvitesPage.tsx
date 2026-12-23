@@ -1,17 +1,21 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { MailIcon } from "lucide-react"
+import { PlusIcon } from "lucide-react"
 import { useState } from "react"
 
 import { PickSelect } from "@/components/PickSelect"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, SearchRows, CardPreview, PreviewBox, CardRow, SaveCard } from "@/components/SettingsCard"
+import { ListEmpty } from "@/components/List"
+import { SettingCard, SettingLine } from "@/components/SettingRow"
+import { SearchRows } from "@/components/SettingsCard"
 import { RadioList } from "@/components/SettingsBlocks"
+import { LinkForm } from "@/features/linking/LinkForm"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useInvites } from "@/features/settings/team/queries"
+import { TeamTabs } from "@/features/settings/team/TeamTabs"
 import { useRoleHint } from "@/features/settings/team/useMemberStatus"
 import { useNow } from "@/hooks/use-now"
 import { locales } from "@/i18n"
@@ -32,7 +36,7 @@ function useSendInvite() {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function SendInvite() {
+export function InviteDialog({ onClose }: { onClose: () => void }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const hint = useRoleHint()
@@ -56,51 +60,21 @@ function SendInvite() {
       : member
         ? t`This address already belongs to a member: ${who}.`
         : invited
-          ? t`This address already has an invite; resend it below.`
+          ? t`This address already has an invite; resend it from the Invites tab.`
           : undefined
   const me = self.person.name || self.person.email
   const workspace = membership.workspace.name
   const roleName = text.role[role]
   return (
-    <SaveCard
-      title={<Trans>Send an invite</Trans>}
-      note={<Trans>The link is valid for 7 days.</Trans>}
+    <LinkForm
+      title={t`Invite to ${workspace}`}
+      description={<Trans>They get a sign-in link by e-mail; it is valid for 7 days.</Trans>}
       submit={<Trans>Send invite</Trans>}
-      changed={!!sent}
+      busy={send.isPending}
       ready={EMAIL.test(sent) && !member && !invited}
-      saving={send.isPending}
       error={send.error}
-      onCancel={sent ? () => (setEmail(""), setTouched(false), send.reset()) : undefined}
-      onSave={() =>
-        send.mutate(
-          { email: sent, role, locale },
-          {
-            onSuccess: () => {
-              setEmail("")
-              setTouched(false)
-            },
-          }
-        )
-      }
-      preview={
-        <CardPreview icon={<MailIcon />} label={<Trans>What the invited person sees</Trans>}>
-          <PreviewBox>
-            <div className="flex max-w-sm flex-col gap-2">
-              <p className="text-[13px] font-medium">
-                <Trans>You are invited to the {workspace} workspace on Yuva</Trans>
-              </p>
-              <p className="text-[13px] text-muted-foreground">
-                <Trans>
-                  {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept.
-                </Trans>
-              </p>
-              <span className="self-start rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground">
-                <Trans>Sign in and accept the invite</Trans>
-              </span>
-            </div>
-          </PreviewBox>
-        </CardPreview>
-      }
+      onSubmit={() => send.mutate({ email: sent, role, locale }, { onSuccess: onClose })}
+      onClose={onClose}
     >
       <TextField
         id="invite-email"
@@ -108,7 +82,7 @@ function SendInvite() {
         type="email"
         autoComplete="off"
         placeholder={t`teammate@company.com`}
-        className="max-w-[400px]"
+        autoFocus
         error={error}
         value={email}
         onBlur={() => setTouched(!!sent)}
@@ -147,7 +121,13 @@ function SendInvite() {
           <Trans>The invite e-mail and the panel use this language.</Trans>
         </p>
       </div>
-    </SaveCard>
+      <p className="text-[13px] text-ink-quiet">
+        <Trans>
+          The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to
+          accept.
+        </Trans>
+      </p>
+    </LinkForm>
   )
 }
 
@@ -167,7 +147,7 @@ function InviteRow({ invite }: { invite: Invite }) {
   const email = invite.email
   const ends = formatDate(invite.expires_at, i18n.locale)
   return (
-    <CardRow
+    <SettingLine
       title={<bdi>{email}</bdi>}
       text={[
         text.role[invite.role],
@@ -210,43 +190,52 @@ function InviteRow({ invite }: { invite: Invite }) {
   )
 }
 
+export function InviteButton() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>
+        <PlusIcon data-icon="inline-start" />
+        <Trans>Invite</Trans>
+      </Button>
+      {open && <InviteDialog onClose={() => setOpen(false)} />}
+    </>
+  )
+}
+
 export function InvitesPage() {
   const { t } = useLingui()
+  const { membership } = useSession()
   const invites = useInvites()
-  const count = invites.data?.length ?? 0
+  const name = membership.workspace.name
   return (
     <SettingsPage
       part="invites"
-      intro={
-        <Trans>Sends a sign-in link to join the workspace by e-mail; an invite waits here until it is accepted.</Trans>
-      }
-      meta={count > 0 && <Badge variant="outline">{count}</Badge>}
+      title={t`Team`}
+      wide
+      intro={<Trans>The people who work in {name} and their teams.</Trans>}
+      nav={<TeamTabs current="invites" />}
+      actions={<InviteButton />}
     >
-      <SendInvite />
       <Loaded query={invites}>
-        {(rows) =>
-          rows.length > 0 && (
-            <Card
-              title={<Trans>Pending invites</Trans>}
-              rows={
-                <div role="list" aria-label={t`Pending invites`} className="border-t">
-                  <SearchRows items={rows} text={(i) => i.email} label={t`Search invites`}>
-                    {(shown) => shown.map((i) => <InviteRow key={i.id} invite={i} />)}
-                  </SearchRows>
-                </div>
-              }
-              foot={
-                <p>
-                  <Trans>
-                    A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in
-                    Members.
-                  </Trans>
-                </p>
-              }
-            />
-          )
-        }
+        {(rows) => (
+          <SettingCard label={t`Pending invites`}>
+            {rows.length === 0 ? (
+              <ListEmpty
+                title={<Trans>No pending invites</Trans>}
+                text={<Trans>An invite waits here until it is accepted; then the person shows in Members.</Trans>}
+              />
+            ) : (
+              <SearchRows items={rows} text={(i) => i.email} label={t`Search invites`}>
+                {(shown) => shown.map((i) => <InviteRow key={i.id} invite={i} />)}
+              </SearchRows>
+            )}
+          </SettingCard>
+        )}
       </Loaded>
+      <p className="text-[13px] text-ink-quiet">
+        <Trans>A withdrawn invite’s link stops working.</Trans>
+      </p>
     </SettingsPage>
   )
 }

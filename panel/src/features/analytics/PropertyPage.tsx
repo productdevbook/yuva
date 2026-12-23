@@ -6,11 +6,12 @@ import { BackButton } from "@/components/BackButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { Page } from "@/components/Page"
+import { PageTabs } from "@/components/PageTabs"
 import { PickSelect } from "@/components/PickSelect"
 import { Skeleton } from "@/components/ui/skeleton"
 import { FirstEvent } from "@/features/analytics/FirstEvent"
 import { PeriodPicker } from "@/features/analytics/PeriodPicker"
-import { useProperty } from "@/features/analytics/queries"
+import { useProperty, useRealtime } from "@/features/analytics/queries"
 import { useView, useViewSearch } from "@/features/analytics/state"
 import { UsageNotice } from "@/features/analytics/UsageNotice"
 import { useAnalyticsText } from "@/features/analytics/text"
@@ -23,6 +24,7 @@ import { useSession } from "@/lib/session"
 const Filters = lazy(() => import("@/features/analytics/Filters").then((m) => ({ default: m.Filters })))
 const ViewMenu = lazy(() => import("@/features/analytics/ViewMenu").then((m) => ({ default: m.ViewMenu })))
 
+const TABS: ViewKey[] = ["overview", "realtime", "goals", "funnels", "events", "retention", "support"]
 const NO_PERIOD: ViewKey[] = ["realtime", "retention", "settings"]
 const NO_FILTERS: ViewKey[] = [...NO_PERIOD, "funnels"]
 const COMPARED: ViewKey[] = ["overview", "sources", "locations", "devices", "support"]
@@ -96,7 +98,14 @@ export function PropertyPage() {
   const filtered = useView().view.filters.length > 0
   const current = VIEWS.find((v) => v === pathname.split("/")[3]) ?? "overview"
   const settings = current === "settings"
-  const names = useViewNamesFor(current)
+  const names = useViewNames()
+  const live = useRealtime(propertyId, !!p).data?.visitors
+  const tabs = TABS.map((v) => ({
+    key: v,
+    to: viewLink(propertyId, v, search),
+    label: v === "realtime" ? t`Live` : names[v],
+    count: v === "realtime" && live ? <LiveCount visitors={live} /> : undefined,
+  }))
   if (p && ready && !inScope(p))
     return (
       <Navigate
@@ -130,7 +139,8 @@ export function PropertyPage() {
   return (
     <ReportPage
       key={propertyId}
-      title={names}
+      title={t`Visitors`}
+      tabs={<PageTabs label={t`Report pages`} tabs={tabs} current={current} />}
       meta={p && <Meta p={p} view={current} />}
       actions={
         <>
@@ -168,10 +178,12 @@ export function PropertyPage() {
   )
 }
 
-function useViewNamesFor(view: ViewKey) {
-  const { t } = useLingui()
-  const names = useViewNames()
-  if (view === "overview") return t`Visitors`
-  if (view === "realtime") return t`Live`
-  return names[view]
+function LiveCount({ visitors }: { visitors: number }) {
+  const { i18n } = useLingui()
+  return (
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-good tabular-nums">
+      <span aria-hidden className="size-1.5 rounded-full bg-good" />
+      {i18n.number(visitors)}
+    </span>
+  )
 }

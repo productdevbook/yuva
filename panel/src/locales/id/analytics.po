@@ -270,7 +270,7 @@ msgstr "Tambahkan situs web atau aplikasi"
 msgid "Add and install"
 msgstr "Tambah dan instal"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Tambah catatan"
 
@@ -478,7 +478,7 @@ msgstr "Bandingkan dengan"
 msgid "Compare with the days"
 msgstr "Bandingkan dengan hari"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Hari yang dibandingkan"
 
@@ -610,7 +610,7 @@ msgstr "Peristiwa kustom dan bawaan."
 msgid "Custom range…"
 msgstr "Rentang kustom…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Harian"
 
@@ -1073,7 +1073,7 @@ msgstr "Sasaran"
 msgid "Goals in the last 30 minutes"
 msgstr "Sasaran dalam 30 menit terakhir"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Kelompokkan menurut"
 
@@ -1109,7 +1109,7 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host atau aplikasi"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Per jam"
 
@@ -1464,6 +1464,7 @@ msgstr "Belum ada tautan bagikan. Pemilik dan admin yang membuatnya."
 msgid "Nobody reached the first step in this range."
 msgstr "Tidak ada yang mencapai langkah pertama pada rentang ini."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Tidak ada"
@@ -1504,7 +1505,7 @@ msgstr "Tidak ada"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Tidak ada yang dihitung pada rentang ini."
 
@@ -1777,21 +1778,9 @@ msgstr "Pelanggan berbayar dari Jerman"
 msgid "Per 1,000 views"
 msgstr "Per 1.000 tayangan"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "per hari"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Per hari"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "per jam"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "per minggu"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Render komponen sekali, di layout root. Ia tidak merender apa pun; useYu
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Laporan"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Halaman laporan"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Peristiwa pertama tiba pukul {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Sasaran dari corong yang dihapus tetap ada; hanya laporan ini yang hilang."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Batang berarsir belum lengkap."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Kuncinya publik, seperti kunci obrolan: setiap halaman membawanya, dan hanya berfungsi di domain properti."
@@ -2400,6 +2397,10 @@ msgstr "Tahun ini"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Tiga ekspor sudah berjalan di ruang kerja ini. Coba lagi setelah salah satu selesai."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Waktu"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Situs web atau aplikasi"
 msgid "Week {i}"
 msgstr "Minggu {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Mingguan"
 

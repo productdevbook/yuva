@@ -5,6 +5,7 @@ import {
   BlocksIcon,
   BotIcon,
   BugIcon,
+  Building2Icon,
   CircleUserRoundIcon,
   ClockIcon,
   FileDownIcon,
@@ -18,6 +19,7 @@ import {
   ScrollTextIcon,
   SettingsIcon,
   ShieldCheckIcon,
+  ShieldIcon,
   SignatureIcon,
   MessagesSquareIcon,
   TagIcon,
@@ -33,7 +35,25 @@ import {
 import { useAiOff } from "@/features/settings/ai/useAi"
 import { useSession } from "@/lib/session"
 
-type Part = { key: string; label: string; to: string; icon: LucideIcon; hidden?: boolean }
+export type PartRole = "admin" | "owner"
+
+type Part = { key: string; label: string; to: string; icon: LucideIcon; hidden?: boolean; role?: PartRole }
+
+const OWNER = new Set(["sso", "audit-log"])
+
+const ADMIN = new Set([
+  "automation",
+  "sla",
+  "people-tags",
+  "fields",
+  "invites",
+  "api-keys",
+  "webhooks",
+  "issue-trackers",
+  "slack",
+  "migrations",
+  "exports",
+])
 
 export type SettingsArea = { key: string; label: string; parts: Part[] }
 
@@ -45,7 +65,7 @@ export function useSettingsAreas(): SettingsArea[] {
     {
       key: "products",
       label: t`Products`,
-      parts: [{ key: "products", label: t`Products`, to: "/settings/products", icon: PackageIcon }],
+      parts: [{ key: "products", label: t`Products and channels`, to: "/settings/products", icon: PackageIcon }],
     },
     {
       key: "inbox",
@@ -72,6 +92,7 @@ export function useSettingsAreas(): SettingsArea[] {
         { key: "members", label: t`Members`, to: "/team", icon: UserRoundIcon },
         { key: "teams", label: t`Teams`, to: "/team/teams", icon: UsersIcon },
         { key: "invites", label: t`Invites`, to: "/team/invites", hidden: !canManage, icon: MailIcon },
+        { key: "roles", label: t`Roles`, to: "/settings/roles", icon: ShieldIcon },
       ],
     },
     {
@@ -100,6 +121,7 @@ export function useSettingsAreas(): SettingsArea[] {
         { key: "exports", label: t`Exports`, to: "/settings/exports", hidden: !canManage, icon: FileDownIcon },
         { key: "sso", label: t`Single sign-on`, to: "/settings/sso", hidden: !isOwner, icon: ShieldCheckIcon },
         { key: "audit-log", label: t`Audit log`, to: "/settings/audit-log", hidden: !isOwner, icon: ScrollTextIcon },
+        { key: "workspaces", label: t`Workspaces`, to: "/account", icon: Building2Icon },
       ],
     },
     {
@@ -114,5 +136,10 @@ export function useSettingsAreas(): SettingsArea[] {
       ],
     },
   ]
-  return areas.map((a) => ({ ...a, parts: a.parts.filter((p) => !p.hidden) }))
+  return areas.map((a) => ({
+    ...a,
+    parts: a.parts
+      .filter((p) => !p.hidden)
+      .map((p) => ({ ...p, role: OWNER.has(p.key) ? "owner" : ADMIN.has(p.key) ? "admin" : undefined })),
+  }))
 }

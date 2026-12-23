@@ -14,7 +14,7 @@ import { Split } from "@/features/reports/Split"
 import { SlaConversations } from "@/features/reports/sla/SlaConversations"
 import { SlaDaily } from "@/features/reports/sla/SlaDaily"
 import { SlaWhere } from "@/features/reports/sla/SlaWhere"
-import { DataNote } from "@/features/reports/SupportSummary"
+import { DataNote } from "@/features/reports/SupportFigures"
 import { GoalNote } from "@/features/reports/targets/GoalNote"
 import type { ReportTarget } from "@/features/reports/targets/targets"
 import type { ReportValues } from "@/lib/api"
@@ -51,7 +51,7 @@ function Targets({
   const breachedText = number.format(breached)
   return (
     <Card footer={<DataNote built={built} open={open} />}>
-      <div className="flex flex-col gap-4 p-4 sm:px-[18px]">
+      <div className="flex flex-col gap-4 p-4">
         <div className="grid items-center gap-x-10 gap-y-3 md:grid-cols-[auto_1fr]">
           <div className="flex flex-col gap-1">
             <span className="text-[13px] text-muted-foreground">
@@ -65,7 +65,7 @@ function Targets({
               {earlier !== undefined && <Trans>previous period {percent.format(earlier)}</Trans>}
             </span>
           </div>
-          <p className="max-w-md text-[15px]">
+          <p className="max-w-md text-base">
             <Trans>
               <b className="font-medium">{metText}</b> targets were met on time and{" "}
               <b className="font-medium">{breachedText}</b> were breached. First reply, next reply and resolution

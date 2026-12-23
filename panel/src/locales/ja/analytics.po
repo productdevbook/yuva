@@ -270,7 +270,7 @@ msgstr "サイトまたはアプリを追加"
 msgid "Add and install"
 msgstr "追加してインストール"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "メモを追加"
 
@@ -478,7 +478,7 @@ msgstr "比較対象"
 msgid "Compare with the days"
 msgstr "比較する日"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "比較した日"
 
@@ -610,7 +610,7 @@ msgstr "カスタムイベントと組み込みイベント。"
 msgid "Custom range…"
 msgstr "カスタム期間…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "日次"
 
@@ -1073,7 +1073,7 @@ msgstr "ゴール"
 msgid "Goals in the last 30 minutes"
 msgstr "過去 30 分間のゴール"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "グループ化"
 
@@ -1109,7 +1109,7 @@ msgstr "ホスト"
 msgid "Host or app"
 msgstr "ホストまたはアプリ"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "時間別"
 
@@ -1464,6 +1464,7 @@ msgstr "共有リンクはまだありません。オーナーと管理者が作
 msgid "Nobody reached the first step in this range."
 msgstr "この期間に最初のステップに到達した人はいません。"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "なし"
@@ -1504,7 +1505,7 @@ msgstr "なし"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "この期間に集計されたものはありません。"
 
@@ -1777,21 +1778,9 @@ msgstr "ドイツの有料顧客"
 msgid "Per 1,000 views"
 msgstr "1,000 表示あたり"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "日別"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "1 日あたり"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "時間別"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "週別"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "ルートレイアウトで、コンポーネントを 1 回だけレン
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "レポート"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "レポートのページ"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "最初のイベントが {at} に届きました。"
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "削除したファネルのゴールは残り、このレポートのみ削除されます。"
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "斜線の棒はまだ確定していません。"
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "キーはチャットキーと同様に公開されています。すべてのページに含まれ、プロパティのドメインでのみ動作します。"
@@ -2400,6 +2397,10 @@ msgstr "今年"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "このワークスペースではすでに 3 件のエクスポートが実行中です。1 件が終わってからもう一度お試しください。"
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "時刻"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "ウェブサイトまたはアプリ"
 msgid "Week {i}"
 msgstr "{i} 週目"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "週次"
 

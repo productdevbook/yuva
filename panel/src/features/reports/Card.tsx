@@ -22,23 +22,23 @@ export function Card({
   return (
     <section
       aria-label={label}
-      className={cn("flex min-w-0 flex-col overflow-hidden rounded-[10px] border", className)}
+      className={cn("flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card", className)}
     >
       {(title || actions) && (
-        <header className="flex flex-col gap-1 px-4 pt-3.5 pb-3 sm:px-[18px]">
+        <header className="flex min-h-11 flex-col justify-center gap-1 border-b px-4 py-1.5">
           <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-2">
-            <h2 className="flex min-w-0 items-baseline gap-2 text-[15px] font-medium">
+            <h2 className="flex min-w-0 items-baseline gap-2 text-base leading-[22px] font-semibold">
               {title}
-              {note !== undefined && <span className="text-[13px] font-normal text-muted-foreground">{note}</span>}
+              {note !== undefined && <span className="text-[13px] font-normal text-ink-quiet">{note}</span>}
             </h2>
             <div className="ms-auto flex flex-wrap items-center gap-2 empty:hidden">{actions}</div>
           </div>
-          {text && <p className="text-[13px] text-muted-foreground">{text}</p>}
+          {text && <p className="pb-1 text-[13px] text-ink-quiet">{text}</p>}
         </header>
       )}
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
       {footer && (
-        <footer className="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2 border-t bg-band px-4 py-1.5 text-[13px] text-muted-foreground sm:px-[18px]">
+        <footer className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-2 text-[13px] text-ink-quiet">
           {footer}
         </footer>
       )}
@@ -47,9 +47,9 @@ export function Card({
 }
 
 export function Flush({ children }: { children: React.ReactNode }) {
-  return <div className="min-w-0 [&>div]:rounded-none [&>div]:border-x-0 [&>div]:border-b-0">{children}</div>
+  return <div className="min-w-0 [&>div]:rounded-none [&>div]:border-x-0 [&>div]:border-y-0">{children}</div>
 }
 
 export function CardBody({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("px-4 pb-4 sm:px-[18px]", className)}>{children}</div>
+  return <div className={cn("p-4", className)}>{children}</div>
 }

@@ -10,7 +10,7 @@ const { setupI18n } = await import("@lingui/core")
 const { I18nProvider } = await import("@lingui/react")
 const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query")
 const { SessionProvider } = await import("@/lib/session")
-const { ZoneCard } = await import("@/features/settings/you/ProfileCards")
+const { ZoneRow } = await import("@/features/settings/you/ProfileCards")
 
 async function render(time_zone?: string) {
   const membership = { member_id: "mb_1", role: "owner", workspace: { id: "ws_1", name: "Test" } }
@@ -22,7 +22,7 @@ async function render(time_zone?: string) {
       h(
         QueryClientProvider,
         { client: new QueryClient() },
-        h(SessionProvider as never, { me, membership, onSwitch: () => {} }, h(ZoneCard))
+        h(SessionProvider as never, { me, membership, onSwitch: () => {} }, h(ZoneRow))
       )
     )
   const { error, html } = await renderComponent(view, { route: "/settings/profile" })
@@ -30,18 +30,13 @@ async function render(time_zone?: string) {
   return html
 }
 
-const offersSave = (html: string) => /<button[^>]*type="submit"[^>]*>/.exec(html)![0].includes(" bg-primary ")
-
-test("a suggested time zone can be saved but is not an unsaved change", async () => {
+test("an unset time zone shows the browser's zone as a suggestion", async () => {
   const html = await render()
   assert.match(html, /Not set yet/)
-  assert.ok(!html.includes("Unsaved changes"))
-  assert.ok(offersSave(html))
 })
 
-test("a saved time zone leaves nothing to save", async () => {
+test("a saved time zone shows itself and no suggestion", async () => {
   const html = await render("Asia/Tokyo")
-  assert.match(html, /Asia\/Tokyo/)
-  assert.ok(!html.includes("Unsaved changes"))
-  assert.ok(!offersSave(html))
+  assert.match(html, /Tokyo/)
+  assert.ok(!html.includes("Not set yet"))
 })

@@ -270,7 +270,7 @@ msgstr "Thêm trang web hoặc ứng dụng"
 msgid "Add and install"
 msgstr "Thêm và cài đặt"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Thêm ghi chú"
 
@@ -478,7 +478,7 @@ msgstr "So sánh với"
 msgid "Compare with the days"
 msgstr "So sánh với các ngày"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Những ngày so sánh"
 
@@ -610,7 +610,7 @@ msgstr "Sự kiện tùy chỉnh và có sẵn."
 msgid "Custom range…"
 msgstr "Khoảng tùy chỉnh…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Hằng ngày"
 
@@ -1073,7 +1073,7 @@ msgstr "Mục tiêu"
 msgid "Goals in the last 30 minutes"
 msgstr "Mục tiêu trong 30 phút qua"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Nhóm theo"
 
@@ -1109,7 +1109,7 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host hoặc ứng dụng"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Hằng giờ"
 
@@ -1464,6 +1464,7 @@ msgstr "Chưa có liên kết chia sẻ. Chủ sở hữu và quản trị viên
 msgid "Nobody reached the first step in this range."
 msgstr "Không ai đến bước đầu trong khoảng này."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Không có"
@@ -1504,7 +1505,7 @@ msgstr "Không có gì"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Không có gì được đếm trong khoảng này."
 
@@ -1777,21 +1778,9 @@ msgstr "Khách hàng trả phí từ Đức"
 msgid "Per 1,000 views"
 msgstr "Trên 1.000 lượt xem"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "mỗi ngày"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Mỗi ngày"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "mỗi giờ"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "mỗi tuần"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Kết xuất component một lần, trong layout gốc. Nó không kết
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Báo cáo"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Trang báo cáo"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Sự kiện đầu tiên đến lúc {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Các mục tiêu của phễu đã xóa vẫn còn; chỉ báo cáo này mất."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Cột gạch chéo chưa hoàn tất."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Khóa là công khai, như khóa chat: mọi trang đều mang nó, và nó chỉ hoạt động trên các tên miền của thuộc tính."
@@ -2400,6 +2397,10 @@ msgstr "Năm nay"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Đã có ba lần xuất đang chạy trong không gian làm việc này. Hãy thử lại khi một lần kết thúc."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Thời gian"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Trang web hoặc ứng dụng"
 msgid "Week {i}"
 msgstr "Tuần {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Hằng tuần"
 

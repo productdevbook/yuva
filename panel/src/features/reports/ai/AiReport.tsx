@@ -50,7 +50,7 @@ function Figures({ report, period, stale }: { report: Report; period: ReportPeri
         </>
       }
     >
-      <div className="grid gap-x-10 gap-y-5 p-4 sm:px-[18px] lg:grid-cols-[minmax(0,13rem)_1fr]">
+      <div className="grid gap-x-10 gap-y-5 p-4 lg:grid-cols-[minmax(0,13rem)_1fr]">
         <div className="flex flex-col justify-center gap-1">
           <span className="text-[13px] text-muted-foreground">
             <Trans>Conversations the AI agent answered</Trans>

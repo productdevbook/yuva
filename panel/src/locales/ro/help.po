@@ -75,6 +75,10 @@ msgstr "{0, plural, one {Cititorii au deschis # conversație după acest articol
 msgid "{0} yes, {1} no"
 msgstr "{0} da, {1} nu"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {l-au găsit util, # vot} few {l-au găsit util, # voturi} other {l-au găsit util, # de voturi}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "Articol"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Articol șters"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "citiri ale articolului"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "Cititorii ți-au scris imediat după ce l-au citit."
 msgid "Reads"
 msgstr "Citiri"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "citiri care au devenit conversație"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "Căutări"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Căutări fără rezultat"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "căutări, {0} fără rezultat"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "Acest articol va deveni public."
 msgid "This help center no longer exists."
 msgstr "Acest centru de ajutor nu mai există."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "ori trimis într-un chat"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Titlu"
@@ -1070,6 +1091,10 @@ msgstr "Vizualizări"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "Ce au făcut cititorii"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

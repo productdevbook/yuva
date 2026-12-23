@@ -17,8 +17,7 @@ import { QueryProblem } from "@/features/analytics/QueryProblem"
 import { useRevenueStats } from "@/features/analytics/Revenue"
 import { RowLabel } from "@/features/analytics/RowLabel"
 import { scopeOf, useView } from "@/features/analytics/state"
-import { StatTiles } from "@/features/analytics/StatTiles"
-import { TimeChart } from "@/features/analytics/TimeChart"
+import { FigureChart } from "@/features/analytics/FigureChart"
 import { Card, CardBody } from "@/features/reports/Card"
 import { formatCompact, formatMetric, num, useAnalyticsText, type NumMetric } from "@/features/analytics/text"
 import { change } from "@/features/overview/data"
@@ -104,7 +103,7 @@ function GoalAlert({ goal }: { goal: AnalyticsGoal }) {
   if (!alert) return null
   const when = alertTime(alert, i18n.locale, property.timezone)
   return (
-    <section className="flex gap-3 rounded-[10px] border border-warn/40 bg-warn/5 p-4 text-sm">
+    <section className="flex gap-3 rounded-xl border border-warn/40 bg-warn/5 p-4 text-sm">
       <TriangleAlertIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-warn" />
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="font-medium">
@@ -193,8 +192,10 @@ export function GoalDetail({ goal, onBack }: { goal: AnalyticsGoal; onBack: () =
         </p>
       )}
       <QueryProblem error={q.error} />
-      <StatTiles
+      <FigureChart
         label={goal.name}
+        metric="conversions"
+        goalId={goal.id}
         loading={q.isPending}
         stats={[
           ...KPIS.map((m) => ({
@@ -208,7 +209,6 @@ export function GoalDetail({ goal, onBack }: { goal: AnalyticsGoal; onBack: () =
           ...revenueStats(totals?.revenue),
         ]}
       />
-      <TimeChart metric="conversions" goalId={goal.id} />
       <ComesFrom goal={goal} />
       {editing && <GoalDialog goal={goal} onClose={() => setEditing(false)} />}
       {dialog}

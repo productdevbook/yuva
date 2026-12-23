@@ -49,7 +49,7 @@ export function Cost({ report, cost }: { report: AiReport; cost: AiReportCost })
   return (
     <>
       <Card footer={<Trans>{total} by Yuva’s own count from the list prices. The days are in UTC.</Trans>}>
-        <CardBody className="pt-3.5">
+        <CardBody>
           <ChartBlock
             bars
             title={t`Cost by day`}

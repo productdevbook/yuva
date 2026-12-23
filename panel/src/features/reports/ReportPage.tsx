@@ -1,10 +1,8 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { useLingui } from "@lingui/react/macro"
 
 import { Page } from "@/components/Page"
 import { PickSelect } from "@/components/PickSelect"
 import { useAddress } from "@/hooks/use-address"
-import { daysBetween } from "@/features/reports/data"
-import { ReportNav } from "@/features/reports/ReportNav"
 import { useProduct, useProducts } from "@/lib/products"
 import { isSupport } from "@/lib/workspace"
 
@@ -17,7 +15,7 @@ export function ProductPick() {
   const products = (useProducts() ?? []).filter((p) => p.id === id || isSupport(p.inbox))
   if (products.length < 2 && !id) return null
   return (
-    <div className="w-40">
+    <div className="w-40 max-sm:w-full">
       <PickSelect
         label={t`Product`}
         value={id || ALL}
@@ -28,7 +26,7 @@ export function ProductPick() {
   )
 }
 
-function span(from: string, to: string, locale: string) {
+export function spanOf(from: string, to: string, locale: string) {
   const day = (d: string) => new Date(`${d}T12:00:00Z`)
   return new Intl.DateTimeFormat(locale, {
     day: "numeric",
@@ -38,23 +36,10 @@ function span(from: string, to: string, locale: string) {
   }).formatRange(day(from), day(to))
 }
 
-export function Compared({
-  range,
-  previous,
-}: {
-  range: { from: string; to: string }
-  previous?: { from: string; to: string }
-}) {
-  const { i18n } = useLingui()
-  const now = span(range.from, range.to, i18n.locale)
-  if (!previous) return <>{now}</>
-  const days = daysBetween(range.from, range.to)
-  const before = span(previous.from, previous.to, i18n.locale)
-  return (
-    <Trans>
-      {now} · compared with the previous <Plural value={days} one="day" other="# days" /> ({before})
-    </Trans>
-  )
+export function PeriodLine({ range, today }: { range: { from: string; to: string }; today: string }) {
+  const { t, i18n } = useLingui()
+  const span = spanOf(range.from, range.to, i18n.locale)
+  return <span>{range.to >= today ? `${span} · ${t`today included so far`}` : span}</span>
 }
 
 export function ReportPage({
@@ -62,16 +47,18 @@ export function ReportPage({
   meta,
   actions,
   aside,
+  tabs,
   children,
 }: {
   title: string
   meta?: React.ReactNode
   actions?: React.ReactNode
   aside?: React.ReactNode
+  tabs?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
-    <Page title={title} heading={title} meta={meta ?? " "} actions={actions} aside={aside} tabs={<ReportNav />}>
+    <Page title={title} heading={title} meta={meta ?? " "} actions={actions} aside={aside} nav={tabs}>
       {children}
     </Page>
   )

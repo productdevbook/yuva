@@ -62,7 +62,7 @@ export function Realtime() {
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
       <Card footer={<Trans>Only totals are shown. There is no list of individual visitors.</Trans>}>
-        <div className="flex flex-wrap items-end gap-x-10 gap-y-4 p-4 sm:px-[18px]">
+        <div className="flex flex-wrap items-end gap-x-10 gap-y-4 p-4">
           <p className="flex flex-col gap-1">
             <span className="flex items-center gap-2 text-[13px] text-muted-foreground">
               <span aria-hidden className="size-2 rounded-full bg-good" />
@@ -118,7 +118,7 @@ export function Realtime() {
         </div>
       </Card>
       <Card>
-        <CardBody className="pt-3.5">
+        <CardBody>
           <ChartBlock
             title={text.title.perMinute}
             bars

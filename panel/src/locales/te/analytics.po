@@ -270,7 +270,7 @@ msgstr "వెబ్‌సైట్ లేదా యాప్ జోడించ
 msgid "Add and install"
 msgstr "జోడించి ఇన్‌స్టాల్ చేయండి"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "గమనికను జోడించండి"
 
@@ -478,7 +478,7 @@ msgstr "దీనితో పోల్చండి"
 msgid "Compare with the days"
 msgstr "రోజులతో పోల్చండి"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "పోల్చిన రోజులు"
 
@@ -610,7 +610,7 @@ msgstr "కస్టమ్ మరియు అంతర్నిర్మిత 
 msgid "Custom range…"
 msgstr "కస్టమ్ పరిధి…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "రోజువారీ"
 
@@ -1073,7 +1073,7 @@ msgstr "లక్ష్యాలు"
 msgid "Goals in the last 30 minutes"
 msgstr "గత 30 నిమిషాల్లో లక్ష్యాలు"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "ఇలా సమూహపరచండి"
 
@@ -1109,7 +1109,7 @@ msgstr "హోస్ట్"
 msgid "Host or app"
 msgstr "హోస్ట్ లేదా యాప్"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "గంటవారీ"
 
@@ -1464,6 +1464,7 @@ msgstr "ఇంకా షేర్ లింక్‌లు లేవు. యజ�
 msgid "Nobody reached the first step in this range."
 msgstr "ఈ పరిధిలో ఎవరూ మొదటి దశకు చేరలేదు."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "ఏదీ లేదు"
@@ -1504,7 +1505,7 @@ msgstr "ఏదీ లేదు"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "ఈ పరిధిలో ఏదీ లెక్కించబడలేదు."
 
@@ -1777,21 +1778,9 @@ msgstr "జర్మనీ నుండి చెల్లించే కస్
 msgid "Per 1,000 views"
 msgstr "1,000 వీక్షణలకు"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "రోజుకు"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "రోజుకు"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "గంటకు"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "వారానికి"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "కాంపోనెంట్‌ను రూట్ లేఅవుట�
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "నివేదిక"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "నివేదిక పేజీలు"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "మొదటి ఈవెంట్ {at} కు వచ్చింది.
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "తొలగించిన ఫన్నెల్ లక్ష్యాలు ఉంటాయి; ఈ నివేదిక మాత్రమే పోతుంది."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "గీతలున్న నిలువు పట్టీ ఇంకా పూర్తి కాలేదు."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "కీ చాట్ కీ లాగే పబ్లిక్: ప్రతి పేజీ దాన్ని కలిగి ఉంటుంది, మరియు అది ప్రాపర్టీ డొమైన్‌లలో మాత్రమే పనిచేస్తుంది."
@@ -2400,6 +2397,10 @@ msgstr "ఈ సంవత్సరం"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "ఈ వర్క్‌స్పేస్‌లో మూడు ఎగుమతులు ఇప్పటికే నడుస్తున్నాయి. ఒకటి ముగిసినప్పుడు మళ్లీ ప్రయత్నించండి."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "సమయం"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "వెబ్‌సైట్ లేదా యాప్"
 msgid "Week {i}"
 msgstr "వారం {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "వారానికి"
 

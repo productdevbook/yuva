@@ -270,7 +270,7 @@ msgstr "Website of app toevoegen"
 msgid "Add and install"
 msgstr "Toevoegen en installeren"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Notitie toevoegen"
 
@@ -478,7 +478,7 @@ msgstr "Vergelijken met"
 msgid "Compare with the days"
 msgstr "Vergelijken met de dagen"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Vergeleken dagen"
 
@@ -610,7 +610,7 @@ msgstr "Aangepaste en ingebouwde gebeurtenissen."
 msgid "Custom range…"
 msgstr "Aangepast bereik…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Dagelijks"
 
@@ -1073,7 +1073,7 @@ msgstr "Doelen"
 msgid "Goals in the last 30 minutes"
 msgstr "Doelen in de afgelopen 30 minuten"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Groeperen op"
 
@@ -1109,7 +1109,7 @@ msgstr "Host"
 msgid "Host or app"
 msgstr "Host of app"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Per uur"
 
@@ -1464,6 +1464,7 @@ msgstr "Nog geen deellinks. Eigenaren en beheerders maken ze."
 msgid "Nobody reached the first step in this range."
 msgstr "Niemand bereikte de eerste stap in dit bereik."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Geen"
@@ -1504,7 +1505,7 @@ msgstr "Niets"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Er is niets geteld in dit bereik."
 
@@ -1777,21 +1778,9 @@ msgstr "Betalende klanten uit Duitsland"
 msgid "Per 1,000 views"
 msgstr "Per 1.000 weergaven"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "per dag"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Per dag"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "per uur"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "per week"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Render de component één keer, in de root-layout. Hij rendert niets; us
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Rapport"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Rapportpagina's"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "De eerste gebeurtenis kwam aan om {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "De doelen van een verwijderde funnel blijven; alleen dit rapport verdwijnt."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "De gearceerde staaf is nog niet compleet."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "De sleutel is openbaar, zoals een chatsleutel: elke pagina draagt hem, en hij werkt alleen op de domeinen van de property."
@@ -2400,6 +2397,10 @@ msgstr "Dit jaar"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "In deze werkruimte lopen al drie exports. Probeer het opnieuw als er een klaar is."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Tijd"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Website of app"
 msgid "Week {i}"
 msgstr "Week {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Wekelijks"
 

@@ -10,6 +10,7 @@ interface Props {
   widths: number[]
   sizes: string
   eager?: boolean
+  lazy?: boolean
   className?: string
   crop?: { x: number; y: number; w: number; h: number }
   small?: { light: ImageMeta; dark: ImageMeta; widths: number[]; sizes: string }
@@ -18,7 +19,18 @@ interface Props {
 const srcSet = (image: ImageMeta, widths: number[]) =>
   widths.map((width) => `${getImage(image, { width }).url} ${width}w`).join(", ")
 
-export default function Shot({ light, dark, alt, widths, sizes, eager = false, small, crop, className }: Props) {
+export default function Shot({
+  light,
+  dark,
+  alt,
+  widths,
+  sizes,
+  eager = false,
+  lazy = !eager,
+  small,
+  crop,
+  className,
+}: Props) {
   const narrow = "(max-width: 639px)"
   const sw = small ? small.widths[small.widths.length - 1]! : 0
   const sh = small ? Math.round((small.light.height / small.light.width) * sw) : 0
@@ -67,7 +79,7 @@ export default function Shot({ light, dark, alt, widths, sizes, eager = false, s
             alt={alt}
             width={largest}
             height={height}
-            loading={eager && !v.dark ? "eager" : "lazy"}
+            loading={(eager || !lazy) && !v.dark ? "eager" : "lazy"}
             decoding={eager && !v.dark ? "sync" : "async"}
             fetchPriority={eager && !v.dark ? "high" : "auto"}
             style={shift}

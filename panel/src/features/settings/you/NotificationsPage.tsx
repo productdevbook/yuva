@@ -1,10 +1,11 @@
-import { Plural, Trans } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@tanstack/react-query"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/SettingsCard"
-import { CheckLine, Lead } from "@/components/SettingsBlocks"
+import { SettingCard, SettingLine } from "@/components/SettingRow"
+import { Lead } from "@/components/SettingsBlocks"
+import { Switch } from "@/components/ui/switch"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { EVENTS } from "@/features/settings/you/events"
@@ -21,58 +22,59 @@ import { pushKeys } from "@/lib/push"
 import { useSession } from "@/lib/session"
 
 function TabAlerts() {
+  const { t } = useLingui()
   const on = useTabAlerts()
   const [permission, setPermission] = useState(notificationPermission)
   return (
-    <Card
+    <SettingCard
       title={<Trans>In this browser tab</Trans>}
-      text={<Trans>Works while the panel is open in this tab; separate from push notifications.</Trans>}
-      foot={
-        <>
-          <p>
-            <Trans>Applies as you choose it; kept in this browser only.</Trans>
-          </p>
-          {on && (
-            <Button variant="outline" size="sm" onClick={playAlertSound}>
-              <Trans>Play the sound</Trans>
-            </Button>
-          )}
-        </>
+      action={
+        on && (
+          <Button variant="ghost" size="sm" onClick={playAlertSound}>
+            <Trans>Play the sound</Trans>
+          </Button>
+        )
       }
     >
-      <CheckLine
-        id="tab-alerts"
+      <SettingLine
         title={<Trans>Alert me while the tab is in the background</Trans>}
-        hint={
+        text={
           <Trans>
             A desktop notification and a short sound for new messages in conversations assigned to you or to nobody.
+            Kept in this browser only.
           </Trans>
         }
-        checked={on}
-        onChange={setTabAlerts}
-      />
-      {on && permission !== "granted" && (
-        <div className="flex flex-wrap items-center gap-2 ps-6 text-[13px] text-muted-foreground">
-          {permission === "denied" && (
-            <Trans>
-              Desktop notifications are blocked for this site in the browser's settings, so only the sound plays.
-            </Trans>
-          )}
-          {permission === "unsupported" && (
-            <Trans>This browser cannot show desktop notifications, so only the sound plays.</Trans>
-          )}
-          {permission === "default" && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => void Notification.requestPermission().then(setPermission)}
-            >
-              <Trans>Allow desktop notifications</Trans>
-            </Button>
-          )}
-        </div>
-      )}
-    </Card>
+        end={
+          <Switch
+            aria-label={t`Alert me while the tab is in the background`}
+            checked={on}
+            onCheckedChange={(v) => setTabAlerts(v)}
+          />
+        }
+      >
+        {on && permission !== "granted" && (
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-ink-quiet">
+            {permission === "denied" && (
+              <Trans>
+                Desktop notifications are blocked for this site in the browser's settings, so only the sound plays.
+              </Trans>
+            )}
+            {permission === "unsupported" && (
+              <Trans>This browser cannot show desktop notifications, so only the sound plays.</Trans>
+            )}
+            {permission === "default" && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void Notification.requestPermission().then(setPermission)}
+              >
+                <Trans>Allow desktop notifications</Trans>
+              </Button>
+            )}
+          </div>
+        )}
+      </SettingLine>
+    </SettingCard>
   )
 }
 

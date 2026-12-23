@@ -1,18 +1,20 @@
 import "@/features/analytics/i18n"
 
 import { Trans, useLingui } from "@lingui/react/macro"
-import { PackageIcon } from "lucide-react"
+import { ChartLineIcon, HeadsetIcon, PackageIcon } from "lucide-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { LinkButton } from "@/components/LinkButton"
+import { scoped } from "@/app/places"
 import { useReportPeriod } from "@/features/reports/period"
 import { ReportPeriodPicker } from "@/features/reports/ReportFilters"
-import { Compared, ProductPick, ReportPage } from "@/features/reports/ReportPage"
+import { PeriodLine, ProductPick, ReportPage } from "@/features/reports/ReportPage"
 import { Changes } from "@/features/reports/summary/Changes"
 import { useSummary } from "@/features/reports/summary/data"
+import { SummaryFigures } from "@/features/reports/summary/Figures"
 import { ProductsTable } from "@/features/reports/summary/ProductsTable"
 import { SummaryAside } from "@/features/reports/summary/SummaryAside"
-import { Lead, Tiles } from "@/features/reports/summary/Tiles"
 import { useProducts } from "@/lib/products"
 
 export function SummaryPage() {
@@ -23,11 +25,19 @@ export function SummaryPage() {
   return (
     <ReportPage
       title={t`Summary`}
-      meta={period.valid && <Compared range={period.range} previous={period.previous} />}
+      meta={period.valid && <PeriodLine range={period.range} today={period.today} />}
       actions={
         <>
           <ReportPeriodPicker period={period} />
           <ProductPick />
+          <LinkButton variant="outline" to={scoped("/reports", period.product)}>
+            <HeadsetIcon data-icon="inline-start" />
+            <Trans>Support report</Trans>
+          </LinkButton>
+          <LinkButton variant="outline" to={scoped("/analytics", period.product)}>
+            <ChartLineIcon data-icon="inline-start" />
+            <Trans>Visitors</Trans>
+          </LinkButton>
         </>
       }
       aside={products?.length !== 0 && period.valid && <SummaryAside s={s} period={period} />}
@@ -39,9 +49,7 @@ export function SummaryPage() {
       ) : (
         <>
           <ErrorAlert error={!s.now && s.report.error} onRetry={() => void s.report.refetch()} />
-          <Lead s={s} />
-          <Tiles s={s} />
-          <Changes s={s} period={period} />
+          <SummaryFigures s={s} period={period} />
           <ProductsTable
             s={s}
             query={new URLSearchParams(
@@ -50,6 +58,7 @@ export function SummaryPage() {
                 : { range: period.preset }
             ).toString()}
           />
+          <Changes s={s} period={period} />
         </>
       )}
     </ReportPage>

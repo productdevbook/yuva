@@ -20,7 +20,7 @@ function Note({
   action?: React.ReactNode
 }) {
   return (
-    <li className="flex gap-3 border-t px-4 py-3 first:border-t-0 sm:px-[18px] [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground">
+    <li className="flex gap-3 border-t px-4 py-3 first:border-t-0 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground">
       {icon}
       <span className="flex min-w-0 flex-col gap-0.5 text-sm">
         <span className="font-medium">{title}</span>

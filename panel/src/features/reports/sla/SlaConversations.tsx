@@ -90,7 +90,7 @@ function Row({ late, now }: { late: Late; now: number }) {
     <li className="border-t">
       <Link
         to={`/inbox/${c.id}`}
-        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:bg-muted sm:px-[18px] md:grid-cols-[1rem_minmax(0,1fr)_10rem_10rem_1.75rem_5rem]"
+        className="grid grid-cols-[1rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 outline-none hover:bg-muted/50 focus-visible:bg-muted md:grid-cols-[1rem_minmax(0,1fr)_10rem_10rem_1.75rem_5rem]"
       >
         {answered ? (
           <CheckIcon aria-label={t`Answered late`} className="size-4 text-muted-foreground" />
@@ -174,7 +174,7 @@ export function SlaConversations({ period }: { period: ReportPeriod }) {
         )
       }
     >
-      <div className="flex flex-wrap items-center gap-2 px-4 pb-3 sm:px-[18px]">
+      <div className="flex flex-wrap items-center gap-2 px-4 py-3">
         <Choices
           size="sm"
           label={t`Show`}

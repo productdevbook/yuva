@@ -270,7 +270,7 @@ msgstr "Lisää verkkosivusto tai sovellus"
 msgid "Add and install"
 msgstr "Lisää ja asenna"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Lisää muistiinpano"
 
@@ -478,7 +478,7 @@ msgstr "Vertaa ajanjaksoon"
 msgid "Compare with the days"
 msgstr "Vertaa päiviin"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Vertailupäivät"
 
@@ -610,7 +610,7 @@ msgstr "Mukautetut ja sisäänrakennetut tapahtumat."
 msgid "Custom range…"
 msgstr "Mukautettu aikaväli …"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Päivittäin"
 
@@ -1073,7 +1073,7 @@ msgstr "Tavoitteet"
 msgid "Goals in the last 30 minutes"
 msgstr "Tavoitteet viimeisen 30 minuutin aikana"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Ryhmittele"
 
@@ -1109,7 +1109,7 @@ msgstr "Isäntä"
 msgid "Host or app"
 msgstr "Isäntä tai sovellus"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Tunneittain"
 
@@ -1464,6 +1464,7 @@ msgstr "Ei vielä jakolinkkejä. Omistajat ja ylläpitäjät tekevät niitä."
 msgid "Nobody reached the first step in this range."
 msgstr "Kukaan ei päässyt ensimmäiseen vaiheeseen tällä aikavälillä."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Ei mitään"
@@ -1504,7 +1505,7 @@ msgstr "Ei mitään"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Mitään ei laskettu tällä aikavälillä."
 
@@ -1777,21 +1778,9 @@ msgstr "Maksavat asiakkaat Saksasta"
 msgid "Per 1,000 views"
 msgstr "1 000 näyttöä kohden"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "päivässä"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Päivää kohden"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "tunnissa"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "viikossa"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Renderöi komponentti kerran juuriasettelussa. Se ei renderöi mitään;
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Raportti"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Raporttisivut"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Ensimmäinen tapahtuma saapui {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Poistetun suppilon tavoitteet säilyvät; vain tämä raportti poistuu."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Viivoitettu pylväs ei ole vielä valmis."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Avain on julkinen, kuten chat-avain: jokainen sivu kantaa sitä, ja se toimii vain ominaisuuden verkkotunnuksilla."
@@ -2400,6 +2397,10 @@ msgstr "Tänä vuonna"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Tässä työtilassa on jo kolme vientiä käynnissä. Yritä uudelleen, kun yksi valmistuu."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Aika"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Verkkosivusto tai sovellus"
 msgid "Week {i}"
 msgstr "Viikko {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Viikoittain"
 

@@ -135,6 +135,7 @@ export function Page({
   back,
   measure,
   aside,
+  asideFirst = true,
   scroller,
   phone,
   titleOnPhone = true,
@@ -153,6 +154,7 @@ export function Page({
   back?: React.ReactNode
   measure?: string
   aside?: React.ReactNode
+  asideFirst?: boolean
   scroller?: React.Ref<HTMLDivElement>
   phone?: PhoneFrame
   titleOnPhone?: boolean
@@ -165,7 +167,7 @@ export function Page({
   const body = aside ? (
     <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_316px] max-xl:lg:grid-cols-[minmax(0,1fr)_280px]">
       <div className="flex min-w-0 flex-col gap-4">{children}</div>
-      <FactsPane className="max-lg:order-first">{aside}</FactsPane>
+      <FactsPane className={asideFirst ? "max-lg:order-first" : undefined}>{aside}</FactsPane>
     </div>
   ) : (
     children

@@ -7,11 +7,11 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
 import { ListError } from "@/components/ListError"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { Segments } from "@/components/SettingsBlocks"
-import { AttentionCard, Card, CardRow, CardRows } from "@/components/SettingsCard"
+import { ListEmpty, ListFrame, ListTabs } from "@/components/List"
+import { AttentionCard } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { useNumber } from "@/features/broadcasts/numbers"
-import { StateAnnouncement, StateBadge, WaitingLine } from "@/features/migrations/parts"
+import { MigrationBar, StateAnnouncement, StateBadge, WaitingLine } from "@/features/migrations/parts"
 import { Note, OutLink } from "@/features/settings/Note"
 import { useMigrations, useMigrationStep, usePresets } from "@/features/migrations/queries"
 import { isWaiting, needsReconnect } from "@/features/migrations/steps"
@@ -118,7 +118,7 @@ function RowEnd({ m }: { m: Migration }) {
 export default function MigrationsPage() {
   const { t } = useLingui()
   const { canManage } = useSession()
-  const { params, set } = useAddress()
+  const { params } = useAddress()
   const list = useMigrations()
   const all = list.data?.pages.flatMap((p) => p.items) ?? []
   const asked = params.get("show")
@@ -129,6 +129,7 @@ export default function MigrationsPage() {
   return (
     <SettingsPage
       part="migrations"
+      wide
       intro={
         <Trans>
           Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed.
@@ -188,49 +189,58 @@ export default function MigrationsPage() {
         />
       ) : (
         <>
-          <Segments
-            label={t`Show`}
-            value={show}
-            options={[
-              ["all", t`All imports`],
-              ["active", t`Active`],
-              ["finished", t`Finished`],
-            ]}
-            onChange={(v) => set({ show: v === "all" ? "" : v })}
-          />
-          <Card
-            bare
-            foot={
-              <p>
-                <Trans>
-                  When one finishes, its access details are deleted and the imported conversations stay. Pause and
-                  cancel are in the row’s menu.
-                </Trans>
-              </p>
-            }
-          >
+          <ListFrame>
+            <ListTabs
+              label={t`Show`}
+              current={show}
+              tabs={[
+                { key: "all", label: t`All imports`, count: all.length, to: "/settings/migrations" },
+                {
+                  key: "active",
+                  label: t`Active`,
+                  count: all.filter((m) => !FINISHED.includes(m.state)).length,
+                  to: "/settings/migrations?show=active",
+                },
+                {
+                  key: "finished",
+                  label: t`Finished`,
+                  count: all.filter((m) => FINISHED.includes(m.state)).length,
+                  to: "/settings/migrations?show=finished",
+                },
+              ]}
+            />
             {items.length === 0 ? (
-              <CardRow className="justify-center text-muted-foreground">
-                <Trans>No imports match this filter.</Trans>
-              </CardRow>
+              <ListEmpty title={<Trans>No imports match this filter.</Trans>} />
             ) : (
-              <CardRows label={t`Imports`}>
+              <ul aria-label={t`Imports`} className="[&>*+*]:border-t">
                 {items.map((m) => (
-                  <CardRow
-                    key={m.id}
-                    className="items-start py-2.5"
-                    title={
-                      <Link to={`/migrations/${m.id}`} className="outline-none hover:underline focus-visible:underline">
-                        {m.source_address}
-                      </Link>
-                    }
-                    text={<RowText m={m} />}
-                    end={<RowEnd m={m} />}
-                  />
+                  <li key={m.id} className="flex min-w-0 flex-col gap-2 px-4 py-3 max-sm:px-3">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <div className="flex min-w-0 flex-1 flex-col">
+                        <Link
+                          to={`/migrations/${m.id}`}
+                          className="truncate font-medium outline-none hover:underline focus-visible:underline"
+                        >
+                          {m.source_address}
+                        </Link>
+                        <span className="text-[13px] leading-[18px] text-ink-quiet">
+                          <RowText m={m} />
+                        </span>
+                      </div>
+                      <RowEnd m={m} />
+                    </div>
+                    {m.state === "copying" && <MigrationBar m={m} />}
+                  </li>
                 ))}
-              </CardRows>
+              </ul>
             )}
-          </Card>
+          </ListFrame>
+          <p className="text-[13px] text-ink-quiet">
+            <Trans>
+              When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel
+              are in the row’s menu.
+            </Trans>
+          </p>
           {list.hasNextPage && (
             <Button
               variant="outline"

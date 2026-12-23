@@ -75,6 +75,10 @@ msgstr "{0, plural, one {Čtenáři otevřeli # konverzaci po tomto článku} fe
 msgid "{0} yes, {1} no"
 msgstr "{0} ano, {1} ne"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {považovalo za užitečný, # hlas} few {považovali za užitečný, # hlasy} many {považovalo za užitečný, # hlasu} other {považovalo za užitečný, # hlasů}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "Článek"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "Článek smazán"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "přečtení článků"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "Čtenáři vám napsali hned po jeho přečtení."
 msgid "Reads"
 msgstr "Přečtení"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "přečtení, ze kterých se stala konverzace"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "Hledání"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "Hledání bez výsledku"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "hledání, {0} bez výsledku"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "Tento článek bude veřejný."
 msgid "This help center no longer exists."
 msgstr "Toto centrum nápovědy už neexistuje."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "odesláno v chatu"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "Název"
@@ -1070,6 +1091,10 @@ msgstr "Zobrazení"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "Co čtenáři udělali"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

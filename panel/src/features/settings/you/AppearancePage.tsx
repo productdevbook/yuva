@@ -1,8 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
 import { PickSelect } from "@/components/PickSelect"
-import { Card } from "@/components/SettingsCard"
-import { CheckLine, Lead, RadioList, Segments } from "@/components/SettingsBlocks"
+import { SettingCard, SettingRow } from "@/components/SettingRow"
+import { Segments } from "@/components/SettingsBlocks"
+import { Switch } from "@/components/ui/switch"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { locales, type Locale } from "@/i18n"
 import { setDensity, useDensity, type Density } from "@/lib/density"
@@ -19,87 +20,82 @@ export function AppearancePage() {
   const density = useDensity()
   const single = useSingleKeys()
   return (
-    <SettingsPage
-      part="appearance"
-      intro={<Trans>The panel's theme, density, how e-mails open, and its language.</Trans>}
-    >
-      <Lead>
-        <Trans>
-          Changes apply as you choose them; the theme, density, the e-mail view and shortcuts stay in{" "}
-          <b>this browser</b> only.
-        </Trans>
-      </Lead>
-      <Card title={<Trans>Theme</Trans>} text={<Trans>System follows your device's light or dark setting.</Trans>}>
-        <Segments<Theme>
-          label={t`Theme`}
-          value={theme}
-          options={[
-            ["system", t`System`],
-            ["light", t`Light`],
-            ["dark", t`Dark`],
-          ]}
-          onChange={setTheme}
+    <SettingsPage part="appearance" wide intro={<Trans>How the panel looks for you.</Trans>}>
+      <SettingCard label={t`Appearance`}>
+        <SettingRow
+          name={<Trans>Theme</Trans>}
+          value={
+            <Segments<Theme>
+              label={t`Theme`}
+              value={theme}
+              options={[
+                ["light", t`Light`],
+                ["dark", t`Dark`],
+                ["system", t`System`],
+              ]}
+              onChange={setTheme}
+            />
+          }
+          hint={<Trans>System follows your device's setting. Kept in this browser.</Trans>}
         />
-      </Card>
-      <Card title={<Trans>Density</Trans>} text={<Trans>The space between rows in the inbox and in lists.</Trans>}>
-        <RadioList<Density>
-          id="density"
-          label={t`Density`}
-          value={density}
-          options={[
-            { value: "comfortable", title: t`Comfortable`, hint: t`Each row shows a preview of the message` },
-            { value: "compact", title: t`Compact`, hint: t`More conversations on one screen` },
-          ]}
-          onChange={setDensity}
+        <SettingRow
+          name={<Trans>Density</Trans>}
+          value={
+            <Segments<Density>
+              label={t`Density`}
+              value={density}
+              options={[
+                ["comfortable", t`Comfortable`],
+                ["compact", t`Compact`],
+              ]}
+              onChange={setDensity}
+            />
+          }
+          hint={
+            density === "compact" ? (
+              <Trans>More conversations on one screen. Kept in this browser.</Trans>
+            ) : (
+              <Trans>Each row shows a preview of the message. Kept in this browser.</Trans>
+            )
+          }
         />
-      </Card>
-      <Card
-        title={<Trans>E-mail view</Trans>}
-        text={<Trans>How HTML e-mails open. You can still switch each message.</Trans>}
-      >
-        <RadioList<EmailView>
-          id="email-view"
-          label={t`E-mail view`}
-          value={view}
-          options={[
-            { value: "original", title: t`Original`, hint: t`As it was sent` },
-            { value: "reading", title: t`Reading`, hint: t`In the panel's font and colours` },
-          ]}
-          onChange={setEmailView}
+        <SettingRow
+          name={<Trans>E-mail view</Trans>}
+          value={
+            <Segments<EmailView>
+              label={t`E-mail view`}
+              value={view}
+              options={[
+                ["original", t`Original`],
+                ["reading", t`Reading`],
+              ]}
+              onChange={setEmailView}
+            />
+          }
+          hint={<Trans>How HTML e-mails open. You can still switch each message.</Trans>}
         />
-      </Card>
-      <Card
-        title={<Trans>Keyboard shortcuts</Trans>}
-        text={<Trans>One-letter shortcuts act as soon as you press the key outside a text field.</Trans>}
-      >
-        <CheckLine
-          id="single-keys"
-          title={<Trans>Single-key shortcuts</Trans>}
+        <SettingRow
+          name={<Trans>Single-key shortcuts</Trans>}
+          value={
+            <Switch aria-label={t`Single-key shortcuts`} checked={single} onCheckedChange={(on) => setSingleKeys(on)} />
+          }
           hint={<Trans>When off, Esc, Enter, the arrow keys and shortcuts with a modifier still work.</Trans>}
-          checked={single}
-          onChange={setSingleKeys}
         />
-      </Card>
-      <Card
-        title={<Trans>Panel language</Trans>}
-        text={<Trans>Menus, buttons and messages show in this language.</Trans>}
-        foot={
-          <p>
-            <Trans>
-              Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails.
-            </Trans>
-          </p>
-        }
-      >
-        <div className="max-w-[400px]">
-          <PickSelect
-            label={t`Panel language`}
-            value={i18n.locale}
-            options={Object.entries(locales) as [Locale, string][]}
-            onChange={(v) => changeLocale(v as Locale)}
-          />
-        </div>
-      </Card>
+        <SettingRow
+          name={<Trans>Panel language</Trans>}
+          value={
+            <div className="max-w-[400px]">
+              <PickSelect
+                label={t`Panel language`}
+                value={i18n.locale}
+                options={Object.entries(locales) as [Locale, string][]}
+                onChange={(v) => changeLocale(v as Locale)}
+              />
+            </div>
+          }
+          hint={<Trans>Sign-in and notification e-mails come in this language too, in all your workspaces.</Trans>}
+        />
+      </SettingCard>
     </SettingsPage>
   )
 }

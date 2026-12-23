@@ -75,6 +75,10 @@ msgstr "{0, plural, one {పాఠకులు ఈ కథనం తర్వా�
 msgid "{0} yes, {1} no"
 msgstr "{0} అవును, {1} కాదు"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {ఉపయోగకరంగా అనిపించింది, # ఓటు} other {ఉపయోగకరంగా అనిపించింది, # ఓట్లు}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "కథనం"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "కథనం తొలగించబడింది"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "కథన రీడ్‌లు"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "పాఠకులు దీన్ని చదివిన వెంట
 msgid "Reads"
 msgstr "రీడ్‌లు"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "సంభాషణగా మారిన రీడ్‌లు"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "శోధనలు"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "ఫలితం లేని శోధనలు"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "శోధనలు, {0} ఫలితం లేనివి"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "ఈ కథనం పబ్లిక్ అవుతుంది."
 msgid "This help center no longer exists."
 msgstr "ఈ హెల్ప్ సెంటర్ ఇకపై లేదు."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "చాట్‌లో పంపిన సార్లు"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "శీర్షిక"
@@ -1070,6 +1091,10 @@ msgstr "వీక్షణలు"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "పాఠకులు చేసినవి"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

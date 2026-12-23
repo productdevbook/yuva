@@ -9,6 +9,7 @@ export type Figure = {
   label: React.ReactNode
   value: React.ReactNode
   note?: React.ReactNode
+  delta?: React.ReactNode
   help?: string
 }
 
@@ -48,7 +49,10 @@ export function FigureCard({
               {loading ? (
                 <Skeleton className="my-1 h-6 w-20" />
               ) : (
-                <span className="text-2xl leading-8 font-semibold tracking-[-0.01em] tabular-nums">{f.value}</span>
+                <span className="flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-2xl leading-8 font-semibold tracking-[-0.01em] tabular-nums">{f.value}</span>
+                  {f.delta}
+                </span>
               )}
               {!loading && f.note && <span className="text-[13px] leading-[18px] text-ink-quiet">{f.note}</span>}
             </>

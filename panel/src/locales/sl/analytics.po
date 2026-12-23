@@ -270,7 +270,7 @@ msgstr "Dodaj spletno mesto ali aplikacijo"
 msgid "Add and install"
 msgstr "Dodaj in namesti"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Dodaj opombo"
 
@@ -478,7 +478,7 @@ msgstr "Primerjaj z"
 msgid "Compare with the days"
 msgstr "Primerjaj z dnevi"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Primerjani dnevi"
 
@@ -610,7 +610,7 @@ msgstr "Dogodki po meri in vgrajeni."
 msgid "Custom range…"
 msgstr "Obdobje po meri …"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Dnevno"
 
@@ -1073,7 +1073,7 @@ msgstr "Cilji"
 msgid "Goals in the last 30 minutes"
 msgstr "Cilji v zadnjih 30 minutah"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Združi po"
 
@@ -1109,7 +1109,7 @@ msgstr "Gostitelj"
 msgid "Host or app"
 msgstr "Gostitelj ali aplikacija"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Po urah"
 
@@ -1464,6 +1464,7 @@ msgstr "Še ni povezav za skupno rabo. Ustvarjajo jih lastniki in skrbniki."
 msgid "Nobody reached the first step in this range."
 msgstr "V tem obdobju prvega koraka ni dosegel nihče."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Brez"
@@ -1504,7 +1505,7 @@ msgstr "Nič"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "V tem obdobju ni bilo nič preštetega."
 
@@ -1777,21 +1778,9 @@ msgstr "Plačljive stranke iz Nemčije"
 msgid "Per 1,000 views"
 msgstr "Na 1.000 ogledov"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "na dan"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Na dan"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "na uro"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "na teden"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Upodobite komponento enkrat, v korenski postavitvi. Ničesar ne upodobi;
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Poročilo"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Strani poročila"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "Prvi dogodek je prispel {at}."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Cilji izbrisanega lijaka ostanejo; izbriše se samo to poročilo."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Šrafirani stolpec še ni dokončan."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Ključ je javen, kot ključ klepeta: nosi ga vsaka stran in deluje samo na domenah lastnosti."
@@ -2400,6 +2397,10 @@ msgstr "To leto"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "V tem delovnem prostoru že tečejo trije izvozi. Poskusite znova, ko se eden konča."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Čas"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Spletno mesto ali aplikacija"
 msgid "Week {i}"
 msgstr "Teden {i}"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Tedensko"
 

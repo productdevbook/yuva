@@ -270,7 +270,7 @@ msgstr "Web sitesi ya da uygulama ekle"
 msgid "Add and install"
 msgstr "Ekle ve kur"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Add note"
 msgstr "Not ekle"
 
@@ -478,7 +478,7 @@ msgstr "Şununla karşılaştır"
 msgid "Compare with the days"
 msgstr "Karşılaştırılacak günler"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Compared days"
 msgstr "Karşılaştırılan günler"
 
@@ -610,7 +610,7 @@ msgstr "Özel ve yerleşik olaylar."
 msgid "Custom range…"
 msgstr "Özel aralık…"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Daily"
 msgstr "Günlük"
 
@@ -1073,7 +1073,7 @@ msgstr "Hedefler"
 msgid "Goals in the last 30 minutes"
 msgstr "Son 30 dakikadaki hedefler"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Group by"
 msgstr "Grupla"
 
@@ -1109,7 +1109,7 @@ msgstr "Alan adı"
 msgid "Host or app"
 msgstr "Alan adı ya da uygulama"
 
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Hourly"
 msgstr "Saatlik"
 
@@ -1464,6 +1464,7 @@ msgstr "Henüz paylaşım bağlantısı yok. Bağlantıları sahipler ve yöneti
 msgid "Nobody reached the first step in this range."
 msgstr "Bu aralıkta ilk adıma ulaşan olmadı."
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
 msgid "None"
 msgstr "Yok"
@@ -1504,7 +1505,7 @@ msgstr "Yok"
 #: src/features/analytics/Box.tsx
 #: src/features/analytics/Breakdown.tsx
 #: src/features/analytics/EventTable.tsx
-#: src/features/analytics/TimeChart.tsx
+#: src/features/analytics/FigureChart.tsx
 msgid "Nothing counted in this range."
 msgstr "Bu aralıkta sayılan bir şey yok."
 
@@ -1777,21 +1778,9 @@ msgstr "Almanya'dan ödeme yapan müşteriler"
 msgid "Per 1,000 views"
 msgstr "1.000 görüntülemede"
 
-#: src/features/analytics/TimeChart.tsx
-msgid "per day"
-msgstr "günlük"
-
 #: src/features/analytics/settings/Health.tsx
 msgid "Per day"
 msgstr "Günlük"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per hour"
-msgstr "saatlik"
-
-#: src/features/analytics/TimeChart.tsx
-msgid "per week"
-msgstr "haftalık"
 
 #: src/features/analytics/PeriodPicker.tsx
 msgid "Period before"
@@ -1975,6 +1964,10 @@ msgstr "Bileşeni kök yerleşimde bir kez kullanın. Ekrana bir şey çizmez; a
 #: src/features/analytics/settings/Alerts.tsx
 msgid "Report"
 msgstr "Rapor"
+
+#: src/features/analytics/PropertyPage.tsx
+msgid "Report pages"
+msgstr "Rapor sayfaları"
 
 #: src/features/analytics/Overview.tsx
 #: src/features/analytics/views.ts
@@ -2265,6 +2258,10 @@ msgstr "İlk olay {at} tarihinde geldi."
 msgid "The goals of a deleted funnel stay; only this report goes."
 msgstr "Silinen bir huninin hedefleri kalır; yalnızca bu rapor kaldırılır."
 
+#: src/features/analytics/FigureChart.tsx
+msgid "The hatched bar is not complete yet."
+msgstr "Taralı sütun henüz tamamlanmadı."
+
 #: src/features/analytics/settings/Install.tsx
 msgid "The key is public, like a chat key: every page carries it, and it only works on the property’s domains."
 msgstr "Anahtar, sohbet anahtarı gibi herkese açıktır: her sayfada bulunur ve yalnızca mülkün alan adlarında çalışır."
@@ -2400,6 +2397,10 @@ msgstr "Bu yıl"
 #: src/features/analytics/settings/NewExport.tsx
 msgid "Three exports are already running in this workspace. Try again when one finishes."
 msgstr "Bu çalışma alanında zaten üç dışa aktarma çalışıyor. Biri bitince yeniden deneyin."
+
+#: src/features/analytics/FigureChart.tsx
+msgid "Time"
+msgstr "Zaman"
 
 #: src/features/analytics/text.ts
 msgid "Time from the first to the last event of a visit, on average. Bounces count as zero."
@@ -2651,8 +2652,8 @@ msgstr "Web sitesi ya da uygulama"
 msgid "Week {i}"
 msgstr "{i}. hafta"
 
+#: src/features/analytics/FigureChart.tsx
 #: src/features/analytics/settings/Alerts.tsx
-#: src/features/analytics/TimeChart.tsx
 msgid "Weekly"
 msgstr "Haftalık"
 
