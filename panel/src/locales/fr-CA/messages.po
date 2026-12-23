@@ -268,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# message} other {# messages}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# produit} other {# produits}}"
 
@@ -3681,6 +3683,10 @@ msgstr "Alertmanager"
 #: src/features/reports/summary/SummaryAside.tsx
 msgid "Alerts"
 msgstr "Alertes"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Alerts and notes"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
@@ -17359,6 +17365,10 @@ msgstr "Par mois (30 jours)"
 msgid "Period"
 msgstr "Période"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Period and product"
+
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
 msgstr "Périodes prêtes"
@@ -27776,6 +27786,7 @@ msgid "What can the roles do?"
 msgstr "Que peut faire chaque rôle?"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "Ce qui a changé"
 

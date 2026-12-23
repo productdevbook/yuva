@@ -268,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# yazı} other {# yazı}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# ürün} other {# ürün}}"
 
@@ -3681,6 +3683,10 @@ msgstr "Alertmanager"
 #: src/features/reports/summary/SummaryAside.tsx
 msgid "Alerts"
 msgstr "Uyarılar"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Uyarılar ve notlar"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
@@ -17359,6 +17365,10 @@ msgstr "Ayda (30 gün)"
 msgid "Period"
 msgstr "Dönem"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Dönem ve ürün"
+
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
 msgstr "Hazır dönemler"
@@ -27776,6 +27786,7 @@ msgid "What can the roles do?"
 msgstr "Roller neler yapabilir?"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "Neler değişti"
 

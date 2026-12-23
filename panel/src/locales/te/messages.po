@@ -268,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# పోస్ట్} other {# పోస్ట్‌లు}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# ఉత్పత్తి} other {# ఉత్పత్తులు}}"
 
@@ -3681,6 +3683,10 @@ msgstr "Alertmanager"
 #: src/features/reports/summary/SummaryAside.tsx
 msgid "Alerts"
 msgstr "హెచ్చరికలు"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Alerts and notes"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
@@ -17359,6 +17365,10 @@ msgstr "నెలకు (30 రోజులు)"
 msgid "Period"
 msgstr "కాలం"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Period and product"
+
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
 msgstr "సిద్ధంగా ఉన్న కాలాలు"
@@ -27776,6 +27786,7 @@ msgid "What can the roles do?"
 msgstr "పాత్రలు ఏమి చేయగలవు?"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "ఏమి మారింది"
 

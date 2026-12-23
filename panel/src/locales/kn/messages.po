@@ -268,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# ಪೋಸ್ಟ್} other {# ಪೋಸ್ಟ್‌ಗಳು}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# ಉತ್ಪನ್ನ} other {# ಉತ್ಪನ್ನಗಳು}}"
 
@@ -3681,6 +3683,10 @@ msgstr "Alertmanager"
 #: src/features/reports/summary/SummaryAside.tsx
 msgid "Alerts"
 msgstr "ಎಚ್ಚರಿಕೆಗಳು"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Alerts and notes"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
@@ -17359,6 +17365,10 @@ msgstr "ತಿಂಗಳಿಗೆ (30 ದಿನಗಳು)"
 msgid "Period"
 msgstr "ಅವಧಿ"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Period and product"
+
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
 msgstr "ಸಿದ್ಧ ಅವಧಿಗಳು"
@@ -27776,6 +27786,7 @@ msgid "What can the roles do?"
 msgstr "ಪಾತ್ರಗಳು ಏನು ಮಾಡಬಹುದು?"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "ಏನು ಬದಲಾಯಿತು"
 

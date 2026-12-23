@@ -268,7 +268,9 @@ msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# पोस्ट} other {# पोस्ट}}"
 
 #. placeholder {0}: m.inbox_count
+#. placeholder {0}: s.rows.length
 #: src/features/account/Workspaces.tsx
+#: src/features/reports/summary/ProductsTable.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# उत्पादन} other {# उत्पादने}}"
 
@@ -3681,6 +3683,10 @@ msgstr "Alertmanager"
 #: src/features/reports/summary/SummaryAside.tsx
 msgid "Alerts"
 msgstr "अलर्ट"
+
+#: src/features/reports/SummaryPage.tsx
+msgid "Alerts and notes"
+msgstr "Alerts and notes"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Alex"
@@ -17359,6 +17365,10 @@ msgstr "दर महिन्याला (30 दिवस)"
 msgid "Period"
 msgstr "कालावधी"
 
+#: src/features/reports/SummaryPage.tsx
+msgid "Period and product"
+msgstr "Period and product"
+
 #: src/features/migrations/PeriodsReady.tsx
 msgid "Periods ready"
 msgstr "तयार कालावधी"
@@ -27776,6 +27786,7 @@ msgid "What can the roles do?"
 msgstr "भूमिका काय करू शकतात?"
 
 #: src/features/reports/summary/Changes.tsx
+#: src/features/reports/SummaryPage.tsx
 msgid "What changed"
 msgstr "काय बदलले"
 
