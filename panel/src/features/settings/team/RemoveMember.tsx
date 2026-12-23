@@ -54,7 +54,7 @@ export function RemoveMember({ member, onClose }: { member: Member; onClose: () 
   const ready = !!inboxes.data && owned.every((i) => to[i.id])
   return (
     <AlertDialog open onOpenChange={(open) => !open && onClose()}>
-      <AlertDialogContent>
+      <AlertDialogContent className="gap-4 p-4">
         <AlertDialogHeader>
           <AlertDialogTitle>
             <Trans>Remove {name} from the workspace?</Trans>

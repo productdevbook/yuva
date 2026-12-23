@@ -546,7 +546,7 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} ಉತ್ತರಿಸದವು · {1} ಕಾಯುತ್ತಿರುವವು"
 
 #. placeholder {0}: home.inbox.waiting
-#. placeholder {0}: i18n.number(count ?? 0)
+#. placeholder {0}: i18n.number(count)
 #: src/app/ProductItems.tsx
 #: src/app/SideMenu.tsx
 msgid "{0} waiting"
@@ -2979,6 +2979,7 @@ msgstr "{provider} ಗೆ ಪ್ರವೇಶ"
 msgid "Access to the mailbox"
 msgstr "ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗೆ ಪ್ರವೇಶ"
 
+#: src/app/NavSheet.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/products/Push.tsx
@@ -6280,7 +6281,6 @@ msgid "Claude workspace ID"
 msgstr "Claude ವರ್ಕ್‌ಸ್ಪೇಸ್ ID"
 
 #: src/components/List.tsx
-#: src/components/SearchField.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -7514,6 +7514,7 @@ msgstr "ಡಾರ್ಕ್"
 
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
+#: src/app/NavSheet.tsx
 #: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "ಗಾಢ ಗೋಚರತೆ"
@@ -12441,6 +12442,7 @@ msgstr "ಲೈಟ್"
 
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
+#: src/app/NavSheet.tsx
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "ತಿಳಿ ಗೋಚರತೆ"
@@ -28598,6 +28600,7 @@ msgstr "ವರ್ಕ್‌ಸ್ಪೇಸ್ ಸೆಟ್ಟಿಂಗ್‌ಗ�
 msgid "Workspace, last {days} days"
 msgstr "ವರ್ಕ್‌ಸ್ಪೇಸ್, ಕಳೆದ {days} ದಿನಗಳು"
 
+#: src/app/NavSheet.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"

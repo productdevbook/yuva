@@ -1,7 +1,4 @@
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
-
 export function EmptyPage({
-  icon,
   title,
   text,
   action,
@@ -12,13 +9,10 @@ export function EmptyPage({
   action?: React.ReactNode
 }) {
   return (
-    <Empty>
-      <EmptyHeader>
-        {icon && <EmptyMedia variant="icon">{icon}</EmptyMedia>}
-        <EmptyTitle>{title}</EmptyTitle>
-        {text && <EmptyDescription>{text}</EmptyDescription>}
-      </EmptyHeader>
-      {action && <EmptyContent>{action}</EmptyContent>}
-    </Empty>
+    <div className="y-empty flex-1 justify-center">
+      <h3>{title}</h3>
+      {text && <p>{text}</p>}
+      {action && <div className="mt-2 flex flex-wrap justify-center gap-2">{action}</div>}
+    </div>
   )
 }

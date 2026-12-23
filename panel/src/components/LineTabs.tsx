@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs } from "@base-ui/react/tabs"
 import { lazy } from "@/lib/lazy"
 import { cn } from "@/lib/utils"
 
@@ -65,7 +65,7 @@ export function LineTabs<T extends string>({
   const hidden = tabs.filter((_, i) => !shown.includes(i))
 
   return (
-    <div ref={box} className={cn("relative flex items-end shadow-[inset_0_-1px_0_var(--border)]", className)}>
+    <div ref={box} className={cn("y-ptabs relative mb-0 overflow-visible", className)}>
       <div ref={ruler} aria-hidden className="invisible absolute inset-x-0 flex h-0 gap-2 overflow-hidden">
         {tabs.map(([v, name]) => (
           <span key={v} className="px-2 text-sm font-medium whitespace-nowrap">
@@ -73,20 +73,20 @@ export function LineTabs<T extends string>({
           </span>
         ))}
       </div>
-      <Tabs value={value} onValueChange={(v) => v && onChange(v as T)} className="min-w-0 gap-0">
-        <TabsList variant="line" aria-label={label} className="gap-2 pb-[4.5px] group-data-horizontal/tabs:h-10">
+      <Tabs.Root value={value} onValueChange={(v) => v && onChange(v as T)} className="min-w-0">
+        <Tabs.List aria-label={label} className="flex gap-1">
           {shown.map((i) => (
-            <TabsTrigger key={tabs[i][0]} value={tabs[i][0]} className="flex-none px-2">
+            <Tabs.Tab key={tabs[i][0]} value={tabs[i][0]}>
               {tabs[i][1]}
-            </TabsTrigger>
+            </Tabs.Tab>
           ))}
-        </TabsList>
-      </Tabs>
+        </Tabs.List>
+      </Tabs.Root>
       {hidden.length > 0 && (
         <MenuButton
           align="end"
           button={
-            <Button variant="ghost" size="sm" className="mb-1.5 ms-1 text-muted-foreground">
+            <Button variant="ghost" size="sm" className="ms-1 self-center">
               {t`More`}
               <ChevronDownIcon data-icon="inline-end" />
             </Button>

@@ -1,14 +1,15 @@
+import { Dialog } from "@base-ui/react/dialog"
 import { useLingui } from "@lingui/react/macro"
-import { CircleHelpIcon } from "lucide-react"
+import { CircleHelpIcon, LayoutGridIcon, MoonIcon, SunIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
-import { useRoute } from "@hamur/adapter-react"
+import { Link, useRoute } from "@hamur/adapter-react"
 
 import { useIsPhone } from "@/app/frame"
 import { MemberMenu } from "@/app/MemberMenu"
 import { setNavSheet, useNavSheet } from "@/app/navSheetState"
-import { SettingsLink, SideLinks, SlimContext, useNavLink } from "@/app/SideMenu"
+import { SettingsLink, SideLinks } from "@/app/SideMenu"
 import { Switcher } from "@/app/Sidebar"
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
+import { setTheme, useDark } from "@/lib/theme"
 
 function useCloseOnNavigate() {
   const { key } = useRoute()
@@ -21,48 +22,57 @@ function useCloseOnNavigate() {
 }
 
 export function NavSheet({ onKeys }: { onKeys: () => void }) {
-  return (
-    <SlimContext value={false}>
-      <Sheeted onKeys={onKeys} />
-    </SlimContext>
-  )
-}
-
-function Sheeted({ onKeys }: { onKeys: () => void }) {
   const { t } = useLingui()
   const [shown, show] = useNavSheet()
   const phone = useIsPhone()
-  const navLink = useNavLink()
+  const dark = useDark()
   useCloseOnNavigate()
   return (
-    <Sheet open={shown} onOpenChange={show}>
-      <SheetContent
-        side={phone ? "bottom" : "left"}
-        className="max-h-[85svh] gap-0 overflow-y-auto rounded-t-xl bg-card p-2 pb-6 data-[side=left]:w-72 data-[side=left]:rounded-none data-[side=left]:sm:max-w-72"
-      >
-        <SheetTitle className="sr-only">{t`Main menu`}</SheetTitle>
-        <nav aria-label={t`Places`} className="flex flex-col">
-          <div className="px-0.5 pb-1">
-            <Switcher />
-          </div>
-          <SideLinks />
-        </nav>
-        <div className="mt-2 flex flex-col gap-0.5 border-t pt-2">
-          <SettingsLink />
-          <button
-            type="button"
-            className={navLink}
-            onClick={() => {
-              show(false)
-              onKeys()
-            }}
-          >
-            <CircleHelpIcon aria-hidden />
-            <span className="truncate">{t`Help and shortcuts`}</span>
-          </button>
-          <MemberMenu row />
-        </div>
-      </SheetContent>
-    </Sheet>
+    <Dialog.Root open={shown} onOpenChange={show}>
+      <Dialog.Portal>
+        <Dialog.Backdrop className={phone ? "y-ov" : "fixed inset-0 z-40 bg-(--ov)"} />
+        <Dialog.Popup
+          aria-label={t`Main menu`}
+          className={
+            phone
+              ? "y-psheet"
+              : "fixed inset-y-0 start-0 z-50 w-72 overflow-y-auto bg-(--kr) p-2 shadow-(--sh) outline-none"
+          }
+        >
+          <nav className="y-col" aria-label={t`Places`}>
+            {!phone && <Switcher />}
+            <SideLinks />
+            <span className="y-gh">{t`Account`}</span>
+            <SettingsLink />
+            <Link className="y-nl" to="/workspaces">
+              <LayoutGridIcon aria-hidden className="y-i" size={16} />
+              <span>{t`Workspaces`}</span>
+            </Link>
+            <button type="button" className="y-nl" onClick={() => setTheme(dark ? "light" : "dark")}>
+              {dark ? (
+                <SunIcon aria-hidden className="y-i" size={16} />
+              ) : (
+                <MoonIcon aria-hidden className="y-i" size={16} />
+              )}
+              <span>{dark ? t`Light appearance` : t`Dark appearance`}</span>
+            </button>
+            {!phone && (
+              <button
+                type="button"
+                className="y-nl"
+                onClick={() => {
+                  show(false)
+                  onKeys()
+                }}
+              >
+                <CircleHelpIcon aria-hidden className="y-i" size={16} />
+                <span>{t`Help and shortcuts`}</span>
+              </button>
+            )}
+            <MemberMenu />
+          </nav>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

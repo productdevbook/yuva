@@ -12,16 +12,7 @@ import type { Selection } from "@/hooks/use-selection"
 import { cn } from "@/lib/utils"
 
 export function ListFrame({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <section
-      className={cn(
-        "min-w-0 overflow-hidden rounded-xl border bg-card max-sm:-mx-4 max-sm:rounded-none max-sm:border-x-0",
-        className
-      )}
-    >
-      {children}
-    </section>
-  )
+  return <section className={cn("y-cd", className)}>{children}</section>
 }
 
 export type ListTab = { key: string; label: React.ReactNode; count?: number; to?: string; onPick?: () => void }
@@ -29,42 +20,31 @@ export type ListTab = { key: string; label: React.ReactNode; count?: number; to?
 export function ListTabs({ label, tabs, current }: { label: string; tabs: ListTab[]; current: string }) {
   const { i18n } = useLingui()
   return (
-    <nav aria-label={label} className="flex gap-1 overflow-x-auto border-b px-2 [scrollbar-width:none]">
+    <div role="tablist" aria-label={label} className="y-tbs">
       {tabs.map((tab) => {
         const here = tab.key === current
         const face = (
           <>
             {tab.label}
-            {tab.count !== undefined && (
-              <span className="rounded-full bg-muted px-1.5 text-xs leading-[18px] font-semibold text-ink-quiet tabular-nums">
-                {i18n.number(tab.count)}
-              </span>
-            )}
+            {tab.count !== undefined && <span className="y-k">{i18n.number(tab.count)}</span>}
           </>
         )
-        const look = cn(
-          "relative inline-flex h-11 shrink-0 items-center gap-2 px-2 font-medium whitespace-nowrap text-ink-quiet outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-          here &&
-            "font-semibold text-ink after:absolute after:inset-x-1 after:-bottom-px after:h-0.5 after:rounded-full after:bg-brand"
-        )
         return tab.to ? (
-          <Link key={tab.key} to={tab.to} aria-current={here ? "page" : undefined} className={look}>
+          <Link key={tab.key} to={tab.to} role="tab" aria-selected={here} aria-current={here ? "page" : undefined}>
             {face}
           </Link>
         ) : (
-          <button key={tab.key} type="button" aria-pressed={here} className={look} onClick={tab.onPick}>
+          <button key={tab.key} type="button" role="tab" aria-selected={here} onClick={tab.onPick}>
             {face}
           </button>
         )
       })}
-    </nav>
+    </div>
   )
 }
 
 export function ListTools({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <div className={cn("flex flex-wrap items-center gap-2 border-b px-4 py-2 max-sm:px-3", className)}>{children}</div>
-  )
+  return <div className={cn("y-tl", className)}>{children}</div>
 }
 
 export function ListSearch({
@@ -84,15 +64,15 @@ export function ListSearch({
 }) {
   const { t } = useLingui()
   return (
-    <label className="flex h-9 min-w-60 items-center gap-2 rounded-lg border bg-card ps-3 pe-1 text-ink-quiet focus-within:border-brand max-sm:h-11 max-sm:min-w-0 max-sm:flex-1">
-      <SearchIcon aria-hidden className="size-4 shrink-0" />
+    <label className="y-sf">
+      <SearchIcon aria-hidden className="y-i" size={16} />
+      <span className="y-vh">{label}</span>
       <input
         ref={input}
         value={value}
         placeholder={placeholder}
-        aria-label={label}
         autoComplete="off"
-        className="h-full min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-quiet"
+        className="max-sm:text-base"
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
@@ -105,13 +85,8 @@ export function ListSearch({
         }}
       />
       {value && (
-        <button
-          type="button"
-          aria-label={t`Clear`}
-          onClick={() => onChange("")}
-          className="grid size-7 place-items-center rounded-lg hover:bg-hover"
-        >
-          <XIcon aria-hidden className="size-4" />
+        <button type="button" aria-label={t`Clear`} onClick={() => onChange("")} className="y-bt y-gh y-sm y-ic">
+          <XIcon aria-hidden className="y-i" size={16} />
         </button>
       )}
     </label>
@@ -128,15 +103,10 @@ export function ListChip({
   label: string
 }) {
   return (
-    <span className="inline-flex h-8 items-center gap-1 rounded-full bg-brand-tint ps-3 pe-1 text-[13px] font-medium text-brand-ink">
+    <span className="y-chip">
       {children}
-      <button
-        type="button"
-        aria-label={label}
-        onClick={onRemove}
-        className="grid size-6 place-items-center rounded-full hover:bg-black/10"
-      >
-        <XIcon aria-hidden className="size-3.5" />
+      <button type="button" aria-label={label} onClick={onRemove}>
+        <XIcon aria-hidden className="y-i" size={14} />
       </button>
     </span>
   )
@@ -209,24 +179,22 @@ function useShown<R>(columns: ListColumn<R>[], selectable: boolean) {
   }
 }
 
-function cellLook(c: ListColumn<unknown>, phone: boolean, selectable: boolean) {
-  if (!phone) return cn("min-w-0", c.num && "text-end tabular-nums")
-  const first = selectable ? "col-start-2" : "col-start-1"
-  if (c.main) return cn(first, "row-start-1 min-w-0")
-  if (c.end) return cn(selectable ? "col-start-3" : "col-start-2", "row-start-1 min-w-0 justify-self-end text-end")
-  return cn(first, "min-w-0", c.quiet !== false && "text-[13px] leading-[18px] text-ink-quiet")
+function cellLook(c: ListColumn<unknown>, phone: boolean) {
+  return cn(
+    "y-c",
+    c.num && "y-num",
+    c.main && "y-k1",
+    c.end && "y-end",
+    phone && !c.main && !c.end && c.quiet !== false && "y-sm"
+  )
 }
 
 function Head<R>({ columns, selection }: { columns: ListColumn<R>[]; selection?: Selection }) {
   const { t } = useLingui()
   return (
-    <div
-      role="row"
-      className="grid min-h-9 items-center gap-4 px-4 text-xs leading-4 font-medium text-ink-quiet"
-      style={{ gridTemplateColumns: template(columns, !!selection) }}
-    >
+    <div role="row" className="y-tr y-hd" style={{ "--cols": template(columns, !!selection) } as React.CSSProperties}>
       {selection && (
-        <div role="columnheader" className="flex items-center">
+        <div role="columnheader" className="y-c y-ck">
           <Checkbox
             aria-label={t`Select all shown`}
             checked={selection.all}
@@ -240,21 +208,22 @@ function Head<R>({ columns, selection }: { columns: ListColumn<R>[]; selection?:
           key={c.key}
           role="columnheader"
           aria-sort={c.sort?.active ? (c.sort.desc ? "descending" : "ascending") : undefined}
-          className={cn("min-w-0 truncate", c.num && "text-end")}
+          className={cn("y-c y-el", c.num && "y-num")}
         >
           {c.sort ? (
             <button
               type="button"
               onClick={c.sort.onSort}
               aria-description={c.sort.label ?? t`Sort by this column`}
-              className={cn(
-                "inline-flex items-center gap-1 rounded outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ring",
-                c.sort.active && "font-semibold text-ink"
-              )}
+              className={cn("y-sortb", c.sort.active && "y-on")}
             >
               {c.head}
               {c.sort.active &&
-                (c.sort.desc ? <ArrowDownIcon className="size-3.5" /> : <ArrowUpIcon className="size-3.5" />)}
+                (c.sort.desc ? (
+                  <ArrowDownIcon aria-hidden className="y-i" size={14} />
+                ) : (
+                  <ArrowUpIcon aria-hidden className="y-i" size={14} />
+                ))}
             </button>
           ) : (
             c.head
@@ -284,10 +253,7 @@ export function ListBulk({
   const n = i18n.number(selection.count)
   const all = total !== undefined ? i18n.number(total) : undefined
   return (
-    <div
-      role="row"
-      className="flex min-h-9 flex-wrap items-center gap-2 bg-brand-tint px-4 py-1 font-medium text-brand-ink"
-    >
+    <div role="row" className="y-bulk">
       <Checkbox
         aria-label={t`Select all shown`}
         checked={selection.all}
@@ -298,13 +264,13 @@ export function ListBulk({
         <Trans>{n} selected</Trans>
       </span>
       {onAll && all && selection.all && total !== selection.count && (
-        <button type="button" className="font-medium text-link hover:underline" onClick={onAll}>
+        <button type="button" className="y-lk" onClick={onAll}>
           <Trans>Select all {all}</Trans>
         </button>
       )}
       <span className="flex-1" />
-      <div className="flex flex-wrap items-center gap-2 text-ink">{children}</div>
-      <Button variant="ghost" size="sm" className="text-brand-ink" onClick={selection.stop}>
+      <div className="y-row y-wrap text-(--m)">{children}</div>
+      <Button variant="ghost" size="sm" className="text-(--act)" onClick={selection.stop}>
         <Trans>Clear the selection</Trans>
       </Button>
     </div>
@@ -343,11 +309,11 @@ export function ListTable<R>({
   const cols = template(columns, !!selection)
   const selecting = !!selection && selection.count > 0
   return (
-    <div ref={box} role="table" aria-label={label} aria-busy={loading}>
+    <div ref={box} role="table" aria-label={label} aria-busy={loading} className="y-tb">
       {selecting && bulk ? bulk : !phone && <Head columns={columns} selection={selection} />}
       {loading
         ? Array.from({ length: 5 }, (_, i) => (
-            <div key={i} className="flex min-h-12 items-center border-t px-4">
+            <div key={i} className="y-tr" style={{ "--cols": "1fr" } as React.CSSProperties}>
               <Skeleton className="h-5 w-full" />
             </div>
           ))
@@ -362,23 +328,16 @@ export function ListTable<R>({
                 data-row-id={id}
                 data-state={picked ? "selected" : undefined}
                 className={cn(
-                  "relative grid min-h-12 items-center gap-4 border-t px-4 hover:bg-muted/60",
-                  phone && "min-h-16 gap-x-3 gap-y-1 py-2",
-                  picked && "bg-brand-tint hover:bg-brand-tint",
-                  cursorId === id && !picked && "bg-muted"
+                  "y-tr relative",
+                  !!selection && "y-sl",
+                  !!to && "y-cl",
+                  picked && "y-sel",
+                  cursorId === id && !picked && "bg-(--noz)"
                 )}
-                style={{
-                  gridTemplateColumns: phone ? (selection ? "20px minmax(0,1fr) auto" : "minmax(0,1fr) auto") : cols,
-                }}
+                style={{ "--cols": cols } as React.CSSProperties}
               >
                 {selection && (
-                  <div
-                    role="cell"
-                    className={cn(
-                      "relative z-1 flex items-center",
-                      phone && "col-start-1 row-span-3 row-start-1 self-start pt-0.5"
-                    )}
-                  >
+                  <div role="cell" className="y-c y-ck relative z-1">
                     {(!selectable || selectable(row)) && (
                       <Checkbox
                         aria-label={t`Select ${title}`}
@@ -394,13 +353,13 @@ export function ListTable<R>({
                   const value = c.cell(row)
                   const labelled = phone && !c.main && !c.end && !!c.head && value != null && value !== false
                   return (
-                    <div key={c.key} role="cell" className={cellLook(c as ListColumn<unknown>, phone, !!selection)}>
+                    <div key={c.key} role="cell" className={cellLook(c as ListColumn<unknown>, phone)}>
                       {c.main && to ? (
                         <RowLink to={to(row)}>{value}</RowLink>
                       ) : labelled ? (
                         <span className="flex min-w-0 items-baseline gap-1.5">
                           <span className="shrink-0">{c.head}</span>
-                          <span className="min-w-0 truncate text-ink">{value}</span>
+                          <span className="y-el text-(--m)">{value}</span>
                         </span>
                       ) : (
                         value
@@ -417,10 +376,7 @@ export function ListTable<R>({
 
 function RowLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
-    <Link
-      to={to}
-      className="block min-w-0 outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
-    >
+    <Link to={to} className="block min-w-0 after:absolute after:inset-0">
       {children}
     </Link>
   )
@@ -436,9 +392,9 @@ export function ListEmpty({
   action?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col items-center gap-2 border-t px-4 py-12 text-center">
-      <h3 className="text-base font-semibold">{title}</h3>
-      {text && <p className="max-w-[420px] text-ink-quiet">{text}</p>}
+    <div className="y-empty">
+      <h3>{title}</h3>
+      {text && <p>{text}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   )
@@ -458,32 +414,18 @@ export function ListFoot({
   const { t } = useLingui()
   const paged = !!onPrev || !!onNext
   return (
-    <div className="flex min-h-12 items-center gap-2 border-t px-4 text-ink-quiet">
-      <span className="min-w-0 truncate">{range}</span>
+    <div className="y-cf y-q">
+      <span className="y-el">{range}</span>
       {(paged || page) && (
-        <span className="ms-auto flex items-center gap-2">
+        <span className="y-pager">
           {paged && (
-            <Button
-              variant="outline"
-              size="icon-sm"
-              className="max-sm:size-11"
-              aria-label={t`Previous page`}
-              disabled={!onPrev}
-              onClick={onPrev}
-            >
+            <Button variant="outline" size="icon-sm" aria-label={t`Previous page`} disabled={!onPrev} onClick={onPrev}>
               <ChevronLeftIcon className="rtl:rotate-180" />
             </Button>
           )}
-          {page && <span className="text-[13px] tabular-nums">{page}</span>}
+          {page && <span className="y-s13">{page}</span>}
           {paged && (
-            <Button
-              variant="outline"
-              size="icon-sm"
-              className="max-sm:size-11"
-              aria-label={t`Next page`}
-              disabled={!onNext}
-              onClick={onNext}
-            >
+            <Button variant="outline" size="icon-sm" aria-label={t`Next page`} disabled={!onNext} onClick={onNext}>
               <ChevronRightIcon className="rtl:rotate-180" />
             </Button>
           )}

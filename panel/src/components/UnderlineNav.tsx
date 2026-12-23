@@ -32,13 +32,13 @@ function Entry({ item, current }: { item: NavItem; current: boolean }) {
   const Icon = item.icon
   return (
     <>
-      {Icon && <Icon className="size-4 text-ink-quiet max-md:hidden" />}
+      {Icon && <Icon className="y-i text-(--m2) max-md:hidden" size={16} />}
       {item.label}
       {item.count !== undefined && (
         <span
           className={cn(
-            "rounded-full bg-muted px-1.5 text-xs leading-[18px] font-semibold text-ink-quiet tabular-nums",
-            current && "text-ink"
+            "rounded-full bg-(--noz) px-1.5 text-xs leading-[18px] font-semibold text-(--m2)",
+            current && "text-(--m)"
           )}
         >
           {item.count}
@@ -87,7 +87,7 @@ export function UnderlineNav({
   const item = "flex h-10 items-center gap-2 px-2 font-medium whitespace-nowrap max-sm:h-11"
 
   return (
-    <nav ref={box} aria-label={label} className={cn("relative flex min-w-0 items-center border-b", className)}>
+    <nav ref={box} aria-label={label} className={cn("y-ptabs relative mb-0 min-w-0 overflow-visible", className)}>
       <div ref={ruler} aria-hidden className="invisible absolute inset-x-0 flex h-0 gap-1 overflow-hidden">
         {items.map((i) => (
           <span key={i.key} className={cn(item, "font-semibold")}>
@@ -101,18 +101,9 @@ export function UnderlineNav({
           const here = i.key === current
           return (
             <li key={i.key} className="relative flex items-center">
-              <Link
-                to={i.to}
-                aria-current={here ? "page" : undefined}
-                className={cn(
-                  item,
-                  "text-ink-quiet outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-                  here && "font-semibold text-ink"
-                )}
-              >
+              <Link to={i.to} aria-current={here ? "page" : undefined}>
                 <Entry item={i} current={here} />
               </Link>
-              {here && <span aria-hidden className="absolute inset-x-1 -bottom-px h-0.5 rounded-full bg-brand" />}
             </li>
           )
         })}
@@ -121,7 +112,7 @@ export function UnderlineNav({
         <MenuButton
           align="start"
           button={
-            <Button variant="ghost" size="sm" className="ms-1 text-muted-foreground">
+            <Button variant="ghost" size="sm" className="ms-1">
               {t`More`}
               <ChevronDownIcon data-icon="inline-end" />
             </Button>

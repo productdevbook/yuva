@@ -46,7 +46,19 @@ function SheetContent({
 }) {
   return (
     <SheetPortal>
-      <SheetOverlay />
+      {side === "right" ? <SheetPrimitive.Backdrop className="fixed inset-0" /> : <SheetOverlay />}
+      {side === "right" ? (
+        <SheetPrimitive.Viewport className="y-ov y-side">
+          <SheetPrimitive.Popup
+            data-slot="sheet-content"
+            data-side={side}
+            className={cn("y-drw outline-none", className)}
+            {...props}
+          >
+            {children}
+          </SheetPrimitive.Popup>
+        </SheetPrimitive.Viewport>
+      ) : (
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         data-side={side}
@@ -67,6 +79,7 @@ function SheetContent({
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>
+      )}
     </SheetPortal>
   )
 }

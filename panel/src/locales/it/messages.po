@@ -546,7 +546,7 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} senza risposta · {1} in attesa"
 
 #. placeholder {0}: home.inbox.waiting
-#. placeholder {0}: i18n.number(count ?? 0)
+#. placeholder {0}: i18n.number(count)
 #: src/app/ProductItems.tsx
 #: src/app/SideMenu.tsx
 msgid "{0} waiting"
@@ -2979,6 +2979,7 @@ msgstr "Accesso a {provider}"
 msgid "Access to the mailbox"
 msgstr "Accesso alla casella"
 
+#: src/app/NavSheet.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/products/Push.tsx
@@ -6280,7 +6281,6 @@ msgid "Claude workspace ID"
 msgstr "ID dello spazio di lavoro Claude"
 
 #: src/components/List.tsx
-#: src/components/SearchField.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -7514,6 +7514,7 @@ msgstr "Scuro"
 
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
+#: src/app/NavSheet.tsx
 #: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "Aspetto scuro"
@@ -12441,6 +12442,7 @@ msgstr "Chiaro"
 
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
+#: src/app/NavSheet.tsx
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Aspetto chiaro"
@@ -28598,6 +28600,7 @@ msgstr "Impostazioni dello spazio di lavoro"
 msgid "Workspace, last {days} days"
 msgstr "Spazio di lavoro, ultimi {days} giorni"
 
+#: src/app/NavSheet.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"

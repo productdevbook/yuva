@@ -1,6 +1,6 @@
 import { XIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 export function RemovableChip({
   label,
@@ -14,16 +14,11 @@ export function RemovableChip({
   children: React.ReactNode
 }) {
   return (
-    <Button
-      type="button"
-      variant={failed ? "destructive" : "secondary"}
-      size="xs"
-      className="max-w-full"
-      aria-label={label}
-      onClick={onRemove}
-    >
-      <span className="truncate">{children}</span>
-      <XIcon data-icon="inline-end" />
-    </Button>
+    <span className={cn("y-chip max-w-full", failed && "bg-(--baz) text-(--ba)")}>
+      <span className="y-el">{children}</span>
+      <button type="button" aria-label={label} onClick={onRemove}>
+        <XIcon aria-hidden className="y-i" size={14} />
+      </button>
+    </span>
   )
 }

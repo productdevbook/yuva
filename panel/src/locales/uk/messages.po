@@ -546,7 +546,7 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} без відповіді · {1} чекають"
 
 #. placeholder {0}: home.inbox.waiting
-#. placeholder {0}: i18n.number(count ?? 0)
+#. placeholder {0}: i18n.number(count)
 #: src/app/ProductItems.tsx
 #: src/app/SideMenu.tsx
 msgid "{0} waiting"
@@ -2979,6 +2979,7 @@ msgstr "Доступ до {provider}"
 msgid "Access to the mailbox"
 msgstr "Доступ до скриньки"
 
+#: src/app/NavSheet.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/products/Push.tsx
@@ -6280,7 +6281,6 @@ msgid "Claude workspace ID"
 msgstr "ID робочого простору Claude"
 
 #: src/components/List.tsx
-#: src/components/SearchField.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -7514,6 +7514,7 @@ msgstr "Темна"
 
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
+#: src/app/NavSheet.tsx
 #: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "Темний вигляд"
@@ -12441,6 +12442,7 @@ msgstr "Світла"
 
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
+#: src/app/NavSheet.tsx
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "Світлий вигляд"
@@ -28598,6 +28600,7 @@ msgstr "Налаштування робочого простору"
 msgid "Workspace, last {days} days"
 msgstr "Робочий простір, останні {days} дн."
 
+#: src/app/NavSheet.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"

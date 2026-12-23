@@ -100,26 +100,18 @@ export function AppShell({ children }: { children?: ReactNode }) {
   return (
     <>
       <Title />
+      {header && <PhoneTop onSearch={() => setLayer("commands")} />}
       <div
-        className={cn("flex w-full bg-ground", pane ? "h-svh min-h-0" : "min-h-svh")}
+        className={cn("y-fr", pane && "h-svh min-h-0")}
         style={{ "--tab-inset": tabBar ? "var(--tab-bar)" : "0px" } as React.CSSProperties}
       >
         <Sidebar onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
-        <div className={cn("flex min-w-0 flex-1 flex-col", pane && "min-h-0")}>
-          {header && <PhoneTop onSearch={() => setLayer("commands")} />}
-          <main
-            className={cn(
-              "flex min-w-0 flex-1 flex-col",
-              pane && "min-h-0 overflow-hidden",
-              tabBar && "pb-(--tab-bar)"
-            )}
-          >
-            <ConnectionBanner />
-            <Suspense fallback={null}>{children ?? <Outlet />}</Suspense>
-          </main>
-        </div>
-        {tabBar && <TabBar />}
+        <main className={cn("flex min-w-0 flex-col", pane && "min-h-0 overflow-hidden", tabBar && "pb-(--tab-bar)")}>
+          <ConnectionBanner />
+          <Suspense fallback={null}>{children ?? <Outlet />}</Suspense>
+        </main>
       </div>
+      {tabBar && <TabBar />}
       <Suspense fallback={null}>
         {layer === "commands" && <CommandMenu onClose={() => setLayer(null)} onKeys={() => setLayer("keys")} />}
         {layer === "keys" && <ShortcutSheet onClose={() => setLayer(null)} />}

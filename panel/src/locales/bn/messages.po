@@ -546,7 +546,7 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} টি উত্তরহীন · {1} টি অপেক্ষমাণ"
 
 #. placeholder {0}: home.inbox.waiting
-#. placeholder {0}: i18n.number(count ?? 0)
+#. placeholder {0}: i18n.number(count)
 #: src/app/ProductItems.tsx
 #: src/app/SideMenu.tsx
 msgid "{0} waiting"
@@ -2979,6 +2979,7 @@ msgstr "{provider}-এ অ্যাক্সেস"
 msgid "Access to the mailbox"
 msgstr "মেলবক্সে অ্যাক্সেস"
 
+#: src/app/NavSheet.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/products/Push.tsx
@@ -6280,7 +6281,6 @@ msgid "Claude workspace ID"
 msgstr "Claude ওয়ার্কস্পেস ID"
 
 #: src/components/List.tsx
-#: src/components/SearchField.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -7514,6 +7514,7 @@ msgstr "ডার্ক"
 
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
+#: src/app/NavSheet.tsx
 #: src/app/Sidebar.tsx
 msgid "Dark appearance"
 msgstr "ডার্ক চেহারা"
@@ -12441,6 +12442,7 @@ msgstr "লাইট"
 
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
+#: src/app/NavSheet.tsx
 #: src/app/Sidebar.tsx
 msgid "Light appearance"
 msgstr "লাইট চেহারা"
@@ -28598,6 +28600,7 @@ msgstr "ওয়ার্কস্পেস সেটিংস"
 msgid "Workspace, last {days} days"
 msgstr "ওয়ার্কস্পেস, গত {days} দিন"
 
+#: src/app/NavSheet.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/settings/pages.ts
 msgid "Workspaces"

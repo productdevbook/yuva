@@ -32,34 +32,22 @@ export function Box({
   children?: React.ReactNode
 }) {
   return (
-    <section
-      id={id}
-      aria-label={label}
-      className={cn("flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card", TONES[tone], className)}
-    >
+    <section id={id} aria-label={label} className={cn("y-cd flex flex-col", TONES[tone], className)}>
       {(title || head || actions) && (
-        <header className="flex min-h-11 flex-col justify-center gap-1 border-b px-4 py-1.5">
-          <div className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-2">
-            {title && <h2 className="min-w-0 text-base leading-[22px] font-semibold">{title}</h2>}
-            {note !== undefined && note !== null && (
-              <span className="min-w-0 text-[13px] text-ink-quiet tabular-nums">{note}</span>
-            )}
-            {head}
-            {actions && <div className="ms-auto flex flex-wrap items-center gap-2">{actions}</div>}
-          </div>
-          {text && <p className="pb-1 text-[13px] text-ink-quiet">{text}</p>}
-        </header>
+        <div className="y-ch flex-wrap">
+          {title && <h2>{title}</h2>}
+          {note !== undefined && note !== null && <span className="y-n">{note}</span>}
+          {head}
+          {actions && <span className="y-ac flex-wrap">{actions}</span>}
+        </div>
       )}
+      {text && <p className="y-s13 y-q px-4 pt-3">{text}</p>}
       {children}
-      {foot && (
-        <footer className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-2 text-[13px] text-ink-quiet">
-          {foot}
-        </footer>
-      )}
+      {foot && <div className="y-cf y-s13 y-q flex-wrap">{foot}</div>}
     </section>
   )
 }
 
 export function BoxBody({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("p-4", className)}>{children}</div>
+  return <div className={cn("y-cb", className)}>{children}</div>
 }

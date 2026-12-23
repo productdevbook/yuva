@@ -4,7 +4,7 @@ import { Link } from "@hamur/adapter-react"
 
 import { useFeedUnread } from "@/features/notifications/queries"
 
-export function BellLink({ className, size = "size-4" }: { className: string; size?: string }) {
+export function BellLink({ className, size = 16 }: { className?: string; size?: number }) {
   const { t, i18n } = useLingui()
   const unread = useFeedUnread().data ?? 0
   const count = new Intl.NumberFormat(i18n.locale, { notation: "compact" }).format(unread)
@@ -15,12 +15,8 @@ export function BellLink({ className, size = "size-4" }: { className: string; si
       title={t`Notifications`}
       className={className}
     >
-      <BellIcon aria-hidden className={size} />
-      {unread > 0 && (
-        <span className="absolute -end-1.5 -top-1.5 h-[18px] min-w-[18px] rounded-full bg-brand px-1 text-center text-xs leading-[18px] font-semibold text-white tabular-nums">
-          {count}
-        </span>
-      )}
+      <BellIcon aria-hidden className="y-i" size={size} />
+      {unread > 0 && <span className="y-cnt">{count}</span>}
     </Link>
   )
 }

@@ -12,13 +12,13 @@ export function Side({
   if (boxed)
     return (
       <Box title={title}>
-        <div className="flex min-w-0 flex-col gap-3 p-4 text-sm">{children}</div>
+        <div className="y-cb flex min-w-0 flex-col gap-3">{children}</div>
       </Box>
     )
   return (
-    <section data-side className="flex min-w-0 flex-col gap-3 p-4 text-sm">
-      <h2 className="text-sm font-semibold text-ink">{title}</h2>
-      {children}
+    <section data-side className="y-sec">
+      <h3>{title}</h3>
+      <div className="flex min-w-0 flex-col gap-3 p-4">{children}</div>
     </section>
   )
 }

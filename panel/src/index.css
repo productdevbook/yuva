@@ -3,8 +3,13 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter/opsz.css";
 @import "./tokens.css";
+@import "./design.css";
 
 @custom-variant dark (&:is(.dark *));
+
+@theme {
+    --breakpoint-sm: 761px;
+}
 
 @theme inline {
     --color-team: var(--team);

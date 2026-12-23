@@ -46,6 +46,7 @@ export default defineConfig(({ dev }) => ({
     head: {
       title: "Yuva",
       htmlAttrs: { lang: "en" },
+      bodyAttrs: { class: "y-app" },
       hydrationSafe: ["lang"],
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },

@@ -1,23 +1,33 @@
-import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar"
 import { initials } from "@/lib/format"
 import { cn } from "@/lib/utils"
+
+const SIZES = { sm: "y-s24", default: "", lg: "y-s40" }
+const TONES = ["", "y-t1", "y-t2", "y-t3"]
+
+function tone(name: string) {
+  let n = 0
+  for (const c of name) n = (n * 31 + c.charCodeAt(0)) >>> 0
+  return TONES[n % TONES.length]
+}
 
 export function PersonAvatar({
   name,
   online,
   away,
-  size,
+  size = "default",
   src,
+  className,
 }: {
   name: string
   online?: boolean
   away?: boolean
-  size?: React.ComponentProps<typeof Avatar>["size"]
+  size?: keyof typeof SIZES
   src?: string
+  className?: string
 }) {
   return (
-    <Avatar size={size} aria-hidden>
-      <AvatarFallback>{initials(name)}</AvatarFallback>
+    <span aria-hidden className={cn("y-av", SIZES[size], tone(name), className)}>
+      {initials(name)}
       {src && (
         <img
           src={src}
@@ -26,9 +36,7 @@ export function PersonAvatar({
           onError={(e) => (e.currentTarget.hidden = true)}
         />
       )}
-      {(online || away) && (
-        <AvatarBadge className={cn(online ? "bg-good" : "border border-muted-foreground bg-background")} />
-      )}
-    </Avatar>
+      {(online || away) && <span className="y-dot" style={away ? { background: "var(--c2)" } : undefined} />}
+    </span>
   )
 }

@@ -13,7 +13,7 @@ const { ListTable } = await import("@/components/List")
 test("on a phone a stacked list row names each figure", async () => {
   const phone = globalThis.matchMedia
   globalThis.matchMedia = ((query: string) => ({
-    matches: query.includes("max-width: 639px"),
+    matches: query.includes("max-width: 760px"),
     media: query,
     addEventListener() {},
     removeEventListener() {},

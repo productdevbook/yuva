@@ -2,6 +2,7 @@ import { ChevronDownIcon } from "lucide-react"
 
 import { MenuButton } from "@/components/MenuButton"
 import { Button } from "@/components/ui/button"
+import { initials } from "@/lib/format"
 import { lazy } from "@/lib/lazy"
 import { useProduct } from "@/lib/products"
 import { useSession } from "@/lib/session"
@@ -10,16 +11,10 @@ import { cn } from "@/lib/utils"
 const WorkspaceItems = lazy(() => import("@/app/WorkspaceItems").then((m) => ({ default: m.WorkspaceItems })))
 
 export function WorkspaceMark({ name, logo, className }: { name: string; logo?: string; className?: string }) {
-  if (logo) return <img src={logo} alt="" className={cn("size-7 shrink-0 rounded-lg object-cover", className)} />
+  if (logo) return <img src={logo} alt="" className={cn("y-wsm object-cover", className)} />
   return (
-    <span
-      aria-hidden
-      className={cn(
-        "grid size-7 shrink-0 place-items-center rounded-lg bg-[#1f4e96] text-sm font-semibold text-white",
-        className
-      )}
-    >
-      {[...name.trim()][0]?.toLocaleUpperCase()}
+    <span aria-hidden className={cn("y-wsm", className)}>
+      {initials(name)}
     </span>
   )
 }

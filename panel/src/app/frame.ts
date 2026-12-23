@@ -38,7 +38,7 @@ export function usePhoneChrome() {
   return useSyncExternalStore(subscribe, () => shown)
 }
 
-export const PHONE = "(max-width: 639px)"
+export const PHONE = "(max-width: 760px)"
 
 export function useIsPhone() {
   return useMediaQuery(PHONE)

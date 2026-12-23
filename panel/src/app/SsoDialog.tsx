@@ -40,7 +40,7 @@ export function SsoDialog() {
   const scope = prompt.kind === "scope"
   return (
     <AlertDialog open>
-      <AlertDialogContent>
+      <AlertDialogContent className="gap-4 p-4">
         <AlertDialogHeader>
           <AlertDialogTitle>
             {scope ? <Trans>Sign in to this workspace</Trans> : <Trans>Sign in through your organisation</Trans>}

@@ -40,7 +40,7 @@ export function ConflictDialog({
   ]
   return (
     <AlertDialog open>
-      <AlertDialogContent className="sm:max-w-lg!">
+      <AlertDialogContent className="gap-4 p-4 sm:w-[min(32rem,100%)]">
         <AlertDialogHeader>
           <AlertDialogTitle>
             <Trans>This design changed somewhere else</Trans>
