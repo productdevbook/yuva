@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# design} few {# designuri} other {# de designuri}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# text netradus} few {# texte netraduse} other {# de texte netraduse}}"
@@ -164,6 +168,7 @@ msgstr "Arhivezi design-urile selectate ({n})?"
 msgid "Archive this design?"
 msgstr "Arhivezi acest design?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Arhivat"
@@ -541,10 +546,6 @@ msgstr "Eveniment"
 msgid "Every kind"
 msgstr "Orice fel"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Fiecare produs"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Peste tot"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Imaginile pot avea cel mult 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "În răspunsurile din conversații · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "În conversații"
@@ -895,6 +899,10 @@ msgstr "Buletin informativ"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Limba următoare"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Niciun design nu se potrivește cu această căutare"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Salvează-o pe a mea ca o copie"
 msgid "Save now and keep a version"
 msgstr "Salvează acum și păstrează o versiune"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Salvează versiunea"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Salvează versiunea ta peste a lor. A lor se păstrează în Versiuni ca „Păstrat dintr-un conflict”."
@@ -1176,14 +1188,6 @@ msgstr "Secțiune"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Selectează {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Selectează tot"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Selectează toate designurile afișate"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Pentru a ridica un bloc, apasă Space. Apoi folosește tastele săgeată
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Top"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Încercați alt nume."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

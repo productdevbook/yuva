@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# tasarım} other {# tasarım}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# metin çevrilmedi} other {# metin çevrilmedi}}"
@@ -164,6 +168,7 @@ msgstr "Seçili tasarımlar arşivlensin mi ({n})?"
 msgid "Archive this design?"
 msgstr "Bu tasarım arşivlensin mi?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Arşivlendi"
@@ -541,10 +546,6 @@ msgstr "Etkinlik"
 msgid "Every kind"
 msgstr "Tüm türler"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Tüm ürünler"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Her yerde"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Görseller en fazla 10 MB olabilir."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "Konuşma yanıtlarında · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Konuşmalarda"
@@ -895,6 +899,10 @@ msgstr "Bülten"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Sonraki dil"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Bu aramaya uyan tasarım yok"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Benimkini kopya olarak kaydet"
 msgid "Save now and keep a version"
 msgstr "Şimdi kaydet ve sürüm sakla"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Sürüm kaydet"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Sizin sürümünüz onlarınkinin üzerine kaydedilir. Onlarınki Sürümler’de “Çakışmada saklandı” olarak kalır."
@@ -1176,14 +1188,6 @@ msgstr "Bölüm"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} öğesini seçin"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Tümünü seç"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Gösterilen tüm tasarımları seç"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Bir bloğu almak için Boşluk tuşuna basın. Sonra yukarı ve aşağı
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Üst"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Başka bir ad deneyin."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

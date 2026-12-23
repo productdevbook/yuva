@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, other {# ดีไซน์}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, other {ยังไม่ได้แปล # ข้อความ}}"
@@ -164,6 +168,7 @@ msgstr "เก็บดีไซน์ที่เลือก ({n}) เข้�
 msgid "Archive this design?"
 msgstr "เก็บถาวรดีไซน์นี้ไหม"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "เก็บถาวรแล้ว"
@@ -541,10 +546,6 @@ msgstr "เหตุการณ์"
 msgid "Every kind"
 msgstr "ทุกประเภท"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "ทุกผลิตภัณฑ์"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "ทุกที่"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "รูปภาพใหญ่ได้สูงสุด 10 MB"
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "ในการตอบกลับบทสนทนา · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "ในการสนทนา"
@@ -895,6 +899,10 @@ msgstr "จดหมายข่าว"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "ภาษาถัดไป"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "ไม่มีดีไซน์ที่ตรงกับการค้นหานี้"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "บันทึกของฉันเป็นสำเนา"
 msgid "Save now and keep a version"
 msgstr "บันทึกตอนนี้และเก็บเวอร์ชันไว้"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "บันทึกเวอร์ชัน"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "บันทึกเวอร์ชันของคุณทับของพวกเขา ของพวกเขาถูกเก็บในเวอร์ชันในชื่อ “เก็บไว้จากความขัดแย้ง”"
@@ -1176,14 +1188,6 @@ msgstr "ส่วน"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "เลือก {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "เลือกทั้งหมด"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "เลือกการออกแบบที่แสดงทั้งหมด"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "หากต้องการหยิบบล็อก ให้ก�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "สูงสุด"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "ลองใช้ชื่ออื่น"
 
 #: src/features/designs/text.ts
 msgid "Turkish"

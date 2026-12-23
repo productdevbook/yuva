@@ -5,8 +5,19 @@ import { MailFrame } from "@/components/mail/MailFrame"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useDesign, useRender } from "@/features/designs/designQueries"
 import { useNear } from "@/hooks/use-near"
+import { cn } from "@/lib/utils"
 
-export function DesignThumb({ id, inboxId, title }: { id: string; inboxId?: string; title: string }) {
+export function DesignThumb({
+  id,
+  inboxId,
+  title,
+  className,
+}: {
+  id: string
+  inboxId?: string
+  title: string
+  className?: string
+}) {
   const [box, setBox] = useState<HTMLDivElement | null>(null)
   const near = useNear(box, true, "300px")
   const design = useDesign(near ? id : "")
@@ -22,7 +33,10 @@ export function DesignThumb({ id, inboxId, title }: { id: string; inboxId?: stri
   const width = document?.theme.width ?? 600
   const failed = !!design.error || !!render.error
   return (
-    <div ref={setBox} className="relative aspect-3/4 w-full overflow-hidden rounded-lg border bg-muted">
+    <div
+      ref={setBox}
+      className={cn("relative aspect-3/4 w-full overflow-hidden rounded-lg border bg-muted", className)}
+    >
       {render.data?.html && room > 0 ? (
         <div
           inert

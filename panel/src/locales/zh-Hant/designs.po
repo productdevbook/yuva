@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, other {# 個設計}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, other {# 處文字未翻譯}}"
@@ -164,6 +168,7 @@ msgstr "封存所選設計({n})?"
 msgid "Archive this design?"
 msgstr "歸檔此設計?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "已歸檔"
@@ -541,10 +546,6 @@ msgstr "事件"
 msgid "Every kind"
 msgstr "所有類型"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "所有產品"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "所有位置"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "圖片最大 10 MB。"
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "用於對話回覆 · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "在對話中"
@@ -895,6 +899,10 @@ msgstr "新聞簡報"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "下一種語言"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "沒有符合此搜尋的設計"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "將我的另存為副本"
 msgid "Save now and keep a version"
 msgstr "立即儲存並保留一個版本"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "儲存版本"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "用我的版本覆蓋對方的版本。對方的會作為「衝突時保留」存放在「版本」中。"
@@ -1176,14 +1188,6 @@ msgstr "版塊"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "選取 {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "全選"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "選取顯示的所有設計"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "按空白鍵拿起區塊,然後用上下方向鍵移動,按空白鍵放�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "頂部"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "換個名稱試試。"
 
 #: src/features/designs/text.ts
 msgid "Turkish"

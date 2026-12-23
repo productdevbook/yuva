@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# dizájn} other {# dizájn}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# szöveg nincs lefordítva} other {# szöveg nincs lefordítva}}"
@@ -164,6 +168,7 @@ msgstr "Archiválod a kijelölt terveket ({n})?"
 msgid "Archive this design?"
 msgstr "Archiválod ezt a dizájnt?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Archivált"
@@ -541,10 +546,6 @@ msgstr "Esemény"
 msgid "Every kind"
 msgstr "Minden fajta"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Minden termék"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Mindenhol"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "A képek legfeljebb 10 MB-osak lehetnek."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "Beszélgetések válaszaiban · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "A beszélgetésekben"
@@ -895,6 +899,10 @@ msgstr "Hírlevél"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Következő nyelv"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Egy dizájn sem felel meg ennek a keresésnek"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Az enyém mentése másolatként"
 msgid "Save now and keep a version"
 msgstr "Mentés most, és verzió megtartása"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Verzió mentése"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Mentsd a saját verziódat az övék fölé. Az övék a Verziókban marad „Ütközésből megtartva” néven."
@@ -1176,14 +1188,6 @@ msgstr "Szakasz"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} kijelölése"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Összes kijelölése"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Az összes megjelenített terv kijelölése"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Blokk felvételéhez nyomd meg a szóközt. Ezután a fel és le nyílbi
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Legjobb"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Próbáljon másik nevet."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# dizajn} few {# dizajna} other {# dizajna}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# tekst nije preveden} few {# teksta nisu prevedena} other {# tekstova nije prevedeno}}"
@@ -164,6 +168,7 @@ msgstr "Arhivirati odabrane dizajne ({n})?"
 msgid "Archive this design?"
 msgstr "Arhivirati ovaj dizajn?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Arhivirano"
@@ -541,10 +546,6 @@ msgstr "Događaj"
 msgid "Every kind"
 msgstr "Sve vrste"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Svaki proizvod"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Svugdje"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Slike mogu imati najviše 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "U odgovorima u razgovorima · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "U razgovorima"
@@ -895,6 +899,10 @@ msgstr "Bilten"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Sljedeći jezik"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Nijedan dizajn ne odgovara ovoj pretrazi"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Spremi moju kao kopiju"
 msgid "Save now and keep a version"
 msgstr "Spremi sada i zadrži verziju"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Spremi verziju"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Spremite svoju verziju preko njihove. Njihova se čuva u Verzijama kao „Zadržano iz sukoba”."
@@ -1176,14 +1188,6 @@ msgstr "Odjeljak"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Odaberi: {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Odaberi sve"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Odaberi sve prikazane dizajne"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Za podizanje bloka pritisnite razmaknicu. Zatim ga strelicama gore i dol
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Vrh"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Pokušajte s drugim nazivom."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# design} other {# designs}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# texte non traduit} many {# textes non traduits} other {# textes non traduits}}"
@@ -164,6 +168,7 @@ msgstr "Archiver les designs sélectionnés ({n}) ?"
 msgid "Archive this design?"
 msgstr "Archiver ce design ?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Archivé"
@@ -541,10 +546,6 @@ msgstr "Événement"
 msgid "Every kind"
 msgstr "Tous les types"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Tous les produits"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Partout"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Les images peuvent faire 10 Mo au maximum."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "Dans les réponses aux conversations · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Dans les conversations"
@@ -895,6 +899,10 @@ msgstr "Newsletter"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Langue suivante"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Aucun design ne correspond à cette recherche"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Enregistrer la mienne comme copie"
 msgid "Save now and keep a version"
 msgstr "Enregistrer maintenant et conserver une version"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Enregistrer une version"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Enregistrez votre version par-dessus la leur. La leur est conservée dans Versions sous « Conservée d’un conflit »."
@@ -1176,14 +1188,6 @@ msgstr "Section"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Sélectionner {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Tout sélectionner"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Sélectionner tous les designs affichés"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Pour saisir un bloc, appuyez sur Espace. Utilisez ensuite les flèches h
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Haut"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Essayez un autre nom."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# vzhľad} few {# vzhľady} many {# vzhľadu} other {# vzhľadov}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# text nie je preložený} few {# texty nie sú preložené} many {# textu nie je preloženého} other {# textov nie je preložených}}"
@@ -164,6 +168,7 @@ msgstr "Archivovať vybrané návrhy ({n})?"
 msgid "Archive this design?"
 msgstr "Archivovať tento návrh?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Archivované"
@@ -541,10 +546,6 @@ msgstr "Udalosť"
 msgid "Every kind"
 msgstr "Každý druh"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Každý produkt"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Všade"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Obrázky môžu mať najviac 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "V odpovediach v konverzáciách · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "V konverzáciách"
@@ -895,6 +899,10 @@ msgstr "Newsletter"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Ďalší jazyk"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Tomuto hľadaniu nezodpovedá žiadny vzhľad"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Uložiť moju ako kópiu"
 msgid "Save now and keep a version"
 msgstr "Uložiť hneď a ponechať verziu"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Uložiť verziu"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Uložte svoju verziu cez ich. Ich zostane vo Verziách ako „Ponechané z konfliktu“."
@@ -1176,14 +1188,6 @@ msgstr "Sekcia"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Vybrať: {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Vybrať všetko"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Vybrať všetky zobrazené dizajny"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Blok zdvihnete medzerníkom. Potom ho šípkami nahor a nadol presuniete
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Hore"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Skúste iný názov."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

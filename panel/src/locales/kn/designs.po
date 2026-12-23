@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# ವಿನ್ಯಾಸ} other {# ವಿನ್ಯಾಸಗಳು}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# ಪಠ್ಯ ಅನುವಾದವಾಗಿಲ್ಲ} other {# ಪಠ್ಯಗಳು ಅನುವಾದವಾಗಿಲ್ಲ}}"
@@ -164,6 +168,7 @@ msgstr "ಆಯ್ಕೆ ಮಾಡಿದ ವಿನ್ಯಾಸಗಳನ್ನು 
 msgid "Archive this design?"
 msgstr "ಈ ವಿನ್ಯಾಸವನ್ನು ಆರ್ಕೈವ್ ಮಾಡಬೇಕೇ?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ"
@@ -541,10 +546,6 @@ msgstr "ಈವೆಂಟ್"
 msgid "Every kind"
 msgstr "ಎಲ್ಲ ಬಗೆ"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "ಪ್ರತಿ ಉತ್ಪನ್ನ"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "ಎಲ್ಲೆಡೆ"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "ಚಿತ್ರಗಳು ಗರಿಷ್ಠ 10 MB ಇರಬಹುದು."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "ಸಂಭಾಷಣೆಯ ಉತ್ತರಗಳಲ್ಲಿ · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "ಸಂಭಾಷಣೆಗಳಲ್ಲಿ"
@@ -895,6 +899,10 @@ msgstr "ನ್ಯೂಸ್‌ಲೆಟರ್"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "ಮುಂದಿನ ಭಾಷೆ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "ಈ ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದುವ ವಿನ್ಯಾಸ ಇಲ್ಲ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "ನನ್ನದನ್ನು ಪ್ರತಿಯಾಗಿ ಉಳಿಸಿ"
 msgid "Save now and keep a version"
 msgstr "ಈಗ ಉಳಿಸಿ ಮತ್ತು ಆವೃತ್ತಿಯನ್ನು ಇರಿಸಿ"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "ಆವೃತ್ತಿ ಉಳಿಸಿ"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "ನಿಮ್ಮ ಆವೃತ್ತಿಯನ್ನು ಅವರದರ ಮೇಲೆ ಉಳಿಸಿ. ಅವರದನ್ನು ಆವೃತ್ತಿಗಳಲ್ಲಿ “ಸಂಘರ್ಷದಿಂದ ಉಳಿಸಲಾಗಿದೆ” ಎಂದು ಇಡಲಾಗುತ್ತದೆ."
@@ -1176,14 +1188,6 @@ msgstr "ವಿಭಾಗ"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} ಆಯ್ಕೆಮಾಡಿ"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "ತೋರಿಸಿರುವ ಎಲ್ಲಾ ವಿನ್ಯಾಸಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "ಬ್ಲಾಕ್ ಎತ್ತಿಕೊಳ್ಳಲು Space ಒತ್�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "ಅಗ್ರ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "ಬೇರೆ ಹೆಸರು ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

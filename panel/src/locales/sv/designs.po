@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# design} other {# designer}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# text är inte översatt} other {# texter är inte översatta}}"
@@ -164,6 +168,7 @@ msgstr "Arkivera de valda designerna ({n})?"
 msgid "Archive this design?"
 msgstr "Arkivera den här designen?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Arkiverad"
@@ -541,10 +546,6 @@ msgstr "Händelse"
 msgid "Every kind"
 msgstr "Alla sorter"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Alla produkter"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Överallt"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Bilder kan vara högst 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "I svar i konversationer · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "I konversationer"
@@ -895,6 +899,10 @@ msgstr "Nyhetsbrev"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Nästa språk"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Ingen design matchar den här sökningen"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Spara min som kopia"
 msgid "Save now and keep a version"
 msgstr "Spara nu och behåll en version"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Spara version"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Spara din version över deras. Deras finns kvar i Versioner som ”Behållen från en konflikt”."
@@ -1176,14 +1188,6 @@ msgstr "Sektion"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Välj {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Markera alla"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Markera alla visade designer"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Tryck på blanksteg för att plocka upp ett block. Använd sedan uppåt-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Topp"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Prova ett annat namn."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

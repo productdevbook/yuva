@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# ডিজাইন} other {# ডিজাইন}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {#টি লেখা অনূদিত নয়} other {#টি লেখা অনূদিত নয়}}"
@@ -164,6 +168,7 @@ msgstr "নির্বাচিত ডিজাইনগুলো ({n}) আর�
 msgid "Archive this design?"
 msgstr "এই ডিজাইন আর্কাইভ করবেন?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "আর্কাইভ করা"
@@ -541,10 +546,6 @@ msgstr "ইভেন্ট"
 msgid "Every kind"
 msgstr "সব ধরন"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "প্রতিটি পণ্য"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "সর্বত্র"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "ছবি সর্বোচ্চ 10 MB হতে পারে।"
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "কথোপকথনের উত্তরে · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "কথোপকথনে"
@@ -895,6 +899,10 @@ msgstr "নিউজলেটার"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "পরের ভাষা"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "এই সার্চের সাথে কোনো ডিজাইন মেলে না"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "আমারটি কপি হিসেবে সংরক্ষণ �
 msgid "Save now and keep a version"
 msgstr "এখনই সংরক্ষণ করে একটি সংস্করণ রাখুন"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "সংস্করণ সংরক্ষণ করুন"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "আপনার সংস্করণ তাদের উপর সংরক্ষণ করুন। তাদেরটি Versions-এ “সংঘর্ষ থেকে রাখা” হিসেবে থাকে।"
@@ -1176,14 +1188,6 @@ msgstr "সেকশন"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} নির্বাচন করুন"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "সব বেছে নিন"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "দেখানো সব ডিজাইন বেছে নিন"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "ব্লক তুলতে Space চাপুন। তারপর �
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "শীর্ষ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "অন্য নাম দিয়ে দেখুন।"
 
 #: src/features/designs/text.ts
 msgid "Turkish"

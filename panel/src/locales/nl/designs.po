@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# ontwerp} other {# ontwerpen}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# tekst niet vertaald} other {# teksten niet vertaald}}"
@@ -164,6 +168,7 @@ msgstr "De geselecteerde ontwerpen archiveren ({n})?"
 msgid "Archive this design?"
 msgstr "Dit ontwerp archiveren?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Gearchiveerd"
@@ -541,10 +546,6 @@ msgstr "Gebeurtenis"
 msgid "Every kind"
 msgstr "Elke soort"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Elk product"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Overal"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Afbeeldingen mogen maximaal 10 MB zijn."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "In antwoorden in gesprekken · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "In gesprekken"
@@ -895,6 +899,10 @@ msgstr "Nieuwsbrief"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Volgende taal"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Geen ontwerp past bij deze zoekopdracht"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Mijn versie als kopie opslaan"
 msgid "Save now and keep a version"
 msgstr "Nu opslaan en een versie bewaren"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Versie opslaan"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Sla je versie op over de hunne heen. De hunne blijft in Versies als “Bewaard uit een conflict”."
@@ -1176,14 +1188,6 @@ msgstr "Sectie"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} selecteren"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Alles selecteren"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Alle getoonde ontwerpen selecteren"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Om een blok op te pakken, druk je op Spatie. Gebruik dan de pijltjestoet
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Boven"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Probeer een andere naam."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# ڈیزائن} other {# ڈیزائن}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# متن کا ترجمہ نہیں ہوا} other {# متون کا ترجمہ نہیں ہوا}}"
@@ -164,6 +168,7 @@ msgstr "منتخب ڈیزائنز ({n}) آرکائیو کریں؟"
 msgid "Archive this design?"
 msgstr "یہ ڈیزائن آرکائیو کریں؟"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "آرکائیو شدہ"
@@ -541,10 +546,6 @@ msgstr "واقعہ"
 msgid "Every kind"
 msgstr "ہر قسم"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "ہر پروڈکٹ"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "ہر جگہ"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "تصاویر زیادہ سے زیادہ 10 MB ہو سکتی ہیں۔"
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "گفتگو کے جوابات میں · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "گفتگوؤں میں"
@@ -895,6 +899,10 @@ msgstr "نیوز لیٹر"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "اگلی زبان"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "اس تلاش سے کوئی ڈیزائن نہیں ملتا"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "میرا کاپی کے طور پر محفوظ کریں"
 msgid "Save now and keep a version"
 msgstr "ابھی محفوظ کریں اور ورژن رکھیں"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "ورژن محفوظ کریں"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "اپنا ورژن ان کے اوپر محفوظ کریں۔ ان کا ورژنز میں «ٹکراؤ سے رکھا گیا» کے طور پر رہتا ہے۔"
@@ -1176,14 +1188,6 @@ msgstr "سیکشن"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} منتخب کریں"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "سب منتخب کریں"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "دکھائے گئے تمام ڈیزائن منتخب کریں"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "بلاک اٹھانے کے لیے Space دبائیں۔ پھر اسے ہ�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "اوپر"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "کوئی اور نام آزمائیں۔"
 
 #: src/features/designs/text.ts
 msgid "Turkish"

@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# ഡിസൈൻ} other {# ഡിസൈനുകൾ}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# വാചകം വിവർത്തനം ചെയ്തിട്ടില്ല} other {# വാചകങ്ങൾ വിവർത്തനം ചെയ്തിട്ടില്ല}}"
@@ -164,6 +168,7 @@ msgstr "തിരഞ്ഞെടുത്ത ഡിസൈനുകൾ ({n}) ആ�
 msgid "Archive this design?"
 msgstr "ഈ ഡിസൈൻ ആർക്കൈവ് ചെയ്യണോ?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "ആർക്കൈവ് ചെയ്തു"
@@ -541,10 +546,6 @@ msgstr "ഇവന്റ്"
 msgid "Every kind"
 msgstr "എല്ലാ തരവും"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "ഓരോ ഉൽപ്പന്നവും"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "എല്ലായിടത്തും"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "ചിത്രങ്ങൾക്ക് പരമാവധി 10 MB ഉണ്ടാകാം."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "സംഭാഷണ മറുപടികളിൽ · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "സംഭാഷണങ്ങളിൽ"
@@ -895,6 +899,10 @@ msgstr "ന്യൂസ്‌ലെറ്റർ"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "അടുത്ത ഭാഷ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "ഈ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ഡിസൈൻ ഇല്ല"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "എന്റേത് പകർപ്പായി സേവ് ചെയ
 msgid "Save now and keep a version"
 msgstr "ഇപ്പോൾ സേവ് ചെയ്ത് ഒരു പതിപ്പ് സൂക്ഷിക്കുക"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "പതിപ്പ് സേവ് ചെയ്യുക"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "നിങ്ങളുടെ പതിപ്പ് അവരുടേതിന് മുകളിൽ സേവ് ചെയ്യുക. അവരുടേത് പതിപ്പുകളിൽ “വൈരുദ്ധ്യത്തിൽ നിന്ന് സൂക്ഷിച്ചത്” എന്ന പേരിൽ സൂക്ഷിക്കുന്നു."
@@ -1176,14 +1188,6 @@ msgstr "വിഭാഗം"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} തിരഞ്ഞെടുക്കുക"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "കാണിച്ചിരിക്കുന്ന എല്ലാ ഡിസൈനുകളും തിരഞ്ഞെടുക്കുക"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "ഒരു ബ്ലോക്ക് എടുക്കാൻ Space അമ
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "മുകളിൽ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "മറ്റൊരു പേര് പരീക്ഷിക്കൂ."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

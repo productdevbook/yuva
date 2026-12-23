@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, other {디자인 #개}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, other {번역되지 않은 텍스트 #개}}"
@@ -164,6 +168,7 @@ msgstr "선택한 디자인({n})을 보관할까요?"
 msgid "Archive this design?"
 msgstr "이 디자인을 보관할까요?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "보관됨"
@@ -541,10 +546,6 @@ msgstr "이벤트"
 msgid "Every kind"
 msgstr "모든 종류"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "모든 제품"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "어디서나"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "이미지는 최대 10MB입니다."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "대화 답장에 사용 · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "대화에서"
@@ -895,6 +899,10 @@ msgstr "뉴스레터"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "다음 언어"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "이 검색과 일치하는 디자인이 없습니다"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "내 것을 사본으로 저장"
 msgid "Save now and keep a version"
 msgstr "지금 저장하고 버전 남기기"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "버전 저장"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "상대 버전 위에 내 버전을 저장합니다. 상대 것은 버전에 \"충돌에서 보관됨\"으로 남습니다."
@@ -1176,14 +1188,6 @@ msgstr "섹션"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} 선택"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "모두 선택"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "표시된 디자인 모두 선택"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "블록을 집으려면 Space를 누르세요. 그런 다음 위아래 �
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "상단"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "다른 이름을 입력해 보세요."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

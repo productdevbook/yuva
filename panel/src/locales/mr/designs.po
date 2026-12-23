@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# डिझाइन} other {# डिझाइन}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# मजकूर भाषांतरित नाही} other {# मजकूर भाषांतरित नाहीत}}"
@@ -164,6 +168,7 @@ msgstr "निवडलेले डिझाइन ({n}) संग्रहि�
 msgid "Archive this design?"
 msgstr "हे डिझाइन आर्काइव्ह करायचे?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "आर्काइव्ह केले"
@@ -541,10 +546,6 @@ msgstr "इव्हेंट"
 msgid "Every kind"
 msgstr "प्रत्येक प्रकार"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "प्रत्येक उत्पादन"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "सर्वत्र"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "इमेज जास्तीत जास्त 10 MB च्या असू शकतात."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "संभाषणांच्या उत्तरांत · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "संभाषणांमध्ये"
@@ -895,6 +899,10 @@ msgstr "न्यूजलेटर"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "पुढील भाषा"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "या शोधाशी जुळणारे डिझाइन नाही"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "माझे प्रत म्हणून सेव्ह करा"
 msgid "Save now and keep a version"
 msgstr "आता सेव्ह करा आणि एक आवृत्ती ठेवा"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "आवृत्ती जतन करा"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "तुमची आवृत्ती त्यांच्यावर सेव्ह करा. त्यांची Versions मध्ये “संघर्षातून ठेवले” म्हणून राहते."
@@ -1176,14 +1188,6 @@ msgstr "सेक्शन"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} निवडा"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "सर्व निवडा"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "दाखवलेले सर्व डिझाइन निवडा"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "ब्लॉक उचलण्यासाठी Space दाबा. �
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "सर्वोच्च"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "दुसरे नाव वापरून पाहा."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

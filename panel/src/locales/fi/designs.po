@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# ulkoasu} other {# ulkoasua}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# tekstiä ei ole käännetty} other {# tekstiä ei ole käännetty}}"
@@ -164,6 +168,7 @@ msgstr "Arkistoidaanko valitut mallit ({n})?"
 msgid "Archive this design?"
 msgstr "Arkistoidaanko tämä ulkoasu?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Arkistoitu"
@@ -541,10 +546,6 @@ msgstr "Tapahtuma"
 msgid "Every kind"
 msgstr "Kaikki lajit"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Jokainen tuote"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Kaikkialla"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Kuvat voivat olla enintään 10 Mt."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "Keskustelujen vastauksissa · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Keskusteluissa"
@@ -895,6 +899,10 @@ msgstr "Uutiskirje"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Seuraava kieli"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Mikään ulkoasu ei vastaa tätä hakua"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Tallenna omani kopiona"
 msgid "Save now and keep a version"
 msgstr "Tallenna nyt ja säilytä versio"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Tallenna versio"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Tallenna versiosi heidän päälleen. Heidän säilytetään Versioissa nimellä ”Säilytetty ristiriidasta”."
@@ -1176,14 +1188,6 @@ msgstr "Osio"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Valitse {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Valitse kaikki"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Valitse kaikki näytetyt mallit"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Poimi lohko painamalla välilyöntiä. Siirrä sitä sitten ylä- ja ala
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Kärki"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Kokeile toista nimeä."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

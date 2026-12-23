@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# வடிவமைப்பு} other {# வடிவமைப்புகள்}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# உரை மொழிபெயர்க்கப்படவில்லை} other {# உரைகள் மொழிபெயர்க்கப்படவில்லை}}"
@@ -164,6 +168,7 @@ msgstr "தேர்ந்தெடுத்த வடிவமைப்பு�
 msgid "Archive this design?"
 msgstr "இந்த வடிவமைப்பைக் காப்பகப்படுத்தவா?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "காப்பகப்படுத்தப்பட்டது"
@@ -541,10 +546,6 @@ msgstr "நிகழ்வு"
 msgid "Every kind"
 msgstr "எல்லா வகையும்"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "ஒவ்வொரு தயாரிப்பு"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "எல்லா இடங்களிலும்"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "படங்கள் அதிகபட்சம் 10 MB இருக்கலாம்."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "உரையாடல் பதில்களில் · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "உரையாடல்களில்"
@@ -895,6 +899,10 @@ msgstr "செய்திமடல்"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "அடுத்த மொழி"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "இந்தத் தேடலுடன் பொருந்தும் வடிவமைப்பு இல்லை"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "என்னுடையதை நகலாகச் சேமி"
 msgid "Save now and keep a version"
 msgstr "இப்போது சேமித்து ஒரு பதிப்பை வை"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "பதிப்பைச் சேமி"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "உங்கள் பதிப்பை அவர்களுடையதன் மேல் சேமியுங்கள். அவர்களுடையது Versions-இல் “முரண்பாட்டிலிருந்து வைக்கப்பட்டது” என இருக்கும்."
@@ -1176,14 +1188,6 @@ msgstr "பிரிவு"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} ஐத் தேர்ந்தெடு"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "அனைத்தையும் தேர்ந்தெடு"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "காட்டப்பட்ட அனைத்து வடிவமைப்புகளையும் தேர்ந்தெடு"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "ஒரு தொகுதியை எடுக்க Space ஐ அழ�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "மேல்"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "வேறு பெயரை முயலுங்கள்."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

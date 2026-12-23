@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# ਡਿਜ਼ਾਈਨ} other {# ਡਿਜ਼ਾਈਨ}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# ਪਾਠ ਦਾ ਅਨੁਵਾਦ ਨਹੀਂ} other {# ਪਾਠਾਂ ਦਾ ਅਨੁਵਾਦ ਨਹੀਂ}}"
@@ -164,6 +168,7 @@ msgstr "ਚੁਣੇ ਹੋਏ ਡਿਜ਼ਾਈਨ ({n}) ਆਰਕਾਈਵ �
 msgid "Archive this design?"
 msgstr "ਇਹ ਡਿਜ਼ਾਈਨ ਆਰਕਾਈਵ ਕਰਨਾ ਹੈ?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "ਆਰਕਾਈਵ ਕੀਤਾ"
@@ -541,10 +546,6 @@ msgstr "ਇਵੈਂਟ"
 msgid "Every kind"
 msgstr "ਹਰ ਕਿਸਮ"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "ਹਰ ਉਤਪਾਦ"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "ਹਰ ਥਾਂ"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "ਚਿੱਤਰ ਵੱਧ ਤੋਂ ਵੱਧ 10 MB ਦੇ ਹੋ ਸਕਦੇ ਹਨ।"
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "ਗੱਲਬਾਤ ਦੇ ਜਵਾਬਾਂ ਵਿੱਚ · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "ਗੱਲਬਾਤਾਂ ਵਿੱਚ"
@@ -895,6 +899,10 @@ msgstr "ਨਿਊਜ਼ਲੈਟਰ"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "ਅਗਲੀ ਭਾਸ਼ਾ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "ਇਸ ਖੋਜ ਨਾਲ ਕੋਈ ਡਿਜ਼ਾਈਨ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "ਮੇਰਾ ਕਾਪੀ ਵਜੋਂ ਸੇਵ ਕਰੋ"
 msgid "Save now and keep a version"
 msgstr "ਹੁਣੇ ਸੇਵ ਕਰੋ ਅਤੇ ਇੱਕ ਵਰਜਨ ਰੱਖੋ"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "ਸੰਸਕਰਣ ਸੰਭਾਲੋ"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "ਆਪਣਾ ਵਰਜਨ ਉਹਨਾਂ ਦੇ ਉੱਪਰ ਸੇਵ ਕਰੋ। ਉਹਨਾਂ ਦਾ Versions ਵਿੱਚ “ਟਕਰਾਅ ਤੋਂ ਰੱਖਿਆ ਗਿਆ” ਵਜੋਂ ਰਹਿੰਦਾ ਹੈ।"
@@ -1176,14 +1188,6 @@ msgstr "ਸੈਕਸ਼ਨ"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} ਚੁਣੋ"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "ਸਭ ਚੁਣੋ"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "ਵਿਖਾਏ ਸਾਰੇ ਡਿਜ਼ਾਈਨ ਚੁਣੋ"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "ਬਲਾਕ ਚੁੱਕਣ ਲਈ Space ਦਬਾਓ। ਫਿਰ ਉ�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "ਸਿਖਰ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "ਕੋਈ ਹੋਰ ਨਾਮ ਅਜ਼ਮਾਓ।"
 
 #: src/features/designs/text.ts
 msgid "Turkish"

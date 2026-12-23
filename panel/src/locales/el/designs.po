@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# σχέδιο} other {# σχέδια}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# κείμενο χωρίς μετάφραση} other {# κείμενα χωρίς μετάφραση}}"
@@ -164,6 +168,7 @@ msgstr "Αρχειοθέτηση των επιλεγμένων σχεδίων ({
 msgid "Archive this design?"
 msgstr "Αρχειοθέτηση αυτού του σχεδίου;"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Αρχειοθετημένο"
@@ -541,10 +546,6 @@ msgstr "Συμβάν"
 msgid "Every kind"
 msgstr "Κάθε είδος"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Κάθε προϊόν"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Παντού"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Οι εικόνες μπορούν να είναι το πολύ 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "Σε απαντήσεις συνομιλιών · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Στις συνομιλίες"
@@ -895,6 +899,10 @@ msgstr "Ενημερωτικό δελτίο"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Επόμενη γλώσσα"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Κανένα σχέδιο δεν ταιριάζει με αυτή την αναζήτηση"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Αποθήκευση της δικής μου ως αντιγράφου"
 msgid "Save now and keep a version"
 msgstr "Αποθήκευση τώρα και διατήρηση έκδοσης"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Αποθήκευση έκδοσης"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Αποθηκεύστε την έκδοσή σας πάνω από τη δική τους. Η δική τους κρατιέται στις Εκδόσεις ως «Κρατήθηκε από σύγκρουση»."
@@ -1176,14 +1188,6 @@ msgstr "Ενότητα"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Επιλογή: {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Επιλογή όλων"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Επιλογή όλων των σχεδίων που εμφανίζονται"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Για να σηκώσετε ένα μπλοκ, πατήστε Space. Μ
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Κορυφαία"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Δοκιμάστε άλλο όνομα."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

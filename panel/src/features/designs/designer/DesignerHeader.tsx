@@ -47,6 +47,7 @@ export function DesignerHeader({
   onChecks,
   onRetry,
   onTest,
+  onSaveVersion,
 }: {
   name: string
   onName: (name: string) => void
@@ -65,6 +66,7 @@ export function DesignerHeader({
   onChecks: () => void
   onRetry: () => void
   onTest: () => void
+  onSaveVersion?: () => void
 }) {
   const { t } = useLingui()
   const { navigate } = useRouter()
@@ -98,25 +100,29 @@ export function DesignerHeader({
   const count = issues.length
   return (
     <header className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
-      <nav aria-label={t`Breadcrumb`} className="flex items-center gap-1 text-[13px] text-ink-quiet max-sm:hidden">
-        <Link
-          to={`/broadcasts/designs${search}`}
-          className="rounded outline-none hover:text-ink hover:underline focus-visible:underline"
-        >
-          <Trans>Designs</Trans>
-        </Link>
-        <ChevronRightIcon aria-hidden className="size-3.5 rtl:rotate-180" />
-      </nav>
-      <Input
-        aria-label={t`Design name`}
-        className="w-40 flex-1 max-sm:basis-full md:max-w-72"
-        value={name}
-        maxLength={200}
-        readOnly={readOnly}
-        onChange={(e) => onName(e.target.value)}
-        onBlur={onNameDone}
-      />
-      <SaveState status={status} onRetry={onRetry} onChecks={onChecks} />
+      <div className="flex min-w-40 flex-1 flex-col gap-0.5 max-sm:basis-full md:max-w-80">
+        <div className="flex min-w-0 items-center gap-1 text-[13px] text-ink-quiet">
+          <nav aria-label={t`Breadcrumb`} className="flex shrink-0 items-center gap-1 max-sm:hidden">
+            <Link
+              to={`/broadcasts/designs${search}`}
+              className="rounded outline-none hover:text-ink hover:underline focus-visible:underline"
+            >
+              <Trans>Designs</Trans>
+            </Link>
+            <ChevronRightIcon aria-hidden className="size-3.5 rtl:rotate-180" />
+          </nav>
+          <Input
+            aria-label={t`Design name`}
+            className="h-7 min-w-0 flex-1 border-transparent px-1.5 text-[13px] font-medium text-ink shadow-none hover:border-input"
+            value={name}
+            maxLength={200}
+            readOnly={readOnly}
+            onChange={(e) => onName(e.target.value)}
+            onBlur={onNameDone}
+          />
+        </div>
+        <SaveState status={status} onRetry={onRetry} onChecks={onChecks} />
+      </div>
       <div className="flex items-center gap-1 md:mx-auto">
         <Choices
           label={t`View`}
@@ -125,13 +131,14 @@ export function DesignerHeader({
             value,
             <span key={value} className="flex items-center gap-1.5" title={label}>
               {icon}
-              <span className="max-xl:sr-only">{label}</span>
+              <span className="sr-only">{label}</span>
             </span>,
           ])}
           onChange={onMode}
         />
-        <Toggle pressed={dark} onPressedChange={onDark} aria-label={t`Dark`} title={t`Dark`}>
+        <Toggle variant="outline" size="sm" pressed={dark} onPressedChange={onDark}>
           <MoonIcon />
+          <Trans>Dark</Trans>
         </Toggle>
       </div>
       <div className="ms-auto flex items-center gap-1 md:ms-0">
@@ -152,10 +159,15 @@ export function DesignerHeader({
               <Trans>Checks</Trans>
               {count > 0 && <span className="tabular-nums">{count}</span>}
             </Button>
-            <Button variant="outline" onClick={onTest}>
+            <Button variant="outline" size="sm" onClick={onTest}>
               <SendIcon data-icon="inline-start" />
               <Trans>Send a test</Trans>
             </Button>
+            {onSaveVersion && !readOnly && (
+              <Button size="sm" onClick={onSaveVersion}>
+                <Trans>Save version</Trans>
+              </Button>
+            )}
           </>
         )}
         <ActionMenu keys groups={[phone ? [test, checks] : [], actions, ...rest, [back]]} />

@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# дизайн} few {# дизайна} many {# дизайнов} other {# дизайна}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# текст не переведён} few {# текста не переведено} many {# текстов не переведено} other {# текста не переведено}}"
@@ -164,6 +168,7 @@ msgstr "Архивировать выбранные макеты ({n})?"
 msgid "Archive this design?"
 msgstr "Архивировать этот дизайн?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "В архиве"
@@ -541,10 +546,6 @@ msgstr "Событие"
 msgid "Every kind"
 msgstr "Любой вид"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Все продукты"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Везде"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Изображения могут быть не больше 10 МБ."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "В ответах в диалогах · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "В разговорах"
@@ -895,6 +899,10 @@ msgstr "Новостная рассылка"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Следующий язык"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Нет дизайнов, подходящих под этот запрос"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Сохранить мою как копию"
 msgid "Save now and keep a version"
 msgstr "Сохранить сейчас и оставить версию"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Сохранить версию"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Сохраните свою версию поверх их версии. Их версия остаётся в «Версиях» как «Сохранено из конфликта»."
@@ -1176,14 +1188,6 @@ msgstr "Раздел"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Выбрать: {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Выбрать все"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Выбрать все показанные дизайны"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Чтобы поднять блок, нажмите пробел. Зат�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Топ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Попробуйте другое название."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

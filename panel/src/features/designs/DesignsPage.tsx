@@ -1,5 +1,6 @@
 import "@/features/designs/i18n"
 
+import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PaletteIcon, PlusIcon } from "lucide-react"
 import { useRef } from "react"
@@ -38,8 +39,14 @@ function DesignList() {
   const q = params.get("q") ?? ""
   const query = useDebounced(q.trim(), 250)
   const designs = useDesigns(inbox, query, archived)
+  const other = useDesigns(inbox, query, !archived)
+  const itemsOf = (q: typeof designs, arch: boolean) =>
+    q.data && !q.hasNextPage ? q.data.pages.flatMap((p) => p.items).filter((d) => !arch || d.archived_at) : undefined
   const all = (designs.data?.pages.flatMap((p) => p.items) ?? []).filter((d) => !archived || d.archived_at)
   const rows = talk ? all.filter((d) => d.for_conversations) : all
+  const found = rows.length
+  const live = itemsOf(archived ? other : designs, false)
+  const gone = itemsOf(archived ? designs : other, true)
   const scroller = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const gallery = scoped("/broadcasts/designs/new", product)
@@ -99,19 +106,19 @@ function DesignList() {
               {
                 key: "used",
                 label: t`In use`,
-                count: tab === "used" && designs.data ? rows.length : undefined,
+                count: live?.length,
                 onPick: () => set({ archived: "", for: "" }),
               },
               {
                 key: "conversations",
                 label: t`In conversations`,
-                count: tab === "conversations" && designs.data ? rows.length : undefined,
+                count: live?.filter((d) => d.for_conversations).length,
                 onPick: () => set({ archived: "", for: "conversations" }),
               },
               {
                 key: "archived",
                 label: t`Archived`,
-                count: tab === "archived" && designs.data ? rows.length : undefined,
+                count: gone?.length,
                 onPick: () => set({ archived: "true", for: "" }),
               },
             ]}
@@ -124,6 +131,11 @@ function DesignList() {
               onChange={(next) => set({ q: next })}
               onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
             />
+            {designs.data && !designs.hasNextPage && (
+              <span className="text-[13px] text-ink-quiet tabular-nums">
+                {plural(found, { one: "# design", other: "# designs" })}
+              </span>
+            )}
             <ScopeChip />
           </ListTools>
           {selection.count > 0 && <ArchiveDesigns designs={rows} selection={selection} />}
@@ -141,7 +153,10 @@ function DesignList() {
               />
             </div>
           ) : (
-            <ListEmpty title={<Trans>No designs match.</Trans>} />
+            <ListEmpty
+              title={query ? <Trans>No design matches this search</Trans> : <Trans>No designs match.</Trans>}
+              text={query ? <Trans>Try another name.</Trans> : undefined}
+            />
           )}
           {designs.hasNextPage && (
             <ListFoot

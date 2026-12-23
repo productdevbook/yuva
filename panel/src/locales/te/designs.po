@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# డిజైన్} other {# డిజైన్‌లు}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# వచనం అనువదించబడలేదు} other {# వచనాలు అనువదించబడలేదు}}"
@@ -164,6 +168,7 @@ msgstr "ఎంచుకున్న డిజైన్‌లను ({n}) ఆర�
 msgid "Archive this design?"
 msgstr "ఈ డిజైన్‌ను ఆర్కైవ్ చేయాలా?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "ఆర్కైవ్ చేయబడింది"
@@ -541,10 +546,6 @@ msgstr "ఈవెంట్"
 msgid "Every kind"
 msgstr "అన్ని రకాలు"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "ప్రతి ఉత్పత్తి"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "ప్రతిచోటా"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "చిత్రాలు గరిష్టంగా 10 MB ఉండవచ్చు."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "సంభాషణ జవాబుల్లో · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "సంభాషణలలో"
@@ -895,6 +899,10 @@ msgstr "న్యూస్‌లెటర్"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "తదుపరి భాష"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "ఈ శోధనకు సరిపోయే డిజైన్ లేదు"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "నాది కాపీగా సేవ్ చేయండి"
 msgid "Save now and keep a version"
 msgstr "ఇప్పుడే సేవ్ చేసి వెర్షన్‌ను ఉంచండి"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "వెర్షన్ సేవ్ చేయి"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "మీ వెర్షన్‌ను వారిది మీద సేవ్ చేయండి. వారిది Versions లో “ఘర్షణ నుండి ఉంచబడింది” గా ఉంటుంది."
@@ -1176,14 +1188,6 @@ msgstr "విభాగం"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} ఎంచుకోండి"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "అన్నీ ఎంచుకోండి"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "చూపిన అన్ని డిజైన్‌లను ఎంచుకోండి"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "బ్లాక్‌ను ఎంచుకోవడానికి Spac
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "పైన"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "వేరే పేరు ప్రయత్నించండి."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# disseny} other {# dissenys}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# text sense traduir} other {# textos sense traduir}}"
@@ -164,6 +168,7 @@ msgstr "Voleu arxivar els dissenys seleccionats ({n})?"
 msgid "Archive this design?"
 msgstr "Arxives aquest disseny?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Arxivat"
@@ -541,10 +546,6 @@ msgstr "Esdeveniment"
 msgid "Every kind"
 msgstr "Tots els tipus"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Tots els productes"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Arreu"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Les imatges poden fer com a màxim 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "A les respostes de converses · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "A les converses"
@@ -895,6 +899,10 @@ msgstr "Butlletí"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Idioma següent"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Cap disseny no coincideix amb aquesta cerca"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Desa la meva com a còpia"
 msgid "Save now and keep a version"
 msgstr "Desa ara i conserva una versió"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Desa una versió"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Desa la teva versió sobre la seva. La seva es conserva a Versions com a «Conservat d'un conflicte»."
@@ -1176,14 +1188,6 @@ msgstr "Secció"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Selecciona {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Selecciona-ho tot"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Selecciona tots els dissenys mostrats"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Per agafar un bloc, prem Espai. Després fes servir les fletxes amunt i 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Principals"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Prova un altre nom."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

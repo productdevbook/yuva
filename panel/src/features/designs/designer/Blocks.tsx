@@ -50,7 +50,7 @@ export function Blocks({
   return (
     <aside
       aria-label={t`Blocks and layers`}
-      className="flex w-44 shrink-0 flex-col gap-3 overflow-y-auto border-e p-3 lg:w-56"
+      className="flex w-52 shrink-0 flex-col gap-3 overflow-y-auto border-e p-3 lg:w-[260px]"
     >
       <Choices
         size="sm"

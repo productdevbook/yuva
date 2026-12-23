@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, other {# 件のデザイン}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, other {未翻訳のテキスト # 件}}"
@@ -164,6 +168,7 @@ msgstr "選択したデザイン ({n}) をアーカイブしますか?"
 msgid "Archive this design?"
 msgstr "このデザインをアーカイブしますか?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "アーカイブ済み"
@@ -541,10 +546,6 @@ msgstr "イベント"
 msgid "Every kind"
 msgstr "すべての種類"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "すべての製品"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "すべての場所"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "画像は最大 10 MB です。"
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "会話の返信で使用 · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "会話内"
@@ -895,6 +899,10 @@ msgstr "ニュースレター"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "次の言語"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "この検索に一致するデザインはありません"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "自分の分をコピーとして保存"
 msgid "Save now and keep a version"
 msgstr "今すぐ保存してバージョンを残す"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "バージョンを保存"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "相手のバージョンの上に自分のバージョンを保存します。相手のものは「競合から保持」としてバージョンに残ります。"
@@ -1176,14 +1188,6 @@ msgstr "セクション"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} を選択"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "すべて選択"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "表示中のデザインをすべて選択"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "ブロックを持ち上げるには Space を押します。その後�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "トップ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "別の名前を試してください。"
 
 #: src/features/designs/text.ts
 msgid "Turkish"

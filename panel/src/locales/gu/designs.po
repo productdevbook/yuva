@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {# ડિઝાઇન} other {# ડિઝાઇન}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# લખાણનો અનુવાદ નથી} other {# લખાણોનો અનુવાદ નથી}}"
@@ -164,6 +168,7 @@ msgstr "પસંદ કરેલી ડિઝાઇન ({n}) આર્કાઇ
 msgid "Archive this design?"
 msgstr "આ ડિઝાઇન આર્કાઇવ કરવી છે?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "આર્કાઇવ કરેલું"
@@ -541,10 +546,6 @@ msgstr "ઇવેન્ટ"
 msgid "Every kind"
 msgstr "દરેક પ્રકાર"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "દરેક પ્રોડક્ટ"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "બધે"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "ઇમેજ વધુમાં વધુ 10 MB હોઈ શકે."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "વાતચીતના જવાબોમાં · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "વાતચીતોમાં"
@@ -895,6 +899,10 @@ msgstr "ન્યૂઝલેટર"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "આગલી ભાષા"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "આ શોધ સાથે કોઈ ડિઝાઇન મેળ ખાતી નથી"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "મારું નકલ તરીકે સાચવો"
 msgid "Save now and keep a version"
 msgstr "હમણાં સાચવો અને વર્ઝન રાખો"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "સંસ્કરણ સાચવો"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "તમારું વર્ઝન તેમના પર સાચવો. તેમનું Versions માં “ટકરાવમાંથી રાખ્યું” તરીકે રખાય છે."
@@ -1176,14 +1188,6 @@ msgstr "વિભાગ"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "{name} પસંદ કરો"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "બધા પસંદ કરો"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "બતાવેલી બધી ડિઝાઇન પસંદ કરો"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "બ્લૉક ઉપાડવા Space દબાવો. પછી ત�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "ટોચ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "બીજું નામ અજમાવો."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

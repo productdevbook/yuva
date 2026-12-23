@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, one {עיצוב אחד} two {# עיצובים} other {# עיצובים}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {טקסט # לא תורגם} two {# טקסטים לא תורגמו} other {# טקסטים לא תורגמו}}"
@@ -164,6 +168,7 @@ msgstr "להעביר לארכיון את העיצובים שנבחרו ({n})?"
 msgid "Archive this design?"
 msgstr "להעביר את העיצוב הזה לארכיון?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "בארכיון"
@@ -541,10 +546,6 @@ msgstr "אירוע"
 msgid "Every kind"
 msgstr "כל הסוגים"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "כל מוצר"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "בכל מקום"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "תמונות יכולות להיות עד 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "בתשובות בשיחות · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "בשיחות"
@@ -895,6 +899,10 @@ msgstr "ניוזלטר"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "השפה הבאה"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "אין עיצוב שמתאים לחיפוש הזה"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "שמירת שלי כעותק"
 msgid "Save now and keep a version"
 msgstr "שמירה עכשיו ושמירת גרסה"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "שמירת גרסה"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "שמור את הגרסה שלך על פני שלהם. שלהם נשמרת בגרסאות בשם „נשמר מקונפליקט”."
@@ -1176,14 +1188,6 @@ msgstr "מקטע"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "בחירת {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "בחירת הכול"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "בחירת כל העיצובים המוצגים"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "כדי להרים בלוק, לחצו Space. אחר כך השתמשו ב�
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "למעלה"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "נסו שם אחר."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

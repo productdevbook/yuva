@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, zero {لا تصاميم} one {تصميم واحد} two {تصميمان} few {# تصاميم} many {# تصميمًا} other {# تصميم}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, one {# نص غير مترجم} two {# نصان غير مترجمين} few {# نصوص غير مترجمة} many {# نصًا غير مترجم} other {# نص غير مترجم}}"
@@ -164,6 +168,7 @@ msgstr "أرشفة التصاميم المحددة ({n})؟"
 msgid "Archive this design?"
 msgstr "أرشفة هذا التصميم؟"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "مؤرشف"
@@ -541,10 +546,6 @@ msgstr "الحدث"
 msgid "Every kind"
 msgstr "كل الأنواع"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "كل منتج"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "في كل مكان"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "يمكن أن يصل حجم الصور إلى 10 ميجابايت كحد أقصى."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "في الردود على المحادثات · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "في المحادثات"
@@ -895,6 +899,10 @@ msgstr "النشرة البريدية"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "اللغة التالية"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "لا يوجد تصميم يطابق هذا البحث"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "حفظ نسختي كنسخة"
 msgid "Save now and keep a version"
 msgstr "حفظ الآن والاحتفاظ بنسخة"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "حفظ نسخة"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "احفظ نسختك فوق نسختهم. تُحفظ نسختهم في الإصدارات باسم «محفوظ من تعارض»."
@@ -1176,14 +1188,6 @@ msgstr "قسم"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "تحديد {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "تحديد الكل"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "تحديد كل التصاميم المعروضة"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "لالتقاط كتلة اضغط Space. ثم استخدم مفتاحي �
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "الأعلى"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "جرّب اسمًا آخر."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

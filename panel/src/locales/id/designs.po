@@ -13,6 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "{found, plural, one {# design} other {# designs}}"
+msgstr "{found, plural, other {# desain}}"
+
 #: src/features/designs/designer/LanguageBar.tsx
 msgid "{gaps, plural, one {# text not translated} other {# texts not translated}}"
 msgstr "{gaps, plural, other {# teks belum diterjemahkan}}"
@@ -164,6 +168,7 @@ msgstr "Arsipkan desain yang dipilih ({n})?"
 msgid "Archive this design?"
 msgstr "Arsipkan desain ini?"
 
+#: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
 msgid "Archived"
 msgstr "Diarsipkan"
@@ -541,10 +546,6 @@ msgstr "Peristiwa"
 msgid "Every kind"
 msgstr "Semua jenis"
 
-#: src/features/designs/DesignGrid.tsx
-msgid "Every product"
-msgstr "Setiap produk"
-
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Everywhere"
 msgstr "Di mana saja"
@@ -661,6 +662,9 @@ msgid "Images can be at most 10 MB."
 msgstr "Gambar paling besar 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+msgid "In conversation replies · {when}"
+msgstr "Di balasan percakapan · {when}"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Di percakapan"
@@ -895,6 +899,10 @@ msgstr "Buletin"
 #: src/features/designs/designer/DesignerScreen.tsx
 msgid "Next language"
 msgstr "Bahasa berikutnya"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "No design matches this search"
+msgstr "Tidak ada desain yang cocok dengan pencarian ini"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "No designs match."
@@ -1132,6 +1140,10 @@ msgstr "Simpan milik saya sebagai salinan"
 msgid "Save now and keep a version"
 msgstr "Simpan sekarang dan pertahankan versi"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Save version"
+msgstr "Simpan versi"
+
 #: src/features/designs/designer/ConflictDialog.tsx
 msgid "Save your version over theirs. Theirs is kept in Versions as “Kept from a conflict”."
 msgstr "Simpan versi Anda di atas versi mereka. Versi mereka disimpan di Versi sebagai “Disimpan dari konflik”."
@@ -1176,14 +1188,6 @@ msgstr "Bagian"
 #: src/features/designs/DesignGrid.tsx
 msgid "Select {name}"
 msgstr "Pilih {name}"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all"
-msgstr "Pilih semua"
-
-#: src/features/designs/DesignGrid.tsx
-msgid "Select all designs shown"
-msgstr "Pilih semua desain yang ditampilkan"
 
 #: src/features/designs/DesignsPage.tsx
 msgid "Select the design under the cursor"
@@ -1518,6 +1522,10 @@ msgstr "Untuk mengambil blok, tekan Spasi. Lalu gunakan tombol panah atas dan ba
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Top"
 msgstr "Teratas"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Try another name."
+msgstr "Coba nama lain."
 
 #: src/features/designs/text.ts
 msgid "Turkish"

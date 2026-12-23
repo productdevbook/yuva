@@ -182,6 +182,7 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
           onChecks={() => toggle("checks")}
           onRetry={() => void save.flush()}
           onTest={() => void save.flush().then(() => setPanel("test"))}
+          onSaveVersion={doc.schema === 1 ? actions.saveVersion : undefined}
         />
         <LanguageBar onEdit={readOnly || phone ? undefined : () => setPanel("languages")} />
         {readOnly && (
@@ -231,7 +232,7 @@ export function DesignerScreen({ initial, boot }: { initial: EmailDesign; boot: 
                 )}
               </main>
               {mode === "edit" && !phone && (
-                <aside aria-label={t`Settings`} className="w-64 shrink-0 overflow-y-auto border-s lg:w-80">
+                <aside aria-label={t`Settings`} className="w-64 shrink-0 overflow-y-auto border-s lg:w-[300px]">
                   {block ? (
                     <BlockSettings key={`${block.id}${locale}`} block={block} />
                   ) : (
