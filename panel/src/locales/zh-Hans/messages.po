@@ -1961,15 +1961,10 @@ msgstr "{who} 将 {contact} 的对话分配给了你的团队"
 msgid "{who} closed “{title}”"
 msgstr "{who}关闭了“{title}”"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who}也在这里"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} 正在查看"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who}正在回复"
@@ -6894,6 +6889,7 @@ msgstr "从较新的邮件继续"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "新讨论"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "新邮件"
@@ -14309,10 +14306,6 @@ msgstr "下一个群发"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "下次检查：{next}。"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "下一个对话"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "预览文字"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "上一个群发"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "上一个对话"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

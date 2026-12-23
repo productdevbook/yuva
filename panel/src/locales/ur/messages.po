@@ -1961,15 +1961,10 @@ msgstr "{who} نے {contact} کی گفتگو آپ کی ٹیم کو تفویض ک
 msgid "{who} closed “{title}”"
 msgstr "{who} نے “{title}” بند کیا"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} بھی یہاں ہے"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} دیکھ رہا ہے"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} جواب لکھ رہا ہے"
@@ -6894,6 +6889,7 @@ msgstr "نئی میل کے ساتھ جاری رکھیں"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "نئی بحثیں"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "نئی ای میل"
@@ -14309,10 +14306,6 @@ msgstr "اگلا براڈکاسٹ"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "اگلی جانچ {next}۔"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "اگلی گفتگو"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "پیش منظر کا متن"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "پچھلا براڈکاسٹ"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "پچھلی گفتگو"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

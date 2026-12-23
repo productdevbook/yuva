@@ -46,9 +46,9 @@ export function Subline({ waiting }: { waiting?: string }) {
     online && t`${first} is online now`,
   ].filter(Boolean)
   return (
-    <span className="flex min-w-0 items-center gap-1.5 text-[13px] leading-[18px] text-ink-quiet">
+    <span className="y-s13 y-q flex min-w-0 items-center gap-1.5">
       {c.snooze_returned_at && <ReturnedMark icon />}
-      <span className="truncate" dir="auto">
+      <span className="y-el" dir="auto">
         {parts.join(" · ")}
       </span>
     </span>

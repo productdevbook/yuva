@@ -1961,15 +1961,10 @@ msgstr "{who} heeft het gesprek van {contact} aan jouw team toegewezen"
 msgid "{who} closed “{title}”"
 msgstr "{who} heeft “{title}” gesloten"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} is ook hier"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} kijkt mee"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} is aan het antwoorden"
@@ -6894,6 +6889,7 @@ msgstr "Doorgaan met de nieuwere mail"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "Nieuwe discussies"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Nieuwe e-mail"
@@ -14309,10 +14306,6 @@ msgstr "Volgende mailing"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Volgende controle {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "Volgend gesprek"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "Voorbeeldtekst"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "Vorige mailing"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "Vorig gesprek"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

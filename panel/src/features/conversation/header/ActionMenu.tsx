@@ -27,11 +27,10 @@ export function ActionMenu({ groups, keys }: { groups: PageAction[][]; keys: boo
         <Button
           variant="ghost"
           size="icon-sm"
-          className="max-sm:size-11"
           aria-label={t`More actions`}
           title={`${t`More actions`} (${SHORTCUTS.more})`}
         >
-          <EllipsisIcon />
+          <EllipsisIcon aria-hidden className="y-i" size={16} />
         </Button>
       }
     >

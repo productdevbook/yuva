@@ -1961,15 +1961,10 @@ msgstr "{who} が {contact} さんの会話をあなたのチームに割り当�
 msgid "{who} closed “{title}”"
 msgstr "{who} さんが「{title}」をクローズしました"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} さんもここにいます"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} が閲覧中です"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} さんが返信中です"
@@ -6894,6 +6889,7 @@ msgstr "新しいメールから続行"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "新しいディスカッション"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "新規メール"
@@ -14309,10 +14306,6 @@ msgstr "次の一斉配信"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "次回の確認: {next}。"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "次の会話"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "プレビューテキスト"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "前の一斉配信"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "前の会話"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

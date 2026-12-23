@@ -5,11 +5,11 @@ import { Suspense } from "react"
 import { useIsPhone } from "@/app/frame"
 import { LabelPill } from "@/components/LabelPill"
 import { PersonAvatar } from "@/components/PersonAvatar"
+import { Pill } from "@/components/Pill"
 import { ProductMark } from "@/components/ProductMark"
 import { ReturnedMark } from "@/components/ReturnedMark"
 import { SlaBadge } from "@/components/SlaBadge"
 import { Wait } from "@/components/Wait"
-import { Badge } from "@/components/ui/badge"
 import { useDraftText } from "@/features/conversation/drafts"
 import { firstName } from "@/features/conversation/firstName"
 import { useWatchers } from "@/features/conversation/header/useWatchers"
@@ -39,9 +39,9 @@ function useHandover(c: ConversationListItem) {
 function Handover({ reason }: { reason: string }) {
   const { t } = useLingui()
   return (
-    <span className="flex min-w-0 items-center gap-1 text-xs font-medium text-primary" title={reason}>
-      <SparklesIcon role="img" aria-label={t`AI agent`} className="size-3 shrink-0" />
-      <span className="truncate">{reason}</span>
+    <span className="font-medium text-(--act)" title={reason}>
+      <SparklesIcon role="img" aria-label={t`AI agent`} className="me-1 inline size-3 align-[-2px]" />
+      <span>{reason}</span>
     </span>
   )
 }
@@ -63,18 +63,18 @@ function Snippet({
   const draft = useDraftText(c.id)
   const typing = useTyping(c.id).some((a) => a.type === "contact")
   const m = c.last_message
-  if (c.trashed_at) return <span className="truncate">{trashFacts(c)}</span>
+  if (c.trashed_at) return <span>{trashFacts(c)}</span>
   if (typing)
     return (
-      <span className="truncate font-medium text-good">
+      <span className="y-tn-ok font-medium">
         <Trans>typing…</Trans>
       </span>
     )
   if (handover) return <Handover reason={handover} />
   if (draft && !current)
     return (
-      <span className="truncate">
-        <span className="font-medium text-primary">
+      <span>
+        <span className="font-medium text-(--act)">
           <Trans>Your draft:</Trans>
         </span>{" "}
         {draft}
@@ -92,7 +92,7 @@ function Snippet({
 
 function Category({ c }: { c: ConversationListItem }) {
   const { find } = useFeedbackCategories(c.inbox_id)
-  return c.feedback ? <Badge variant="outline">{find(c.feedback.category, c.inbox_id).name}</Badge> : null
+  return c.feedback ? <Pill>{find(c.feedback.category, c.inbox_id).name}</Pill> : null
 }
 
 export function Watching({ id }: { id: string }) {
@@ -128,10 +128,10 @@ function RowProductMeta({ inboxId }: { inboxId: string }) {
   const inbox = useRowInbox(inboxId)
   if (!inbox) return null
   return (
-    <span className="flex min-w-0 items-center gap-1.5">
+    <>
       <ProductMark inbox={inbox} size="xs" />
       <span className="truncate">{inbox.name}</span>
-    </span>
+    </>
   )
 }
 
@@ -161,7 +161,7 @@ export function ConversationRow({
   const title = subject || previewText(c.last_message) || t`No messages yet`
   const time =
     c.status === "open" && c.waiting_since ? (
-      <Wait since={c.waiting_since} className="font-semibold" />
+      <Wait since={c.waiting_since} className="text-xs leading-5 font-semibold" />
     ) : (
       <RowTime at={c.last_activity_at} />
     )
@@ -207,30 +207,31 @@ export function ConversationRow({
       }
       sub={
         <>
-          <span className="min-w-0 truncate">{title}</span>
-          <Snippet c={c} current={current} title handover={handover} />
+          {title} <Snippet c={c} current={current} title handover={handover} />
         </>
       }
       meta={
         <>
-          <RowProductMeta inboxId={c.inbox_id} />
-          {channel && (
-            <>
-              <Dot />
-              <span className="truncate">{channel.name}</span>
-            </>
-          )}
-          <Dot />
-          <RowNumber n={c.number} />
+          <span className="flex min-w-0 items-center gap-1.5">
+            <RowProductMeta inboxId={c.inbox_id} />
+            {channel && (
+              <>
+                <Dot />
+                <span className="truncate">{channel.name}</span>
+              </>
+            )}
+            <Dot />
+            <RowNumber n={c.number} />
+          </span>
           {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
           {assignee ? (
             <span className="truncate">· {firstName(memberName(assignee))}</span>
           ) : (
             c.status === "open" &&
             c.inbox_purpose !== "mail" && (
-              <Badge variant="outline">
+              <Pill>
                 <Trans>Unassigned</Trans>
-              </Badge>
+              </Pill>
             )
           )}
           {!c.assignee_id && c.assign_waiting_since && c.status === "open" && (

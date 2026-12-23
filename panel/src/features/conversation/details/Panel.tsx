@@ -37,22 +37,21 @@ export function Panel({
     return (
       <Suspense fallback={null}>
         <SheetPage title={<Trans>Details</Trans>} onClose={panel.close}>
-          <div className="-mx-6 -mb-6 flex flex-col">{body}</div>
+          <div className="-mx-4 -mb-4 flex flex-col">{body}</div>
         </SheetPage>
       </Suspense>
     )
   return (
-    <aside
-      aria-label={t`Details`}
-      className="flex w-[316px] min-w-0 shrink-0 flex-col overflow-y-auto border-s bg-surface max-xl:w-[280px]"
-    >
-      <div className="flex min-h-11 shrink-0 items-center gap-2 border-b ps-4 pe-2">
-        <h2 className="flex-1 text-base leading-[22px] font-semibold">
+    <aside aria-label={t`Details`} className="y-ibd flex min-w-0 flex-col">
+      <div className="y-ch shrink-0">
+        <h2>
           <Trans>Details</Trans>
         </h2>
-        <IconButton label={t`Close`} onClick={panel.close}>
-          <XIcon />
-        </IconButton>
+        <span className="y-ac">
+          <IconButton label={t`Close`} onClick={panel.close}>
+            <XIcon aria-hidden className="y-i" size={16} />
+          </IconButton>
+        </span>
       </div>
       {body}
     </aside>

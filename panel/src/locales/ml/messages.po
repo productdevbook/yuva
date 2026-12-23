@@ -1961,15 +1961,10 @@ msgstr "{who} {contact}-ന്റെ സംഭാഷണം നിങ്ങളു
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” അടച്ചു"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} കൂടി ഇവിടെയുണ്ട്"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} നോക്കുന്നു"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} മറുപടി എഴുതുന്നു"
@@ -6894,6 +6889,7 @@ msgstr "പുതിയ മെയിലുമായി തുടരുക"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "പുതിയ ചർച്ചകൾ"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "പുതിയ ഇ-മെയിൽ"
@@ -14309,10 +14306,6 @@ msgstr "അടുത്ത ബ്രോഡ്കാസ്റ്റ്"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "അടുത്ത പരിശോധന {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "അടുത്ത സംഭാഷണം"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "പ്രിവ്യൂ ടെക്സ്റ്റ്"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "മുമ്പത്തെ ബ്രോഡ്കാസ്റ്റ്"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "മുൻ സംഭാഷണം"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

@@ -16,7 +16,7 @@ export function Wait({ since, className }: { since: string; className?: string }
       title={t`Waiting for ${spoken}`}
       className={cn(
         "inline-flex shrink-0 items-center gap-1 text-xs font-medium tabular-nums",
-        late ? "text-late" : seconds >= 2 * 3600 ? "text-warn" : "text-muted-foreground",
+        late ? "y-tn-ba" : seconds >= 2 * 3600 ? "y-tn-wa" : "y-tn-q",
         className
       )}
     >

@@ -1,11 +1,11 @@
 import { cn } from "@/lib/utils"
 
 const BOX = {
-  customer: "w-full border-line bg-surface",
-  team: "ms-auto w-fit border-transparent bg-team",
-  note: "w-full border-transparent bg-note",
-  draft: "w-full border-dashed border-line-strong bg-surface",
-  failed: "w-full border-bad/50 bg-surface",
+  customer: "w-full",
+  team: "y-us ms-auto w-fit",
+  note: "y-note w-full",
+  draft: "w-full border-dashed border-(--c2)",
+  failed: "w-full border-(--ba)/50",
 }
 
 export function Said({
@@ -38,20 +38,19 @@ export function Said({
   children?: React.ReactNode
 }) {
   return (
-    <div
-      role="article"
+    <article
       tabIndex={-1}
       data-slot="message"
       data-message-id={id}
       className={cn(
-        "flex max-w-[720px] min-w-0 flex-col rounded-xl border px-4 py-3 text-sm outline-none max-sm:max-w-[92%]",
+        "y-msg flex min-w-0 flex-col outline-none max-sm:max-w-[92%]",
         BOX[tint],
         found && "ring-2 ring-ring",
         faded && "opacity-60"
       )}
     >
-      <div className="mb-1 flex min-h-6 min-w-0 items-center gap-2 text-[13px] leading-[18px] text-ink-quiet">
-        {who && <span className="truncate font-semibold text-ink">{who}</span>}
+      <div className="y-mh2 min-h-6 min-w-0">
+        {who && <b className="y-el">{who}</b>}
         {mark}
         {time}
         {label && <span className="min-w-0 truncate text-xs font-medium">{label}</span>}
@@ -63,7 +62,7 @@ export function Said({
         </div>
       )}
       {children && <div className="flex flex-col gap-2 pt-2 empty:hidden">{children}</div>}
-      {footer && <div className="pt-1 text-xs text-ink-quiet">{footer}</div>}
-    </div>
+      {footer && <div className="y-s12 y-q pt-1">{footer}</div>}
+    </article>
   )
 }

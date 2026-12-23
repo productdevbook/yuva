@@ -8,7 +8,7 @@ import { formatWait } from "@/lib/format"
 import { slaState, useMinute } from "@/lib/sla"
 import { useSlaPolicies } from "@/lib/workspace"
 
-const LINK = "rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+const LINK = "font-medium hover:underline"
 
 export function QueueStats({ address, rows }: { address: InboxAddress; rows: ConversationListItem[] }) {
   const { t, i18n } = useLingui()
@@ -39,10 +39,7 @@ export function QueueStats({ address, rows }: { address: InboxAddress; rows: Con
     ? formatWait(Math.max(60, (now - Date.parse(longest.waiting_since)) / 1000), i18n.locale)
     : ""
   return (
-    <footer
-      aria-label={t`State of the queue`}
-      className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t px-4 py-2.5 text-[13px] text-ink-quiet"
-    >
+    <footer aria-label={t`State of the queue`} className="y-cf y-s13 y-q shrink-0 flex-wrap gap-x-3">
       <span className="min-w-0">
         <Plural value={waiting} one="# conversation waiting for a reply" other="# conversations waiting for a reply" />
         {longest && wait && (
@@ -55,12 +52,12 @@ export function QueueStats({ address, rows }: { address: InboxAddress; rows: Con
         )}
       </span>
       {breached > 0 && (
-        <Link to={href({ sla_state: "breached" })} className={`${LINK} text-late`}>
+        <Link to={href({ sla_state: "breached" })} className={`${LINK} y-tn-ba`}>
           {n.format(breached)} <Trans>past</Trans>
         </Link>
       )}
       {soon > 0 && (
-        <Link to={href({ sla_state: "due_soon" })} className={`${LINK} text-warn`}>
+        <Link to={href({ sla_state: "due_soon" })} className={`${LINK} y-tn-wa`}>
           {n.format(soon)} <Trans>due soon</Trans>
         </Link>
       )}

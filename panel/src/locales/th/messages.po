@@ -1961,15 +1961,10 @@ msgstr "{who} มอบหมายการสนทนาของ {contact} �
 msgid "{who} closed “{title}”"
 msgstr "{who} ปิด “{title}”"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} อยู่ที่นี่ด้วย"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} กำลังดูอยู่"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} กำลังตอบกลับ"
@@ -6894,6 +6889,7 @@ msgstr "ดำเนินการต่อกับอีเมลที่ใ
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "การสนทนาใหม่"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "อีเมลใหม่"
@@ -14309,10 +14306,6 @@ msgstr "บรอดคาสต์ถัดไป"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "ตรวจสอบครั้งถัดไป {next}"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "การสนทนาถัดไป"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "ข้อความตัวอย่าง"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "บรอดคาสต์ก่อนหน้า"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "การสนทนาก่อนหน้า"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

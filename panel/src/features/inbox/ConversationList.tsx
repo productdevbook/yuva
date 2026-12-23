@@ -8,7 +8,6 @@ import type { InboxAddress } from "@/features/inbox/address"
 import { ConversationRow } from "@/features/inbox/ConversationRow"
 import { EmptyList } from "@/features/inbox/EmptyList"
 import { ListHead } from "@/features/inbox/ListHead"
-import { ListHint } from "@/features/inbox/ListHint"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useConversations } from "@/features/inbox/queries"
 import { QueueStats } from "@/features/inbox/QueueStats"
@@ -96,7 +95,7 @@ export function ConversationList({ address, views, split, onRows, onSelecting }:
   return (
     <>
       <ListHead address={address} views={views} onSelect={rows.length > 0 ? sel.start : undefined} />
-      <section ref={scroller} aria-label={t`Conversations`} className="flex min-h-0 flex-1 flex-col sm:overflow-y-auto">
+      <section ref={scroller} aria-label={t`Conversations`} className="y-ibrows flex min-h-0 flex-col">
         {view === "trash" && canManage && (
           <Suspense fallback={null}>
             <EmptyTrash />
@@ -106,7 +105,7 @@ export function ConversationList({ address, views, split, onRows, onSelecting }:
           <ListError error={list.error} onRetry={() => void (list.data ? fetchNextPage() : list.refetch())} />
         </div>
         {selecting && (
-          <div className="sticky top-0 z-10 bg-card">
+          <div className="sticky top-0 z-10 bg-(--kr)">
             <Suspense fallback={null}>
               <BulkBar rows={rows} sel={sel} place={filters.trashed ? "trash" : filters.spam ? "spam" : "list"} />
             </Suspense>
@@ -131,11 +130,6 @@ export function ConversationList({ address, views, split, onRows, onSelecting }:
         </div>
         {list.data && rows.length === 0 && !hasNextPage && <EmptyList address={address} />}
         {isFetchingNextPage && <RowSkeletons count={2} />}
-        {rows.length > 0 && (
-          <div className="px-4 py-3">
-            <ListHint selecting={selecting} waiting={filters.sort === "waiting"} />
-          </div>
-        )}
         <div ref={sentinel} className="h-px shrink-0" />
       </section>
       {todo && list.data && !hasNextPage && <QueueStats address={address} rows={rows} />}

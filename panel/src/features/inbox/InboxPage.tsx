@@ -1,5 +1,4 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { CircleCheckIcon, InboxIcon } from "lucide-react"
 import { Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
@@ -31,11 +30,10 @@ const ConversationView = lazy(() =>
 function Idle({ address, rows }: { address: InboxAddress; rows: number }) {
   const closed = useHome(address.product).data?.activity.days.at(-1)?.closed ?? 0
   const queue = address.view === "todo" && !address.saved && !address.q && !address.narrowed
-  if (rows > 0) return <EmptyPage icon={<InboxIcon />} title={<Trans>Pick a conversation from the list.</Trans>} />
+  if (rows > 0) return <EmptyPage title={<Trans>Pick a conversation from the list.</Trans>} />
   if (!queue) return null
   return (
     <EmptyPage
-      icon={<CircleCheckIcon />}
       title={<Trans>Nobody is waiting for a reply</Trans>}
       text={
         closed > 0 && (
@@ -111,27 +109,22 @@ export function InboxPage() {
           ? SuggestedDrafts
           : ConversationList
   return (
-    <div className="flex min-h-0 min-w-0 flex-1">
-      <section
-        aria-label={t`Conversations`}
-        className={cn(
-          "@container flex w-full min-w-0 shrink-0 flex-col bg-card sm:w-[300px] sm:border-e lg:w-[340px] xl:w-[360px]",
-          opened && "max-sm:hidden",
-          "max-sm:pb-28"
-        )}
-      >
-        <div className="flex flex-col gap-2 px-4 pt-3 empty:hidden">
-          <AwayNotices address={address} />
-        </div>
-        <Suspense fallback={null}>
-          <List key={view} address={address} views={views} split={false} onRows={onRows} onSelecting={setSelecting} />
-        </Suspense>
-      </section>
-      {(opened || !phone) && (
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-ground">
+    <div className="y-mn y-full flex min-h-0 flex-1 flex-col" data-page="Inbox">
+      <div className={cn("y-ibx min-h-0 flex-1 sm:h-auto", opened && "y-reading")}>
+        <section aria-label={t`Conversations`} className="y-ibl @container max-sm:pb-28">
+          <div className="flex flex-col gap-2 px-4 pt-3 empty:hidden">
+            <AwayNotices address={address} />
+          </div>
           <Suspense fallback={null}>
+            <List key={view} address={address} views={views} split={false} onRows={onRows} onSelecting={setSelecting} />
+          </Suspense>
+        </section>
+        {(opened || !phone) && (
+          <Suspense fallback={<section className="y-ibc" />}>
             {composing ? (
-              <NewMail key={params.get("draft") ?? "new"} address={address} onClose={toList} />
+              <section aria-label={t`New e-mail`} className="y-ibc">
+                <NewMail key={params.get("draft") ?? "new"} address={address} onClose={toList} />
+              </section>
             ) : id ? (
               <ConversationView
                 key={id}
@@ -145,11 +138,15 @@ export function InboxPage() {
                 onLeave={toList}
               />
             ) : (
-              <Idle address={address} rows={ids.length} />
+              <section className="y-ibc">
+                <div className="y-ibempty">
+                  <Idle address={address} rows={ids.length} />
+                </div>
+              </section>
             )}
           </Suspense>
-        </div>
-      )}
+        )}
+      </div>
       {views.dialogs}
     </div>
   )

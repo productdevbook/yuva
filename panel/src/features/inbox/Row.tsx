@@ -31,7 +31,7 @@ export function MessageCount({ n }: { n: number }) {
     <span
       title={t`${n} messages`}
       aria-label={t`${n} messages`}
-      className="inline-flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-muted px-1 text-[11px] font-medium text-muted-foreground tabular-nums"
+      className="inline-flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-(--noz) px-1 text-[11px] font-medium text-(--m2)"
     >
       {n}
     </span>
@@ -109,11 +109,7 @@ export function Row({
   const compact = useDensity() === "compact"
   if (lead !== undefined)
     return (
-      <div
-        role="listitem"
-        className={cn("group/row relative border-b", pick?.checked && "bg-brand-tint")}
-        data-row-id={id}
-      >
+      <div role="listitem" className={cn("group/row relative", pick?.checked && "bg-(--acz)")} data-row-id={id}>
         <Link
           to={to}
           aria-current={current ? "true" : undefined}
@@ -123,13 +119,8 @@ export function Row({
               pick.onToggle(e.shiftKey)
             } else onOpen?.()
           }}
-          className={cn(
-            "relative grid grid-cols-[32px_minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-4 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current=true]:bg-brand-tint",
-            compact ? "py-2" : "min-h-16 py-3",
-            cursor && !current && "bg-muted"
-          )}
+          className={cn("y-cv", compact && "py-2", cursor && !current && "bg-(--noz)")}
         >
-          {current && <span aria-hidden className="absolute start-0 top-2 bottom-2 w-0.5 rounded-full bg-brand" />}
           <span
             className={cn(
               "relative flex size-8",
@@ -141,23 +132,17 @@ export function Row({
               <span
                 role="img"
                 aria-label={t`Unread`}
-                className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-card bg-brand"
+                className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-(--kr) bg-(--b)"
               />
             )}
           </span>
-          <span className="flex min-w-0 items-center gap-2 text-sm leading-5">
-            <span className={cn("min-w-0 truncate font-semibold", !unread && "text-ink")}>{title}</span>
+          <span className="y-who">
+            <span className={cn("y-el", !unread && "font-medium")}>{title}</span>
             {tags}
           </span>
-          <span className="flex shrink-0 items-center gap-1.5 text-xs leading-5">{end}</span>
-          <span className="col-span-2 col-start-2 flex min-w-0 items-center gap-1.5 text-[13px] leading-[18px] text-ink-quiet">
-            {sub}
-          </span>
-          {meta && (
-            <span className="col-span-2 col-start-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-4 text-ink-quiet">
-              {meta}
-            </span>
-          )}
+          <span className="y-w flex items-center justify-end gap-1.5">{end}</span>
+          <span className="y-cs">{sub}</span>
+          {meta && <span className="y-mt">{meta}</span>}
         </Link>
         {pick && (
           <div

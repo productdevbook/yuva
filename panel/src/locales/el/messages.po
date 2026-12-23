@@ -1961,15 +1961,10 @@ msgstr "Ο/Η {who} ανέθεσε τη συνομιλία του/της {contac
 msgid "{who} closed “{title}”"
 msgstr "Ο/Η {who} έκλεισε το «{title}»"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "Ο/Η {who} είναι κι αυτός/ή εδώ"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "Ο/Η {who} κοιτάζει"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "Ο/Η {who} απαντά"
@@ -6894,6 +6889,7 @@ msgstr "Συνέχεια με την πιο πρόσφατη αλληλογρα�
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "Νέες συζητήσεις"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Νέο email"
@@ -14309,10 +14306,6 @@ msgstr "Επόμενη μαζική αποστολή"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Επόμενος έλεγχος {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "Επόμενη συνομιλία"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "Κείμενο προεπισκόπησης"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "Προηγούμενη μαζική αποστολή"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "Προηγούμενη συνομιλία"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

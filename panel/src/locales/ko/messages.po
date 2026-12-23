@@ -1961,15 +1961,10 @@ msgstr "{who}님이 {contact}님의 대화를 내 팀에 배정했습니다"
 msgid "{who} closed “{title}”"
 msgstr "{who}님이 “{title}”을(를) 종료했습니다"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who}님도 여기에 있습니다"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who}님이 보는 중입니다"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who}님이 답장 중입니다"
@@ -6894,6 +6889,7 @@ msgstr "최신 메일부터 계속"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "새 토론"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "새 이메일"
@@ -14309,10 +14306,6 @@ msgstr "다음 일괄 발송"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "다음 확인: {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "다음 대화"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "미리 보기 텍스트"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "이전 일괄 발송"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "이전 대화"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

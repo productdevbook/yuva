@@ -1961,15 +1961,10 @@ msgstr "{who} přiřadil(a) konverzaci kontaktu {contact} vašemu týmu"
 msgid "{who} closed “{title}”"
 msgstr "{who} uzavřel(a) „{title}“"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} je tu také"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} se dívá"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} odpovídá"
@@ -6894,6 +6889,7 @@ msgstr "Pokračovat novější poštou"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "Nové diskuse"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Nový e-mail"
@@ -14309,10 +14306,6 @@ msgstr "Další hromadná zpráva"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Další kontrola {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "Další konverzace"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "Text náhledu"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "Předchozí hromadná zpráva"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "Předchozí konverzace"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

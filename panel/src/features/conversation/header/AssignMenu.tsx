@@ -30,11 +30,11 @@ export function AssignMenu({ open, onOpenChange }: { open: boolean; onOpenChange
         <Button
           variant="outline"
           size="sm"
-          className="max-w-48 max-sm:size-11 max-sm:px-0"
+          className="max-w-48"
           title={`${t`Assign`} (${SHORTCUTS.hand.toUpperCase()})`}
         >
-          <UserIcon data-icon="inline-start" />
-          <span className="truncate max-sm:sr-only">{who ?? <Trans>Unassigned</Trans>}</span>
+          <UserIcon aria-hidden className="y-i" size={16} />
+          <span className="y-el">{who ?? <Trans>Unassigned</Trans>}</span>
         </Button>
       }
     >

@@ -3,7 +3,6 @@ import { SearchIcon, XIcon } from "lucide-react"
 import { useEffect, useId, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import type { InboxAddress } from "@/features/inbox/address"
 import { searchedNumber, useNumberLookup } from "@/features/inbox/number"
 import { useConversations } from "@/features/inbox/queries"
@@ -24,17 +23,14 @@ function ViewTokens({ address, id }: { address: InboxAddress; id: string }) {
   ].filter((x) => x !== null)
   if (tokens.length === 0) return null
   return (
-    <InputGroupAddon id={id} className="gap-1 max-sm:hidden">
+    <span id={id} className="flex shrink-0 gap-1 max-sm:hidden">
       {tokens.map(({ key, value }) => (
-        <span
-          key={key}
-          className="inline-flex h-5 items-center gap-1 rounded-md bg-muted px-1.5 text-xs font-normal whitespace-nowrap"
-        >
-          <span className="text-muted-foreground">{key}:</span>
-          <span className="text-foreground">{value}</span>
+        <span key={key} className="y-chip y-s12 h-5 px-1.5 whitespace-nowrap">
+          <span className="y-q">{key}:</span>
+          <span>{value}</span>
         </span>
       ))}
-    </InputGroupAddon>
+    </span>
   )
 }
 
@@ -85,17 +81,17 @@ export function Search({
   useEffect(() => apply.current(typed), [typed, apply])
   useHotkeys({ [SHORTCUTS.search]: () => input.current?.focus() })
   return (
-    <InputGroup>
+    <label className="y-sf y-mt8 min-w-0">
       {asked && asked === q && <OpenNumber address={address} onDone={() => setAsked("")} />}
-      <InputGroupAddon>
-        <SearchIcon />
-      </InputGroupAddon>
+      <SearchIcon aria-hidden className="y-i" size={16} />
       <ViewTokens address={address} id={tokens} />
-      <InputGroupInput
+      <input
         ref={input}
         aria-describedby={tokens}
         autoFocus={autoFocus}
         name="inbox-search"
+        autoComplete="off"
+        className="max-sm:text-base"
         value={text}
         onChange={(e) => {
           setText(e.target.value)
@@ -112,14 +108,12 @@ export function Search({
         placeholder={t`Person, subject or text`}
         aria-label={t`Search conversations`}
       />
-      <InputGroupAddon align="inline-end" className="gap-0.5">
-        {text && (
-          <InputGroupButton size="icon-xs" onClick={() => setText("")} aria-label={t`Clear`}>
-            <XIcon />
-          </InputGroupButton>
-        )}
-        {filter}
-      </InputGroupAddon>
-    </InputGroup>
+      {text && (
+        <button type="button" className="y-bt y-gh y-sm y-ic" onClick={() => setText("")} aria-label={t`Clear`}>
+          <XIcon aria-hidden className="y-i" size={16} />
+        </button>
+      )}
+      {filter}
+    </label>
   )
 }

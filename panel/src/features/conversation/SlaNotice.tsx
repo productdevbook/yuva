@@ -15,18 +15,10 @@ export function SlaNotice() {
   const late = state === "breached"
   const name = policy?.name
   return (
-    <div
-      role="status"
-      className={cn(
-        "mx-6 mt-3 flex shrink-0 items-start gap-3 rounded-lg px-4 py-3 text-[13px] leading-[18px] max-sm:mx-4",
-        late ? "bg-bad-tint text-bad" : "bg-warn-tint text-warn"
-      )}
-    >
-      <ClockIcon aria-hidden className="mt-px size-4 shrink-0" />
-      <p>
-        <b className="font-semibold">
-          {late ? <Trans>Reply time is up.</Trans> : <Trans>Reply time is almost up.</Trans>}
-        </b>{" "}
+    <div role="status" className={cn("y-note mx-6 mt-3 shrink-0 rounded-lg max-sm:mx-4", late && "y-ba")}>
+      <ClockIcon aria-hidden className="y-i shrink-0" size={16} />
+      <p className="y-s13">
+        <b>{late ? <Trans>Reply time is up.</Trans> : <Trans>Reply time is almost up.</Trans>}</b>{" "}
         {late ? t`Was due ${at}` : t`Due ${at}`}
         {name && ` · ${t`Policy: ${name}`}`}
       </p>

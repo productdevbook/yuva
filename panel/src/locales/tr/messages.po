@@ -1961,15 +1961,10 @@ msgstr "{who}, {contact} ile konuşmayı ekibinize atadı"
 msgid "{who} closed “{title}”"
 msgstr "{who}, “{title}” konuşmasını kapattı"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} şu an burada"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} bakıyor"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} yanıt yazıyor"
@@ -6894,6 +6889,7 @@ msgstr "Yeni e-postalarla devam edin"
 msgid "Continue with your organisation's sign-in"
 msgstr "Kuruluşunuzun girişiyle devam edin"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "Yeni tartışmalar"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Yeni e-posta"
@@ -14309,10 +14306,6 @@ msgstr "Sonraki bülten"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Sonraki kontrol: {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "Sonraki konuşma"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "Önizleme metni"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "Önceki bülten"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "Önceki konuşma"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

@@ -1961,15 +1961,10 @@ msgstr "{who} ha assignat la conversa de {contact} al teu equip"
 msgid "{who} closed “{title}”"
 msgstr "{who} ha tancat «{title}»"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} també és aquí"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} està mirant"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} està responent"
@@ -6894,6 +6889,7 @@ msgstr "Continua amb el correu més recent"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "Debats nous"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Correu nou"
@@ -14309,10 +14306,6 @@ msgstr "Enviament massiu següent"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Propera comprovació {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "Conversa següent"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "Text de previsualització"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "Enviament massiu anterior"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "Conversa anterior"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
-import { AlarmClockIcon } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import { Pill } from "@/components/Pill"
 import type { ConversationSla } from "@/lib/api"
 import { formatRelative } from "@/lib/format"
 import { useSlaNow, useSlaText } from "@/lib/useSla"
@@ -12,9 +11,10 @@ export function SlaBadge({ sla }: { sla: ConversationSla }) {
   const { now, state } = useSlaNow(sla)
   if (state !== "due_soon" && state !== "breached") return null
   return (
-    <Badge variant={state === "breached" ? "destructive" : "outline"} title={text[state]}>
-      <AlarmClockIcon data-icon="inline-start" />
-      {sla.due_at ? formatRelative(sla.due_at, i18n.locale, now) : text[state]}
-    </Badge>
+    <span title={text[state]} className="contents">
+      <Pill tone={state === "breached" ? "bad" : "warn"}>
+        {sla.due_at ? formatRelative(sla.due_at, i18n.locale, now) : text[state]}
+      </Pill>
+    </span>
   )
 }

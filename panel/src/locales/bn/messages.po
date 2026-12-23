@@ -1961,15 +1961,10 @@ msgstr "{who} {contact}-এর কথোপকথন আপনার দলক�
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” বন্ধ করেছেন"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who}ও এখানে আছেন"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} দেখছেন"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} উত্তর লিখছেন"
@@ -6894,6 +6889,7 @@ msgstr "নতুন মেইল নিয়ে চালিয়ে যা�
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "নতুন আলোচনা"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "নতুন ইমেল"
@@ -14309,10 +14306,6 @@ msgstr "পরের ব্রডকাস্ট"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "পরবর্তী পরীক্ষা {next}।"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "পরবর্তী কথোপকথন"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "প্রিভিউ লেখা"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "আগের ব্রডকাস্ট"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "আগের কথোপকথন"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

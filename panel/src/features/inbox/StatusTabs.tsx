@@ -6,28 +6,11 @@ import { MenuButton } from "@/components/MenuButton"
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuShortcut } from "@/components/ui/dropdown-menu"
 import type { InboxAddress, InboxView } from "@/features/inbox/address"
 import { useListCounts } from "@/features/inbox/queries"
-import { cn } from "@/lib/utils"
 
-const TAB =
-  "relative flex h-11 shrink-0 items-center gap-1.5 px-2 text-sm whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-
-function Count({ n, on }: { n?: number; on: boolean }) {
+function Count({ n }: { n?: number }) {
   const { i18n } = useLingui()
   if (!n) return null
-  return (
-    <span
-      className={cn(
-        "rounded-full bg-muted px-1.5 text-xs leading-[18px] font-semibold text-ink-quiet tabular-nums",
-        on && "text-ink"
-      )}
-    >
-      {new Intl.NumberFormat(i18n.locale).format(n)}
-    </span>
-  )
-}
-
-function Bar({ on }: { on: boolean }) {
-  return on ? <span aria-hidden className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-brand" /> : null
+  return <span className="y-k">{new Intl.NumberFormat(i18n.locale).format(n)}</span>
 }
 
 export function StatusTabs({ address }: { address: InboxAddress }) {
@@ -45,31 +28,27 @@ export function StatusTabs({ address }: { address: InboxAddress }) {
   ]
   const picked = more.find(([v]) => here(v))
   return (
-    <nav aria-label={t`Status`} className="flex min-w-0 items-center border-b px-2">
+    <div role="tablist" aria-label={t`Status`} className="y-tbs y-stb">
       {main.map(([v, label, n]) => (
         <Link
           key={v}
           to={address.href({ view: v })}
+          role="tab"
+          aria-selected={here(v)}
           aria-current={here(v) ? "page" : undefined}
-          className={cn(TAB, here(v) ? "font-semibold text-ink" : "font-medium text-ink-quiet hover:text-ink")}
         >
           {label}
-          <Count n={n} on={here(v)} />
-          <Bar on={here(v)} />
+          <Count n={n} />
         </Link>
       ))}
       <MenuButton
         align="start"
         className="w-56"
         button={
-          <button
-            type="button"
-            className={cn(TAB, picked ? "font-semibold text-ink" : "font-medium text-ink-quiet hover:text-ink")}
-          >
+          <button type="button" role="tab" aria-selected={!!picked}>
             {picked ? picked[1] : t`Other`}
-            {picked && <Count n={picked[2]} on />}
-            <ChevronDownIcon aria-hidden className="size-3.5" />
-            <Bar on={!!picked} />
+            {picked && <Count n={picked[2]} />}
+            <ChevronDownIcon aria-hidden className="y-i" size={14} />
           </button>
         }
       >
@@ -85,6 +64,6 @@ export function StatusTabs({ address }: { address: InboxAddress }) {
           ))}
         </DropdownMenuRadioGroup>
       </MenuButton>
-    </nav>
+    </div>
   )
 }

@@ -1961,15 +1961,10 @@ msgstr "{who} menugaskan percakapan {contact} kepada tim Anda"
 msgid "{who} closed “{title}”"
 msgstr "{who} menutup “{title}”"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} juga ada di sini"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} sedang melihat"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} sedang membalas"
@@ -6894,6 +6889,7 @@ msgstr "Lanjutkan dengan email yang lebih baru"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "Diskusi baru"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "E-mail baru"
@@ -14309,10 +14306,6 @@ msgstr "Siaran berikutnya"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Pemeriksaan berikutnya {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "Percakapan berikutnya"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "Teks pratinjau"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "Siaran sebelumnya"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "Percakapan sebelumnya"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

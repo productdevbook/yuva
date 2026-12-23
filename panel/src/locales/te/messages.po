@@ -1961,15 +1961,10 @@ msgstr "{who} {contact} సంభాషణను మీ బృందానిక
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}”ను మూసివేశారు"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} కూడా ఇక్కడ ఉన్నారు"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} చూస్తున్నారు"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} జవాబిస్తున్నారు"
@@ -6894,6 +6889,7 @@ msgstr "కొత్త మెయిల్‌తో కొనసాగించ�
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "కొత్త చర్చలు"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "కొత్త ఇ-మెయిల్"
@@ -14309,10 +14306,6 @@ msgstr "తదుపరి బ్రాడ్‌కాస్ట్"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "తదుపరి తనిఖీ {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "తదుపరి సంభాషణ"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "ప్రివ్యూ టెక్స్ట్"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "మునుపటి బ్రాడ్‌కాస్ట్"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "మునుపటి సంభాషణ"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

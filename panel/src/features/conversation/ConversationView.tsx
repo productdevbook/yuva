@@ -1,5 +1,4 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { FileUpIcon } from "lucide-react"
 import { Suspense, useEffect, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
@@ -186,8 +185,8 @@ function Loaded({
     open && typeof open === "object" && "split" in open ? thread.items.find((m) => m.id === open.split) : undefined
   return (
     <CurrentContext value={current}>
-      <div className="flex min-h-0 min-w-0 flex-1" data-conversation-id={c.id}>
-        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col" {...drop.props}>
+      <div className="contents" data-conversation-id={c.id}>
+        <section aria-label={t`Conversation`} className="y-ibc relative" {...drop.props}>
           <TopBar
             title={title}
             back={back}
@@ -201,11 +200,7 @@ function Loaded({
           />
           <Notices />
           <SlaNotice />
-          <section
-            aria-label={name}
-            data-thread-scroll
-            className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-2 pb-6 max-sm:px-4 max-sm:pb-4"
-          >
+          <section aria-label={name} data-thread-scroll className="y-tline gap-0 pt-2">
             {find.open && <FindBar find={find} />}
             <Timeline
               thread={thread}
@@ -221,18 +216,18 @@ function Loaded({
             />
           </section>
           {editable && (
-            <footer className="flex shrink-0 flex-col gap-2 border-t bg-surface px-6 pt-3 pb-4 max-sm:sticky max-sm:bottom-(--tab-inset) max-sm:z-10 max-sm:max-h-[65svh] max-sm:overflow-y-auto max-sm:px-4 max-sm:pb-[max(1rem,calc(env(safe-area-inset-bottom)-var(--tab-inset)))]">
+            <footer className="y-cmp flex shrink-0 flex-col gap-2 max-sm:sticky max-sm:bottom-(--tab-inset) max-sm:z-10 max-sm:max-h-[65svh] max-sm:overflow-y-auto max-sm:pb-[max(1rem,calc(env(safe-area-inset-bottom)-var(--tab-inset)))]">
               <AiBar items={thread.items} />
               <Collision colleagues={colleagues} />
               <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
             </footer>
           )}
           {drop.dragging && (
-            <div className="pointer-events-none absolute inset-0 z-20 flex bg-ground/90">
-              <EmptyPage icon={<FileUpIcon />} title={<Trans>Drop files to attach them to your reply</Trans>} />
+            <div className="pointer-events-none absolute inset-0 z-20 flex bg-(--z)/90">
+              <EmptyPage title={<Trans>Drop files to attach them to your reply</Trans>} />
             </div>
           )}
-        </div>
+        </section>
         <Panel panel={panel} messages={thread.shown} onOpen={setOpen} />
       </div>
       {changes.dialog}
@@ -288,25 +283,29 @@ export function ConversationView(props: Props) {
   const fetched = useChannel(c?.channel_id && !known ? c.channel_id : undefined).data
   if (conversation.isPending)
     return (
-      <div className="flex flex-col gap-3 p-4">
+      <section className="y-ibc gap-3 p-4">
         <Skeleton className="h-5 w-56" />
         <Skeleton className="h-4 w-40" />
         <Skeleton className="mt-6 h-24 w-2/3" />
-      </div>
+      </section>
     )
   const merged = mergedInto(conversation.error)
   if (merged) return <Merged from={props.id} to={merged} />
   if (!c || isGone(conversation.error))
     return (
-      <EmptyPage
-        title={<Trans>This conversation is not available</Trans>}
-        text={errorText(conversation.error ?? new ApiError(404))}
-        action={
-          <LinkButton variant="outline" to={props.back ?? "/inbox"}>
-            <Trans>Back to the list</Trans>
-          </LinkButton>
-        }
-      />
+      <section className="y-ibc">
+        <div className="y-ibempty">
+          <EmptyPage
+            title={<Trans>This conversation is not available</Trans>}
+            text={errorText(conversation.error ?? new ApiError(404))}
+            action={
+              <LinkButton variant="outline" to={props.back ?? "/inbox"}>
+                <Trans>Back to the list</Trans>
+              </LinkButton>
+            }
+          />
+        </div>
+      </section>
     )
   return <Loaded {...props} c={c} contact={contact.data} channel={known ?? fetched} />
 }

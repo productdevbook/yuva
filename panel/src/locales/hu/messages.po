@@ -1961,15 +1961,10 @@ msgstr "{who} a csapatodhoz rendelte {contact} beszélgetését"
 msgid "{who} closed “{title}”"
 msgstr "{who} lezárta: „{title}”"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} is itt van"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} nézi"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} válaszol"
@@ -6894,6 +6889,7 @@ msgstr "Folytatás az újabb levelekkel"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "Új viták"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Új e-mail"
@@ -14309,10 +14306,6 @@ msgstr "Következő tömeges levél"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Következő ellenőrzés: {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "Következő beszélgetés"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "Előnézeti szöveg"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "Előző tömeges levél"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "Előző beszélgetés"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"

@@ -3,7 +3,7 @@ import { ListFilterIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 
 import { MenuButton } from "@/components/MenuButton"
-import { InputGroupButton } from "@/components/ui/input-group"
+import { Button } from "@/components/ui/button"
 import type { InboxAddress } from "@/features/inbox/address"
 import type { Choice } from "@/features/inbox/filters/useChoices"
 import { lazy } from "@/lib/lazy"
@@ -24,9 +24,15 @@ export function FilterMenu({ address, button }: { address: InboxAddress; button?
         className="w-52"
         button={
           button ?? (
-            <InputGroupButton variant={address.narrowed ? "secondary" : "ghost"} size="icon-xs" aria-label={t`Filter`}>
-              <ListFilterIcon />
-            </InputGroupButton>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={t`Filter`}
+              aria-pressed={address.narrowed}
+              className="-me-2"
+            >
+              <ListFilterIcon aria-hidden className="y-i" size={16} />
+            </Button>
           )
         }
       >

@@ -1961,15 +1961,10 @@ msgstr "{who} osoitti yhteystiedon {contact} keskustelun tiimillesi"
 msgid "{who} closed “{title}”"
 msgstr "{who} sulki ”{title}”"
 
-#: src/features/conversation/header/TopBar.tsx
-msgid "{who} is here too"
-msgstr "{who} on myös täällä"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} katsoo"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} vastaa"
@@ -6894,6 +6889,7 @@ msgstr "Jatka uudemmalla postilla"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/ConversationView.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
@@ -14095,6 +14091,7 @@ msgstr "Uudet keskustelut"
 
 #: src/app/NewItems.tsx
 #: src/app/ShortcutSheet.tsx
+#: src/features/inbox/InboxPage.tsx
 #: src/features/inbox/ListHead.tsx
 msgid "New e-mail"
 msgstr "Uusi sähköposti"
@@ -14309,10 +14306,6 @@ msgstr "Seuraava joukkolähetys"
 #: src/features/public/OwnDomain.tsx
 msgid "Next check {next}."
 msgstr "Seuraava tarkistus {next}."
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Next conversation"
-msgstr "Seuraava keskustelu"
 
 #: src/features/contact/merge/MergeResult.tsx
 msgid "Next duplicates"
@@ -17956,10 +17949,6 @@ msgstr "Esikatseluteksti"
 #: src/features/broadcasts/BroadcastNav.tsx
 msgid "Previous broadcast"
 msgstr "Edellinen joukkolähetys"
-
-#: src/features/conversation/header/TopBar.tsx
-msgid "Previous conversation"
-msgstr "Edellinen keskustelu"
 
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"
