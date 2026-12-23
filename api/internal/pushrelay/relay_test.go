@@ -555,6 +555,69 @@ func TestLimits(t *testing.T) {
 	})
 }
 
+func TestLogNamesServers(t *testing.T) {
+	rt := newRelayTest(t, nil)
+	expect := func(want ...map[string]any) {
+		t.Helper()
+		var got []map[string]any
+		for line := range strings.Lines(rt.logs.String()) {
+			var entry map[string]any
+			if err := json.Unmarshal([]byte(line), &entry); err != nil {
+				t.Fatal(err)
+			}
+			delete(entry, "time")
+			got = append(got, entry)
+		}
+		rt.logs.Reset()
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("logged %v, want %v", got, want)
+		}
+	}
+	given := func(id string) map[string]any {
+		return map[string]any{"level": "INFO", "msg": "relay key given out", "server_id": id}
+	}
+	reached := func(id, limit string) map[string]any {
+		return map[string]any{"level": "WARN", "msg": "push limit reached", "server_id": id, "limit": limit}
+	}
+	send := func(key, body string, times int) {
+		for range times {
+			rt.do("/v1/push", key, body, nil)
+		}
+	}
+
+	var ids, keys []string
+	for range 6 {
+		id, key := rt.server()
+		ids, keys = append(ids, id), append(keys, key)
+		expect(given(id))
+	}
+
+	send(keys[0], push(nil), 60)
+	expect()
+	send(keys[0], push(nil), 5)
+	expect(reached(ids[0], "device per server"))
+	send(keys[0], "{", 600)
+	expect()
+	rt.now = rt.now.Add(time.Minute)
+	send(keys[0], "{", 605)
+	expect(reached(ids[0], "server per minute"))
+
+	for _, key := range keys[1:5] {
+		send(key, push(nil), 60)
+	}
+	expect()
+	send(keys[5], push(nil), 5)
+	expect(reached(ids[5], "device from all servers"))
+
+	server := uuid.MustParse(ids[5])
+	rt.now = rt.now.Add(time.Minute)
+	for range 100_000 {
+		rt.relay.serverDay.count(string(server[:]), rt.now)
+	}
+	send(keys[5], push(nil), 5)
+	expect(reached(ids[5], "server per day"))
+}
+
 func TestLogsHoldNoPayloadOrToken(t *testing.T) {
 	rt := newRelayTest(t, nil)
 	_, key := rt.server()
@@ -578,7 +641,7 @@ func TestLogsHoldNoPayloadOrToken(t *testing.T) {
 	if !strings.Contains(logs, "APNs answered 503 ServiceUnavailable") || strings.Count(logs, "push not accepted") < len(tokens) {
 		t.Fatalf("failures are not logged:\n%s", logs)
 	}
-	for _, secret := range append(tokens, testPayload, testDevice, key, "conversation-1", "fcm-access") {
+	for _, secret := range append(tokens, testPayload, testDevice, key, "conversation-1", "fcm-access", "192.0.2.1") {
 		if strings.Contains(logs, secret) {
 			t.Errorf("the log holds %q:\n%s", secret, logs)
 		}

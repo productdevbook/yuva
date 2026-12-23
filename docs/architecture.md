@@ -3154,8 +3154,9 @@ and device token, 240 a minute per device token from all servers, so one server 
 windows instead of refusing everyone. An iOS push is refused unless `app_id` is the relay's bundle id; for
 Android, Firebase says whether the token is of its project. APNs' `BadDeviceToken` and
 `DeviceTokenNotForTopic` count as `410 token_gone` only once a push has succeeded in that environment since the
-start, as before that the relay's own settings may be wrong. The log has the server id and APNs' or FCM's
-reason, never a token, payload or key. Contract and errors: `docs/member-apps.md`.
+start, as before that the relay's own settings may be wrong. The log has the server id when a key is
+given out, when a server runs into a limit (which one, at most one line a minute for each server) and, with
+APNs' or FCM's reason, when a push fails; never an address, token, device id, payload or key. Contract and errors: `docs/member-apps.md`.
 
 ### Slack (M32)
 

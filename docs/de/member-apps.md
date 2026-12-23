@@ -81,8 +81,8 @@ lehnt der Server sie ab, nennt die App den Grund und zeigt den alten Wert.
 | Konto löschen | Öffnet die Kontoseite Ihres Servers im Browser; dort löschen Sie das Konto. |
 | Abmelden | Meldet diese App vom Arbeitsbereich ab. |
 
-Ihre Position ändern Sie im Panel unter **Einstellungen → Profil**. Die App kann nur sich selbst abmelden:
-**Andere Apps abmelden** öffnet diese Seite des Panels.
+Ihre Position ändern Sie im Panel unter **Einstellungen → Profil**. Ihre anderen
+angemeldeten Apps können Sie auch hier abmelden, unter **Geräte und Apps**.
 
 ## Benachrichtigungen
 
@@ -129,12 +129,14 @@ Relay, Apple und Google können sie nicht lesen: Das Telefon öffnet sie. Ein iP
 | Adresse und Relay-ID des sendenden Servers | Workspace, Posteingang oder Mitglied |
 | Größe, Zeit, Dringlichkeit und die IDs, die Geräte und ersetzbare Benachrichtigungen unterscheiden | Den Schlüssel eines Geräts |
 
-Es hat keine Datenbank und speichert nichts davon. Sein Log nennt bei einem fehlgeschlagenen Push die
-Server-ID und den Grund, nie ein Geräte-Token oder den Inhalt.
+Es hat keine Datenbank und speichert nichts davon. Sein Log nennt die ID eines Servers, wenn er
+einen Schlüssel bekommt, an eine Grenze stößt oder Apple oder Google einen Push ablehnt, nie eine Adresse, ein
+Geräte-Token oder den Inhalt.
 
 ## Ein verlorenes Telefon
 
-Melden Sie die App in einem beliebigen Browser ab (die App eines anderen Telefons kann das nicht): **Einstellungen → Profil → Angemeldete Apps → Abmelden**
+Melden Sie die App in der Yuva-App eines anderen Telefons ab, unter **Einstellungen → Geräte und Apps**, oder in
+einem beliebigen Browser: **Einstellungen → Profil → Angemeldete Apps → Abmelden**
 neben dem Telefon. Inhaber oder Admins können das auch unter **Einstellungen → Verbundene Apps** tun.
 **Überall sonst abmelden …** und das Entfernen eines Passkeys melden ebenfalls alle Ihre Apps ab.
 
@@ -227,7 +229,12 @@ ist, bekommen Yuvas eigene Apps aus den Stores von diesem Server keinen Push.
 
 ### Einen Server sperren
 
-Tragen Sie seine `server_id`, die im Log steht, in `YUVA_RELAY_BLOCKED` ein und starten Sie das Relay neu.
+Für einen Server, der zu viel sendet, steht im Log eine Zeile `push limit reached` mit seiner `server_id` und dem
+`limit`, höchstens einmal pro Minute und Server. Beim `limit` `device from all servers` können andere Server die
+Ursache sein. Ein Server, der unter den Grenzen bleibt, erscheint nur, wenn er seinen Schlüssel bekommt
+(`relay key given out`) und wenn Apple oder Google einen Push ablehnt.
+
+Tragen Sie die `server_id` in `YUVA_RELAY_BLOCKED` ein und starten Sie das Relay neu.
 
 ## Die App selbst bauen
 

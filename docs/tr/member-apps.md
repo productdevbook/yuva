@@ -80,8 +80,8 @@ uygulama nedenini söyler ve eski değeri gösterir.
 | Hesabı sil | Sunucunuzun hesap sayfasını tarayıcıda açar; hesabı orada silersiniz. |
 | Çıkış yap | Bu uygulamanın o çalışma alanındaki oturumunu kapatır. |
 
-Unvanınız panelde, **Ayarlar → Profil** altında değiştirilir. Uygulama yalnızca kendi oturumunu kapatabilir:
-**Diğer uygulamalardan çıkış yap**, panelin o sayfasını açar.
+Unvanınız panelde, **Ayarlar → Profil** altında değiştirilir. Oturum açılmış diğer
+uygulamalarınızdan da buradan, **Cihazlar ve uygulamalar** altından çıkış yapabilirsiniz.
 
 ## Bildirimler
 
@@ -127,12 +127,14 @@ gösterir.
 | Gönderen sunucunun adresi ve aktarıcıdaki kimliği | Çalışma alanı, gelen kutusu ya da üye |
 | Boyut, zaman, öncelik ve cihazlarla yerine yenisi geçebilen bildirimleri ayıran kimlikler | Bir cihazın anahtarı |
 
-Veritabanı yoktur ve bunların hiçbirini saklamaz. Günlüğü, başarısız bir bildirimin sunucu kimliğini ve
-nedenini yazar; cihaz token'ını ya da içeriği asla yazmaz.
+Veritabanı yoktur ve bunların hiçbirini saklamaz. Günlüğü bir sunucunun kimliğini anahtar
+aldığında, bir sınıra takıldığında ya da bildirimini Apple veya Google reddettiğinde yazar; adresi, cihaz
+token'ını ya da içeriği asla yazmaz.
 
 ## Kaybolan telefon
 
-Uygulamanın oturumunu herhangi bir tarayıcıdan kapatın (başka bir telefondaki uygulama bunu yapamaz): **Ayarlar → Profil → Oturum açılmış uygulamalar**
+Uygulamanın oturumunu başka bir telefondaki Yuva uygulamasından, **Ayarlar → Cihazlar ve uygulamalar** altından
+ya da herhangi bir tarayıcıdan kapatın: **Ayarlar → Profil → Oturum açılmış uygulamalar**
 altında telefonun yanındaki **Çıkış yap**. Sahip ya da yönetici bunu **Ayarlar → Bağlı uygulamalar** altından
 da yapabilir. **Diğer her yerde oturumu kapat…** ve bir geçiş anahtarını kaldırmak da tüm uygulamalarınızın
 oturumunu kapatır.
@@ -226,7 +228,12 @@ kullandığı sürece mağazalardaki Yuva uygulamalarına o sunucudan bildirim g
 
 ### Bir sunucuyu engelleme
 
-Günlükte görünen `server_id` değerini `YUVA_RELAY_BLOCKED` içine ekleyin ve aktarıcıyı yeniden başlatın.
+Çok fazla gönderen bir sunucu için günlükte `server_id` ve `limit` değerleriyle bir `push limit reached` satırı
+bulunur; her sunucu için en çok dakikada bir. `limit` değeri `device from all servers` ise nedeni başka sunucular
+olabilir. Sınırların altında kalan bir sunucu yalnızca anahtarını aldığında (`relay key given out`) ve Apple ya da
+Google bir bildirimi reddettiğinde görünür.
+
+`server_id` değerini `YUVA_RELAY_BLOCKED` içine ekleyin ve aktarıcıyı yeniden başlatın.
 
 ## Uygulamayı kendiniz derleyin
 

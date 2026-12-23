@@ -59,6 +59,7 @@ type Relay struct {
 	serverDay     windows
 	serverDevices windows
 	devices       windows
+	limitLog      windows
 
 	production atomic.Bool
 	sandbox    atomic.Bool
@@ -68,10 +69,11 @@ func New(d Deps) *Relay {
 	r := &Relay{
 		cfg: d.Config, log: d.Log, push: d.Push, now: d.Now, blocked: map[uuid.UUID]bool{},
 		addresses:     windows{lim: limitServersPerAddress},
-		serverMinute:  windows{lim: limitServerMinute},
-		serverDay:     windows{lim: limitServerDay},
-		serverDevices: windows{lim: limitDevicePerServer},
-		devices:       windows{lim: limitDevice},
+		serverMinute:  windows{name: "server per minute", lim: limitServerMinute},
+		serverDay:     windows{name: "server per day", lim: limitServerDay},
+		serverDevices: windows{name: "device per server", lim: limitDevicePerServer},
+		devices:       windows{name: "device from all servers", lim: limitDevice},
+		limitLog:      windows{lim: limitLimitLog},
 	}
 	if r.now == nil {
 		r.now = time.Now
@@ -163,11 +165,12 @@ func withoutPort(v string) string {
 }
 
 func (r *Relay) createServer(w http.ResponseWriter, req *http.Request) {
-	if wait := r.limits.take(r.now(), check{r.addressKey(req), &r.addresses}); wait > 0 {
+	if wait, _ := r.limits.take(r.now(), check{r.addressKey(req), &r.addresses}); wait > 0 {
 		rateLimited(w, wait)
 		return
 	}
 	id := uuid.NewV4().String()
+	r.log.InfoContext(req.Context(), "relay key given out", slog.String("server_id", id))
 	writeJSON(w, http.StatusCreated, map[string]string{"server_id": id, "key": keyPrefix + id + "." + r.sign(id)})
 }
 
@@ -219,8 +222,7 @@ func (r *Relay) send(w http.ResponseWriter, req *http.Request) {
 		writeProblem(w, http.StatusForbidden, "server_blocked", "this server is blocked")
 		return
 	}
-	if wait := r.limits.take(r.now(), check{string(server[:]), &r.serverMinute}, check{string(server[:]), &r.serverDay}); wait > 0 {
-		rateLimited(w, wait)
+	if r.limited(w, req, server, check{string(server[:]), &r.serverMinute}, check{string(server[:]), &r.serverDay}) {
 		return
 	}
 	var p pushRequest
@@ -245,11 +247,24 @@ func (r *Relay) send(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 	device := sha256.Sum256([]byte(p.Token))
-	if wait := r.limits.take(r.now(), check{string(server[:]) + string(device[:]), &r.serverDevices}, check{string(device[:]), &r.devices}); wait > 0 {
-		rateLimited(w, wait)
+	if r.limited(w, req, server, check{string(server[:]) + string(device[:]), &r.serverDevices}, check{string(device[:]), &r.devices}) {
 		return
 	}
 	r.answer(w, req, server, p, r.deliver(req.Context(), server, p))
+}
+
+// limited counts the push, or refuses it and logs the server at most once a minute.
+func (r *Relay) limited(w http.ResponseWriter, req *http.Request, server uuid.UUID, checks ...check) bool {
+	now := r.now()
+	wait, full := r.limits.take(now, checks...)
+	if full == nil {
+		return false
+	}
+	if logged, _ := r.limits.take(now, check{string(server[:]), &r.limitLog}); logged == 0 {
+		r.log.WarnContext(req.Context(), "push limit reached", slog.String("server_id", server.String()), slog.String("limit", full.name))
+	}
+	rateLimited(w, wait)
+	return true
 }
 
 func payloadTooLarge(w http.ResponseWriter) {
