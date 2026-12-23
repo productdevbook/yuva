@@ -191,6 +191,31 @@ kubectl -n yuva exec deploy/yuva -c yuva -- \
 
 Migrationen laufen vor jedem Pod-Start in einem Init-Container. Anhänge liegen standardmäßig auf einem Volume, das nur ein Replikat erlaubt; für mehrere Replikate nutzen Sie S3 (`storage.driver: s3` und die `YUVA_S3_*`-[Einstellungen](configuration.md)). Setzt Ihr Load Balancer Sticky-Session-Cookies, stellen Sie `service.analytics.separateService: true` ein, damit das Analytics-Skript und sein Endpunkt nie eines bekommen. Alle Werte stehen in der [README](https://github.com/productdevbook/yuva/blob/main/deploy/helm/yuva/README.md) des Charts.
 
+## Postgres bei Neon
+
+[Neon](https://neon.com) betreibt Postgres für Sie, ob mit Compose oder Kubernetes.
+
+1. Legen Sie ein Neon-Projekt mit Postgres 16 oder neuer an, in der Region, die Ihrem Yuva-Server am
+   nächsten ist. Jede Abfrage legt diese Strecke zurück.
+2. Öffnen Sie im Projekt **Connect**, schalten Sie **Connection pooling** aus und kopieren Sie die
+   Verbindungs-URL. Der Hostname darf kein `-pooler` enthalten: Yuva nutzt `LISTEN` für
+   Live-Aktualisierungen und Sitzungssperren, die die gepoolte Verbindung nicht unterstützt. Yuva würde
+   damit starten, aber Live-Aktualisierungen würden nicht funktionieren.
+3. Mit Compose löschen Sie aus `compose.yaml` den Dienst `db`, das Volume `db`, `depends_on` und die
+   Zeile `YUVA_DATABASE_URL` unter `environment`. Ersetzen Sie in `.env` `POSTGRES_PASSWORD` durch:
+
+   ```sh
+   YUVA_DATABASE_URL=postgresql://<user>:<password>@ep-example-123456.eu-central-1.aws.neon.tech/neondb?sslmode=require
+   ```
+
+   Auf Kubernetes verwenden Sie die URL als `YUVA_DATABASE_URL` im [Secret](#1-secret-anlegen).
+4. Starten Sie Yuva wie oben. Der erste Start legt die Tabellen und die Erweiterung `pg_trgm` an; ist die
+   Datenbank weit entfernt, kann das einige Minuten dauern.
+
+Yuva hält eine Verbindung offen und prüft ständig auf Aufgaben, daher skaliert die Datenbank nicht auf null.
+Wählen Sie einen Tarif, dessen Compute-Stunden für den ganzen Monat reichen; der Free-Tarif genügt, um Yuva
+auszuprobieren.
+
 ## Referenz
 
 ### Voraussetzungen

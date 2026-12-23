@@ -189,6 +189,29 @@ kubectl -n yuva exec deploy/yuva -c yuva -- \
 
 Migrations run in an init container before each pod starts. Attachments are kept on a volume by default, which allows one replica only; for several replicas use S3 (`storage.driver: s3` and the `YUVA_S3_*` [settings](configuration.md#attachments-and-storage)). If your load balancer sets sticky-session cookies, set `service.analytics.separateService: true` so the analytics script and endpoint never get one. All values are in the chart's [README](https://github.com/productdevbook/yuva/blob/main/deploy/helm/yuva/README.md).
 
+## Postgres on Neon
+
+[Neon](https://neon.com) runs the Postgres for you, for Compose or Kubernetes.
+
+1. Create a Neon project with Postgres 16 or newer, in the region closest to your Yuva server. Every
+   query crosses that distance.
+2. In the project, open **Connect**, turn **Connection pooling** off and copy the connection string. Its
+   host name must not contain `-pooler`: Yuva uses `LISTEN` for live updates and session locks, which
+   the pooled connection does not support. Yuva would start on it, but live updates would not work.
+3. With Compose, delete the `db` service, the `db` volume and `depends_on` from `compose.yaml`, and the
+   `YUVA_DATABASE_URL` line under `environment`. In `.env`, replace `POSTGRES_PASSWORD` with:
+
+   ```sh
+   YUVA_DATABASE_URL=postgresql://<user>:<password>@ep-example-123456.eu-central-1.aws.neon.tech/neondb?sslmode=require
+   ```
+
+   On Kubernetes, use the string as `YUVA_DATABASE_URL` in the [Secret](#1-create-the-secret).
+4. Start Yuva as above. The first start creates the tables and the `pg_trgm` extension; far from the
+   database it can take a few minutes.
+
+Yuva keeps a connection open and checks for jobs all the time, so the database does not scale to zero.
+Choose a plan whose compute hours cover the whole month; the Free plan is enough to try Yuva.
+
 ## Reference
 
 ### Requirements
