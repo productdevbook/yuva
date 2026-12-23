@@ -132,7 +132,7 @@ export function TopBar({
     keys
   )
   return (
-    <div className="z-10 flex min-h-16 shrink-0 flex-wrap items-center gap-2 border-b bg-ground py-2 ps-6 pe-4 max-sm:sticky max-sm:top-0 max-sm:min-h-14 max-sm:flex-nowrap max-sm:px-2">
+    <div className="z-10 flex min-h-16 shrink-0 flex-wrap items-center gap-2 border-b bg-ground py-2 ps-6 pe-4 max-sm:sticky max-sm:top-0 max-sm:min-h-14 max-sm:flex-nowrap max-sm:px-2 max-sm:pt-[max(0.5rem,env(safe-area-inset-top))]">
       {back && (
         <LinkButton
           variant="ghost"

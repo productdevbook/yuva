@@ -278,7 +278,7 @@ function Merged({ from, to }: { from: string; to: string }) {
 }
 
 export function ConversationView(props: Props) {
-  usePhoneFrame({ tabBar: false })
+  usePhoneFrame({ header: false, tabBar: false })
   const errorText = useErrorText()
   const conversation = useConversation(props.id)
   const c = conversation.data
