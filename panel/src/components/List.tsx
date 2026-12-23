@@ -388,11 +388,24 @@ export function ListTable<R>({
                     )}
                   </div>
                 )}
-                {columns.map((c) => (
-                  <div key={c.key} role="cell" className={cellLook(c as ListColumn<unknown>, phone, !!selection)}>
-                    {c.main && to ? <RowLink to={to(row)}>{c.cell(row)}</RowLink> : c.cell(row)}
-                  </div>
-                ))}
+                {columns.map((c) => {
+                  const value = c.cell(row)
+                  const labelled = phone && !c.main && !c.end && !!c.head && value != null && value !== false
+                  return (
+                    <div key={c.key} role="cell" className={cellLook(c as ListColumn<unknown>, phone, !!selection)}>
+                      {c.main && to ? (
+                        <RowLink to={to(row)}>{value}</RowLink>
+                      ) : labelled ? (
+                        <span className="flex min-w-0 items-baseline gap-1.5">
+                          <span className="shrink-0">{c.head}</span>
+                          <span className="min-w-0 truncate text-ink">{value}</span>
+                        </span>
+                      ) : (
+                        value
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             )
           })}
