@@ -110,7 +110,7 @@ export function InboxPage() {
           : ConversationList
   return (
     <div className="y-mn y-full flex min-h-0 flex-1 flex-col" data-page="Inbox">
-      <div className={cn("y-ibx min-h-0 flex-1 sm:h-auto", opened && "y-reading")}>
+      <div className={cn("y-ibx min-h-0 flex-1 sm:h-auto sm:grid-rows-[minmax(0,1fr)]", opened && "y-reading")}>
         <section aria-label={t`Conversations`} className="y-ibl @container max-sm:pb-28">
           <div className="flex flex-col gap-2 px-4 pt-3 empty:hidden">
             <AwayNotices address={address} />

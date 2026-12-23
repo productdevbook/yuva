@@ -115,7 +115,7 @@ export function TopBar({
     keys
   )
   return (
-    <div className="y-ibh z-10 shrink-0 bg-(--z) max-sm:top-0 max-sm:flex-nowrap max-sm:pt-[max(0.5rem,env(safe-area-inset-top))]">
+    <div className="y-ibh z-10 shrink-0 bg-(--z) max-sm:top-0 max-sm:pt-[max(0.5rem,env(safe-area-inset-top))]">
       {back && (
         <LinkButton
           variant="ghost"
@@ -127,11 +127,15 @@ export function TopBar({
           <ArrowLeftIcon aria-hidden className="y-i rtl:rotate-180" size={16} />
         </LinkButton>
       )}
-      <div className="y-col y-grow min-w-0">
+      <div className="y-col y-grow min-w-0 max-sm:basis-[calc(100%-52px)]">
         <Title title={title} />
         <Subline waiting={waiting} />
       </div>
-      <div role="toolbar" aria-label={t`Conversation actions`} className="y-row shrink-0">
+      <div
+        role="toolbar"
+        aria-label={t`Conversation actions`}
+        className="y-row shrink-0 max-sm:w-full max-sm:justify-end"
+      >
         {editable && (
           <>
             {(takers.any || c.assignee_id !== me) && (

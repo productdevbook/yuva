@@ -186,7 +186,7 @@ function Loaded({
   return (
     <CurrentContext value={current}>
       <div className="contents" data-conversation-id={c.id}>
-        <section aria-label={t`Conversation`} className="y-ibc relative" {...drop.props}>
+        <section aria-label={t`Conversation`} className="y-ibc relative max-sm:min-h-svh" {...drop.props}>
           <TopBar
             title={title}
             back={back}
