@@ -41,13 +41,13 @@ function Restore({ list }: { list: MailingList }) {
 function Name({ list, archived }: { list: MailingList; archived: boolean }) {
   const product = productOf(useProducts(), list.inbox_id)
   return (
-    <span className="flex min-w-0 items-center gap-3">
+    <div className="y-who">
       <ProductMark inbox={product?.inbox} />
-      <span className="flex min-w-0 flex-col">
-        <span className="flex min-w-0 items-center gap-2">
-          <span dir="auto" className="truncate font-medium">
+      <span className="y-col">
+        <span className="y-row">
+          <b dir="auto" className="y-b5 y-el">
             {list.name}
-          </span>
+          </b>
           {!list.sender_ready && !archived && (
             <Pill tone="warn">
               <TriangleAlertIcon aria-hidden />
@@ -55,13 +55,9 @@ function Name({ list, archived }: { list: MailingList; archived: boolean }) {
             </Pill>
           )}
         </span>
-        {list.description && (
-          <span dir="auto" className="truncate text-[13px] text-ink-quiet">
-            {list.description}
-          </span>
-        )}
+        {list.description && <small dir="auto">{list.description}</small>}
       </span>
-    </span>
+    </div>
   )
 }
 
@@ -97,7 +93,7 @@ export function ListsTable({
       sort: sort?.("subscribed"),
       num: true,
       end: true,
-      cell: (l) => <span className="font-semibold">{num(l.counts.subscribed)}</span>,
+      cell: (l) => <b className="y-b6">{num(l.counts.subscribed)}</b>,
     },
     ...(archived
       ? []
