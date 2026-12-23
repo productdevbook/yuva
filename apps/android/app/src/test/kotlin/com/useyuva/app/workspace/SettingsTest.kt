@@ -306,7 +306,7 @@ class SettingsTest {
 
     @Test
     fun theAccountIsDeletedOnTheServersPage() = test {
-        assertEquals("https://support.example.com/account", settings.accountPage.toString())
+        assertEquals("https://support.example.com/account?tab=settings", settings.accountPage.toString())
     }
 
     // Signatures

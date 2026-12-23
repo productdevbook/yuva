@@ -292,5 +292,5 @@ final class MemberSettings {
 
     // MARK: On the server's pages
 
-    var accountPage: URL { workspace.account.server.endpoint("/account") }
+    var accountPage: URL { workspace.account.server.endpoint("/account", query: ["tab": "settings"]) }
 }

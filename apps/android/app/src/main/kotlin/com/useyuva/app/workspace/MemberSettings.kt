@@ -220,7 +220,7 @@ class MemberSettings(private val workspace: Workspace) {
 
     // On the server's pages
 
-    val accountPage: HttpUrl get() = workspace.account.server.endpoint("/account")
+    val accountPage: HttpUrl get() = workspace.account.server.endpoint("/account", mapOf("tab" to "settings"))
 
     companion object {
         const val LONGEST_NAME = 200
