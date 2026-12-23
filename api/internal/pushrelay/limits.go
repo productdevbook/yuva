@@ -18,6 +18,7 @@ var (
 	limitServerDay         = limit{100_000, 24 * time.Hour}
 	limitDevicePerServer   = limit{60, time.Minute}
 	limitDevice            = limit{240, time.Minute}
+	limitLimitLog          = limit{1, time.Minute}
 )
 
 type window struct {
@@ -29,6 +30,7 @@ type window struct {
 // full, ended ones go and then any other: a flood of keys may give a caller a fresh window, never
 // lock everyone out.
 type windows struct {
+	name  string
 	lim   limit
 	m     map[string]*window
 	swept time.Time
@@ -83,19 +85,24 @@ type check struct {
 }
 
 // take counts one request against every window, or against none and says how long until the full
-// ones end.
-func (l *limiter) take(now time.Time, checks ...check) time.Duration {
+// ones end and the first of them.
+func (l *limiter) take(now time.Time, checks ...check) (time.Duration, *windows) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	var wait time.Duration
+	var full *windows
 	for _, c := range checks {
-		wait = max(wait, c.in.wait(c.key, now))
+		w := c.in.wait(c.key, now)
+		if w > 0 && full == nil {
+			full = c.in
+		}
+		wait = max(wait, w)
 	}
-	if wait > 0 {
-		return wait
+	if full != nil {
+		return wait, full
 	}
 	for _, c := range checks {
 		c.in.count(c.key, now)
 	}
-	return 0
+	return 0, nil
 }

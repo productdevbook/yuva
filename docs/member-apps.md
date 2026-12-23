@@ -77,8 +77,8 @@ the app says why and shows the old value.
 | Delete account | Opens your server's account page in the browser, where you delete the account. |
 | Sign out | Signs this app out of the workspace. |
 
-Your job title is changed in the panel, under **Settings → Profile**. The app can sign out only itself:
-**Sign out other apps** opens that page of the panel.
+Your job title is changed in the panel, under **Settings → Profile**. Your other signed-in apps can be signed
+out here too, under **Devices and apps**.
 
 ## Notifications
 
@@ -124,13 +124,13 @@ text of the app.
 | The sending server's address and relay id | The workspace, the inbox or the member |
 | The size, the time, the urgency, and the ids that tell devices and replaceable notifications apart | The key of a device |
 
-It has no database and stores none of this. Its log names the server id and the reason of a failed push,
-never a device token or a payload.
+It has no database and stores none of this. Its log names a server's id when it gets a key, runs into
+a limit or has a push refused by Apple or Google, never an address, a device token or a payload.
 
 ## A lost phone
 
-Sign the app out from any browser (another phone's app cannot do it for you): **Settings → Profile → Signed-in apps → Sign out** next to the phone. An
-owner or admin can also end it under **Settings → Connected apps**. **Sign out everywhere else** and removing a
+Sign the app out from the Yuva app on another phone, under **Settings → Devices and apps**, or from any
+browser: **Settings → Profile → Signed-in apps → Sign out** next to the phone. An owner or admin can also end it under **Settings → Connected apps**. **Sign out everywhere else** and removing a
 passkey sign all your apps out too.
 
 | When | What happens |
@@ -223,7 +223,12 @@ the stores get no push from that server while it uses yours.
 
 ### Block a server
 
-Add its `server_id`, which the log shows, to `YUVA_RELAY_BLOCKED` and restart the relay.
+The log has a line `push limit reached` for a server that sends too much, with its `server_id` and the `limit`,
+at most once a minute for each server. With the limit `device from all servers` others may have caused it.
+A server that stays under the limits appears only when it gets its key (`relay key given out`) and when Apple
+or Google refuse a push.
+
+Add the `server_id` to `YUVA_RELAY_BLOCKED` and restart the relay.
 
 ## Build the app yourself
 
