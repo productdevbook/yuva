@@ -10826,10 +10826,6 @@ msgstr "আইডিয়া"
 msgid "Identified"
 msgstr "কারণ চিহ্নিত হয়েছে"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "আইডেন্টিটি প্রোভাইডার: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "আইডেন্টিটি সিক্রেট"

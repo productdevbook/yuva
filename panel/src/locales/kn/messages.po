@@ -10826,10 +10826,6 @@ msgstr "ಐಡಿಯಾಗಳು"
 msgid "Identified"
 msgstr "ಕಾರಣ ಗುರುತಿಸಲಾಗಿದೆ"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ಗುರುತಿನ ಪೂರೈಕೆದಾರ: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "ಐಡೆಂಟಿಟಿ ಸೀಕ್ರೆಟ್"

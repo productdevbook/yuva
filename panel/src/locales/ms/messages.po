@@ -10826,10 +10826,6 @@ msgstr "Idea"
 msgid "Identified"
 msgstr "Dikenal pasti"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Penyedia identiti: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Rahsia identiti"

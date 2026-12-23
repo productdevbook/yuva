@@ -10826,10 +10826,6 @@ msgstr "Ý tưởng"
 msgid "Identified"
 msgstr "Đã xác định"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Nhà cung cấp danh tính: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Identity secret"

@@ -10826,10 +10826,6 @@ msgstr "Idées"
 msgid "Identified"
 msgstr "Identifié"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Fournisseur d’identité : {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Secret d’identité"

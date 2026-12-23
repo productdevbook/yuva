@@ -10826,10 +10826,6 @@ msgstr "想法"
 msgid "Identified"
 msgstr "已確認"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "身份提供商：{provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "身份金鑰"

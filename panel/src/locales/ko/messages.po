@@ -10826,10 +10826,6 @@ msgstr "아이디어"
 msgid "Identified"
 msgstr "원인 파악됨"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ID 제공업체: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "ID 시크릿"

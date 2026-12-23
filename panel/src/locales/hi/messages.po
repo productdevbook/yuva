@@ -10826,10 +10826,6 @@ msgstr "आइडिया"
 msgid "Identified"
 msgstr "कारण पहचाना गया"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "पहचान प्रदाता: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "आइडेंटिटी सीक्रेट"

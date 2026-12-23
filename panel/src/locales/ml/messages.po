@@ -10826,10 +10826,6 @@ msgstr "ആശയങ്ങൾ"
 msgid "Identified"
 msgstr "കാരണം തിരിച്ചറിഞ്ഞു"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ഐഡന്റിറ്റി ദാതാവ്: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "ഐഡന്റിറ്റി സീക്രട്ട്"

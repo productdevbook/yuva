@@ -10826,10 +10826,6 @@ msgstr "Nápady"
 msgid "Identified"
 msgstr "Identifikováno"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Poskytovatel identity: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Tajný klíč identity"

@@ -10826,10 +10826,6 @@ msgstr "ఆలోచనలు"
 msgid "Identified"
 msgstr "గుర్తించబడింది"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ఐడెంటిటీ ప్రొవైడర్: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "ఐడెంటిటీ సీక్రెట్"

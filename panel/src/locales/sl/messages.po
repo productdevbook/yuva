@@ -10826,10 +10826,6 @@ msgstr "Ideje"
 msgid "Identified"
 msgstr "Ugotovljeno"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Ponudnik identitete: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Skrivnost identitete"

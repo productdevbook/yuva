@@ -10826,10 +10826,6 @@ msgstr "ਵਿਚਾਰ"
 msgid "Identified"
 msgstr "ਕਾਰਨ ਪਛਾਣਿਆ ਗਿਆ"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ਪਛਾਣ ਪ੍ਰਦਾਤਾ: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "ਆਈਡੈਂਟਿਟੀ ਸੀਕ੍ਰੇਟ"

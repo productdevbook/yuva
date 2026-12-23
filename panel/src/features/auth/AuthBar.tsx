@@ -18,9 +18,9 @@ export function AuthBar({ context }: { context?: React.ReactNode }) {
   useTheme()
   const dark = isDark()
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 px-4">
-      {context && <span className="min-w-0 truncate text-[13px] text-ink-quiet">{context}</span>}
-      <div className="ms-auto flex shrink-0 items-center gap-1">
+    <header className="y-top y-row">
+      {context && <span className="y-el y-s13 y-q">{context}</span>}
+      <div className="y-row gap-1">
         <MenuButton
           align="end"
           className="max-h-80 w-48 overflow-y-auto"

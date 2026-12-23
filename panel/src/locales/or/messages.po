@@ -10826,10 +10826,6 @@ msgstr "ଧାରଣାଗୁଡ଼ିକ"
 msgid "Identified"
 msgstr "କାରଣ ଚିହ୍ନଟ ହେଲା"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ଆଇଡେଣ୍ଟିଟି ପ୍ରଦାତା: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "ଆଇଡେଣ୍ଟିଟି ସିକ୍ରେଟ୍"

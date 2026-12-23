@@ -10826,10 +10826,6 @@ msgstr "யோசனைகள்"
 msgid "Identified"
 msgstr "கண்டறியப்பட்டது"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "அடையாள வழங்குநர்: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "அடையாள ரகசியம்"

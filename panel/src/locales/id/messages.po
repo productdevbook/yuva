@@ -10826,10 +10826,6 @@ msgstr "Ide"
 msgid "Identified"
 msgstr "Teridentifikasi"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Penyedia identitas: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Rahasia identitas"

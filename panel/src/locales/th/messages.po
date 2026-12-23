@@ -10826,10 +10826,6 @@ msgstr "ไอเดีย"
 msgid "Identified"
 msgstr "ระบุสาเหตุแล้ว"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ผู้ให้บริการยืนยันตัวตน: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Identity secret"
