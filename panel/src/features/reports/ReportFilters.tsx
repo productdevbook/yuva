@@ -36,7 +36,7 @@ export function ReportPeriodPicker({ period }: { period: ReportPeriod }) {
   const quick = (QUICK as readonly string[]).includes(preset)
   const others = PRESETS.filter((p) => p !== "custom" && !(QUICK as readonly string[]).includes(p))
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex min-w-0 flex-wrap items-center gap-1 max-sm:flex-1 max-sm:basis-0">
       <Seg
         label={t`Period`}
         value={quick ? preset : ""}

@@ -195,12 +195,14 @@ function Head<R>({ columns, selection }: { columns: ListColumn<R>[]; selection?:
     <div role="row" className="y-tr y-hd" style={{ "--cols": template(columns, !!selection) } as React.CSSProperties}>
       {selection && (
         <div role="columnheader" className="y-c y-ck">
-          <Checkbox
-            aria-label={t`Select all shown`}
-            checked={selection.all}
-            indeterminate={selection.count > 0 && !selection.all}
-            onCheckedChange={() => selection.toggleAll()}
-          />
+          <label className="y-cbw">
+            <Checkbox
+              aria-label={t`Select all shown`}
+              checked={selection.all}
+              indeterminate={selection.count > 0 && !selection.all}
+              onCheckedChange={() => selection.toggleAll()}
+            />
+          </label>
         </div>
       )}
       {columns.map((c) => (
@@ -235,7 +237,7 @@ function Head<R>({ columns, selection }: { columns: ListColumn<R>[]; selection?:
 }
 
 function template<R>(columns: ListColumn<R>[], selectable: boolean) {
-  return [...(selectable ? ["20px"] : []), ...columns.map((c) => c.width)].join(" ")
+  return [...(selectable ? ["44px"] : []), ...columns.map((c) => c.width)].join(" ")
 }
 
 export function ListBulk({
@@ -254,12 +256,14 @@ export function ListBulk({
   const all = total !== undefined ? i18n.number(total) : undefined
   return (
     <div role="row" className="y-bulk">
-      <Checkbox
-        aria-label={t`Select all shown`}
-        checked={selection.all}
-        indeterminate={selection.count > 0 && !selection.all}
-        onCheckedChange={() => selection.toggleAll()}
-      />
+      <label className="y-cbw">
+        <Checkbox
+          aria-label={t`Select all shown`}
+          checked={selection.all}
+          indeterminate={selection.count > 0 && !selection.all}
+          onCheckedChange={() => selection.toggleAll()}
+        />
+      </label>
       <span className="ms-2">
         <Trans>{n} selected</Trans>
       </span>
@@ -339,19 +343,21 @@ export function ListTable<R>({
                 {selection && (
                   <div role="cell" className="y-c y-ck relative z-1">
                     {(!selectable || selectable(row)) && (
-                      <Checkbox
-                        aria-label={t`Select ${title}`}
-                        checked={picked}
-                        onCheckedChange={(_, { event }) =>
-                          selection.toggle(id, event instanceof MouseEvent && event.shiftKey)
-                        }
-                      />
+                      <label className="y-cbw">
+                        <Checkbox
+                          aria-label={t`Select ${title}`}
+                          checked={picked}
+                          onCheckedChange={(_, { event }) =>
+                            selection.toggle(id, event instanceof MouseEvent && event.shiftKey)
+                          }
+                        />
+                      </label>
                     )}
                   </div>
                 )}
                 {columns.map((c) => {
                   const value = c.cell(row)
-                  const labelled = phone && !c.main && !c.end && !!c.head && value != null && value !== false
+                  const labelled = phone && !!c.num && !c.main && !c.end && !!c.head && value != null && value !== false
                   return (
                     <div key={c.key} role="cell" className={cellLook(c as ListColumn<unknown>, phone)}>
                       {c.main && to ? (

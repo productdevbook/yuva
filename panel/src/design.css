@@ -405,9 +405,9 @@ button.y-fig[aria-selected=true]::after { content:"";position:absolute;left:0;ri
 .y-msg.y-us { align-self:flex-end;background:var(--acz);border-color:transparent }
 .y-msg.y-note { background:var(--waz);border-color:transparent }
 .y-msg.y-note .y-mh2,.y-msg.y-note { color:var(--m) }
-.y-cmp { border-top:1px solid var(--c);padding:12px 24px 16px;background:var(--kr);position:relative }
-.y-cmp textarea { min-height:88px }
-.y-cmp.y-note textarea { background:var(--waz) }
+.y-ibc .y-cmp { border-top:1px solid var(--c);padding:12px 24px 16px;background:var(--kr);position:relative }
+.y-ibc .y-cmp textarea { min-height:88px }
+.y-ibc .y-cmp.y-note textarea { background:var(--waz) }
 .y-msg.y-note { display:block;gap:0 }
 .y-ibl .y-chips { flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none }
 .y-ibl .y-chips>* { flex:none }
@@ -432,7 +432,7 @@ button.y-fig[aria-selected=true]::after { content:"";position:absolute;left:0;ri
   .y-ibx:not(.y-reading) .y-ibc { display:none }
   .y-ibh { padding:8px 12px;position:sticky;top:56px;background:var(--z);z-index:5 }
   .y-tline { padding:16px }
-  .y-cmp { padding:12px 16px 16px }
+  .y-ibc .y-cmp { padding:12px 16px 16px }
   .y-cv { padding:12px 16px;min-height:64px }
 }
 .y-fa .y-full { grid-column:1/-1;text-align:left }
