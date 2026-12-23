@@ -7064,10 +7064,6 @@ msgstr "{percent}% కాపీ అయింది"
 msgid "Copying {provider}"
 msgstr "{provider} ను కాపీ చేస్తోంది"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "మళ్లీ కనెక్ట్ అయినప్పుడు కాపీ ఆగిన చోటి నుండి కొనసాగుతుంది."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "తెరిచినవి"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "దిగుమతి ఇకపై ప్రారంభం కోసం వేచి లేదు. దాని స్థితిని చూడండి."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName} దిగుమతి ఆగిపోయింది"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "మీరు ప్రారంభించిన ఇంపోర్ట్‌లు ఇక్కడ కనిపిస్తాయి."
 
@@ -28040,10 +28031,6 @@ msgstr "ఆఫ్‌లో ఉన్నప్పుడు, Esc, Enter, బాణ
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "ఆన్‌లో ఉంటే, “బ్రాడ్‌కాస్ట్‌లను షెడ్యూల్ చేసి పంపండి” అనుమతి ఉన్నవారు వాటిని షెడ్యూల్ చేస్తారు; ఆఫ్‌లో ఉంటే, డ్రాఫ్ట్‌లు రాసి టెస్ట్‌లు పంపగలరు."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "ఇంపోర్ట్ పూర్తయ్యాక దాని యాక్సెస్ వివరాలు తొలగించబడతాయి, ఇంపోర్ట్ అయిన సంభాషణలు ఉంటాయి."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

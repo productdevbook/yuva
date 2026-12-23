@@ -7064,10 +7064,6 @@ msgstr "{percent}% ನಕಲಿಸಲಾಗುತ್ತಿದೆ"
 msgid "Copying {provider}"
 msgstr "{provider} ನಕಲಿಸಲಾಗುತ್ತಿದೆ"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "ಮತ್ತೆ ಸಂಪರ್ಕವಾದ ನಂತರ ನಕಲು ನಿಂತ ಜಾಗದಿಂದ ಮುಂದುವರಿಯುತ್ತದೆ."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "ತೆರೆದಿದೆ"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "ಆಮದು ಇನ್ನು ಆರಂಭಕ್ಕಾಗಿ ಕಾಯುತ್ತಿಲ್ಲ. ಅದರ ಸ್ಥಿತಿ ನೋಡಿ."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName} ಆಮದು ನಿಂತಿತು"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "ನೀವು ಆರಂಭಿಸಿದ ಆಮದುಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ."
 
@@ -28040,10 +28031,6 @@ msgstr "ಆಫ್ ಆಗಿದ್ದಾಗ, Esc, Enter, ಬಾಣದ ಕೀಲ�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "ಆನ್ ಆಗಿದ್ದಾಗ, “ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗಳನ್ನು ನಿಗದಿಪಡಿಸಿ ಮತ್ತು ಕಳುಹಿಸಿ” ಅನುಮತಿ ಇರುವವರು ಅವುಗಳನ್ನು ನಿಗದಿಪಡಿಸುತ್ತಾರೆ; ಆಫ್ ಆಗಿದ್ದಾಗ ಡ್ರಾಫ್ಟ್‌ಗಳನ್ನು ಬರೆದು ಪರೀಕ್ಷೆಗಳನ್ನು ಮಾತ್ರ ಕಳುಹಿಸುತ್ತಾರೆ."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "ಆಮದು ಮುಗಿದಾಗ ಅದರ ಪ್ರವೇಶ ವಿವರಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ, ಆಮದು ಮಾಡಿದ ಸಂಭಾಷಣೆಗಳು ಉಳಿಯುತ್ತವೆ."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

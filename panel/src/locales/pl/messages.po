@@ -7064,10 +7064,6 @@ msgstr "Kopiowanie {percent}%"
 msgid "Copying {provider}"
 msgstr "Kopiowanie {provider}"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "Kopiowanie jest kontynuowane od miejsca, w którym się zatrzymało, gdy połączenie wróci."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "otwarte"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "Import już nie czeka na rozpoczęcie. Sprawdź jego stan."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "Import {stoppedName} został zatrzymany"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "Tu pojawiają się importy, które uruchomisz."
 
@@ -28040,10 +28031,6 @@ msgstr "Gdy wyłączone, Esc, Enter, klawisze strzałek i skróty z modyfikatore
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "Gdy włączone, osoby z uprawnieniem „Planowanie i wysyłanie wysyłek masowych” je planują; gdy wyłączone, tylko piszą wersje robocze i wysyłają testy."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "Gdy import się skończy, jego dane dostępu są usuwane, a zaimportowane rozmowy zostają."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -7064,10 +7064,6 @@ msgstr "Kopyalanıyor %{percent}"
 msgid "Copying {provider}"
 msgstr "{provider} kopyalanıyor"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "Yeniden bağlandığında kopyalama kaldığı yerden devam eder."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "aç"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "İçe aktarma artık başlatılmayı beklemiyor. Durumuna bakın."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName} içe aktarması durdu"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "Başlattığınız içe aktarmalar burada görünür."
 
@@ -28040,10 +28031,6 @@ msgstr "Kapalıyken de Esc, Enter, ok tuşları ve değiştirici tuşlu kısayol
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "Açıkken “Bültenleri planlama ve gönderme” iznine sahip olanlar bültenleri zamanlar; kapalıyken yalnızca taslak yazar ve test gönderirler."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "Biten bir içe aktarmanın erişim bilgileri silinir, aktarılan konuşmalar kalır."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -7064,10 +7064,6 @@ msgstr "正在複製 {percent}%"
 msgid "Copying {provider}"
 msgstr "正在複製 {provider}"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "重新連線後，複製會從停止處繼續。"
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "未處理"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "該匯入不再等待開始。請檢視其狀態。"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName}的匯入已停止"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "你開始的匯入會顯示在這裡。"
 
@@ -28040,10 +28031,6 @@ msgstr "關閉時，Esc、Enter、方向鍵和帶修飾鍵的快捷鍵仍可使�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "開啟時，擁有“安排併傳送群發”權限的人可安排群發；關閉時，他們只能撰寫草稿和傳送測試。"
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "匯入完成後，其存取資訊會被刪除，已匯入的對話保留。"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

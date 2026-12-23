@@ -7064,10 +7064,6 @@ msgstr "Copiant {percent}%"
 msgid "Copying {provider}"
 msgstr "Copiant {provider}"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "La còpia continua on es va aturar quan es torni a connectar."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "obert"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "La importació ja no espera per començar. Mira'n l'estat."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "La importació de {stoppedName} s’ha aturat"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "Les importacions que comencis apareixen aquí."
 
@@ -28040,10 +28031,6 @@ msgstr "Si és desactivat, Esc, Intro, les fletxes i les dreceres amb modificado
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "Si és activat, qui té el permís «Programar i enviar enviaments massius» els programa; si és desactivat, només escriu esborranys i envia proves."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "Quan una acaba, se n’esborren les dades d’accés i les converses importades es queden."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

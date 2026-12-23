@@ -7064,10 +7064,6 @@ msgstr "{percent}% പകർത്തുന്നു"
 msgid "Copying {provider}"
 msgstr "{provider} പകർത്തുന്നു"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "വീണ്ടും ബന്ധിപ്പിച്ചാൽ പകർത്തൽ നിർത്തിയിടത്ത് നിന്ന് തുടരും."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "തുറന്നത്"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "ഇറക്കുമതി ഇനി ആരംഭിക്കാൻ കാത്തിരിക്കുന്നില്ല. അതിന്റെ അവസ്ഥ നോക്കുക."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName}-ന്റെ ഇറക്കുമതി നിലച്ചു"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "നിങ്ങൾ ആരംഭിക്കുന്ന ഇമ്പോർട്ടുകൾ ഇവിടെ കാണും."
 
@@ -28040,10 +28031,6 @@ msgstr "ഓഫായിരിക്കുമ്പോൾ, Esc, Enter, ആരോ 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "ഓണായിരിക്കുമ്പോൾ, “ബ്രോഡ്കാസ്റ്റുകൾ ഷെഡ്യൂൾ ചെയ്ത് അയയ്ക്കുക” അനുമതിയുള്ളവർ അവ ഷെഡ്യൂൾ ചെയ്യുന്നു; ഓഫായിരിക്കുമ്പോൾ, അവർ ഡ്രാഫ്റ്റുകൾ എഴുതുകയും ടെസ്റ്റുകൾ അയയ്ക്കുകയും മാത്രം ചെയ്യുന്നു."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "ഇമ്പോർട്ട് പൂർത്തിയാകുമ്പോൾ ആക്സസ് വിവരങ്ങൾ മായ്ക്കും, ഇമ്പോർട്ട് ചെയ്ത സംഭാഷണങ്ങൾ നിലനിൽക്കും."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

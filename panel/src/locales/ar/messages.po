@@ -7064,10 +7064,6 @@ msgstr "جارٍ النسخ {percent}%"
 msgid "Copying {provider}"
 msgstr "جارٍ نسخ {provider}"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "يتابع النسخ من حيث توقف عند عودة الاتصال."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "مفتوحة"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "لم يعد الاستيراد بانتظار البدء. اطّلع على حالته."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "توقف استيراد {stoppedName}"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "تظهر هنا عمليات الاستيراد التي تبدأها."
 
@@ -28040,10 +28031,6 @@ msgstr "عند إيقافه، تظل Esc وEnter ومفاتيح الأسهم و�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "عند تفعيله، يجدول أصحاب إذن «جدولة الرسائل الجماعية وإرسالها» الرسائل؛ وعند إيقافه، يكتبون المسودات ويرسلون الاختبارات فقط."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "عند انتهاء الاستيراد تُحذف بيانات الوصول وتبقى المحادثات المستوردة."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

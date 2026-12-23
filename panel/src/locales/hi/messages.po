@@ -7064,10 +7064,6 @@ msgstr "{percent}% कॉपी हुआ"
 msgid "Copying {provider}"
 msgstr "{provider} कॉपी हो रहा है"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "दोबारा कनेक्ट होने पर कॉपी वहीं से जारी रहती है जहाँ रुकी थी।"
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "खुली"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "इम्पोर्ट अब शुरू होने की प्रतीक्षा में नहीं है। उसकी अवस्था देखें।"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName} का इम्पोर्ट रुक गया"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "आपके शुरू किए इंपोर्ट यहाँ दिखते हैं।"
 
@@ -28040,10 +28031,6 @@ msgstr "बंद होने पर Esc, Enter, तीर कुंजिय�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "चालू होने पर “ब्रॉडकास्ट शेड्यूल करें और भेजें” अनुमति वाले उन्हें शेड्यूल करते हैं; बंद होने पर वे केवल ड्राफ़्ट लिखते और टेस्ट भेजते हैं।"
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "इंपोर्ट पूरा होने पर उसकी पहुँच की जानकारी मिट जाती है और इंपोर्ट हुई बातचीत रहती हैं।"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

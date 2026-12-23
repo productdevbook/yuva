@@ -7064,10 +7064,6 @@ msgstr "กำลังคัดลอก {percent}%"
 msgid "Copying {provider}"
 msgstr "กำลังคัดลอก {provider}"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "การคัดลอกจะทำต่อจากจุดที่หยุดเมื่อเชื่อมต่อใหม่"
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "เปิดอยู่"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "การนำเข้าไม่ได้รอเริ่มอีกต่อไป ดูสถานะของการนำเข้า"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "การนำเข้า {stoppedName} หยุดลง"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "การนำเข้าที่คุณเริ่มจะแสดงที่นี่"
 
@@ -28040,10 +28031,6 @@ msgstr "เมื่อปิด Esc, Enter, ปุ่มลูกศร แล�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "เมื่อเปิด ผู้ที่มีสิทธิ์ “ตั้งเวลาและส่งบรอดคาสต์” จะตั้งเวลาได้ เมื่อปิด จะเขียนได้เฉพาะฉบับร่างและส่งทดสอบ"
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "เมื่อการนำเข้าเสร็จ ข้อมูลการเข้าถึงจะถูกลบ และบทสนทนาที่นำเข้าจะยังอยู่"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

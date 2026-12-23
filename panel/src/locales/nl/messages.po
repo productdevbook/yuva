@@ -7064,10 +7064,6 @@ msgstr "{percent}% kopiëren"
 msgid "Copying {provider}"
 msgstr "{provider} kopiëren"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "Het kopiëren gaat verder waar het stopte zodra er weer verbinding is."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -16414,7 +16410,6 @@ msgstr "open"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -23985,10 +23980,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "De import wacht niet meer om te starten. Bekijk zijn status."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "De import van {stoppedName} is gestopt"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "De imports die je start, verschijnen hier."
 
@@ -28040,10 +28031,6 @@ msgstr "Uitgeschakeld werken Esc, Enter, de pijltoetsen en sneltoetsen met een m
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "Ingeschakeld plannen mensen met de machtiging “Mailings plannen en verzenden” ze in; uitgeschakeld schrijven ze alleen concepten en versturen ze tests."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "Als een import klaar is, worden de toegangsgegevens verwijderd en blijven de geïmporteerde gesprekken."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
