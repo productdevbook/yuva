@@ -75,6 +75,10 @@ msgstr "{0, plural, one {இந்தக் கட்டுரைக்குப
 msgid "{0} yes, {1} no"
 msgstr "{0} ஆம், {1} இல்லை"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, one {உதவியாக இருந்தது, # வாக்கு} other {உதவியாக இருந்தது, # வாக்குகள்}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "கட்டுரை"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "கட்டுரை நீக்கப்பட்டது"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "கட்டுரை வாசிப்புகள்"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "இதைப் படித்த உடனே வாசகர்கள
 msgid "Reads"
 msgstr "வாசிப்புகள்"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "உரையாடலாக மாறிய வாசிப்புகள்"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "தேடல்கள்"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "முடிவில்லாத தேடல்கள்"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "தேடல்கள், {0} முடிவு இல்லாதவை"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "இந்தக் கட்டுரை பொதுவாகிவி�
 msgid "This help center no longer exists."
 msgstr "இந்த உதவி மையம் இனி இல்லை."
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "அரட்டையில் அனுப்பிய முறைகள்"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "தலைப்பு"
@@ -1070,6 +1091,10 @@ msgstr "பார்வைகள்"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "வாசகர்கள் செய்தவை"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"

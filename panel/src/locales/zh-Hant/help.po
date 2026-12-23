@@ -75,6 +75,10 @@ msgstr "{0, plural, other {讀者在閱讀此文章後開啟了 # 個對話}}"
 msgid "{0} yes, {1} no"
 msgstr "{0} 個有說明，{1} 個沒有說明"
 
+#: src/features/help/HelpTop.tsx
+msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
+msgstr "{allVotes, plural, other {認為有說明，# 票}}"
+
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -136,6 +140,10 @@ msgstr "文章"
 #: src/features/help/ArticlePage.tsx
 msgid "Article deleted"
 msgstr "文章已刪除"
+
+#: src/features/help/HelpTop.tsx
+msgid "article reads"
+msgstr "文章閱讀量"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Article title"
@@ -804,6 +812,10 @@ msgstr "讀者在閱讀後立即給你寫了信。"
 msgid "Reads"
 msgstr "閱讀量"
 
+#: src/features/help/HelpTop.tsx
+msgid "reads that became a conversation"
+msgstr "轉化為對話的閱讀"
+
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
 msgid "Reads, helpful and conversations count the last {0} days. Conversations are the ones a reader started right after reading the article."
@@ -884,6 +896,11 @@ msgstr "搜尋"
 #: src/features/help/SearchGaps.tsx
 msgid "Searches with no result"
 msgstr "無結果的搜尋"
+
+#. placeholder {0}: number.format(report?.no_result_searches ?? 0)
+#: src/features/help/HelpTop.tsx
+msgid "searches, {0} without a result"
+msgstr "次搜尋，{0} 次沒有結果"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Sent"
@@ -1001,6 +1018,10 @@ msgstr "這篇文章將變為公開。"
 msgid "This help center no longer exists."
 msgstr "此說明中心已不存在。"
 
+#: src/features/help/HelpTop.tsx
+msgid "times sent in a chat"
+msgstr "次在聊天中傳送"
+
 #: src/features/help/NewArticle.tsx
 msgid "Title"
 msgstr "標題"
@@ -1070,6 +1091,10 @@ msgstr "瀏覽次數"
 #: src/features/help/importText.ts
 msgid "Waiting to start"
 msgstr "Waiting to start"
+
+#: src/features/help/HelpTop.tsx
+msgid "What readers did"
+msgstr "讀者的行為"
 
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
