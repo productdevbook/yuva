@@ -246,9 +246,11 @@ msgstr "{0, plural, other {# phản hồi đang mở}}"
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, other {# trang}}"
 
+#. placeholder {0}: b.counts.enrolled ?? 0
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# người}}"
@@ -1092,10 +1094,6 @@ msgstr "{n, plural, other {# bài viết chưa được xuất bản}}"
 msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
 msgstr "{n, plural, other {# thư hàng loạt}}"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "{n, plural, one {# condition} other {# conditions}}"
-msgstr "{n, plural, other {# điều kiện}}"
-
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
@@ -1154,6 +1152,14 @@ msgstr "{n, plural, other {# e-mail tự động}}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
 msgstr "{n, plural, other {ngày, cùng với tin nhắn và tệp đính kèm của chúng.}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast?} other {Delete # broadcasts?}}"
+msgstr "{n, plural, other {Xóa # thư hàng loạt?}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
+msgstr "{n, plural, other {Xóa # thư hàng loạt}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
@@ -1742,6 +1748,7 @@ msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}.
 msgstr "Đến nay là {spent}. Khi hết ngân sách, trợ lý AI dừng cho đến {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} đã đăng ký"
 
@@ -2473,6 +2480,10 @@ msgstr "Trình giám sát đặt trạng thái của một thành phần. Hãy t
 #: src/features/compose/MailSide.tsx
 msgid "A new address becomes a new person. Addresses in Cc become participants of the conversation and get the replies. To, Cc and Bcc take at most 50 addresses each."
 msgstr "Địa chỉ mới sẽ thành một người mới. Địa chỉ trong Cc trở thành người tham gia cuộc trò chuyện và nhận câu trả lời. To, Cc và Bcc nhận tối đa 50 địa chỉ mỗi mục."
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "A new broadcast shows here as a draft."
+msgstr "Thư hàng loạt mới hiện ở đây dưới dạng bản nháp."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -4332,10 +4343,6 @@ msgstr "Bất kỳ chủ sở hữu hoặc quản trị viên nào"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Bất kỳ địa chỉ http hoặc https công khai nào, không có tên người dùng hoặc mật khẩu."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
-msgid "Any status"
-msgstr "Mọi trạng thái"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "Bất cứ lúc nào"
@@ -5362,6 +5369,14 @@ msgstr "Đưa lịch sử của một hộp thư hoặc hệ thống hỗ trợ 
 msgid "Broadcast"
 msgstr "Thư hàng loạt"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Broadcast name"
+msgstr "Tên thư hàng loạt"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "Broadcast name or subject"
+msgstr "Tên thư hàng loạt hoặc tiêu đề"
+
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcast sending"
@@ -6164,13 +6179,17 @@ msgstr "Theo dõi lượt nhấp"
 msgid "clicked"
 msgstr "đã nhấp"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Clicked"
+msgstr "Đã nhấp"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Clicked"
 msgstr "Đã nhấp"
 
@@ -7651,10 +7670,6 @@ msgstr "Xóa câu trả lời đã lưu {0}?"
 msgid "Delete the selected"
 msgstr "Xóa các mục đã chọn"
 
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Delete the selected broadcasts ({n})?"
-msgstr "Xóa các đợt gửi đã chọn ({n})?"
-
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "Delete the selected conversations ({n}) for good?"
 msgstr "Xóa vĩnh viễn các cuộc trò chuyện đã chọn ({n})?"
@@ -8297,7 +8312,6 @@ msgid "Draft with AI"
 msgstr "Soạn nháp bằng AI"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
@@ -8310,6 +8324,10 @@ msgstr "Bản nháp"
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
 msgstr "Không thể gỡ bản nháp và sự kiện trên dòng thời gian."
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "Drafts are deleted. This cannot be undone."
+msgstr "Bản nháp sẽ bị xóa. Không thể hoàn tác."
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/AssistantPage.tsx
@@ -8486,8 +8504,12 @@ msgid "E-mail: {label}"
 msgstr "Email: {label}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
-msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
-msgstr "E-mail tự gửi đi khi ai đó làm một việc gì đó. Yuva đếm lượt nhấp và trả lời; không theo dõi lượt mở."
+msgid "E-mails that go out on their own when someone does something."
+msgstr "E-mail tự gửi đi khi ai đó làm một việc gì đó."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "e.g. February newsletter"
+msgstr "vd. Bản tin tháng Hai"
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9471,7 +9493,6 @@ msgstr "Đã hoàn tất"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Cảnh báo đang kích hoạt làm trình giám sát ngừng, cảnh báo đã giải quyết khôi phục nó."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -9714,6 +9735,10 @@ msgstr "Với người dùng đã đăng nhập, backend của bạn ký một t
 #: src/features/setup/AddChannelPage.tsx
 msgid "For signed-in users: the identity secret, shown only now"
 msgstr "Với người dùng đã đăng nhập: identity secret, chỉ hiện bây giờ"
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "For which product?"
+msgstr "Cho sản phẩm nào?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "forever"
@@ -11028,7 +11053,6 @@ msgstr "Trong Zoho Mail, mở Settings › Mail accounts › IMAP access và b�
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11422,13 +11446,13 @@ msgstr "Việc này cần một tài khoản, một quyết định hoặc một
 msgid "It no longer exists or you cannot see it."
 msgstr "Nó không còn tồn tại hoặc bạn không xem được."
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "It opens as a draft; nobody gets it until you send it."
+msgstr "Thư mở ra dưới dạng bản nháp; không ai nhận được cho đến khi bạn gửi."
+
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Nó mở ra và được giao cho bạn; hãy viết tin nhắn đầu tiên ở đó."
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "It stays a draft until you send or schedule it. Replies come to the inbox you pick."
-msgstr "Nó vẫn là bản nháp cho đến khi bạn gửi hoặc lên lịch. Phản hồi về hộp thư bạn chọn."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11598,8 +11622,12 @@ msgstr "Tham gia"
 msgid "Join by domain"
 msgstr "Tham gia theo miền"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
+msgid "Joined"
+msgstr "Đã tham gia"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Joined"
 msgstr "Đã tham gia"
 
@@ -12923,7 +12951,6 @@ msgid "Marked your mail as spam on {date}"
 msgstr "Đã đánh dấu thư của bạn là thư rác vào {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13545,7 +13572,6 @@ msgstr "E-mail vé của tôi chưa đến; khi nào sẽ đến?"
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -13630,6 +13656,10 @@ msgstr "Đặt tên Yuva, dán URL máy chủ và để xác thực ở chế đ
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Name it Yuva. Under <0>Connection</0> choose <1>Public endpoint</1> and paste the server URL; choose OAuth for authentication."
 msgstr "Đặt tên Yuva. Trong <0>Connection</0> chọn <1>Public endpoint</1> và dán URL máy chủ; chọn OAuth cho xác thực."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Name of the broadcast"
+msgstr "Tên thư hàng loạt"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
@@ -13752,6 +13782,7 @@ msgstr "Bài viết mới"
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New broadcast"
 msgstr "Thư hàng loạt mới"
 
@@ -13942,7 +13973,6 @@ msgid "New team"
 msgstr "Nhóm mới"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New triggered e-mail"
 msgstr "New triggered e-mail"
 
@@ -14145,9 +14175,17 @@ msgstr "Không có thư tự động nào đang mở."
 msgid "No blocked addresses"
 msgstr "Không có địa chỉ bị chặn"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcast matches this filter"
+msgstr "Không có thư hàng loạt nào khớp với bộ lọc này"
+
 #: src/features/broadcasts/RuleRow.tsx
 msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
 msgstr "Chưa có thư hàng loạt nào của hộp thư này được gửi kèm theo dõi lượt nhấp, nên không biết lượt nhấp của ai."
+
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcasts in this tab"
+msgstr "Không có thư hàng loạt trong thẻ này"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -14437,6 +14475,10 @@ msgstr "Không giới hạn"
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "No list matches “{q}”."
 msgstr "Không có danh sách nào khớp với “{q}”."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "No list yet"
+msgstr "Chưa có danh sách"
 
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
@@ -15215,7 +15257,6 @@ msgstr "Chưa có gì xảy ra."
 msgid "Nothing here yet."
 msgstr "Chưa có gì ở đây."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/status/Incidents.tsx
 msgid "Nothing here."
 msgstr "Không có gì ở đây."
@@ -15499,10 +15540,6 @@ msgstr "Các con số, ngày tháng và địa chỉ được đánh dấu. Hãy
 #: src/lib/enums.ts
 msgid "Objected to all mail"
 msgstr "Đã phản đối mọi thư"
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "October newsletter"
-msgstr "Bản tin tháng Mười"
 
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
@@ -16078,10 +16115,13 @@ msgstr "Chỉ nhóm của bạn đọc được. Chèn văn bản sao chép nộ
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Chỉ nhóm của bạn thấy, và nó không đổi thành phần nào cho đến khi bạn xuất bản."
 
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Chỉ nhóm của bạn thấy."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Only your team sees it. Recipients see the subject."
+msgstr "Chỉ nhóm của bạn thấy. Người nhận thấy tiêu đề."
 
 #: src/features/conversation/messages/Note.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
@@ -16202,6 +16242,7 @@ msgstr "Các cuộc trò chuyện đang mở sẽ nhận câu trả lời này: 
 msgid "Open discussions"
 msgstr "Thảo luận đang mở"
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
 msgstr "Mở bản nháp"
@@ -16886,6 +16927,10 @@ msgstr "Đã tạm dừng vì Amazon SES đã tạm dừng tenant của hộp th
 msgid "Paused because the workspace may not send broadcasts for now."
 msgstr "Đã tạm dừng vì không gian làm việc hiện không được gửi thư hàng loạt."
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Paused broadcasts show here."
+msgstr "Thư hàng loạt đã tạm dừng hiện ở đây."
+
 #: src/lib/enums.ts
 msgid "Paused by the server's operator."
 msgstr "Bị người vận hành máy chủ tạm dừng."
@@ -16955,6 +17000,7 @@ msgstr "Lời mời đang chờ"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -17664,6 +17710,7 @@ msgstr "pro, team"
 msgid "Proactive messages"
 msgstr "Tin nhắn chủ động"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -18308,7 +18355,6 @@ msgid "recipient address"
 msgstr "địa chỉ người nhận"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -18472,6 +18518,7 @@ msgstr "Xóa {email}"
 
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18804,13 +18851,17 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "đã trả lời"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Replied"
+msgstr "Đã trả lời"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Replied"
 msgstr "Đã trả lời"
 
@@ -19764,10 +19815,14 @@ msgstr "Lên lịch và gửi thư hàng loạt, khi không gian làm việc cho
 msgid "Schedule cancelled"
 msgstr "Đã hủy hẹn giờ"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
+msgid "Scheduled"
+msgstr "Đã lên lịch"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Scheduled"
 msgstr "Đã lên lịch"
 
@@ -19849,10 +19904,6 @@ msgstr "Tìm tất cả cuộc trò chuyện"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
 msgstr "Tìm địa chỉ bị chặn"
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Search broadcasts"
-msgstr "Tìm đợt gửi"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
@@ -20024,10 +20075,6 @@ msgstr "Tìm nhóm"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
 msgstr "Tìm tiêu đề, văn bản hoặc phím tắt"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Search triggered e-mails"
-msgstr "Tìm email tự động"
 
 #: src/features/product/ProductHelp.tsx
 msgid "Searched, no article"
@@ -20616,7 +20663,6 @@ msgstr "gửi qua {0}"
 msgid "Sent"
 msgstr "Đã gửi"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/Enrolled.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -20624,6 +20670,11 @@ msgstr "Đã gửi"
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Sent"
 msgstr "Đã gửi"
 
@@ -20769,7 +20820,6 @@ msgstr "Tài khoản dịch vụ (JSON)"
 msgid "Service account set"
 msgstr "Đã đặt tài khoản dịch vụ"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Service mail"
 msgstr "Service mail"
@@ -20944,6 +20994,10 @@ msgstr "Tên ngắn"
 msgid "Shortcut"
 msgstr "Phím tắt"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "Shorten the search or remove a filter."
+msgstr "Rút ngắn tìm kiếm hoặc bỏ một bộ lọc."
+
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -21017,7 +21071,6 @@ msgstr "Cho tôi xem"
 msgid "Show message text in the notification"
 msgstr "Hiện nội dung tin nhắn trong thông báo"
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -22150,6 +22203,7 @@ msgid "status"
 msgstr "trạng thái"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -22242,7 +22296,6 @@ msgid "stopped"
 msgstr "đã dừng"
 
 #: src/features/broadcasts/state.ts
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
@@ -24237,6 +24290,10 @@ msgstr "Thời gian trả lời bạn hiển thị được đảm bảo."
 msgid "The reply was sent"
 msgstr "Đã gửi câu trả lời"
 
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "The reports of sent broadcasts are deleted too; the e-mails stay in the recipients’ mailboxes. This cannot be undone."
+msgstr "Báo cáo của các thư đã gửi cũng bị xóa; e-mail vẫn nằm trong hộp thư của người nhận. Không thể hoàn tác."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
 msgstr "Chân trang bắt buộc bằng tiếng Anh cho: {languages}."
@@ -24684,10 +24741,6 @@ msgstr "Bản ghi đồng ý của họ cũng bị xóa, nên bạn không thể
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
 msgstr "Khi đó tin nhắn của họ sẽ đến hộp thư của bạn."
-
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
-msgstr "Báo cáo và danh sách người nhận của chúng bị xóa. Các cuộc trò chuyện do phản hồi mở ra vẫn được giữ."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx

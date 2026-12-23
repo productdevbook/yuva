@@ -246,9 +246,11 @@ msgstr "{0, plural, one {# otvorena povratna informacija} few {# otvorene povrat
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# stranica} few {# stranice} other {# stranica}}"
 
+#. placeholder {0}: b.counts.enrolled ?? 0
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# osoba} few {# osobe} other {# osoba}}"
@@ -1092,10 +1094,6 @@ msgstr "{n, plural, one {# članak nije objavljen} few {# članka nisu objavljen
 msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
 msgstr "{n, plural, one {# masovna poruka} few {# masovne poruke} other {# masovnih poruka}}"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "{n, plural, one {# condition} other {# conditions}}"
-msgstr "{n, plural, one {# uvjet} few {# uvjeta} other {# uvjeta}}"
-
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
@@ -1154,6 +1152,14 @@ msgstr "{n, plural, one {# automatski e-mail} few {# automatska e-maila} other {
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
 msgstr "{n, plural, one {dan, zajedno s njihovim porukama i privicima.} few {dana, zajedno s njihovim porukama i privicima.} other {dana, zajedno s njihovim porukama i privicima.}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast?} other {Delete # broadcasts?}}"
+msgstr "{n, plural, one {Izbrisati # masovnu poruku?} few {Izbrisati # masovne poruke?} other {Izbrisati # masovnih poruka?}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
+msgstr "{n, plural, one {Izbriši # masovnu poruku} few {Izbriši # masovne poruke} other {Izbriši # masovnih poruka}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
@@ -1742,6 +1748,7 @@ msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}.
 msgstr "Dosad {spent}. Kad se proračun potroši, AI agent staje do {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "Pretplatnika: {subscribed}"
 
@@ -2473,6 +2480,10 @@ msgstr "Monitor postavlja stanje komponente. Prvo dodajte komponentu na stranicu
 #: src/features/compose/MailSide.tsx
 msgid "A new address becomes a new person. Addresses in Cc become participants of the conversation and get the replies. To, Cc and Bcc take at most 50 addresses each."
 msgstr "Nova adresa postaje nova osoba. Adrese u Cc postaju sudionici razgovora i dobivaju odgovore. Polja Za, Cc i Bcc primaju najviše 50 adresa svako."
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "A new broadcast shows here as a draft."
+msgstr "Nova masovna poruka ovdje se prikazuje kao skica."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -4332,10 +4343,6 @@ msgstr "Bilo koji vlasnik ili administrator"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Bilo koja javna http ili https adresa, bez korisničkog imena i lozinke."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
-msgid "Any status"
-msgstr "Bilo koji status"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "U bilo koje doba"
@@ -5362,6 +5369,14 @@ msgstr "Prenesite povijest poštanskog sandučića ili help deska; Yuva samo či
 msgid "Broadcast"
 msgstr "Masovna poruka"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Broadcast name"
+msgstr "Naziv masovne poruke"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "Broadcast name or subject"
+msgstr "Naziv ili predmet"
+
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcast sending"
@@ -6164,13 +6179,17 @@ msgstr "Praćenje klikova"
 msgid "clicked"
 msgstr "kliknuo/kliknula"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Clicked"
+msgstr "Kliknuto"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Clicked"
 msgstr "Kliknuto"
 
@@ -7651,10 +7670,6 @@ msgstr "Izbrisati spremljeni odgovor „{0}“?"
 msgid "Delete the selected"
 msgstr "Izbriši odabrane"
 
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Delete the selected broadcasts ({n})?"
-msgstr "Izbrisati odabrana slanja ({n})?"
-
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "Delete the selected conversations ({n}) for good?"
 msgstr "Trajno izbrisati odabrane razgovore ({n})?"
@@ -8297,7 +8312,6 @@ msgid "Draft with AI"
 msgstr "Skica s AI-jem"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
@@ -8310,6 +8324,10 @@ msgstr "Skice"
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
 msgstr "Skice i događaji na vremenskoj crti ne mogu se ukloniti."
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "Drafts are deleted. This cannot be undone."
+msgstr "Skice se brišu. To se ne može poništiti."
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/AssistantPage.tsx
@@ -8486,8 +8504,12 @@ msgid "E-mail: {label}"
 msgstr "E-pošta: {label}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
-msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
-msgstr "E-mailovi koji odlaze sami kad netko nešto učini. Yuva broji klikove i odgovore; ne prati otvaranja."
+msgid "E-mails that go out on their own when someone does something."
+msgstr "E-mailovi koji odlaze sami kad netko nešto učini."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "e.g. February newsletter"
+msgstr "npr. Veljački bilten"
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9471,7 +9493,6 @@ msgstr "Završeno"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Aktivirana upozorenja zaustavljaju monitor, riješena ga vraćaju."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -9714,6 +9735,10 @@ msgstr "Za prijavljene korisnike vaša pozadina potpisuje identitetski token taj
 #: src/features/setup/AddChannelPage.tsx
 msgid "For signed-in users: the identity secret, shown only now"
 msgstr "Za prijavljene korisnike: tajna identiteta, prikazana samo sada"
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "For which product?"
+msgstr "Za koji proizvod?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "forever"
@@ -11028,7 +11053,6 @@ msgstr "U Zoho Mailu otvorite Settings › Mail accounts › IMAP access i uklju
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11422,13 +11446,13 @@ msgstr "Potreban je račun, odluka ili radnja."
 msgid "It no longer exists or you cannot see it."
 msgstr "Više ne postoji ili je ne vidite."
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "It opens as a draft; nobody gets it until you send it."
+msgstr "Otvara se kao skica; nitko je ne dobiva dok je ne pošaljete."
+
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Otvara se dodijeljena vama; napišite tamo prvu poruku."
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "It stays a draft until you send or schedule it. Replies come to the inbox you pick."
-msgstr "Ostaje skica dok je ne pošaljete ili zakažete. Odgovori stižu u pretinac koji odaberete."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11598,8 +11622,12 @@ msgstr "Pridruži se"
 msgid "Join by domain"
 msgstr "Pridruživanje putem domene"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
+msgid "Joined"
+msgstr "Pridružio se"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Joined"
 msgstr "Pridružio se"
 
@@ -12923,7 +12951,6 @@ msgid "Marked your mail as spam on {date}"
 msgstr "Označio/la vašu poruku kao neželjenu {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13545,7 +13572,6 @@ msgstr "Moja e-poruka s kartom nije stigla; kada će stići?"
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -13630,6 +13656,10 @@ msgstr "Nazovite je Yuva, zalijepite URL poslužitelja i ostavite autentifikacij
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Name it Yuva. Under <0>Connection</0> choose <1>Public endpoint</1> and paste the server URL; choose OAuth for authentication."
 msgstr "Nazovite je Yuva. Pod <0>Connection</0> odaberite <1>Public endpoint</1> i zalijepite URL poslužitelja; za autentifikaciju odaberite OAuth."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Name of the broadcast"
+msgstr "Naziv masovne poruke"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
@@ -13752,6 +13782,7 @@ msgstr "Novi članak"
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New broadcast"
 msgstr "Nova masovna poruka"
 
@@ -13942,7 +13973,6 @@ msgid "New team"
 msgstr "Novi tim"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New triggered e-mail"
 msgstr "New triggered e-mail"
 
@@ -14145,9 +14175,17 @@ msgstr "Nema otvorene automatske pošte."
 msgid "No blocked addresses"
 msgstr "Nema blokiranih adresa"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcast matches this filter"
+msgstr "Nijedna masovna poruka ne odgovara ovom filtru"
+
 #: src/features/broadcasts/RuleRow.tsx
 msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
 msgstr "Iz ovog pretinca još nije poslana nijedna masovna poruka s praćenjem klikova, pa se ne znaju ničiji klikovi."
+
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcasts in this tab"
+msgstr "Nema masovnih poruka na ovoj kartici"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -14437,6 +14475,10 @@ msgstr "Bez ograničenja"
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "No list matches “{q}”."
 msgstr "Nijedan popis ne odgovara „{q}”."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "No list yet"
+msgstr "Još nema popisa"
 
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
@@ -15215,7 +15257,6 @@ msgstr "Još se ništa nije dogodilo."
 msgid "Nothing here yet."
 msgstr "Ovdje još nema ničega."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/status/Incidents.tsx
 msgid "Nothing here."
 msgstr "Ovdje nema ničega."
@@ -15499,10 +15540,6 @@ msgstr "Brojevi, datumi i adrese su označeni. Usporedite ih s izvornikom."
 #: src/lib/enums.ts
 msgid "Objected to all mail"
 msgstr "Prigovorio/la na svu poštu"
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "October newsletter"
-msgstr "Listopadski bilten"
 
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
@@ -16078,10 +16115,13 @@ msgstr "Može ga čitati samo vaš tim. Umetni tekst kopira njegov sadržaj u od
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Vidi ga samo vaš tim i ne mijenja nijednu komponentu dok ga ne objavite."
 
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Vidi ga samo vaš tim."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Only your team sees it. Recipients see the subject."
+msgstr "Vidi ga samo vaš tim. Primatelji vide predmet."
 
 #: src/features/conversation/messages/Note.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
@@ -16202,6 +16242,7 @@ msgstr "Otvoreni razgovori koji će dobiti ovaj odgovor: {open}"
 msgid "Open discussions"
 msgstr "Otvorene rasprave"
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
 msgstr "Otvori skicu"
@@ -16886,6 +16927,10 @@ msgstr "Pauzirano jer je Amazon SES zaustavio zakupca ovog pretinca ili je kanal
 msgid "Paused because the workspace may not send broadcasts for now."
 msgstr "Pauzirano jer radni prostor za sada ne smije slati masovne poruke."
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Paused broadcasts show here."
+msgstr "Pauzirane masovne poruke prikazuju se ovdje."
+
 #: src/lib/enums.ts
 msgid "Paused by the server's operator."
 msgstr "Pauzirao operater poslužitelja."
@@ -16955,6 +17000,7 @@ msgstr "Pozivnice na čekanju"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -17664,6 +17710,7 @@ msgstr "pro, tim"
 msgid "Proactive messages"
 msgstr "Proaktivne poruke"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -18308,7 +18355,6 @@ msgid "recipient address"
 msgstr "adresa primatelja"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -18472,6 +18518,7 @@ msgstr "Ukloni {email}"
 
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18804,13 +18851,17 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "odgovorio/odgovorila"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Replied"
+msgstr "Odgovorio/la"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Replied"
 msgstr "Odgovorio/la"
 
@@ -19764,10 +19815,14 @@ msgstr "Zakaži i šalji masovne poruke kad radni prostor dopusti ključevima i 
 msgid "Schedule cancelled"
 msgstr "Zakazivanje otkazano"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
+msgid "Scheduled"
+msgstr "Zakazano"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Scheduled"
 msgstr "Zakazano"
 
@@ -19849,10 +19904,6 @@ msgstr "Pretraži sve razgovore"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
 msgstr "Traži blokirane adrese"
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Search broadcasts"
-msgstr "Pretraži slanja"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
@@ -20024,10 +20075,6 @@ msgstr "Traži timove"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
 msgstr "Traži naslov, tekst ili prečicu"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Search triggered e-mails"
-msgstr "Pretraži automatske e-poruke"
 
 #: src/features/product/ProductHelp.tsx
 msgid "Searched, no article"
@@ -20616,7 +20663,6 @@ msgstr "šalje preko {0}"
 msgid "Sent"
 msgstr "Poslano"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/Enrolled.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -20624,6 +20670,11 @@ msgstr "Poslano"
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
+msgid "Sent"
+msgstr "Poslano"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Sent"
 msgstr "Poslano"
 
@@ -20769,7 +20820,6 @@ msgstr "Servisni račun (JSON)"
 msgid "Service account set"
 msgstr "Servisni račun postavljen"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Service mail"
 msgstr "Service mail"
@@ -20944,6 +20994,10 @@ msgstr "Kratki naziv"
 msgid "Shortcut"
 msgstr "Prečac"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "Shorten the search or remove a filter."
+msgstr "Skratite pretragu ili uklonite filtar."
+
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -21017,7 +21071,6 @@ msgstr "Pokaži mi"
 msgid "Show message text in the notification"
 msgstr "Prikaži tekst poruke u obavijesti"
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -22150,6 +22203,7 @@ msgid "status"
 msgstr "status"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -22242,7 +22296,6 @@ msgid "stopped"
 msgstr "prekinuto"
 
 #: src/features/broadcasts/state.ts
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
@@ -24237,6 +24290,10 @@ msgstr "Vrijeme odgovora koje prikazujete drži se."
 msgid "The reply was sent"
 msgstr "Odgovor je poslan"
 
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "The reports of sent broadcasts are deleted too; the e-mails stay in the recipients’ mailboxes. This cannot be undone."
+msgstr "Brišu se i izvješća poslanih poruka; e-mailovi ostaju u sandučićima primatelja. To se ne može poništiti."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
 msgstr "Obavezno podnožje je na engleskom za: {languages}."
@@ -24684,10 +24741,6 @@ msgstr "Brišu se i zapisi o njihovoj privoli, pa više nećete moći pokazati k
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
 msgstr "Njihove poruke tada stižu u vaš sandučić."
-
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
-msgstr "Brišu se njihova izvješća i popisi primatelja. Razgovori započeti odgovorima ostaju."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx

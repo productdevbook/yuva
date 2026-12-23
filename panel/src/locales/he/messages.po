@@ -246,9 +246,11 @@ msgstr "{0, plural, one {משוב פתוח #} other {# משובים פתוחים
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {עמוד #} other {# עמודים}}"
 
+#. placeholder {0}: b.counts.enrolled ?? 0
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {אדם #} other {# אנשים}}"
@@ -1092,10 +1094,6 @@ msgstr "{n, plural, one {מאמר # אינו מפורסם} other {# מאמרים
 msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
 msgstr "{n, plural, one {שליחה המונית אחת} other {# שליחות המוניות}}"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "{n, plural, one {# condition} other {# conditions}}"
-msgstr "{n, plural, one {תנאי #} other {# תנאים}}"
-
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
@@ -1154,6 +1152,14 @@ msgstr "{n, plural, one {הודעה אוטומטית אחת} other {# הודעו
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
 msgstr "{n, plural, one {יום, עם ההודעות והקבצים המצורפים שלהן.} other {ימים, עם ההודעות והקבצים המצורפים שלהן.}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast?} other {Delete # broadcasts?}}"
+msgstr "{n, plural, one {למחוק שליחה המונית אחת?} two {למחוק # שליחות המוניות?} other {למחוק # שליחות המוניות?}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
+msgstr "{n, plural, one {מחיקת שליחה המונית אחת} two {מחיקת # שליחות המוניות} other {מחיקת # שליחות המוניות}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
@@ -1742,6 +1748,7 @@ msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}.
 msgstr "{spent} עד כה. כשהתקציב נגמר, סוכן ה-AI נעצר עד {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} מנויים"
 
@@ -2473,6 +2480,10 @@ msgstr "מוניטור קובע את מצבו של רכיב. קודם יש לה�
 #: src/features/compose/MailSide.tsx
 msgid "A new address becomes a new person. Addresses in Cc become participants of the conversation and get the replies. To, Cc and Bcc take at most 50 addresses each."
 msgstr "כתובת חדשה הופכת לאדם חדש. כתובות ב-Cc הופכות למשתתפות בשיחה וקולטות את התשובות. בשדות אל, Cc ו-Bcc אפשר עד 50 כתובות בכל אחד."
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "A new broadcast shows here as a draft."
+msgstr "שליחה המונית חדשה מופיעה כאן כטיוטה."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -4332,10 +4343,6 @@ msgstr "כל בעלים או מנהל"
 msgid "Any public http or https address, without a user name or password."
 msgstr "כל כתובת http או https ציבורית, ללא שם משתמש וסיסמה."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
-msgid "Any status"
-msgstr "כל סטטוס"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "בכל שעה"
@@ -5362,6 +5369,14 @@ msgstr "הביאו את ההיסטוריה של תיבת דואר או מערכ�
 msgid "Broadcast"
 msgstr "שליחה המונית"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Broadcast name"
+msgstr "שם השליחה"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "Broadcast name or subject"
+msgstr "שם השליחה או נושא"
+
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcast sending"
@@ -6164,13 +6179,17 @@ msgstr "מעקב אחר לחיצות"
 msgid "clicked"
 msgstr "לחץ"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Clicked"
+msgstr "לחצו"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Clicked"
 msgstr "לחצו"
 
@@ -7651,10 +7670,6 @@ msgstr "למחוק את התשובה השמורה {0}?"
 msgid "Delete the selected"
 msgstr "מחיקת הנבחרים"
 
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Delete the selected broadcasts ({n})?"
-msgstr "למחוק את הדיוורים שנבחרו ({n})?"
-
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "Delete the selected conversations ({n}) for good?"
 msgstr "למחוק לצמיתות את השיחות שנבחרו ({n})?"
@@ -8297,7 +8312,6 @@ msgid "Draft with AI"
 msgstr "טיוטה עם AI"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
@@ -8310,6 +8324,10 @@ msgstr "טיוטות"
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
 msgstr "לא ניתן להסיר טיוטות ואירועים בציר הזמן."
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "Drafts are deleted. This cannot be undone."
+msgstr "הטיוטות נמחקות. אי אפשר לבטל את זה."
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/AssistantPage.tsx
@@ -8486,8 +8504,12 @@ msgid "E-mail: {label}"
 msgstr "אימייל: {label}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
-msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
-msgstr "הודעות דוא״ל שנשלחות מעצמן כשמישהו עושה משהו. Yuva סופרת קליקים ותשובות; היא לא עוקבת אחר פתיחות."
+msgid "E-mails that go out on their own when someone does something."
+msgstr "הודעות דוא״ל שנשלחות מעצמן כשמישהו עושה משהו."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "e.g. February newsletter"
+msgstr "למשל: ניוזלטר פברואר"
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9471,7 +9493,6 @@ msgstr "הסתיים"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "התראות שהופעלו מפילות את המוניטור, ואלה שנפתרו משחזרות אותו."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -9714,6 +9735,10 @@ msgstr "למשתמשים מחוברים, צד השרת שלך חותם על אס
 #: src/features/setup/AddChannelPage.tsx
 msgid "For signed-in users: the identity secret, shown only now"
 msgstr "למשתמשים מחוברים: סוד הזהות, מוצג רק עכשיו"
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "For which product?"
+msgstr "לאיזה מוצר?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "forever"
@@ -11028,7 +11053,6 @@ msgstr "ב-Zoho Mail, פתח Settings › Mail accounts › IMAP access והפע
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11422,13 +11446,13 @@ msgstr "נדרשים כאן חשבון, החלטה או פעולה."
 msgid "It no longer exists or you cannot see it."
 msgstr "הוא כבר לא קיים או שאינך יכול לראות אותו."
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "It opens as a draft; nobody gets it until you send it."
+msgstr "היא נפתחת כטיוטה; איש לא יקבל אותה עד שתשלחו."
+
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "הוא נפתח משויך אליך; כתוב שם את ההודעה הראשונה."
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "It stays a draft until you send or schedule it. Replies come to the inbox you pick."
-msgstr "הוא נשאר טיוטה עד שתשלח או תתזמן אותו. תשובות מגיעות לתיבת הדואר שתבחר."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11598,8 +11622,12 @@ msgstr "הצטרפות"
 msgid "Join by domain"
 msgstr "הצטרפות לפי דומיין"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
+msgid "Joined"
+msgstr "הצטרף"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Joined"
 msgstr "הצטרף"
 
@@ -12923,7 +12951,6 @@ msgid "Marked your mail as spam on {date}"
 msgstr "סימן את הדואר שלך כספאם ב-{date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13545,7 +13572,6 @@ msgstr "הדוא״ל עם הכרטיס שלי לא הגיע; מתי הוא יג�
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -13630,6 +13656,10 @@ msgstr "קרא לו Yuva, הדבק את כתובת השרת והשאר את הא
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Name it Yuva. Under <0>Connection</0> choose <1>Public endpoint</1> and paste the server URL; choose OAuth for authentication."
 msgstr "קרא לו Yuva. תחת <0>Connection</0> בחר <1>Public endpoint</1> והדבק את כתובת השרת; בחר OAuth לאימות."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Name of the broadcast"
+msgstr "שם השליחה"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
@@ -13752,6 +13782,7 @@ msgstr "מאמר חדש"
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New broadcast"
 msgstr "שליחה המונית חדשה"
 
@@ -13942,7 +13973,6 @@ msgid "New team"
 msgstr "צוות חדש"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New triggered e-mail"
 msgstr "New triggered e-mail"
 
@@ -14145,9 +14175,17 @@ msgstr "אין דואר אוטומטי פתוח."
 msgid "No blocked addresses"
 msgstr "אין כתובות חסומות"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcast matches this filter"
+msgstr "אין שליחה שמתאימה למסנן הזה"
+
 #: src/features/broadcasts/RuleRow.tsx
 msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
 msgstr "עדיין לא נשלחה מהתיבה הזאת שליחה המונית עם מעקב אחר לחיצות, ולכן לא ידועות לחיצות של איש."
+
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcasts in this tab"
+msgstr "אין שליחות בכרטיסייה הזו"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -14437,6 +14475,10 @@ msgstr "ללא הגבלה"
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "No list matches “{q}”."
 msgstr "אין רשימה שתואמת ל„{q}”."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "No list yet"
+msgstr "עדיין אין רשימה"
 
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
@@ -15215,7 +15257,6 @@ msgstr "עדיין לא קרה דבר."
 msgid "Nothing here yet."
 msgstr "עדיין אין כאן דבר."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/status/Incidents.tsx
 msgid "Nothing here."
 msgstr "אין כאן כלום."
@@ -15499,10 +15540,6 @@ msgstr "מספרים, תאריכים וכתובות מסומנים. השוו א�
 #: src/lib/enums.ts
 msgid "Objected to all mail"
 msgstr "התנגד לכל הדואר"
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "October newsletter"
-msgstr "ניוזלטר אוקטובר"
 
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
@@ -16078,10 +16115,13 @@ msgstr "רק הצוות שלך יכול לקרוא אותו. הוספת הטקס
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "רק הצוות שלכם רואה אותו, והוא לא משנה אף רכיב עד שתפרסמו אותו."
 
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "רק הצוות שלך רואה את זה."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Only your team sees it. Recipients see the subject."
+msgstr "רק הצוות שלכם רואה את זה. הנמענים רואים את הנושא."
 
 #: src/features/conversation/messages/Note.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
@@ -16202,6 +16242,7 @@ msgstr "שיחות פתוחות שיקבלו את התשובה הזו: {open}"
 msgid "Open discussions"
 msgstr "דיונים פתוחים"
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
 msgstr "פתיחת הטיוטה"
@@ -16886,6 +16927,10 @@ msgstr "הושהה כי Amazon SES עצר את הדייר של תיבת הדוא
 msgid "Paused because the workspace may not send broadcasts for now."
 msgstr "הושהה כי סביבת העבודה אינה רשאית לשלוח שליחות המוניות כרגע."
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Paused broadcasts show here."
+msgstr "שליחות מושהות מופיעות כאן."
+
 #: src/lib/enums.ts
 msgid "Paused by the server's operator."
 msgstr "הושהה על ידי מפעיל השרת."
@@ -16955,6 +17000,7 @@ msgstr "הזמנות ממתינות"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -17664,6 +17710,7 @@ msgstr "pro, team"
 msgid "Proactive messages"
 msgstr "הודעות יזומות"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -18308,7 +18355,6 @@ msgid "recipient address"
 msgstr "כתובת הנמען"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -18472,6 +18518,7 @@ msgstr "הסרת {email}"
 
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18804,13 +18851,17 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "ענה"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Replied"
+msgstr "נענה"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Replied"
 msgstr "נענה"
 
@@ -19764,10 +19815,14 @@ msgstr "תזמון ושליחה של שליחות המוניות, כשסביבת
 msgid "Schedule cancelled"
 msgstr "התזמון בוטל"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
+msgid "Scheduled"
+msgstr "מתוזמן"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Scheduled"
 msgstr "מתוזמן"
 
@@ -19849,10 +19904,6 @@ msgstr "חיפוש בכל השיחות"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
 msgstr "חיפוש כתובות חסומות"
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Search broadcasts"
-msgstr "חיפוש דיוורים"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
@@ -20024,10 +20075,6 @@ msgstr "חיפוש צוותים"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
 msgstr "חיפוש כותרת, טקסט או קיצור"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Search triggered e-mails"
-msgstr "חיפוש מיילים אוטומטיים"
 
 #: src/features/product/ProductHelp.tsx
 msgid "Searched, no article"
@@ -20616,7 +20663,6 @@ msgstr "שולח דרך {0}"
 msgid "Sent"
 msgstr "נשלח"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/Enrolled.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -20624,6 +20670,11 @@ msgstr "נשלח"
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
+msgid "Sent"
+msgstr "נשלחה"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Sent"
 msgstr "נשלחה"
 
@@ -20769,7 +20820,6 @@ msgstr "חשבון שירות (JSON)"
 msgid "Service account set"
 msgstr "חשבון השירות הוגדר"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Service mail"
 msgstr "Service mail"
@@ -20944,6 +20994,10 @@ msgstr "שם קצר"
 msgid "Shortcut"
 msgstr "קיצור"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "Shorten the search or remove a filter."
+msgstr "קצרו את החיפוש או הסירו מסנן."
+
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -21017,7 +21071,6 @@ msgstr "הראו לי"
 msgid "Show message text in the notification"
 msgstr "הצגת טקסט ההודעה בהתראה"
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -22150,6 +22203,7 @@ msgid "status"
 msgstr "סטטוס"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -22242,7 +22296,6 @@ msgid "stopped"
 msgstr "נעצר"
 
 #: src/features/broadcasts/state.ts
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
@@ -24237,6 +24290,10 @@ msgstr "זמן התשובה שאתם מציגים מתקיים."
 msgid "The reply was sent"
 msgstr "התשובה נשלחה"
 
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "The reports of sent broadcasts are deleted too; the e-mails stay in the recipients’ mailboxes. This cannot be undone."
+msgstr "גם הדוחות של שליחות שנשלחו נמחקים; ההודעות נשארות בתיבות הדואר של הנמענים. אי אפשר לבטל את זה."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
 msgstr "הכותרת התחתונה החובה באנגלית עבור: {languages}."
@@ -24684,10 +24741,6 @@ msgstr "גם רישומי ההסכמה שלהם נמחקים, ולכן לא תו
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
 msgstr "ההודעות שלהם יגיעו אז לתיבת הדואר שלך."
-
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
-msgstr "הדוחות ורשימות הנמענים שלהם נמחקים. שיחות שנפתחו בעקבות תגובות נשארות."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx

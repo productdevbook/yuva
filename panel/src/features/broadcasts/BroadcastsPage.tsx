@@ -29,9 +29,9 @@ export function BroadcastsPage() {
     all: t`All`,
     drafts: t`Drafts`,
     approval: t`Awaiting sign-off`,
-    scheduled: t`Scheduled`,
+    scheduled: t({ message: "Scheduled", context: "broadcast tab" }),
     sending: t`Sending`,
-    sent: t({ message: "Sent", context: "broadcast state" }),
+    sent: t({ message: "Sent", context: "broadcast tab" }),
   }
   const signoffOn = !!useSession().membership.workspace.broadcasts?.require_signoff
   const sent = (b: Broadcast) => b.counts.sent > 0
@@ -41,16 +41,23 @@ export function BroadcastsPage() {
       label={t`Broadcasts`}
       head={t`Broadcast`}
       create={t`New broadcast`}
-      search={t`Search broadcasts`}
+      search={t`Broadcast name or subject`}
       intro={t`One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens.`}
       unit={(n) => plural(n, { one: "# broadcast", other: "# broadcasts" })}
       empty={{ icon: <MegaphoneIcon />, title: <Trans>No broadcasts yet</Trans> }}
-      views={VIEWS.filter((v) => v !== "approval" || signoffOn).map((v) => [v, names[v]])}
+      emptyText={<Trans>A new broadcast shows here as a draft.</Trans>}
+      views={VIEWS.filter((v) => v !== "sending" && (v !== "approval" || signoffOn)).map((v) => [v, names[v]])}
       matches={inView}
       about={About}
-      above={(items) => <Queue items={items} />}
+      sorts={{
+        name: { by: (b) => b.name.toLocaleLowerCase(i18n.locale) },
+        people: { by: (b) => b.counts.recipients, desc: true },
+        clicks: { by: (b) => (sent(b) ? b.counts.clicked : -1), desc: true },
+        when: { by: (b) => whenOf(b) ?? "", desc: true },
+      }}
       below={(items) => (
         <>
+          <Queue items={items} />
           <LastSent items={items} />
           <SendingSummary />
         </>
@@ -58,16 +65,16 @@ export function BroadcastsPage() {
       figures={[
         {
           key: "people",
-          head: t`Recipients`,
-          width: "minmax(80px,0.7fr)",
+          head: t`People`,
+          width: "90px",
           num: true,
           phone: false,
           cell: (b) => (b.counts.recipients > 0 ? num(b.counts.recipients) : <Dash />),
         },
         {
           key: "clicks",
-          head: t`Clicked`,
-          width: "minmax(104px,0.8fr)",
+          head: t({ message: "Clicked", context: "column of people" }),
+          width: "110px",
           num: true,
           from: "md",
           cell: (b) =>
@@ -84,8 +91,8 @@ export function BroadcastsPage() {
         },
         {
           key: "replies",
-          head: t`Replied`,
-          width: "minmax(64px,0.5fr)",
+          head: t({ message: "Replied", context: "column of people" }),
+          width: "70px",
           num: true,
           from: "md",
           phone: false,
@@ -94,7 +101,7 @@ export function BroadcastsPage() {
         {
           key: "when",
           head: t`Date`,
-          width: "minmax(120px,1fr)",
+          width: "150px",
           cell: (b) => {
             const at = whenOf(b)
             return (

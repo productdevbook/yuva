@@ -246,9 +246,11 @@ msgstr "{0, plural, other {# maklum balas terbuka}}"
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, other {# halaman}}"
 
+#. placeholder {0}: b.counts.enrolled ?? 0
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# orang}}"
@@ -1092,10 +1094,6 @@ msgstr "{n, plural, other {# artikel belum diterbitkan}}"
 msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
 msgstr "{n, plural, other {# siaran}}"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "{n, plural, one {# condition} other {# conditions}}"
-msgstr "{n, plural, other {# syarat}}"
-
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
@@ -1154,6 +1152,14 @@ msgstr "{n, plural, other {# e-mel automatik}}"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
 msgstr "{n, plural, other {hari, bersama mesej dan lampirannya.}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast?} other {Delete # broadcasts?}}"
+msgstr "{n, plural, other {Padam # siaran?}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
+msgstr "{n, plural, other {Padam # siaran}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
@@ -1742,6 +1748,7 @@ msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}.
 msgstr "{spent} setakat ini. Apabila bajet habis, ejen AI berhenti sehingga {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} melanggan"
 
@@ -2473,6 +2480,10 @@ msgstr "Monitor menetapkan keadaan komponen. Tambah komponen pada halaman status
 #: src/features/compose/MailSide.tsx
 msgid "A new address becomes a new person. Addresses in Cc become participants of the conversation and get the replies. To, Cc and Bcc take at most 50 addresses each."
 msgstr "Alamat baharu menjadi orang baharu. Alamat dalam Cc menjadi peserta perbualan dan menerima balasan. Kepada, Cc dan Bcc menerima paling banyak 50 alamat setiap satu."
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "A new broadcast shows here as a draft."
+msgstr "Siaran baharu muncul di sini sebagai draf."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -4332,10 +4343,6 @@ msgstr "Mana-mana pemilik atau pentadbir"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Mana-mana alamat http atau https awam, tanpa nama pengguna atau kata laluan."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
-msgid "Any status"
-msgstr "Sebarang status"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "Bila-bila masa"
@@ -5362,6 +5369,14 @@ msgstr "Bawa masuk sejarah peti mel atau meja bantuan; Yuva hanya membaca sumber
 msgid "Broadcast"
 msgstr "Siaran"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Broadcast name"
+msgstr "Nama siaran"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "Broadcast name or subject"
+msgstr "Nama siaran atau subjek"
+
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcast sending"
@@ -6164,13 +6179,17 @@ msgstr "Penjejakan klik"
 msgid "clicked"
 msgstr "diklik"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Clicked"
+msgstr "Mengklik"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Clicked"
 msgstr "Mengklik"
 
@@ -7651,10 +7670,6 @@ msgstr "Padam balasan tersimpan {0}?"
 msgid "Delete the selected"
 msgstr "Padam yang dipilih"
 
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Delete the selected broadcasts ({n})?"
-msgstr "Padam siaran yang dipilih ({n})?"
-
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "Delete the selected conversations ({n}) for good?"
 msgstr "Padam secara kekal perbualan yang dipilih ({n})?"
@@ -8297,7 +8312,6 @@ msgid "Draft with AI"
 msgstr "Draf dengan AI"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
@@ -8310,6 +8324,10 @@ msgstr "Draf"
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
 msgstr "Draf dan peristiwa garis masa tidak boleh dialih keluar."
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "Drafts are deleted. This cannot be undone."
+msgstr "Draf akan dipadam. Ini tidak boleh dibuat asal."
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/AssistantPage.tsx
@@ -8486,8 +8504,12 @@ msgid "E-mail: {label}"
 msgstr "E-mel: {label}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
-msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
-msgstr "E-mel yang dihantar sendiri apabila seseorang melakukan sesuatu. Yuva mengira klik dan balasan; ia tidak menjejak e-mel yang dibuka."
+msgid "E-mails that go out on their own when someone does something."
+msgstr "E-mel yang dihantar sendiri apabila seseorang melakukan sesuatu."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "e.g. February newsletter"
+msgstr "cth. Buletin Februari"
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9471,7 +9493,6 @@ msgstr "Selesai"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Amaran yang dicetuskan menjatuhkan monitor, yang diselesaikan memulihkannya."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -9714,6 +9735,10 @@ msgstr "Untuk pengguna yang log masuk, bahagian belakang anda menandatangani tok
 #: src/features/setup/AddChannelPage.tsx
 msgid "For signed-in users: the identity secret, shown only now"
 msgstr "Untuk pengguna yang log masuk: rahsia identiti, ditunjukkan sekarang sahaja"
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "For which product?"
+msgstr "Untuk produk mana?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "forever"
@@ -11028,7 +11053,6 @@ msgstr "Dalam Zoho Mail, buka Settings › Mail accounts › IMAP access dan hid
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11422,13 +11446,13 @@ msgstr "Ia memerlukan akaun, keputusan atau tindakan."
 msgid "It no longer exists or you cannot see it."
 msgstr "Ia tidak lagi wujud atau anda tidak dapat melihatnya."
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "It opens as a draft; nobody gets it until you send it."
+msgstr "Ia dibuka sebagai draf; tiada siapa menerimanya sehingga anda menghantarnya."
+
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Ia dibuka ditugaskan kepada anda; tulis mesej pertama di sana."
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "It stays a draft until you send or schedule it. Replies come to the inbox you pick."
-msgstr "Ia kekal sebagai draf sehingga anda hantar atau jadualkan. Balasan datang ke peti masuk yang anda pilih."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11598,8 +11622,12 @@ msgstr "Sertai"
 msgid "Join by domain"
 msgstr "Sertai melalui domain"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
+msgid "Joined"
+msgstr "Menyertai"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Joined"
 msgstr "Menyertai"
 
@@ -12923,7 +12951,6 @@ msgid "Marked your mail as spam on {date}"
 msgstr "Menandakan mel anda sebagai spam pada {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13545,7 +13572,6 @@ msgstr "E-mel tiket saya tidak sampai; bilakah ia sampai?"
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -13630,6 +13656,10 @@ msgstr "Namakan Yuva, tampal URL pelayan dan biarkan pengesahan pada log masuk. 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Name it Yuva. Under <0>Connection</0> choose <1>Public endpoint</1> and paste the server URL; choose OAuth for authentication."
 msgstr "Namakan Yuva. Di bawah <0>Connection</0> pilih <1>Public endpoint</1> dan tampal URL pelayan; pilih OAuth untuk pengesahan."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Name of the broadcast"
+msgstr "Nama siaran"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
@@ -13752,6 +13782,7 @@ msgstr "Artikel baharu"
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New broadcast"
 msgstr "Siaran baharu"
 
@@ -13942,7 +13973,6 @@ msgid "New team"
 msgstr "Pasukan baharu"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New triggered e-mail"
 msgstr "New triggered e-mail"
 
@@ -14145,9 +14175,17 @@ msgstr "Tiada mel automatik yang terbuka."
 msgid "No blocked addresses"
 msgstr "Tiada alamat yang disekat"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcast matches this filter"
+msgstr "Tiada siaran sepadan dengan penapis ini"
+
 #: src/features/broadcasts/RuleRow.tsx
 msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
 msgstr "Belum ada siaran peti masuk ini yang dihantar dengan penjejakan klik, jadi klik sesiapa pun tidak diketahui."
+
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcasts in this tab"
+msgstr "Tiada siaran dalam tab ini"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -14437,6 +14475,10 @@ msgstr "Tiada had"
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "No list matches “{q}”."
 msgstr "Tiada senarai yang sepadan dengan “{q}”."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "No list yet"
+msgstr "Belum ada senarai"
 
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
@@ -15215,7 +15257,6 @@ msgstr "Belum ada apa yang berlaku."
 msgid "Nothing here yet."
 msgstr "Belum ada apa-apa di sini."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/status/Incidents.tsx
 msgid "Nothing here."
 msgstr "Tiada apa-apa di sini."
@@ -15499,10 +15540,6 @@ msgstr "Nombor, tarikh dan alamat ditandakan. Bandingkan dengan yang asal."
 #: src/lib/enums.ts
 msgid "Objected to all mail"
 msgstr "Membantah semua mel"
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "October newsletter"
-msgstr "Surat berita Oktober"
 
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
@@ -16078,10 +16115,13 @@ msgstr "Hanya pasukan anda boleh membacanya. Sisipkan teks menyalin kandungannya
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Hanya pasukan anda yang melihatnya, dan ia tidak mengubah mana-mana komponen sehingga anda menerbitkannya."
 
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Hanya pasukan anda melihatnya."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Only your team sees it. Recipients see the subject."
+msgstr "Hanya pasukan anda yang melihatnya. Penerima melihat subjek."
 
 #: src/features/conversation/messages/Note.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
@@ -16202,6 +16242,7 @@ msgstr "Perbualan terbuka yang akan menerima balasan ini: {open}"
 msgid "Open discussions"
 msgstr "Perbincangan terbuka"
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
 msgstr "Buka draf"
@@ -16886,6 +16927,10 @@ msgstr "Dijeda kerana Amazon SES menjeda penyewa peti masuk ini, atau saluran ke
 msgid "Paused because the workspace may not send broadcasts for now."
 msgstr "Dijeda kerana ruang kerja tidak boleh menghantar siaran buat masa ini."
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Paused broadcasts show here."
+msgstr "Siaran yang dijeda muncul di sini."
+
 #: src/lib/enums.ts
 msgid "Paused by the server's operator."
 msgstr "Dijeda oleh pengendali pelayan."
@@ -16955,6 +17000,7 @@ msgstr "Jemputan belum selesai"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -17664,6 +17710,7 @@ msgstr "pro, team"
 msgid "Proactive messages"
 msgstr "Mesej proaktif"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -18308,7 +18355,6 @@ msgid "recipient address"
 msgstr "alamat penerima"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -18472,6 +18518,7 @@ msgstr "Buang {email}"
 
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18804,13 +18851,17 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "dibalas"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Replied"
+msgstr "Dibalas"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Replied"
 msgstr "Dibalas"
 
@@ -19764,10 +19815,14 @@ msgstr "Jadualkan dan hantar siaran, apabila ruang kerja membenarkan kunci dan p
 msgid "Schedule cancelled"
 msgstr "Penjadualan dibatalkan"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
+msgid "Scheduled"
+msgstr "Dijadualkan"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Scheduled"
 msgstr "Dijadualkan"
 
@@ -19849,10 +19904,6 @@ msgstr "Cari semua perbualan"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
 msgstr "Cari alamat yang disekat"
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Search broadcasts"
-msgstr "Cari siaran"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
@@ -20024,10 +20075,6 @@ msgstr "Cari pasukan"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
 msgstr "Cari tajuk, teks atau pintasan"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Search triggered e-mails"
-msgstr "Cari e-mel automatik"
 
 #: src/features/product/ProductHelp.tsx
 msgid "Searched, no article"
@@ -20616,7 +20663,6 @@ msgstr "menghantar melalui {0}"
 msgid "Sent"
 msgstr "Dihantar"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/Enrolled.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -20624,6 +20670,11 @@ msgstr "Dihantar"
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
+msgid "Sent"
+msgstr "Dihantar"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Sent"
 msgstr "Dihantar"
 
@@ -20769,7 +20820,6 @@ msgstr "Akaun perkhidmatan (JSON)"
 msgid "Service account set"
 msgstr "Akaun perkhidmatan ditetapkan"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Service mail"
 msgstr "Service mail"
@@ -20944,6 +20994,10 @@ msgstr "Nama pendek"
 msgid "Shortcut"
 msgstr "Pintasan"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "Shorten the search or remove a filter."
+msgstr "Pendekkan carian atau buang satu penapis."
+
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -21017,7 +21071,6 @@ msgstr "Tunjukkan kepada saya"
 msgid "Show message text in the notification"
 msgstr "Tunjukkan teks mesej dalam pemberitahuan"
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -22150,6 +22203,7 @@ msgid "status"
 msgstr "status"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -22242,7 +22296,6 @@ msgid "stopped"
 msgstr "dihentikan"
 
 #: src/features/broadcasts/state.ts
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
@@ -24237,6 +24290,10 @@ msgstr "Masa balasan yang anda tunjukkan kekal."
 msgid "The reply was sent"
 msgstr "Balasan telah dihantar"
 
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "The reports of sent broadcasts are deleted too; the e-mails stay in the recipients’ mailboxes. This cannot be undone."
+msgstr "Laporan siaran yang telah dihantar juga dipadam; e-mel kekal dalam peti mel penerima. Ini tidak boleh dibuat asal."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
 msgstr "Pengaki wajib dalam bahasa Inggeris untuk: {languages}."
@@ -24684,10 +24741,6 @@ msgstr "Rekod persetujuan mereka turut dipadam, jadi anda tidak lagi dapat menun
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
 msgstr "Mesej mereka kemudian tiba dalam peti masuk anda."
-
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
-msgstr "Laporan dan senarai penerima mereka dipadam. Perbualan yang dibuka oleh balasan kekal."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx

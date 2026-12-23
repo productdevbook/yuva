@@ -4,21 +4,45 @@ import { useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { PanelDialog } from "@/components/PanelDialog"
-import { PickSelect } from "@/components/PickSelect"
+import { ProductMark } from "@/components/ProductMark"
+import { RadioCards } from "@/components/RadioCards"
 import { SubmitRow } from "@/components/SubmitRow"
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useCreateBroadcast } from "@/features/broadcasts/broadcastQueries"
+import { useLists } from "@/features/broadcasts/listQueries"
 import { broadcastLink } from "@/features/broadcasts/link"
 import { ListChecks } from "@/features/broadcasts/ListChecks"
+import { useNumber } from "@/features/broadcasts/numbers"
 import { useReadySender } from "@/features/broadcasts/sender"
 import { BasisChoice } from "@/features/broadcasts/TriggerFields"
 import { useScoped } from "@/features/broadcasts/useScoped"
-import type { BroadcastBasis } from "@/lib/api"
+import type { BroadcastBasis, Inbox } from "@/lib/api"
 import { useProductInbox } from "@/lib/products"
 import { useInboxes } from "@/lib/workspace"
 
 const DAY = 1440
+
+function MainList({ inbox }: { inbox: string }) {
+  const num = useNumber()
+  const first = useLists(inbox, false).data?.pages[0]?.items[0]
+  if (!first) return <Trans>No list yet</Trans>
+  const subscribed = num(first.counts.subscribed)
+  return (
+    <>
+      {first.name} · <Trans>{subscribed} subscribed</Trans>
+    </>
+  )
+}
+
+function ProductName({ inbox }: { inbox: Inbox }) {
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      <ProductMark inbox={inbox} size="sm" />
+      <span className="truncate">{inbox.name}</span>
+    </span>
+  )
+}
 
 export function NewBroadcastDialog({
   triggered = false,
@@ -46,13 +70,7 @@ export function NewBroadcastDialog({
   return (
     <PanelDialog
       title={triggered ? <Trans>New triggered e-mail</Trans> : <Trans>New broadcast</Trans>}
-      description={
-        triggered ? (
-          <Trans>It stays a draft until you start it. Replies come to the inbox you pick.</Trans>
-        ) : (
-          <Trans>It stays a draft until you send or schedule it. Replies come to the inbox you pick.</Trans>
-        )
-      }
+      description={triggered && <Trans>It stays a draft until you start it. Replies come to the inbox you pick.</Trans>}
       onClose={onClose}
     >
       <form
@@ -83,29 +101,34 @@ export function NewBroadcastDialog({
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="new-broadcast-name">
-              <Trans>Name</Trans>
+              <Trans>Name of the broadcast</Trans>
             </FieldLabel>
             <Input
               id="new-broadcast-name"
               autoFocus
               maxLength={200}
               value={name}
-              placeholder={triggered ? t`Welcome mail` : t`October newsletter`}
+              placeholder={triggered ? t`Welcome mail` : t`e.g. February newsletter`}
               onChange={(e) => setName(e.target.value)}
             />
             <FieldDescription>
-              <Trans>Only your team sees it.</Trans>
+              <Trans>Only your team sees it. Recipients see the subject.</Trans>
             </FieldDescription>
           </Field>
-          {inboxes.length > 1 && (
+          {inboxes.length > 1 && !list && (
             <Field>
-              <FieldLabel htmlFor="new-broadcast-inbox">
-                <Trans>Inbox</Trans>
-              </FieldLabel>
-              <PickSelect
+              <FieldTitle>
+                <Trans>For which product?</Trans>
+              </FieldTitle>
+              <RadioCards
                 id="new-broadcast-inbox"
+                label={t`For which product?`}
                 value={inbox}
-                options={inboxes.map((i) => [i.id, i.name])}
+                options={inboxes.map((i) => ({
+                  value: i.id,
+                  title: <ProductName inbox={i} />,
+                  hint: <MainList inbox={i.id} />,
+                }))}
                 onChange={(id) => {
                   setPicked(id)
                   setLists([])
@@ -132,7 +155,14 @@ export function NewBroadcastDialog({
         </FieldGroup>
         <ErrorAlert error={create.error} />
         <SubmitRow
-          submit={<Trans>Create draft</Trans>}
+          submit={triggered ? <Trans>Create draft</Trans> : <Trans>Open draft</Trans>}
+          start={
+            !triggered && (
+              <span className="me-auto text-[13px] text-ink-quiet">
+                <Trans>It opens as a draft; nobody gets it until you send it.</Trans>
+              </span>
+            )
+          }
           busy={create.isPending}
           ready={!!name.trim() && !!inbox && (!marketing || lists.length > 0)}
           onCancel={onClose}

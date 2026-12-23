@@ -246,9 +246,11 @@ msgstr "{0, plural, one {# ખુલ્લો પ્રતિસાદ} other {#
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# પેજ} other {# પેજ}}"
 
+#. placeholder {0}: b.counts.enrolled ?? 0
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# વ્યક્તિ} other {# લોકો}}"
@@ -1092,10 +1094,6 @@ msgstr "{n, plural, one {# લેખ પ્રકાશિત નથી} other {
 msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
 msgstr "{n, plural, one {# બ્રૉડકાસ્ટ} other {# બ્રૉડકાસ્ટ}}"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "{n, plural, one {# condition} other {# conditions}}"
-msgstr "{n, plural, one {# શરત} other {# શરતો}}"
-
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
@@ -1154,6 +1152,14 @@ msgstr "{n, plural, one {# ટ્રિગર થયેલ ઈ-મેઇલ} oth
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
 msgstr "{n, plural, one {દિવસ, તેમના સંદેશા અને જોડાણો સાથે.} other {દિવસ, તેમના સંદેશા અને જોડાણો સાથે.}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast?} other {Delete # broadcasts?}}"
+msgstr "{n, plural, one {# બ્રૉડકાસ્ટ કાઢી નાખવું છે?} other {# બ્રૉડકાસ્ટ કાઢી નાખવા છે?}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
+msgstr "{n, plural, one {# બ્રૉડકાસ્ટ કાઢી નાખો} other {# બ્રૉડકાસ્ટ કાઢી નાખો}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
@@ -1742,6 +1748,7 @@ msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}.
 msgstr "અત્યાર સુધી {spent}. બજેટ પૂરું થાય ત્યારે AI એજન્ટ {day} સુધી અટકે છે."
 
 #: src/features/broadcasts/ListChecks.tsx
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} સબ્સ્ક્રાઇબ થયા"
 
@@ -2473,6 +2480,10 @@ msgstr "મૉનિટર ઘટકની સ્થિતિ નક્કી �
 #: src/features/compose/MailSide.tsx
 msgid "A new address becomes a new person. Addresses in Cc become participants of the conversation and get the replies. To, Cc and Bcc take at most 50 addresses each."
 msgstr "નવું સરનામું નવી વ્યક્તિ બને છે. Ccમાંના સરનામાં વાતચીતના સહભાગી બને છે અને જવાબો મેળવે છે. To, Cc અને Bcc દરેકમાં વધુમાં વધુ 50 સરનામાં."
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "A new broadcast shows here as a draft."
+msgstr "નવું બ્રૉડકાસ્ટ અહીં ડ્રાફ્ટ તરીકે દેખાય છે."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -4332,10 +4343,6 @@ msgstr "કોઈપણ ઓનર અથવા એડમિન"
 msgid "Any public http or https address, without a user name or password."
 msgstr "યુઝરનેમ કે પાસવર્ડ વગરનું કોઈપણ જાહેર http અથવા https સરનામું."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
-msgid "Any status"
-msgstr "કોઈપણ સ્થિતિ"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "કોઈપણ સમયે"
@@ -5362,6 +5369,14 @@ msgstr "મેઇલબૉક્સ કે હેલ્પ ડેસ્કનો
 msgid "Broadcast"
 msgstr "બ્રૉડકાસ્ટ"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Broadcast name"
+msgstr "બ્રૉડકાસ્ટનું નામ"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "Broadcast name or subject"
+msgstr "બ્રૉડકાસ્ટનું નામ અથવા વિષય"
+
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcast sending"
@@ -6164,13 +6179,17 @@ msgstr "ક્લિક ટ્રૅકિંગ"
 msgid "clicked"
 msgstr "ક્લિક કર્યું"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Clicked"
+msgstr "ક્લિક કર્યું"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Clicked"
 msgstr "ક્લિક કર્યું"
 
@@ -7651,10 +7670,6 @@ msgstr "સેવ કરેલો જવાબ {0} કાઢી નાખવો 
 msgid "Delete the selected"
 msgstr "પસંદ કરેલા કાઢી નાખો"
 
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Delete the selected broadcasts ({n})?"
-msgstr "પસંદ કરેલા બ્રોડકાસ્ટ ({n}) કાઢી નાખવા છે?"
-
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "Delete the selected conversations ({n}) for good?"
 msgstr "પસંદ કરેલી વાતચીત ({n}) કાયમ માટે કાઢી નાખીએ?"
@@ -8297,7 +8312,6 @@ msgid "Draft with AI"
 msgstr "AI વડે ડ્રાફ્ટ"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
@@ -8310,6 +8324,10 @@ msgstr "ડ્રાફ્ટ"
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
 msgstr "ડ્રાફ્ટ અને ટાઇમલાઇનની ઘટનાઓ દૂર કરી શકાતી નથી."
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "Drafts are deleted. This cannot be undone."
+msgstr "ડ્રાફ્ટ કાઢી નખાશે. આ પાછું લઈ શકાતું નથી."
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/AssistantPage.tsx
@@ -8486,8 +8504,12 @@ msgid "E-mail: {label}"
 msgstr "ઇમેઇલ: {label}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
-msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
-msgstr "કોઈ કંઈક કરે ત્યારે આપમેળે જતા ઈ-મેઇલ. Yuva ક્લિક અને જવાબો ગણે છે; ઈ-મેઇલ ખોલવાનું ટ્રૅક કરતું નથી."
+msgid "E-mails that go out on their own when someone does something."
+msgstr "કોઈ કંઈક કરે ત્યારે આપમેળે જતા ઈ-મેઇલ."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "e.g. February newsletter"
+msgstr "દા.ત. ફેબ્રુઆરી ન્યૂઝલેટર"
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9471,7 +9493,6 @@ msgstr "પૂર્ણ થયું"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "સક્રિય ચેતવણીઓ મોનિટરને નિષ્ફળ કરે છે, ઉકેલાયેલી તેને પાછો લાવે છે."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -9714,6 +9735,10 @@ msgstr "સાઇન ઇન કરેલા વપરાશકર્તાઓ �
 #: src/features/setup/AddChannelPage.tsx
 msgid "For signed-in users: the identity secret, shown only now"
 msgstr "સાઇન ઇન કરેલા વપરાશકર્તાઓ માટે: આઇડેન્ટિટી સિક્રેટ, ફક્ત હમણાં બતાવાયેલ"
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "For which product?"
+msgstr "કયા ઉત્પાદન માટે?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "forever"
@@ -11028,7 +11053,6 @@ msgstr "Zoho Mail માં Settings › Mail accounts › IMAP access ખોલ
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11422,13 +11446,13 @@ msgstr "આ માટે ખાતું, નિર્ણય કે પગલુ
 msgid "It no longer exists or you cannot see it."
 msgstr "તે હવે અસ્તિત્વમાં નથી અથવા તમે તે જોઈ શકતા નથી."
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "It opens as a draft; nobody gets it until you send it."
+msgstr "તે ડ્રાફ્ટ તરીકે ખૂલે છે; તમે મોકલો ત્યાં સુધી કોઈને મળતું નથી."
+
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "તે તમને સોંપાયેલું ખૂલે છે; ત્યાં પહેલો સંદેશ લખો."
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "It stays a draft until you send or schedule it. Replies come to the inbox you pick."
-msgstr "તમે મોકલો કે શેડ્યૂલ કરો ત્યાં સુધી તે ડ્રાફ્ટ રહે છે. જવાબો તમે પસંદ કરેલા ઇનબૉક્સમાં આવે છે."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11598,8 +11622,12 @@ msgstr "જોડાઓ"
 msgid "Join by domain"
 msgstr "ડોમેન દ્વારા જોડાઓ"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
+msgid "Joined"
+msgstr "જોડાયા"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Joined"
 msgstr "જોડાયા"
 
@@ -12923,7 +12951,6 @@ msgid "Marked your mail as spam on {date}"
 msgstr "{date} એ તમારા મેઇલને સ્પામ તરીકે ચિહ્નિત કર્યો"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13545,7 +13572,6 @@ msgstr "મારો ટિકિટ ઇમેઇલ આવ્યો નથી; 
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -13630,6 +13656,10 @@ msgstr "તેને Yuva નામ આપો, સર્વર URL પેસ્�
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Name it Yuva. Under <0>Connection</0> choose <1>Public endpoint</1> and paste the server URL; choose OAuth for authentication."
 msgstr "તેને Yuva નામ આપો. <0>Connection</0> હેઠળ <1>Public endpoint</1> પસંદ કરો અને સર્વર URL પેસ્ટ કરો; ઑથેન્ટિકેશન માટે OAuth પસંદ કરો."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Name of the broadcast"
+msgstr "બ્રૉડકાસ્ટનું નામ"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
@@ -13752,6 +13782,7 @@ msgstr "નવો લેખ"
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New broadcast"
 msgstr "નવું બ્રૉડકાસ્ટ"
 
@@ -13942,7 +13973,6 @@ msgid "New team"
 msgstr "નવી ટીમ"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New triggered e-mail"
 msgstr "New triggered e-mail"
 
@@ -14145,9 +14175,17 @@ msgstr "કોઈ ઑટોમેટિક મેઇલ ખુલ્લો ન�
 msgid "No blocked addresses"
 msgstr "કોઈ બ્લૉક કરેલું સરનામું નથી"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcast matches this filter"
+msgstr "આ ફિલ્ટર સાથે કોઈ બ્રૉડકાસ્ટ મેળ ખાતું નથી"
+
 #: src/features/broadcasts/RuleRow.tsx
 msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
 msgstr "આ ઇનબૉક્સનું કોઈ બ્રૉડકાસ્ટ હજી ક્લિક ટ્રૅકિંગ સાથે મોકલાયું નથી, તેથી કોઈના ક્લિક જાણીતા નથી."
+
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcasts in this tab"
+msgstr "આ ટૅબમાં કોઈ બ્રૉડકાસ્ટ નથી"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -14437,6 +14475,10 @@ msgstr "મર્યાદા નથી"
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "No list matches “{q}”."
 msgstr "“{q}” સાથે કોઈ સૂચિ મેળ ખાતી નથી."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "No list yet"
+msgstr "હજી કોઈ લિસ્ટ નથી"
 
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
@@ -15215,7 +15257,6 @@ msgstr "હજી કશું થયું નથી."
 msgid "Nothing here yet."
 msgstr "અહીં હજી કંઈ નથી."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/status/Incidents.tsx
 msgid "Nothing here."
 msgstr "અહીં કંઈ નથી."
@@ -15499,10 +15540,6 @@ msgstr "સંખ્યાઓ, તારીખો અને સરનામા�
 #: src/lib/enums.ts
 msgid "Objected to all mail"
 msgstr "બધા મેઇલ સામે વાંધો લીધો"
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "October newsletter"
-msgstr "ઑક્ટોબર ન્યૂઝલેટર"
 
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
@@ -16078,10 +16115,13 @@ msgstr "ફક્ત તમારી ટીમ તે વાંચી શકે 
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "ફક્ત તમારી ટીમ તેને જુએ છે, અને તમે પ્રકાશિત ન કરો ત્યાં સુધી તે કોઈ કમ્પોનન્ટ બદલતું નથી."
 
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "ફક્ત તમારી ટીમ તેને જુએ છે."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Only your team sees it. Recipients see the subject."
+msgstr "ફક્ત તમારી ટીમ જુએ છે. પ્રાપ્તકર્તાઓ વિષય જુએ છે."
 
 #: src/features/conversation/messages/Note.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
@@ -16202,6 +16242,7 @@ msgstr "આ જવાબ મેળવનાર ખુલ્લી વાતચ�
 msgid "Open discussions"
 msgstr "ખુલ્લી ચર્ચાઓ"
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
 msgstr "ડ્રાફ્ટ ખોલો"
@@ -16886,6 +16927,10 @@ msgstr "Amazon SES એ આ ઇનબૉક્સનું ટેનન્ટ થ
 msgid "Paused because the workspace may not send broadcasts for now."
 msgstr "વર્કસ્પેસ હાલ બ્રૉડકાસ્ટ મોકલી શકતું ન હોવાથી થોભાવ્યું."
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Paused broadcasts show here."
+msgstr "થોભાવેલાં બ્રૉડકાસ્ટ અહીં દેખાય છે."
+
 #: src/lib/enums.ts
 msgid "Paused by the server's operator."
 msgstr "સર્વરના ઑપરેટરે થોભાવ્યું."
@@ -16955,6 +17000,7 @@ msgstr "બાકી આમંત્રણો"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -17664,6 +17710,7 @@ msgstr "pro, team"
 msgid "Proactive messages"
 msgstr "પ્રોએક્ટિવ સંદેશા"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -18308,7 +18355,6 @@ msgid "recipient address"
 msgstr "પ્રાપ્તકર્તાનું સરનામું"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -18472,6 +18518,7 @@ msgstr "{email} દૂર કરો"
 
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18804,13 +18851,17 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "જવાબ આપ્યો"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Replied"
+msgstr "જવાબ આપ્યો"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Replied"
 msgstr "જવાબ આપ્યો"
 
@@ -19764,10 +19815,14 @@ msgstr "બ્રૉડકાસ્ટ શેડ્યૂલ કરો અને
 msgid "Schedule cancelled"
 msgstr "શેડ્યૂલ રદ થયું"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
+msgid "Scheduled"
+msgstr "શેડ્યૂલ કરેલું"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Scheduled"
 msgstr "શેડ્યૂલ કરેલું"
 
@@ -19849,10 +19904,6 @@ msgstr "બધી વાતચીતો શોધો"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
 msgstr "બ્લૉક કરેલા સરનામાં શોધો"
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Search broadcasts"
-msgstr "બ્રોડકાસ્ટ શોધો"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
@@ -20024,10 +20075,6 @@ msgstr "ટીમો શોધો"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
 msgstr "શીર્ષક, લખાણ અથવા શૉર્ટકટ શોધો"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Search triggered e-mails"
-msgstr "સ્વચાલિત ઈ-મેલ શોધો"
 
 #: src/features/product/ProductHelp.tsx
 msgid "Searched, no article"
@@ -20616,7 +20663,6 @@ msgstr "{0} દ્વારા મોકલે છે"
 msgid "Sent"
 msgstr "મોકલ્યું"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/Enrolled.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -20624,6 +20670,11 @@ msgstr "મોકલ્યું"
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
+msgid "Sent"
+msgstr "મોકલ્યું"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Sent"
 msgstr "મોકલ્યું"
 
@@ -20769,7 +20820,6 @@ msgstr "સર્વિસ એકાઉન્ટ (JSON)"
 msgid "Service account set"
 msgstr "સર્વિસ એકાઉન્ટ સેટ છે"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Service mail"
 msgstr "Service mail"
@@ -20944,6 +20994,10 @@ msgstr "ટૂંકું નામ"
 msgid "Shortcut"
 msgstr "શૉર્ટકટ"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "Shorten the search or remove a filter."
+msgstr "શોધ ટૂંકી કરો અથવા કોઈ ફિલ્ટર દૂર કરો."
+
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -21017,7 +21071,6 @@ msgstr "મને બતાવો"
 msgid "Show message text in the notification"
 msgstr "સૂચનામાં સંદેશનો લખાણ બતાવો"
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -22150,6 +22203,7 @@ msgid "status"
 msgstr "સ્ટેટસ"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -22242,7 +22296,6 @@ msgid "stopped"
 msgstr "બંધ થયું"
 
 #: src/features/broadcasts/state.ts
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
@@ -24237,6 +24290,10 @@ msgstr "તમે બતાવેલો જવાબ સમય જળવાય �
 msgid "The reply was sent"
 msgstr "જવાબ મોકલાયો"
 
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "The reports of sent broadcasts are deleted too; the e-mails stay in the recipients’ mailboxes. This cannot be undone."
+msgstr "મોકલેલાં બ્રૉડકાસ્ટના રિપોર્ટ પણ કાઢી નખાશે; ઈ-મેઇલ પ્રાપ્તકર્તાઓના મેઇલબૉક્સમાં રહેશે. આ પાછું લઈ શકાતું નથી."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
 msgstr "ફરજિયાત ફૂટર અંગ્રેજીમાં છે: {languages}."
@@ -24684,10 +24741,6 @@ msgstr "તેમની સંમતિના રેકોર્ડ પણ ક�
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
 msgstr "ત્યારે તેમના સંદેશા તમારા ઇનબૉક્સમાં આવે છે."
-
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
-msgstr "તેમના રિપોર્ટ અને પ્રાપ્તકર્તા યાદીઓ કાઢી નખાય છે. જવાબોથી ખુલેલી વાતચીત રહે છે."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx

@@ -5,35 +5,46 @@ import { useRouter } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
-import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import { ListChip, ListEmpty, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import {
+  ListChips,
+  ListColumnsButton,
+  ListFilterButton,
+  ListPager,
+  useHiddenColumns,
+  usePager,
+  type FilterGroup,
+} from "@/components/ListControls"
 import { ListError } from "@/components/ListError"
 import { Page } from "@/components/Page"
-import { RemovableChip } from "@/components/RemovableChip"
 import { ScopeChip } from "@/components/ScopeChip"
 import { Button } from "@/components/ui/button"
 import { useBroadcasts } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastTable, type Figure } from "@/features/broadcasts/BroadcastTable"
 import { DeleteBroadcasts } from "@/features/broadcasts/DeleteBroadcasts"
 import { broadcastLink } from "@/features/broadcasts/link"
-import { useNumber } from "@/features/broadcasts/numbers"
-import { deletable } from "@/features/broadcasts/state"
+import { deletable, useStateName } from "@/features/broadcasts/state"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { useDuplication, useMayCreate } from "@/features/broadcasts/useDuplication"
 import { useScoped } from "@/features/broadcasts/useScoped"
+import { useSort, type Sorters } from "@/features/broadcasts/useSort"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { useAddress } from "@/hooks/use-address"
 import { useSelection } from "@/hooks/use-selection"
-import type { Broadcast, BroadcastKind, BroadcastState } from "@/lib/api"
-import { useEnumText } from "@/lib/enums"
+import type { Broadcast, BroadcastKind } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
 import { usePageActions } from "@/lib/pageActions"
-import { useProductInbox } from "@/lib/products"
+import { productOf, useProductInbox, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
 const NewBroadcastDialog = lazy(() =>
   import("@/features/broadcasts/NewBroadcastDialog").then((m) => ({ default: m.NewBroadcastDialog }))
 )
+
+function listed(value: string | null) {
+  return (value ?? "").split(",").filter(Boolean)
+}
 
 export function BroadcastListPage<V extends string>({
   kind,
@@ -42,13 +53,15 @@ export function BroadcastListPage<V extends string>({
   create,
   search,
   empty,
+  emptyText,
   views,
   matches,
   about,
   figures,
+  sorts,
+  optional = [],
   intro,
   unit,
-  above,
   below,
 }: {
   kind: BroadcastKind
@@ -57,38 +70,54 @@ export function BroadcastListPage<V extends string>({
   create: string
   search: string
   empty: { icon: React.ReactNode; title: React.ReactNode }
+  emptyText: React.ReactNode
   views: [value: V, label: string][]
   matches: (view: V, b: Broadcast) => boolean
   about: React.ComponentType<{ b: Broadcast }>
   figures: Figure[]
+  sorts: Sorters<Broadcast>
+  optional?: string[]
   intro?: string
   unit: (n: number) => string
-  above?: (items: Broadcast[]) => React.ReactNode
   below?: (items: Broadcast[]) => React.ReactNode
 }) {
   const { t } = useLingui()
   const { navigate } = useRouter()
-  const text = useEnumText()
-  const num = useNumber()
+  const stateName = useStateName()
   const at = useScoped()
   const { canManage } = useSession()
   const inbox = useProductInbox()
+  const products = useProducts() ?? []
   const { params, set } = useAddress()
   const [creating, setCreating] = useState(false)
+  const [hidden, setHidden] = useHiddenColumns(`broadcasts-${kind}`, optional)
   const scroller = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const broadcasts = useBroadcasts(inbox, undefined, kind)
   const items = broadcasts.data?.pages.flatMap((p) => p.items) ?? []
   const q = params.get("q") ?? ""
   const needle = q.trim().toLowerCase()
-  const state = params.get("state") as BroadcastState | null
+  const states = listed(params.get("state"))
+  const kept = listed(params.get("products"))
   const view = views.find(([v]) => v === params.get("tab"))?.[0] ?? views[0][0]
-  const rows = items.filter(
-    (b) =>
-      matches(view, b) &&
-      (!state || b.state === state) &&
-      (!needle || b.name.toLowerCase().includes(needle) || b.subject.toLowerCase().includes(needle))
+  const productId = (b: Broadcast) => productOf(products, b.inbox_id)?.id ?? ""
+  const inTab = items.filter((b) => matches(view, b))
+  const sort = useSort(
+    inTab.filter(
+      (b) =>
+        (!states.length || states.includes(b.state)) &&
+        (!kept.length || kept.includes(productId(b))) &&
+        (!needle || b.name.toLowerCase().includes(needle) || b.subject.toLowerCase().includes(needle))
+    ),
+    sorts
   )
+  const rows = sort.rows
+  const pager = usePager(rows, {
+    size: 25,
+    more: !!broadcasts.hasNextPage,
+    loadMore: () => void broadcasts.fetchNextPage(),
+    scope: `${view}|${inbox}|${q}|${states}|${kept}|${sort.key}`,
+  })
   const to = (b: Pick<Broadcast, "id">) => {
     const next = new URLSearchParams(params)
     next.delete("tab")
@@ -97,14 +126,42 @@ export function BroadcastListPage<V extends string>({
     return `${broadcastLink(b.id)}${kept ? `?${kept}` : ""}`
   }
   const open = (id: string) => void navigate(to({ id }))
-  const { cursorId, moveCursor, openCursor } = useListCursor(rows, null, open, !creating, scroller, true, true)
+  const { cursorId, moveCursor, openCursor } = useListCursor(pager.rows, null, open, !creating, scroller, true, true)
   const selection = useSelection(
     canManage ? rows.filter(deletable).map((b) => b.id) : [],
-    `${view}|${inbox}|${q}|${state}`
+    `${view}|${inbox}|${q}|${states}|${kept}`
   )
   const mayCreate = useMayCreate()
   const duplicate = useDuplication(rows.find((b) => b.id === cursorId))
-  const narrowed = !!needle || !!state || view !== views[0][0]
+  const filtered = !!needle || states.length > 0 || kept.length > 0
+  const clear = () => set({ q: "", state: "", products: "" })
+  const toggle = (key: string, now: string[], value: string) =>
+    set({ [key]: (now.includes(value) ? now.filter((v) => v !== value) : [...now, value]).join(",") })
+  const countIn = (test: (b: Broadcast) => boolean) => inTab.filter(test).length
+  const groups: FilterGroup[] = [
+    ...(products.length > 1 && !inbox
+      ? [
+          {
+            key: "products",
+            label: t`Product`,
+            options: products.map((p) => ({
+              value: p.id,
+              label: p.inbox.name,
+              count: countIn((b) => productId(b) === p.id),
+            })),
+          },
+        ]
+      : []),
+    {
+      key: "state",
+      label: t`Status`,
+      options: [...new Set(inTab.map((b) => b.state))].map((s) => ({
+        value: s,
+        label: stateName({ state: s, kind }),
+        count: countIn((b) => b.state === s),
+      })),
+    },
+  ].filter((g) => g.options.length > 1 || (params.get(g.key) ?? "") !== "")
   usePageActions({
     title: label,
     actions: [
@@ -139,8 +196,9 @@ export function BroadcastListPage<V extends string>({
     </Button>
   )
   const blank = !!broadcasts.data && items.length === 0
-  const shown = num(rows.length)
-  const counted = unit(rows.length)
+  const shownColumns = figures
+    .filter((f) => optional.includes(f.key))
+    .map((f) => ({ key: f.key, label: String(f.head) }))
   return (
     <Page
       title={label}
@@ -169,7 +227,6 @@ export function BroadcastListPage<V extends string>({
       }
     >
       <StatusNotice />
-      {above?.(items)}
       {broadcasts.error && !broadcasts.data ? (
         <ListError error={broadcasts.error} onRetry={() => void broadcasts.refetch()} />
       ) : blank ? (
@@ -194,57 +251,64 @@ export function BroadcastListPage<V extends string>({
               onChange={(v) => set({ q: v })}
               onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
             />
-            {state && (
-              <RemovableChip label={t`Any status`} onRemove={() => set({ state: "" })}>
-                {text.broadcastState[state] ?? state}
-              </RemovableChip>
-            )}
+            <ListFilterButton
+              groups={groups}
+              value={{ products: kept, state: states }}
+              onChange={(v) => set({ products: (v.products ?? []).join(","), state: (v.state ?? []).join(",") })}
+            />
+            <ListColumnsButton columns={shownColumns} hidden={hidden} onChange={setHidden} />
             <ScopeChip />
           </ListTools>
+          {filtered && (
+            <ListChips found={unit(rows.length)} onClear={clear}>
+              {kept.map((id) => {
+                const name = products.find((p) => p.id === id)?.inbox.name ?? id
+                return (
+                  <ListChip key={id} label={t`Remove ${name}`} onRemove={() => toggle("products", kept, id)}>
+                    {t`Product`}: {name}
+                  </ListChip>
+                )
+              })}
+              {states.map((s) => {
+                const name = stateName({ state: s as Broadcast["state"], kind })
+                return (
+                  <ListChip key={s} label={t`Remove ${name}`} onRemove={() => toggle("state", states, s)}>
+                    {t`Status`}: {name}
+                  </ListChip>
+                )
+              })}
+            </ListChips>
+          )}
           {broadcasts.isPending ? (
             <ListTable label={label} columns={[]} rows={[]} rowKey={String} loading />
           ) : rows.length > 0 ? (
             <BroadcastTable
               label={label}
               head={head}
-              rows={rows}
+              rows={pager.rows}
               about={about}
               figures={figures}
+              sort={sort.column}
+              hidden={hidden}
               to={to}
               cursorId={cursorId}
               selection={canManage ? selection : undefined}
               bulk={canManage && <DeleteBroadcasts items={rows} selection={selection} />}
-              menu={mayCreate}
+            />
+          ) : filtered ? (
+            <ListEmpty
+              title={<Trans>No broadcast matches this filter</Trans>}
+              text={<Trans>Shorten the search or remove a filter.</Trans>}
+              action={
+                <Button variant="outline" onClick={clear}>
+                  <Trans>Clear the filters</Trans>
+                </Button>
+              }
             />
           ) : (
-            <ListEmpty
-              title={<Trans>Nothing here.</Trans>}
-              action={
-                narrowed && (
-                  <Button variant="outline" onClick={() => set({ q: "", state: "", tab: "" })}>
-                    <Trans>Clear the filters</Trans>
-                  </Button>
-                )
-              }
-            />
+            <ListEmpty title={<Trans>No broadcasts in this tab</Trans>} text={emptyText} />
           )}
-          {rows.length > 0 && (
-            <ListFoot
-              range={broadcasts.hasNextPage ? <Trans>First {shown} shown</Trans> : counted}
-              page={
-                broadcasts.hasNextPage && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={broadcasts.isFetchingNextPage}
-                    onClick={() => void broadcasts.fetchNextPage()}
-                  >
-                    <Trans>Show more</Trans>
-                  </Button>
-                )
-              }
-            />
-          )}
+          {!broadcasts.isPending && <ListPager pager={pager} count={unit} />}
         </ListFrame>
       )}
       {!blank && below?.(items)}

@@ -246,9 +246,11 @@ msgstr "{0, plural, one {# otwarta opinia} few {# otwarte opinie} many {# otwart
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# strona} few {# strony} many {# stron} other {# strony}}"
 
+#. placeholder {0}: b.counts.enrolled ?? 0
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}}"
@@ -1092,10 +1094,6 @@ msgstr "{n, plural, one {# artykuł nie jest opublikowany} few {# artykuły nie 
 msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
 msgstr "{n, plural, one {# wysyłka masowa} few {# wysyłki masowe} many {# wysyłek masowych} other {# wysyłki masowej}}"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "{n, plural, one {# condition} other {# conditions}}"
-msgstr "{n, plural, one {# warunek} few {# warunki} many {# warunków} other {# warunku}}"
-
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
@@ -1154,6 +1152,14 @@ msgstr "{n, plural, one {# automatyczny e-mail} few {# automatyczne e-maile} man
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
 msgstr "{n, plural, one {dzień, razem z wiadomościami i załącznikami.} few {dni, razem z wiadomościami i załącznikami.} many {dni, razem z wiadomościami i załącznikami.} other {dnia, razem z wiadomościami i załącznikami.}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast?} other {Delete # broadcasts?}}"
+msgstr "{n, plural, one {Usunąć # wysyłkę masową?} few {Usunąć # wysyłki masowe?} many {Usunąć # wysyłek masowych?} other {Usunąć # wysyłki masowej?}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
+msgstr "{n, plural, one {Usuń # wysyłkę masową} few {Usuń # wysyłki masowe} many {Usuń # wysyłek masowych} other {Usuń # wysyłki masowej}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
@@ -1742,6 +1748,7 @@ msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}.
 msgstr "Dotąd {spent}. Gdy budżet się skończy, agent AI zatrzyma się do {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "Subskrybenci: {subscribed}"
 
@@ -2473,6 +2480,10 @@ msgstr "Monitor ustawia stan komponentu. Najpierw dodaj komponent do strony stat
 #: src/features/compose/MailSide.tsx
 msgid "A new address becomes a new person. Addresses in Cc become participants of the conversation and get the replies. To, Cc and Bcc take at most 50 addresses each."
 msgstr "Nowy adres staje się nową osobą. Adresy w DW stają się uczestnikami rozmowy i dostają odpowiedzi. Pola Do, DW i UDW przyjmują najwyżej po 50 adresów."
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "A new broadcast shows here as a draft."
+msgstr "Nowa wysyłka masowa pojawia się tu jako wersja robocza."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -4332,10 +4343,6 @@ msgstr "Dowolny właściciel lub administrator"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Dowolny publiczny adres http lub https, bez nazwy użytkownika i hasła."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
-msgid "Any status"
-msgstr "Dowolny status"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "O dowolnej porze"
@@ -5362,6 +5369,14 @@ msgstr "Przenieś historię skrzynki lub systemu pomocy; Yuva tylko czyta źród
 msgid "Broadcast"
 msgstr "Wysyłka masowa"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Broadcast name"
+msgstr "Nazwa wysyłki"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "Broadcast name or subject"
+msgstr "Nazwa wysyłki lub temat"
+
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcast sending"
@@ -6164,13 +6179,17 @@ msgstr "Śledzenie kliknięć"
 msgid "clicked"
 msgstr "kliknięto"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Clicked"
+msgstr "Kliknięto"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Clicked"
 msgstr "Kliknięto"
 
@@ -7651,10 +7670,6 @@ msgstr "Usunąć zapisaną odpowiedź {0}?"
 msgid "Delete the selected"
 msgstr "Usuń zaznaczone"
 
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Delete the selected broadcasts ({n})?"
-msgstr "Usunąć wybrane wysyłki ({n})?"
-
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "Delete the selected conversations ({n}) for good?"
 msgstr "Usunąć na stałe zaznaczone rozmowy ({n})?"
@@ -8297,7 +8312,6 @@ msgid "Draft with AI"
 msgstr "Wersja robocza z AI"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
@@ -8310,6 +8324,10 @@ msgstr "Wersje robocze"
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
 msgstr "Szkiców i zdarzeń na osi czasu nie można usunąć."
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "Drafts are deleted. This cannot be undone."
+msgstr "Wersje robocze zostaną usunięte. Nie można tego cofnąć."
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/AssistantPage.tsx
@@ -8486,8 +8504,12 @@ msgid "E-mail: {label}"
 msgstr "E-mail: {label}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
-msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
-msgstr "E-maile, które wychodzą same, gdy ktoś coś zrobi. Yuva liczy kliknięcia i odpowiedzi; nie śledzi otwarć."
+msgid "E-mails that go out on their own when someone does something."
+msgstr "E-maile, które wychodzą same, gdy ktoś coś zrobi."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "e.g. February newsletter"
+msgstr "np. Newsletter lutowy"
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9471,7 +9493,6 @@ msgstr "Zakończono"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Wyzwolone alerty wyłączają monitor, rozwiązane go przywracają."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -9714,6 +9735,10 @@ msgstr "Dla zalogowanych użytkowników Twój backend podpisuje token tożsamoś
 #: src/features/setup/AddChannelPage.tsx
 msgid "For signed-in users: the identity secret, shown only now"
 msgstr "Dla zalogowanych użytkowników: sekret tożsamości, pokazany tylko teraz"
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "For which product?"
+msgstr "Dla którego produktu?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "forever"
@@ -11028,7 +11053,6 @@ msgstr "W Zoho Mail otwórz Settings › Mail accounts › IMAP access i włącz
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11422,13 +11446,13 @@ msgstr "Potrzebne jest konto, decyzja lub działanie."
 msgid "It no longer exists or you cannot see it."
 msgstr "Już nie istnieje lub go nie widzisz."
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "It opens as a draft; nobody gets it until you send it."
+msgstr "Otwiera się jako wersja robocza; nikt jej nie dostanie, dopóki jej nie wyślesz."
+
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Otwiera się przypisana do Ciebie; napisz tam pierwszą wiadomość."
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "It stays a draft until you send or schedule it. Replies come to the inbox you pick."
-msgstr "Pozostaje wersją roboczą, dopóki jej nie wyślesz lub nie zaplanujesz. Odpowiedzi trafiają do wybranej skrzynki."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11598,8 +11622,12 @@ msgstr "Dołącz"
 msgid "Join by domain"
 msgstr "Dołączanie według domeny"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
+msgid "Joined"
+msgstr "Dołączył(a)"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Joined"
 msgstr "Dołączył(a)"
 
@@ -12923,7 +12951,6 @@ msgid "Marked your mail as spam on {date}"
 msgstr "Oznaczył(a) Twoją pocztę jako spam: {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13545,7 +13572,6 @@ msgstr "Mój e-mail z biletem nie dotarł; kiedy dotrze?"
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -13630,6 +13656,10 @@ msgstr "Nazwij ją Yuva, wklej adres URL serwera i zostaw uwierzytelnianie na lo
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Name it Yuva. Under <0>Connection</0> choose <1>Public endpoint</1> and paste the server URL; choose OAuth for authentication."
 msgstr "Nazwij ją Yuva. W sekcji <0>Connection</0> wybierz <1>Public endpoint</1> i wklej adres URL serwera; jako uwierzytelnianie wybierz OAuth."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Name of the broadcast"
+msgstr "Nazwa wysyłki"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
@@ -13752,6 +13782,7 @@ msgstr "Nowy artykuł"
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New broadcast"
 msgstr "Nowa wysyłka masowa"
 
@@ -13942,7 +13973,6 @@ msgid "New team"
 msgstr "Nowy zespół"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New triggered e-mail"
 msgstr "New triggered e-mail"
 
@@ -14145,9 +14175,17 @@ msgstr "Brak otwartej poczty automatycznej."
 msgid "No blocked addresses"
 msgstr "Brak zablokowanych adresów"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcast matches this filter"
+msgstr "Żadna wysyłka nie pasuje do tego filtra"
+
 #: src/features/broadcasts/RuleRow.tsx
 msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
 msgstr "Z tej skrzynki nie wyszła jeszcze żadna wysyłka ze śledzeniem kliknięć, więc niczyje kliknięcia nie są znane."
+
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcasts in this tab"
+msgstr "Brak wysyłek w tej karcie"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -14437,6 +14475,10 @@ msgstr "Bez limitu"
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "No list matches “{q}”."
 msgstr "Żadna lista nie pasuje do „{q}”."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "No list yet"
+msgstr "Nie ma jeszcze listy"
 
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
@@ -15215,7 +15257,6 @@ msgstr "Nic się jeszcze nie wydarzyło."
 msgid "Nothing here yet."
 msgstr "Nic tu jeszcze nie ma."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/status/Incidents.tsx
 msgid "Nothing here."
 msgstr "Nic tu nie ma."
@@ -15499,10 +15540,6 @@ msgstr "Liczby, daty i adresy są zaznaczone. Porównaj je z oryginałem."
 #: src/lib/enums.ts
 msgid "Objected to all mail"
 msgstr "Sprzeciwił(a) się całej poczcie"
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "October newsletter"
-msgstr "Newsletter październikowy"
 
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
@@ -16078,10 +16115,13 @@ msgstr "Może go czytać tylko Twój zespół. Wstaw tekst kopiuje jego treść 
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Widzi to tylko Twój zespół i nie zmienia żadnego komponentu, dopóki tego nie opublikujesz."
 
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Widzi to tylko Twój zespół."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Only your team sees it. Recipients see the subject."
+msgstr "Widzi ją tylko Twój zespół. Odbiorcy widzą temat."
 
 #: src/features/conversation/messages/Note.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
@@ -16202,6 +16242,7 @@ msgstr "Otwarte rozmowy, które dostaną tę odpowiedź: {open}"
 msgid "Open discussions"
 msgstr "Otwarte dyskusje"
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
 msgstr "Otwórz szkic"
@@ -16886,6 +16927,10 @@ msgstr "Wstrzymano, ponieważ Amazon SES wstrzymał tenant tej skrzynki albo kan
 msgid "Paused because the workspace may not send broadcasts for now."
 msgstr "Wstrzymano, ponieważ obszar roboczy na razie nie może wysyłać wysyłek masowych."
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Paused broadcasts show here."
+msgstr "Wstrzymane wysyłki pojawiają się tutaj."
+
 #: src/lib/enums.ts
 msgid "Paused by the server's operator."
 msgstr "Wstrzymane przez operatora serwera."
@@ -16955,6 +17000,7 @@ msgstr "Oczekujące zaproszenia"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -17664,6 +17710,7 @@ msgstr "pro, zespół"
 msgid "Proactive messages"
 msgstr "Wiadomości proaktywne"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -18308,7 +18355,6 @@ msgid "recipient address"
 msgstr "adres odbiorcy"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -18472,6 +18518,7 @@ msgstr "Usuń {email}"
 
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18804,13 +18851,17 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "odpowiedziano"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Replied"
+msgstr "Odpowiedział(a)"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Replied"
 msgstr "Odpowiedział(a)"
 
@@ -19764,10 +19815,14 @@ msgstr "Planuj i wysyłaj wysyłki masowe, gdy obszar roboczy pozwala kluczom i 
 msgid "Schedule cancelled"
 msgstr "Anulowano zaplanowanie"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
+msgid "Scheduled"
+msgstr "Zaplanowano"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Scheduled"
 msgstr "Zaplanowano"
 
@@ -19849,10 +19904,6 @@ msgstr "Szukaj we wszystkich rozmowach"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
 msgstr "Szukaj zablokowanych adresów"
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Search broadcasts"
-msgstr "Szukaj wysyłek"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
@@ -20024,10 +20075,6 @@ msgstr "Szukaj zespołów"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
 msgstr "Szukaj tytułu, tekstu lub skrótu"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Search triggered e-mails"
-msgstr "Szukaj automatycznych e-maili"
 
 #: src/features/product/ProductHelp.tsx
 msgid "Searched, no article"
@@ -20616,7 +20663,6 @@ msgstr "wysyła przez {0}"
 msgid "Sent"
 msgstr "Wysłano"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/Enrolled.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -20624,6 +20670,11 @@ msgstr "Wysłano"
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
+msgid "Sent"
+msgstr "Wysłano"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Sent"
 msgstr "Wysłano"
 
@@ -20769,7 +20820,6 @@ msgstr "Konto usługi (JSON)"
 msgid "Service account set"
 msgstr "Konto usługi ustawione"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Service mail"
 msgstr "Service mail"
@@ -20944,6 +20994,10 @@ msgstr "Krótka nazwa"
 msgid "Shortcut"
 msgstr "Skrót"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "Shorten the search or remove a filter."
+msgstr "Skróć wyszukiwanie lub usuń filtr."
+
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -21017,7 +21071,6 @@ msgstr "Pokaż mi"
 msgid "Show message text in the notification"
 msgstr "Pokaż treść wiadomości w powiadomieniu"
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -22150,6 +22203,7 @@ msgid "status"
 msgstr "status"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -22242,7 +22296,6 @@ msgid "stopped"
 msgstr "zatrzymano"
 
 #: src/features/broadcasts/state.ts
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
@@ -24237,6 +24290,10 @@ msgstr "Pokazywany czas odpowiedzi jest dotrzymywany."
 msgid "The reply was sent"
 msgstr "Odpowiedź została wysłana"
 
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "The reports of sent broadcasts are deleted too; the e-mails stay in the recipients’ mailboxes. This cannot be undone."
+msgstr "Raporty wysłanych wysyłek też zostaną usunięte; e-maile zostają w skrzynkach odbiorców. Nie można tego cofnąć."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
 msgstr "Obowiązkowa stopka jest po angielsku dla: {languages}."
@@ -24684,10 +24741,6 @@ msgstr "Ich zapisy zgód też zostaną usunięte, więc nie udowodnisz już, jak
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
 msgstr "Ich wiadomości trafią wtedy do Twojej skrzynki."
-
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
-msgstr "Ich raporty i listy odbiorców zostaną usunięte. Rozmowy rozpoczęte odpowiedziami pozostaną."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx

@@ -22,21 +22,11 @@ import type { Broadcast, BroadcastState } from "@/lib/api"
 const STATES: Record<string, BroadcastState[]> = {
   active: ["active", "scheduled"],
   paused: ["paused"],
-  drafts: ["draft"],
-  stopped: ["cancelled", "failed"],
 }
 
 function About({ b }: { b: Broadcast }) {
-  const { t, i18n } = useLingui()
-  const basis = b.trigger?.basis === "marketing" ? t`Marketing` : t`Service mail`
-  const n = b.audience.conditions.length + b.audience.rules.length
-  return [
-    sentenceCase(useTriggerSentence(b), i18n.locale),
-    basis,
-    n > 0 && plural(n, { one: "# condition", other: "# conditions" }),
-  ]
-    .filter(Boolean)
-    .join(" · ")
+  const { i18n } = useLingui()
+  return sentenceCase(useTriggerSentence(b), i18n.locale)
 }
 
 function Paused({ items }: { items: Broadcast[] }) {
@@ -92,7 +82,7 @@ function Switch({ b }: { b: Broadcast }) {
 }
 
 export function TriggeredListPage() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const num = useNumber()
   const percent = usePercent()
   const { canManage } = useSession()
@@ -111,34 +101,37 @@ export function TriggeredListPage() {
       kind="triggered"
       label={t`Triggered e-mails`}
       head={t`Triggered e-mail`}
-      intro={t`E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens.`}
+      intro={t`E-mails that go out on their own when someone does something.`}
       unit={(n) => plural(n, { one: "# triggered e-mail", other: "# triggered e-mails" })}
-      above={(items) => (
+      below={(items) => (
         <>
           <Paused items={items} />
           <TriggeredReportBox />
         </>
       )}
-      create={t`New triggered e-mail`}
-      search={t`Search triggered e-mails`}
+      create={t`New broadcast`}
+      search={t`Broadcast name`}
       empty={{ icon: <ZapIcon />, title: <Trans>No triggered e-mails yet</Trans> }}
+      emptyText={<Trans>Paused broadcasts show here.</Trans>}
       views={[
         ["all", t`All`],
         ["active", t`Active`],
         ["paused", t`Paused`],
-        ["drafts", t`Drafts`],
-        ["stopped", t`Stopped`],
       ]}
       matches={(view, b) => view === "all" || STATES[view].includes(b.state)}
       about={About}
+      optional={["waiting", "sent"]}
+      sorts={{
+        name: { by: (b) => b.name.toLocaleLowerCase(i18n.locale) },
+        enrolled: { by: (b) => b.counts.enrolled ?? 0, desc: true },
+      }}
       figures={[
         {
           key: "enrolled",
-          head: t`Joined`,
-          width: "minmax(80px,0.7fr)",
+          head: t({ message: "Joined", context: "column of people" }),
+          width: "100px",
           num: true,
-          phone: false,
-          cell: (b) => (started(b) ? num(b.counts.enrolled ?? 0) : dash),
+          cell: (b) => (started(b) ? plural(b.counts.enrolled ?? 0, { one: "# person", other: "# people" }) : dash),
         },
         {
           key: "waiting",
@@ -160,16 +153,17 @@ export function TriggeredListPage() {
         },
         {
           key: "clicks",
-          head: t`Clicked`,
-          width: "minmax(104px,0.8fr)",
+          head: t({ message: "Clicked", context: "column of people" }),
+          width: "110px",
           num: true,
+          phone: false,
           cell: (b) =>
             b.click_tracking ? share(b, b.counts.clicked) : <span className="text-ink-quiet">{t`off`}</span>,
         },
         {
           key: "replies",
-          head: t`Replied`,
-          width: "minmax(64px,0.5fr)",
+          head: t({ message: "Replied", context: "column of people" }),
+          width: "80px",
           num: true,
           from: "md",
           phone: false,
@@ -180,7 +174,7 @@ export function TriggeredListPage() {
               {
                 key: "switch",
                 head: "",
-                width: "96px",
+                width: "120px",
                 phone: false as const,
                 cell: (b: Broadcast) => <Switch b={b} />,
               },

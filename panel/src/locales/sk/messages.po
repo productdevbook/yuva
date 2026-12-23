@@ -246,9 +246,11 @@ msgstr "{0, plural, one {# otvorená spätná väzba} few {# otvorené spätné 
 msgid "{0, plural, one {# page} other {# pages}}"
 msgstr "{0, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránok}}"
 
+#. placeholder {0}: b.counts.enrolled ?? 0
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #: src/features/broadcasts/sending/Rates.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# osoba} few {# osoby} many {# osoby} other {# osôb}}"
@@ -1092,10 +1094,6 @@ msgstr "{n, plural, one {# článok nie je zverejnený} few {# články nie sú 
 msgid "{n, plural, one {# broadcast} other {# broadcasts}}"
 msgstr "{n, plural, one {# hromadná správa} few {# hromadné správy} many {# hromadnej správy} other {# hromadných správ}}"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "{n, plural, one {# condition} other {# conditions}}"
-msgstr "{n, plural, one {# podmienka} few {# podmienky} many {# podmienky} other {# podmienok}}"
-
 #: src/features/broadcasts/trigger.ts
 msgid "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
 msgstr "{n, plural, one {# day after someone first signs in to {inbox}} other {# days after someone first signs in to {inbox}}}"
@@ -1154,6 +1152,14 @@ msgstr "{n, plural, one {# automatický e-mail} few {# automatické e-maily} man
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "{n, plural, one {day, with their messages and attachments.} other {days, with their messages and attachments.}}"
 msgstr "{n, plural, one {deň, vrátane správ a príloh.} few {dni, vrátane správ a príloh.} many {dňa, vrátane správ a príloh.} other {dní, vrátane správ a príloh.}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast?} other {Delete # broadcasts?}}"
+msgstr "{n, plural, one {Vymazať # hromadnú správu?} few {Vymazať # hromadné správy?} many {Vymazať # hromadnej správy?} other {Vymazať # hromadných správ?}}"
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "{n, plural, one {Delete # broadcast} other {Delete # broadcasts}}"
+msgstr "{n, plural, one {Vymazať # hromadnú správu} few {Vymazať # hromadné správy} many {Vymazať # hromadnej správy} other {Vymazať # hromadných správ}}"
 
 #: src/features/status/Incidents.tsx
 msgid "{n, plural, one {Delete # draft?} other {Delete # drafts?}}"
@@ -1742,6 +1748,7 @@ msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}.
 msgstr "Zatiaľ {spent}. Keď sa rozpočet minie, AI agent sa zastaví do {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "Odberateľov: {subscribed}"
 
@@ -2473,6 +2480,10 @@ msgstr "Monitor nastavuje stav komponentu. Najprv pridajte komponent na stavovú
 #: src/features/compose/MailSide.tsx
 msgid "A new address becomes a new person. Addresses in Cc become participants of the conversation and get the replies. To, Cc and Bcc take at most 50 addresses each."
 msgstr "Nová adresa sa stane novou osobou. Adresy v Kópii sa stanú účastníkmi konverzácie a dostávajú odpovede. Polia Komu, Kópia a Skrytá kópia berú najviac 50 adries každé."
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "A new broadcast shows here as a draft."
+msgstr "Nová hromadná správa sa tu zobrazí ako koncept."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "A new code is on its way"
@@ -4332,10 +4343,6 @@ msgstr "Ktorýkoľvek vlastník alebo správca"
 msgid "Any public http or https address, without a user name or password."
 msgstr "Ľubovoľná verejná adresa http alebo https bez používateľského mena a hesla."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
-msgid "Any status"
-msgstr "Akýkoľvek stav"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Any time"
 msgstr "Kedykoľvek"
@@ -5362,6 +5369,14 @@ msgstr "Prineste históriu schránky alebo help desku; Yuva zdroj len číta, ni
 msgid "Broadcast"
 msgstr "Hromadná správa"
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Broadcast name"
+msgstr "Názov hromadnej správy"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgid "Broadcast name or subject"
+msgstr "Názov alebo predmet"
+
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Broadcast sending"
@@ -6164,13 +6179,17 @@ msgstr "Sledovanie kliknutí"
 msgid "clicked"
 msgstr "klikol(a)"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Clicked"
+msgstr "Kliknuté"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Clicked"
 msgstr "Kliknuté"
 
@@ -7651,10 +7670,6 @@ msgstr "Odstrániť uloženú odpoveď {0}?"
 msgid "Delete the selected"
 msgstr "Vymazať vybrané"
 
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Delete the selected broadcasts ({n})?"
-msgstr "Odstrániť vybrané rozosielky ({n})?"
-
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "Delete the selected conversations ({n}) for good?"
 msgstr "Odstrániť vybrané konverzácie ({n}) natrvalo?"
@@ -8297,7 +8312,6 @@ msgid "Draft with AI"
 msgstr "Koncept s AI"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
@@ -8310,6 +8324,10 @@ msgstr "Koncepty"
 #: src/lib/errors.ts
 msgid "Drafts and timeline events cannot be removed."
 msgstr "Koncepty a udalosti na časovej osi nemožno odstrániť."
+
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "Drafts are deleted. This cannot be undone."
+msgstr "Koncepty sa vymažú. Nedá sa to vrátiť."
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/AssistantPage.tsx
@@ -8486,8 +8504,12 @@ msgid "E-mail: {label}"
 msgstr "E-mail: {label}"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
-msgid "E-mails that go out on their own when someone does something. Yuva counts clicks and replies; it does not track opens."
-msgstr "E-maily, ktoré odchádzajú samy, keď niekto niečo urobí. Yuva počíta kliknutia a odpovede; otvorenia nesleduje."
+msgid "E-mails that go out on their own when someone does something."
+msgstr "E-maily, ktoré odchádzajú samy, keď niekto niečo urobí."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "e.g. February newsletter"
+msgstr "napr. Februárový newsletter"
 
 #: src/features/settings/rules/FilterEditor.tsx
 msgid "Each action once, at most 10; if one fails, none of them applies."
@@ -9471,7 +9493,6 @@ msgstr "Dokončené"
 msgid "Firing alerts fail the monitor, resolved ones recover it."
 msgstr "Spustené upozornenia monitor vyradia, vyriešené ho obnovia."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -9714,6 +9735,10 @@ msgstr "Pri prihlásených používateľoch váš backend podpisuje token identi
 #: src/features/setup/AddChannelPage.tsx
 msgid "For signed-in users: the identity secret, shown only now"
 msgstr "Pri prihlásených používateľoch: tajný kľúč identity, zobrazený len teraz"
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "For which product?"
+msgstr "Pre ktorý produkt?"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "forever"
@@ -11028,7 +11053,6 @@ msgstr "V Zoho Mail otvorte Settings › Mail accounts › IMAP access a zapnite
 #: src/app/places.ts
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/InboxChips.tsx
@@ -11422,13 +11446,13 @@ msgstr "Je potrebný účet, rozhodnutie alebo úkon."
 msgid "It no longer exists or you cannot see it."
 msgstr "Už neexistuje, alebo ju nevidíte."
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "It opens as a draft; nobody gets it until you send it."
+msgstr "Otvorí sa ako koncept; nikto ju nedostane, kým ju neodošlete."
+
 #: src/features/compose/NewConversation.tsx
 msgid "It opens assigned to you; write the first message there."
 msgstr "Otvorí sa pridelená vám; napíšte tam prvú správu."
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "It stays a draft until you send or schedule it. Replies come to the inbox you pick."
-msgstr "Zostáva konceptom, kým ju neodošlete alebo nenaplánujete. Odpovede chodia do schránky, ktorú vyberiete."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "It stays a draft until you start it. Replies come to the inbox you pick."
@@ -11598,8 +11622,12 @@ msgstr "Pripojiť sa"
 msgid "Join by domain"
 msgstr "Pripojenie podľa domény"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/team/MemberPage.tsx
+msgid "Joined"
+msgstr "Pripojené"
+
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Joined"
 msgstr "Pripojené"
 
@@ -12923,7 +12951,6 @@ msgid "Marked your mail as spam on {date}"
 msgstr "Označil(a) vašu poštu ako spam dňa {date}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Marketing"
 msgstr "Marketing"
@@ -13545,7 +13572,6 @@ msgstr "Môj e-mail s lístkom neprišiel; kedy príde?"
 #: src/features/account/MemberAccount.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -13630,6 +13656,10 @@ msgstr "Pomenujte ju Yuva, vložte URL servera a overovanie nechajte na prihlás
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Name it Yuva. Under <0>Connection</0> choose <1>Public endpoint</1> and paste the server URL; choose OAuth for authentication."
 msgstr "Pomenujte ju Yuva. V časti <0>Connection</0> zvoľte <1>Public endpoint</1> a vložte URL servera; pre overovanie zvoľte OAuth."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Name of the broadcast"
+msgstr "Názov hromadnej správy"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "Name of the new inbox"
@@ -13752,6 +13782,7 @@ msgstr "Nový článok"
 #: src/app/NewItems.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New broadcast"
 msgstr "Nová hromadná správa"
 
@@ -13942,7 +13973,6 @@ msgid "New team"
 msgstr "Nový tím"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 msgid "New triggered e-mail"
 msgstr "New triggered e-mail"
 
@@ -14145,9 +14175,17 @@ msgstr "Žiadna automatická pošta nie je otvorená."
 msgid "No blocked addresses"
 msgstr "Žiadne blokované adresy"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcast matches this filter"
+msgstr "Tomuto filtru nezodpovedá žiadna hromadná správa"
+
 #: src/features/broadcasts/RuleRow.tsx
 msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
 msgstr "Z tejto schránky ešte nebola odoslaná žiadna hromadná správa so sledovaním kliknutí, takže nie sú známe nikoho kliknutia."
+
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "No broadcasts in this tab"
+msgstr "Na tejto karte nie sú žiadne hromadné správy"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -14437,6 +14475,10 @@ msgstr "Bez limitu"
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "No list matches “{q}”."
 msgstr "Žiadny zoznam nezodpovedá „{q}“."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "No list yet"
+msgstr "Zatiaľ žiadny zoznam"
 
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
@@ -15215,7 +15257,6 @@ msgstr "Zatiaľ sa nič nestalo."
 msgid "Nothing here yet."
 msgstr "Zatiaľ tu nič nie je."
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/status/Incidents.tsx
 msgid "Nothing here."
 msgstr "Nič tu nie je."
@@ -15499,10 +15540,6 @@ msgstr "Čísla, dátumy a adresy sú označené. Porovnajte ich s originálom."
 #: src/lib/enums.ts
 msgid "Objected to all mail"
 msgstr "Vzniesol(-a) námietku proti všetkej pošte"
-
-#: src/features/broadcasts/NewBroadcastDialog.tsx
-msgid "October newsletter"
-msgstr "Októbrový newsletter"
 
 #: src/features/broadcasts/Enrolled.tsx
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
@@ -16078,10 +16115,13 @@ msgstr "Môže ho čítať iba váš tím. Vložiť text skopíruje jeho obsah d
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Vidí ho len váš tím a žiadny komponent nemení, kým ho nezverejníte."
 
-#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Vidí to len váš tím."
+
+#: src/features/broadcasts/NewBroadcastDialog.tsx
+msgid "Only your team sees it. Recipients see the subject."
+msgstr "Vidí ho len váš tím. Príjemcovia vidia predmet."
 
 #: src/features/conversation/messages/Note.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
@@ -16202,6 +16242,7 @@ msgstr "Otvorené konverzácie, ktoré dostanú túto odpoveď: {open}"
 msgid "Open discussions"
 msgstr "Otvorené diskusie"
 
+#: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/overview/Todo.tsx
 msgid "Open draft"
 msgstr "Otvoriť koncept"
@@ -16886,6 +16927,10 @@ msgstr "Pozastavené, pretože Amazon SES pozastavil tenant tejto schránky, ale
 msgid "Paused because the workspace may not send broadcasts for now."
 msgstr "Pozastavené, pretože pracovný priestor zatiaľ nesmie odosielať hromadné správy."
 
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgid "Paused broadcasts show here."
+msgstr "Pozastavené hromadné správy sa zobrazujú tu."
+
 #: src/lib/enums.ts
 msgid "Paused by the server's operator."
 msgstr "Pozastavené prevádzkovateľom servera."
@@ -16955,6 +17000,7 @@ msgstr "Čakajúce pozvánky"
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
+#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/ContactImportPage.tsx
@@ -17664,6 +17710,7 @@ msgstr "pro, tím"
 msgid "Proactive messages"
 msgstr "Proaktívne správy"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Settings.tsx
@@ -18308,7 +18355,6 @@ msgid "recipient address"
 msgstr "adresa príjemcu"
 
 #: src/features/broadcasts/BroadcastPage.tsx
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/reviewText.ts
@@ -18472,6 +18518,7 @@ msgstr "Odstrániť {email}"
 
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
 #: src/features/conversation/composer/SavedFileChips.tsx
@@ -18804,13 +18851,17 @@ msgstr "Replace the token"
 msgid "replied"
 msgstr "odpovedal(a)"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
 #: src/features/broadcasts/ReportGoal.tsx
 #: src/features/broadcasts/ReportParts.tsx
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredReportBox.tsx
+msgid "Replied"
+msgstr "Odpovedal(a)"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+#: src/features/broadcasts/TriggeredListPage.tsx
+msgctxt "column of people"
 msgid "Replied"
 msgstr "Odpovedal(a)"
 
@@ -19764,10 +19815,14 @@ msgstr "Plánovať a odosielať hromadné správy, keď pracovný priestor dovol
 msgid "Schedule cancelled"
 msgstr "Naplánovanie zrušené"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/status/RecentNotices.tsx
 #: src/features/status/text.ts
 #: src/lib/enums.ts
+msgid "Scheduled"
+msgstr "Naplánované"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Scheduled"
 msgstr "Naplánované"
 
@@ -19849,10 +19904,6 @@ msgstr "Hľadať vo všetkých konverzáciách"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Search blocked addresses"
 msgstr "Hľadať blokované adresy"
-
-#: src/features/broadcasts/BroadcastsPage.tsx
-msgid "Search broadcasts"
-msgstr "Hľadať rozosielky"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "Search by"
@@ -20024,10 +20075,6 @@ msgstr "Hľadať tímy"
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
 msgstr "Hľadať názov, text alebo skratku"
-
-#: src/features/broadcasts/TriggeredListPage.tsx
-msgid "Search triggered e-mails"
-msgstr "Hľadať automatické e-maily"
 
 #: src/features/product/ProductHelp.tsx
 msgid "Searched, no article"
@@ -20616,7 +20663,6 @@ msgstr "odosiela cez {0}"
 msgid "Sent"
 msgstr "Odoslané"
 
-#: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/Enrolled.tsx
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -20624,6 +20670,11 @@ msgstr "Odoslané"
 #: src/features/broadcasts/TriggeredReportBox.tsx
 #: src/lib/enums.ts
 msgctxt "broadcast state"
+msgid "Sent"
+msgstr "Odoslané"
+
+#: src/features/broadcasts/BroadcastsPage.tsx
+msgctxt "broadcast tab"
 msgid "Sent"
 msgstr "Odoslané"
 
@@ -20769,7 +20820,6 @@ msgstr "Účet služby (JSON)"
 msgid "Service account set"
 msgstr "Účet služby nastavený"
 
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Service mail"
 msgstr "Service mail"
@@ -20944,6 +20994,10 @@ msgstr "Krátky názov"
 msgid "Shortcut"
 msgstr "Skratka"
 
+#: src/features/broadcasts/BroadcastListPage.tsx
+msgid "Shorten the search or remove a filter."
+msgstr "Skráťte hľadanie alebo odstráňte filter."
+
 #: src/components/DatesDialog.tsx
 #: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -21017,7 +21071,6 @@ msgstr "Ukážte mi"
 msgid "Show message text in the notification"
 msgstr "Zobraziť text správy v oznámení"
 
-#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/lists/ListsPage.tsx
 #: src/features/broadcasts/lists/Subscribers.tsx
 #: src/features/contact/PeopleHead.tsx
@@ -22150,6 +22203,7 @@ msgid "status"
 msgstr "stav"
 
 #: src/app/places.ts
+#: src/features/broadcasts/BroadcastListPage.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -22242,7 +22296,6 @@ msgid "stopped"
 msgstr "zastavené"
 
 #: src/features/broadcasts/state.ts
-#: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
@@ -24237,6 +24290,10 @@ msgstr "Zobrazený čas odpovede platí."
 msgid "The reply was sent"
 msgstr "Odpoveď bola odoslaná"
 
+#: src/features/broadcasts/DeleteBroadcasts.tsx
+msgid "The reports of sent broadcasts are deleted too; the e-mails stay in the recipients’ mailboxes. This cannot be undone."
+msgstr "Vymažú sa aj prehľady odoslaných hromadných správ; e-maily zostanú v schránkach príjemcov. Nedá sa to vrátiť."
+
 #: src/features/broadcasts/reviewText.ts
 msgid "The required footer is in English for: {languages}."
 msgstr "Povinná pätička je v angličtine pre: {languages}."
@@ -24684,10 +24741,6 @@ msgstr "Zmažú sa aj záznamy o ich súhlase, takže už nebudete môcť preuk�
 #: src/features/overview/Headline.tsx
 msgid "Their messages then arrive in your inbox."
 msgstr "Ich správy potom prídu do vašej schránky."
-
-#: src/features/broadcasts/DeleteBroadcasts.tsx
-msgid "Their reports and the lists of recipients are deleted. Conversations opened by replies stay."
-msgstr "Zmažú sa ich správy a zoznamy príjemcov. Konverzácie začaté odpoveďami zostanú."
 
 #: src/components/PreferenceItems.tsx
 #: src/features/settings/you/AppearancePage.tsx

@@ -4,36 +4,17 @@ import { ListTable, type ListColumn } from "@/components/List"
 import { ProductMark } from "@/components/ProductMark"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { deletable } from "@/features/broadcasts/state"
-import { useDuplication } from "@/features/broadcasts/useDuplication"
-import { RowMenu } from "@/features/settings/RowMenu"
 import type { Selection } from "@/hooks/use-selection"
 import type { Broadcast } from "@/lib/api"
 import { productOf, useProducts } from "@/lib/products"
 
 export type Figure = Omit<ListColumn<Broadcast>, "main" | "end">
 
-function BroadcastMenu({ b }: { b: Broadcast }) {
-  return (
-    <span className="relative z-1 flex justify-end">
-      <RowMenu name={b.name} actions={useDuplication(b)} />
-    </span>
-  )
-}
-
-function Name({
-  b,
-  about: About,
-  many,
-}: {
-  b: Broadcast
-  about: React.ComponentType<{ b: Broadcast }>
-  many: boolean
-}) {
-  const products = useProducts()
-  const product = many ? productOf(products, b.inbox_id) : undefined
+function Name({ b, about: About }: { b: Broadcast; about: React.ComponentType<{ b: Broadcast }> }) {
+  const product = productOf(useProducts(), b.inbox_id)
   return (
     <span className="flex min-w-0 items-center gap-3">
-      {product && <ProductMark inbox={product.inbox} />}
+      <ProductMark inbox={product?.inbox} />
       <span className="flex min-w-0 flex-col">
         <span dir="auto" className="truncate font-medium">
           {b.name}
@@ -52,47 +33,38 @@ export function BroadcastTable({
   rows,
   about,
   figures,
+  sort,
+  hidden,
   to,
   cursorId,
   selection,
   bulk,
-  menu,
 }: {
   label: string
   head: string
   rows: Broadcast[]
   about: React.ComponentType<{ b: Broadcast }>
   figures: Figure[]
+  sort?: (key: string) => ListColumn<Broadcast>["sort"]
+  hidden?: string[]
   to: (b: Broadcast) => string
   cursorId: string | null
   selection?: Selection
   bulk?: React.ReactNode
-  menu?: boolean
 }) {
   const { t } = useLingui()
-  const many = (useProducts()?.length ?? 0) > 1
-  const columns: ListColumn<Broadcast>[] = [
+  const base: ListColumn<Broadcast>[] = [
     {
       key: "name",
       head,
-      width: "minmax(240px,2.2fr)",
+      width: "minmax(240px,2.4fr)",
       main: true,
-      cell: (b) => <Name b={b} about={about} many={many} />,
+      cell: (b) => <Name b={b} about={about} />,
     },
-    { key: "state", head: t`Status`, width: "minmax(112px,0.8fr)", end: true, cell: (b) => <BroadcastState b={b} /> },
+    { key: "state", head: t`Status`, width: "130px", end: true, cell: (b) => <BroadcastState b={b} /> },
     ...figures,
-    ...(menu
-      ? [
-          {
-            key: "menu",
-            head: "",
-            width: "40px",
-            phone: false as const,
-            cell: (b: Broadcast) => <BroadcastMenu b={b} />,
-          },
-        ]
-      : []),
   ]
+  const columns = base.map((c) => ({ ...c, sort: sort?.(c.key) }))
   return (
     <ListTable
       label={label}
@@ -105,6 +77,7 @@ export function BroadcastTable({
       selectable={deletable}
       cursorId={cursorId}
       bulk={bulk}
+      hidden={hidden}
     />
   )
 }

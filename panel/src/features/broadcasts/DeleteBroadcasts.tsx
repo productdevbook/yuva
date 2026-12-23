@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { Trans } from "@lingui/react/macro"
 import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
@@ -20,13 +21,26 @@ export function DeleteBroadcasts({ items, selection }: { items: Broadcast[]; sel
   const [confirm, dialog] = useConfirm()
   const [failed, setFailed] = useState<BulkFailure[]>([])
   const n = selection.count
+  const chosen = items.filter((b) => selection.chosen.includes(b.id))
   const ask = () =>
     confirm({
-      title: <Trans>Delete the selected broadcasts ({n})?</Trans>,
+      title: plural(n, { one: "Delete # broadcast?", other: "Delete # broadcasts?" }),
       description: (
-        <Trans>Their reports and the lists of recipients are deleted. Conversations opened by replies stay.</Trans>
+        <span className="flex flex-col gap-2">
+          <span dir="auto">{chosen.map((b) => b.name).join(", ")}</span>
+          <span className="text-ink-quiet">
+            {chosen.some((b) => b.state !== "draft") ? (
+              <Trans>
+                The reports of sent broadcasts are deleted too; the e-mails stay in the recipients’ mailboxes. This
+                cannot be undone.
+              </Trans>
+            ) : (
+              <Trans>Drafts are deleted. This cannot be undone.</Trans>
+            )}
+          </span>
+        </span>
       ),
-      confirm: <Trans>Delete</Trans>,
+      confirm: plural(n, { one: "Delete # broadcast", other: "Delete # broadcasts" }),
       run: () =>
         bulk.mutate(
           { ids: selection.chosen, action: "delete" },
