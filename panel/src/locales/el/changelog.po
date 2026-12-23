@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: el\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# ανάρτηση} other {# αναρτήσεις}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: η προγραμματισμένη δημοσίευση απέτυχε"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# ανάρτηση} other {# αναρτήσεις}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Δημιουργία πρόχειρου μαζικής αποστολή�
 msgid "Create post"
 msgstr "Δημιουργία ανάρτησης"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Ημερομηνία"
@@ -148,6 +148,7 @@ msgstr "Το πρόχειρο υποβλήθηκε. Ένας ιδιοκτήτη�
 msgid "Drafts"
 msgstr "Πρόχειρα"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Καμία ανάρτηση δεν ταιριάζει."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Κανείς δεν ενημερώθηκε ακόμη"
+msgid "No updates in this tab"
+msgstr "Δεν υπάρχουν ενημερώσεις σε αυτή την καρτέλα"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Μία έως τρεις ετικέτες."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Άνοιγμα λιστών"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Άνοιγμα σελίδας"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Αποστολή μέσω"
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Εμφάνιση περισσότερων"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "εμφανίστηκε ως νέο"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Εμφανίζεται στη συνομιλία ιστού και στις εφαρμογές"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Το κλειδί API που την προγραμμάτισε ανακ�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Το μέλος που την προγραμμάτισε μπορεί να μην έχει πια δικαίωμα δημοσίευσης."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Εδώ εμφανίζονται τα νέα που δημοσιεύετε."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Προβολή της δημόσιας σελίδας"
 msgid "Web chat and apps"
 msgstr "Συνομιλία ιστού και εφαρμογές"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Τα νέα των προϊόντων σας· εμφανίζονται στη σελίδα αλλαγών και στο παράθυρο συνομιλίας."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Τι νέο υπάρχει;"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Γράψτε τι άλλαξε. Οι πελάτες το βλέπουν στη σελίδα, στο widget και στις εφαρμογές."

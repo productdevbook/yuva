@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# glas} few {# glasa} other {# glasova}}"
 msgid "{0} linked"
 msgstr "Povezano: {0}"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# ideja} few {# ideje} other {# ideja}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "Povezane povratne informacije: {linked}"
@@ -58,6 +54,10 @@ msgstr "Dodaj kanal web-chata"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "Dodaj ideju"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Sve"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Briše ploču s njezinim idejama, glasovima, odgovorima i poviješću fa
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Opis"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Povucite karticu na drugu fazu; napredak povezanih povratnih informacija ide s njom."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "Nijedna ideja ne odgovara."
 msgid "No ideas yet"
 msgstr "Još nema ideja"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Nema povezanih povratnih informacija"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Još nitko nije glasao."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Ništa za ovaj proizvod."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "Kad odobrite čitatelja, njegovi sljedeći prijedlozi pojavljuju se odma
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Otvori"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Otvori ploču"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Odaberite ideju ove ploče"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Odaberite ideju koja ostaje. Glasovi, povezane povratne informacije i komentari prelaze na nju."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Ideja se skriva i zaključava, a njezini čitatelji vide bilješku koja 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "ideja s kojom je spojena"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "Ideje za koje kupci glasaju i njihov redoslijed. Prikazuju se na vašoj javnoj stranici s planom razvoja."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

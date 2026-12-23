@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fi\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# viesti} other {# viestiä}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: ajastettu julkaisu epäonnistui"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# viesti} other {# viestiä}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Luo luonnos joukkolähetyksestä"
 msgid "Create post"
 msgstr "Luo julkaisu"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Päivämäärä"
@@ -148,6 +148,7 @@ msgstr "Luonnos lähetetty. Omistaja tai ylläpitäjä voi julkaista sen."
 msgid "Drafts"
 msgstr "Luonnokset"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Mikään julkaisu ei täsmää."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Ei vielä kerrottu"
+msgid "No updates in this tab"
+msgstr "Tällä välilehdellä ei ole päivityksiä"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Yhdestä kolmeen tunnistetta."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Avaa listat"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Avaa sivu"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Lähetä kautta"
 msgid "Settings"
 msgstr "Asetukset"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Näytä lisää"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "näytetty uutena"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Näytetään verkkochatissa ja sovelluksissa"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Sen ajastanut API-avain on peruutettu."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Sen ajastanut jäsen ei ehkä enää saa julkaista."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Julkaisemasi uutiset näkyvät tässä."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Näytä julkinen sivu"
 msgid "Web chat and apps"
 msgstr "Verkkochat ja sovellukset"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Uutta tuotteissanne; näkyy muutoslokisivulla ja chat-ikkunassa."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Mitä uutta?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Kirjoita, mikä muuttui. Asiakkaat näkevät sen sivulla, widgetissä ja sovelluksissa."

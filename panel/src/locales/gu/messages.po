@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {હજી કોઈ ચેનલ તેમાંથી મોકલી શકતી નથી} one {# ચેનલમાં વાપરી શકાય} other {# ચેનલમાં વાપરી શકાય}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {હજી કોઈ સબસ્ક્રાઇબર નથી} one {# સબસ્ક્રાઇબર} other {# સબસ્ક્રાઇબર}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {# વિચાર} other {# વિચાર}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# ઇનબોક્સ}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} દિવસ"
 msgid "{deleted} deleted"
 msgstr "{deleted} કાઢી નાખ્યા"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {પુશ # ડિવાઇસ પર જાય છે.} other {પુશ # ડિવાઇસ પર જાય છે.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {# ઉપકરણ પર સાઇન ઇન છે.} other {# ઉપકરણો પર સાઇન ઇન છે.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {# ડ્રાફ્ટ} other {# ડ્રાફ�
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} પહેલેથી Yuva માં"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {# આમંત્રણની મુદત પૂરી થઈ} other {# આમંત્રણોની મુદત પૂરી થઈ}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} કાઢી નાખવામાં આવશે. આ પ�
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# લિસ્ટ સબ્સ્ક્રિપ્શન.} other {# લિસ્ટ સબ્સ્ક્રિપ્શન.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {# ઇવેન્ટ ઇમેઇલ દ્વારા પણ આવે છે.} other {# ઇવેન્ટ ઇમેઇલ દ્વારા પણ આવે છે.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "{name} ડૉક્સ"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} હજી મેઇલ મેળવતું નથી"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name}માં {total, plural, one {# સભ્ય} other {# સભ્યો}} છે"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {કોઈની ખુલ્લી વાતચી
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# વાતચીત જવાબની રાહ જુએ છે} other {# વાતચીત જવાબની રાહ જુએ છે}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {# આમંત્રણ રાહ જુએ છે} other {# આમંત્રણો રાહ જુએ છે}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {# વ્યક્તિ જવાબની રાહ જુએ છે} other {# લોકો જવાબની રાહ જુએ છે}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> જોડાયેલ છે. કોઈ લક્ષ્ય
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>બૉટ મોકલી શકે</0> ચાલુ છે, તેથી સંદેશા લખવાની પરવાનગી ધરાવતો આસિસ્ટન્ટ, ફક્ત ડ્રાફ્ટ તરીકે જોડાયેલ ન હોય તો, જવાબો જાતે મોકલે છે."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>બધું કામ કરે છે.</0> કોઈ ઘટના ચાલુ નથી."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "\"નવું શું છે\" એન્ટ્રીનું પ્�
 msgid "A whole number from 1 to 10,000,000"
 msgstr "1 થી 10,000,000 વચ્ચેની પૂર્ણ સંખ્યા"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "પાછા ખેંચેલા આમંત્રણની લિંક કામ કરતી બંધ થાય છે."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "વર્કસ્પેસમાં વધુમાં વધુ {MAX_TAGS} ટૅગ હોય છે. જે હવે વાપરતા નથી એ કાઢી નાખો."
@@ -3280,6 +3260,10 @@ msgstr "સબ્સ્ક્રાઇબર ઉમેરો"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "ટૅગ ઉમેરો"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "ટીમ ઉમેરો"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "એક ઘટનામાં વધુમાં વધુ 5,000 વા�
 msgid "An incident was resolved or maintenance completed"
 msgstr "કોઈ ઘટનાનો ઉકેલ આવ્યો અથવા જાળવણી પૂર્ણ થઈ"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "આમંત્રણ સ્વીકારાય ત્યાં સુધી અહીં રહે છે; પછી વ્યક્તિ સભ્યોમાં દેખાય છે."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Yuvaમાંથી ખોલેલો ઇશ્યૂ ટ્રૅકરમાં આવો દેખાય છે; તેની છેલ્લી લાઇન વાતચીત સાથે લિંક કરે છે"
@@ -4382,6 +4362,7 @@ msgstr "API ચૅનલ"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "API કી"
@@ -5024,6 +5005,7 @@ msgstr "ઑટો-રિપ્લાય"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "સ્વચાલિત"
@@ -5106,6 +5088,10 @@ msgstr "લિસ્ટ પર પાછા"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "ટીમ પર પાછા જાઓ"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "વિન્ડો બંધ કરો"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "બંધ"
@@ -8351,10 +8336,6 @@ msgstr "ફિલ્ટરને તેના હેન્ડલથી ખેં
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "પંક્તિને તેના હેન્ડલથી ખેંચો, અથવા તેના મેનૂનો ઉપયોગ કરો; બંધ પૉલિસી છોડી દેવાય છે. વધુમાં વધુ 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "પંક્તિને તેના હેન્ડલથી ખેંચો, અથવા તેના મેનૂનો ઉપયોગ કરો; સ્વિચ નિયમને તરત ચાલુ કે બંધ કરે છે. વધુમાં વધુ 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "પંક્તિને તેના હેન્ડલથી ખેંચો, અથવા તેના મેનૂનો ઉપયોગ કરો. એક પેજ માટે ઘણા સંદેશા બંધબેસે ત્યારે, જેનો સમય પૂરો થયો હોય તે પહેલો સંદેશ દેખાય છે."
@@ -8416,6 +8397,7 @@ msgstr "ડુપ્લિકેટ"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "ઇમેઇલ"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "ઇમેઇલ સરનામું"
 
@@ -8993,10 +8974,6 @@ msgstr "દરેક ઇનબૉક્સ ઓછામાં ઓછી એક �
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "બધી ભાષાઓ. ફક્ત તે ભાષા વાપરતા કૉન્ટેક્ટ રાખવા એક ઉમેરો; તુર્કીમાં તુર્કી (તુર્કિયે) પણ આવે છે."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "દરેક સભ્યની ત્રણમાંથી એક ભૂમિકા હોય છે. માલિકો અને ઍડમિન ભૂમિકાઓ બદલે છે; ફક્ત માલિક જ કોઈને માલિક બનાવી શકે."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "દરેક આંકડો તે ઉત્પાદનનો રિપોર્ટ ખોલે છે."
@@ -9121,10 +9098,6 @@ msgstr "આ વર્કસ્પેસનું બધું દરેક સ�
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "{left}નું બધું {kept}માં જાય છે. કોઈએ ફરી લખવું પડતું નથી; ખુલ્લી વાતચીતો જેમ છે તેમ ચાલુ રહે છે."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "બધું બરાબર ચાલે છે"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "તપાસ્યા વિના પૂર્ણ કરો"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "પૂર્ણ થયું"
 
@@ -11202,6 +11176,10 @@ msgstr "તપાસ ચાલુ છે"
 msgid "Invite"
 msgstr "આમંત્રિત કરો"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "સાથીદારને આમંત્રિત કરો"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "સભ્યોને આમંત્રિત કરવા અને ટીમો સંભાળવી"
@@ -11209,10 +11187,6 @@ msgstr "સભ્યોને આમંત્રિત કરવા અને �
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "લોકોને આમંત્રિત કરો"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "{workspace}માં આમંત્રિત કરો"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "{email} ને {role} તરીકે આમંત્રિત કર્
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "આમંત્રણો"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "તમે મોકલેલા આમંત્રણો સ્વીકારાય ત્યાં સુધી અહીં રહે છે; 7 દિવસ પછી સમાપ્ત થાય છે."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "હજી કોઈ સ્ટેટસ પેજ નથી. પહેલ
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "વિષય નથી"
 
@@ -17526,6 +17505,7 @@ msgstr "પોર્ટ"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "અપડેટ પ્રકાશિત કરો"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "ખરાબ રેટિંગ"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "સારું રેટિંગ"
 
@@ -18491,10 +18470,6 @@ msgstr "{drop} દૂર કરો"
 msgid "Remove {email}"
 msgstr "{email} દૂર કરો"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "{first} દૂર કરો…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "{first} દૂર કરો…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "લેબલ {labelName} દૂર કરો"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "લેબલ દૂર કરો"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "{name} ને દૂર કરો"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "લખાણ તપાસો"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "રદ કરો"
 
@@ -19374,6 +19353,10 @@ msgstr "ભૂમિકા"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "postmaster@ કે noreply@ જેવાં રોલ સરનામાં"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "{name} માટે ભૂમિકા"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "સંતોષ ઘટીને {percent} થયો"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "સંતુષ્ટ"
 
@@ -23112,10 +23096,6 @@ msgstr "{0} નું પ્રમાણપત્ર સમાપ્ત થઈ �
 msgid "The change also splits past reports by the new day and zone."
 msgstr "આ ફેરફાર ભૂતકાળના અહેવાલોને પણ નવા દિવસ અને ઝોન પ્રમાણે વિભાજિત કરે છે."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "ફેરફાર તરત અમલમાં આવે છે."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "ફેરફાર નકારાયો"
@@ -23397,10 +23377,6 @@ msgstr "પુષ્ટિ અને સ્વાગત મેઇલ મોક�
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "ઇમેઇલ ડોમેન આ વર્કસ્પેસ માટે ચકાસાયેલ નથી"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "ઇમેઇલમાં લખ્યું છે: {me}એ તમને Yuva પર {workspace}માં {roleName} તરીકે આમંત્રિત કર્યા છે. સ્વીકારવા માટે આ ઇમેઇલ સરનામાથી સાઇન ઇન કરો."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "અંતરાલ {lo} થી {hi} સેકન્ડ વચ્ચે �
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "આમંત્રણ ઇમેઇલ અને પૅનલ આ ભાષા વાપરે છે."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "આમંત્રણ લિંક 7 દિવસ માટે માન્ય છે."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "તેમને લિંક સાથેનો મેઇલ મળે �
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "તેમને સૂચના મળે છે. જે મંજૂર કરે તે જ તેને શેડ્યૂલ કરે છે."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "તેમને ઇમેઇલથી સાઇન-ઇન લિંક મળે છે; તે 7 દિવસ માન્ય છે."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "અજ્ઞાત કારણ"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "અજાણ્યો મોકલનાર"
 
@@ -27373,6 +27350,10 @@ msgstr "શું તૂટી શકે?"
 msgid "What can the role do?"
 msgstr "આ ભૂમિકા શું કરી શકે?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "ભૂમિકાઓ શું કરી શકે છે?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "શું બદલાયું"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "શું થયું"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "વાતચીતો આવે અથવા રાહ જુએ ત્યારે આપમેળે શું થાય છે. નિયમો આ ક્રમમાં ચાલે છે, દરેક ટ્રિગર પર દરેક નિયમ વધુમાં વધુ એક વાર; કોઈ નિયમનો ફેરફાર ક્યારેય બીજો નિયમ શરૂ કરતો નથી."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "વાતચીત આવે અથવા રાહ જુએ ત્યારે તેની સાથે આપમેળે શું થાય છે. નિયમો આ ક્રમમાં ચાલે છે; માલિકો અને એડમિન તેમને બદલે છે."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "બે-પગલાંના સાઇન-ઇન સાથે, Zoho Accounts › Security › App passwords માં ઍપ પાસવર્ડ બનાવો; નહીં તો તમારો પાસવર્ડ ચાલે છે."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "પાછું ખેંચો"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva ને App Store માંનું તમારું વર્ઝન ખબર નથી. પહેલાં કામ કરતી App Store લિંક ઉમેરો, અથવા આને ખાલી રાખો."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuvaમાં ત્રણ ભૂમિકાઓ છે; દરેક સભ્યની એક હોય છે. માલિકો અને એડમિન ભૂમિકાઓ બદલે છે."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ta\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# இடுகை} other {# இடுகைகள்}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: திட்டமிட்டபடி வெளியிடுதல் தோல்வியடைந்தது"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# இடுகை} other {# இடுகைகள்}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "ஒளிபரப்பின் வரைவை உருவாக்�
 msgid "Create post"
 msgstr "இடுகையை உருவாக்கு"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "தேதி"
@@ -148,6 +148,7 @@ msgstr "வரைவு சமர்ப்பிக்கப்பட்டத�
 msgid "Drafts"
 msgstr "வரைவுகள்"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "பொருந்தும் இடுகை இல்லை."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "இன்னும் தெரிவிக்கப்படவில்லை"
+msgid "No updates in this tab"
+msgstr "இந்தத் தாவலில் புதுப்பிப்புகள் இல்லை"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "ஒன்று முதல் மூன்று லேபிள்க
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "பட்டியல்களைத் திற"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "பக்கத்தைத் திற"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "இதன் வழியாக அனுப்பு"
 msgid "Settings"
 msgstr "அமைப்புகள்"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "மேலும் காட்டு"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "புதியதாகக் காட்டப்பட்டது"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "இணைய அரட்டை மற்றும் ஆப்களில் காட்டப்படும்"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "இதைத் திட்டமிட்ட API விசை தி�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "இதைத் திட்டமிட்ட உறுப்பினர் இனி வெளியிட முடியாமல் போகலாம்."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "நீங்கள் வெளியிடும் செய்திகள் இங்கே பட்டியலிடப்படும்."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "பொதுப் பக்கத்தைப் பார்"
 msgid "Web chat and apps"
 msgstr "இணைய அரட்டையும் ஆப்களும்"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "உங்கள் தயாரிப்புகளில் புதியவை; இவை உங்கள் மாற்றப் பதிவுப் பக்கத்திலும் அரட்டைச் சாளரத்திலும் தெரியும்."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "புதியது என்ன?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "என்ன மாறியது என்று எழுதுங்கள். வாடிக்கையாளர்கள் அதைப் பக்கத்தில், விட்ஜெட்டில் மற்றும் பயன்பாடுகளில் பார்ப்பார்கள்."

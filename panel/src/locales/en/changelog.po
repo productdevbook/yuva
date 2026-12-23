@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# post} other {# posts}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: publishing on schedule failed"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# post} other {# posts}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Create draft broadcast"
 msgid "Create post"
 msgstr "Create post"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Date"
@@ -148,6 +148,7 @@ msgstr "Draft submitted. An owner or admin can publish it."
 msgid "Drafts"
 msgstr "Drafts"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "No post matches."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Nothing told yet"
+msgid "No updates in this tab"
+msgstr "No updates in this tab"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "One to three labels."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Open Lists"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Open page"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Send through"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Show more"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "shown as new"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Shown in web chat and the apps"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "The API key that scheduled it was revoked."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "The member who scheduled it may no longer publish."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "The news you publish is listed here."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "View the public page"
 msgid "Web chat and apps"
 msgstr "Web chat and apps"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "What is new in your products; it shows on your changelog page and in the chat window."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "What is new?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Write what changed. Customers see it on the page, in the widget and in the apps."

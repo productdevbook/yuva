@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: uk\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# публікація} few {# публікації} many {# публікацій} other {# публікації}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: публікація за розкладом не вдалася"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# публікація} few {# публікації} many {# публікацій} other {# публікації}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Створити чернетку розсилки"
 msgid "Create post"
 msgstr "Створити допис"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Дата"
@@ -148,6 +148,7 @@ msgstr "Чернетку надіслано. Опублікувати її мо�
 msgid "Drafts"
 msgstr "Чернетки"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Жоден допис не підходить."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Ще нікого не повідомлено"
+msgid "No updates in this tab"
+msgstr "У цій вкладці немає оновлень"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Від однієї до трьох міток."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Відкрити списки"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Відкрити сторінку"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Надіслати через"
 msgid "Settings"
 msgstr "Налаштування"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Показати ще"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "показано як нове"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Показується у веб-чаті та застосунках"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Ключ API, який його запланував, відкликан
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Учасник, який його запланував, можливо, більше не може публікувати."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Тут показано новини, які ви публікуєте."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Переглянути публічну сторінку"
 msgid "Web chat and apps"
 msgstr "Веб-чат і застосунки"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Нове у ваших продуктах; показується на сторінці змін і у вікні чату."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Що нового?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Напишіть, що змінилося. Клієнти побачать це на сторінці, у віджеті й у застосунках."

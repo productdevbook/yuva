@@ -19,11 +19,6 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
-#. placeholder {0}: items.length
-#: src/features/help/Articles.tsx
-msgid "{0, plural, one {# article} other {# articles}}"
-msgstr "{0, plural, one {# টি নিবন্ধ} other {# টি নিবন্ধ}}"
-
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -78,6 +73,10 @@ msgstr "{0} হ্যাঁ, {1} না"
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
 msgstr "{allVotes, plural, one {সহায়ক মনে করেছেন, # ভোট} other {সহায়ক মনে করেছেন, # ভোট}}"
+
+#: src/features/help/Articles.tsx
+msgid "{n, plural, one {# article} other {# articles}}"
+msgstr "{n, plural, one {# টি নিবন্ধ} other {# টি নিবন্ধ}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -271,6 +270,7 @@ msgstr "মন্তব্য: {shown}। ইনবক্সে খুলুন"
 msgid "Compare with published"
 msgstr "প্রকাশিতটির সাথে তুলনা করুন"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Conversations"
 msgstr "কথোপকথন"
@@ -486,6 +486,7 @@ msgstr "সহায়তা কেন্দ্র মুছে ফেলা �
 msgid "Help center settings"
 msgstr "সহায়তা কেন্দ্রের সেটিংস"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -666,8 +667,8 @@ msgid "No article was read in this period."
 msgstr "এই সময়ে কোনো নিবন্ধ পড়া হয়নি।"
 
 #: src/features/help/Articles.tsx
-msgid "No articles yet"
-msgstr "এখনও কোনো নিবন্ধ নেই"
+msgid "No articles in this tab"
+msgstr "এই ট্যাবে কোনো আর্টিকেল নেই"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
@@ -723,10 +724,6 @@ msgstr "শুধু যে সদস্যরা প্রকাশ করত�
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "যে সহকর্মীরা এই ইনবক্স দেখেন শুধু তাঁরাই এটি পড়েন। এটি গ্রাহককে পাঠানো যায় না।"
-
-#: src/features/help/HelpPage.tsx
-msgid "Open site"
-msgstr "সাইট খুলুন"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -808,13 +805,16 @@ msgid "Readers wrote to you right after reading it."
 msgstr "পড়ার ঠিক পরেই পাঠকরা আপনাকে লিখেছেন।"
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "পড়া"
 
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "যে পড়া কথোপকথনে পরিণত হয়েছে"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads, {days} days"
+msgstr "পড়া, {days} দিন"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -922,10 +922,6 @@ msgstr "সেটিংস"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "ঢাল"
-
-#: src/features/help/Articles.tsx
-msgid "Show more"
-msgstr "আরও দেখান"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1060,6 +1056,7 @@ msgstr "অপ্রকাশিত"
 msgid "Untitled"
 msgstr "শিরোনামহীন"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "আপডেট হয়েছে"

@@ -27,10 +27,6 @@ msgstr "{0, plural, other {# phiếu bầu}}"
 msgid "{0} linked"
 msgstr "{0} đã liên kết"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, other {# ý tưởng}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} phản hồi đã liên kết"
@@ -58,6 +54,10 @@ msgstr "Thêm kênh chat web"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "Thêm ý tưởng"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Tất cả"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Xóa bảng cùng các ý tưởng, phiếu bầu, câu trả lời và 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Mô tả"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Kéo một thẻ sang giai đoạn khác; tiến độ của phản hồi đã liên kết di chuyển theo."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "Không có ý tưởng nào khớp."
 msgid "No ideas yet"
 msgstr "Chưa có ý tưởng nào"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Không có phản hồi đã liên kết"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Chưa ai bỏ phiếu."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Không có cho sản phẩm này."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "Khi bạn duyệt một người đọc, các gợi ý tiếp theo của
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Mở"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Mở bảng"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Chọn một ý tưởng của bảng này"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Chọn ý tưởng được giữ lại. Phiếu bầu, phản hồi đã liên kết và bình luận chuyển sang đó."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Ý tưởng bị ẩn và khóa, và người đọc của nó thấy m�
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "ý tưởng nó được gộp vào"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "Những ý tưởng khách hàng bình chọn và thứ tự của chúng. Chúng hiển thị trên trang lộ trình công khai của bạn."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

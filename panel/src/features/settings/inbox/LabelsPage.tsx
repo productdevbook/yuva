@@ -7,7 +7,6 @@ import { LabelPill } from "@/components/LabelPill"
 import { ListEmpty } from "@/components/List"
 import { SettingCard, SettingLine, OpenCount as Open } from "@/components/SettingRow"
 import { CardSearch } from "@/components/SettingsCard"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useCounts } from "@/features/inbox/queries"
 import { LinkForm } from "@/features/linking/LinkForm"
@@ -158,7 +157,7 @@ function OpenCount({ label, open }: { label: Label; open: number }) {
 }
 
 export function LabelsPage() {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
   const { canManage } = useSession()
   const labels = useLabels()
   const counts = useCounts(["conversation"], null).data
@@ -170,14 +169,10 @@ export function LabelsPage() {
       <Trans>Add label</Trans>
     </Button>
   )
-  const total = labels.data?.length
   return (
     <SettingsPage
       part="labels"
       wide
-      meta={
-        total !== undefined && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(total)}</Badge>
-      }
       intro={
         <Trans>Labels sort conversations by topic, such as billing or bugs; rules and reports filter by them.</Trans>
       }

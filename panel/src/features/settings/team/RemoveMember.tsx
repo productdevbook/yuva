@@ -109,7 +109,7 @@ export function RemoveMember({ member, onClose }: { member: Member; onClose: () 
             onClick={() => remove.mutate(undefined, { onSuccess: () => replace("/team", { block: false }) })}
           >
             {remove.isPending && <Spinner data-icon="inline-start" />}
-            <Trans>Remove {name}</Trans>
+            <Trans>Remove member {name}</Trans>
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

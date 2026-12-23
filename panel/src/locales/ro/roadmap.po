@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# vot} few {# voturi} other {# de voturi}}"
 msgid "{0} linked"
 msgstr "{0} legate"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# idee} few {# idei} other {# de idei}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} feedback legat"
@@ -58,6 +54,10 @@ msgstr "Adaugă un canal de chat web"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "Adaugă idee"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Toate"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Șterge panoul împreună cu ideile, voturile, răspunsurile și istoric
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Descriere"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Trage un card în altă etapă; progresul feedbackului legat îl urmează."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "Nicio idee nu se potrivește."
 msgid "No ideas yet"
 msgstr "Încă nicio idee"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Fără feedback legat"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Nimeni nu a votat încă."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Niciuna pentru acest produs."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "După ce aprobi un cititor, următoarele lui sugestii apar imediat"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Deschisă"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Deschide tabla"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Alege o idee din această tablă"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Alege ideea care rămâne. Voturile, feedbackul legat și comentariile se mută la ea."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Ideea este ascunsă și blocată, iar cititorii ei văd o notă care tri
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "ideea în care a fost îmbinată"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "Ideile pentru care votează clienții și ordinea lor. Apar pe pagina publică a foii de parcurs."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

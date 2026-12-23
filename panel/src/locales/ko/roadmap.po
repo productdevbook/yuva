@@ -27,10 +27,6 @@ msgstr "{0, plural, other {#표}}"
 msgid "{0} linked"
 msgstr "{0}개 연결됨"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, other {아이디어 #개}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "연결된 의견 {linked}개"
@@ -58,6 +54,10 @@ msgstr "웹 채팅 채널 추가"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "아이디어 추가"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "전체"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "보드를 아이디어, 투표, 답글, 단계 기록과 함께 삭제�
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "설명"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "카드를 다른 단계로 끌어 놓으세요. 연결된 피드백의 진행 상태도 함께 이동합니다."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "일치하는 아이디어가 없습니다."
 msgid "No ideas yet"
 msgstr "아직 아이디어가 없습니다"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "연결된 피드백 없음"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "아직 투표한 사람이 없습니다."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "이 제품에는 없습니다."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "독자를 승인하면 다음 제안부터 바로 표시됩니다"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "열림"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "보드 열기"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "이 보드의 아이디어 선택"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "유지할 아이디어를 선택하세요. 투표, 연결된 피드백, 댓글이 그쪽으로 이동합니다."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "아이디어는 숨겨지고 잠기며, 독자에게는 다른 아이디
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "병합된 대상 아이디어"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "고객이 투표하는 아이디어와 그 순서입니다. 공개 로드맵 페이지에 표시됩니다."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

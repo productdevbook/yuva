@@ -1,13 +1,13 @@
 import "@/features/roadmap/i18n"
 
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { MapIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Page } from "@/components/Page"
+import { Segments } from "@/components/SettingsBlocks"
 import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
-import { OpenButton } from "@/features/public/OpenButton"
 import { PageList } from "@/features/public/PageList"
 import { PageSub } from "@/features/public/PageSub"
 import { usePageMenu } from "@/features/public/usePageMenu"
@@ -22,10 +22,15 @@ import { Waiting } from "@/features/roadmap/Waiting"
 import { useAddress } from "@/hooks/use-address"
 import type { Inbox } from "@/lib/api"
 import { usePageActions } from "@/lib/pageActions"
+import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 
-function Roadmap({ boards, menu, notice }: { boards: Board[]; menu: React.ReactNode; notice?: React.ReactNode }) {
+function Roadmap({ boards: all, menu, notice }: { boards: Board[]; menu: React.ReactNode; notice?: React.ReactNode }) {
   const { t } = useLingui()
+  const { params, set } = useAddress()
+  const products = useProducts()
+  const picked = all.find((b) => b.id === params.get("board"))
+  const boards = picked ? [picked] : all
   const [writing, setWriting] = useState(false)
   const label = t`New idea`
   usePageActions({
@@ -39,26 +44,27 @@ function Roadmap({ boards, menu, notice }: { boards: Board[]; menu: React.ReactN
     </Button>
   )
   const some = boards.some((b) => Object.values(b.counts).some((n) => n > 0))
-  const one = boards.length === 1 ? boards[0] : undefined
-  const ideas = one ? one.counts.ideas + one.counts.planned + one.counts.in_progress + one.counts.shipped : 0
+  const one = all.length === 1 ? all[0] : undefined
   return (
     <Page
       title={t`Roadmap`}
       sub={
         <PageSub name={one?.name} published={one?.public}>
-          {one ? (
-            <Plural value={ideas} one="# idea" other="# ideas" />
-          ) : (
-            <Trans>Show what you plan, let customers vote, and tell them when it ships.</Trans>
-          )}
+          <Trans>The ideas customers vote for, and their order. They show on your public roadmap page.</Trans>
         </PageSub>
       }
       actions={
         <>
-          {one?.public && (
-            <OpenButton href={one.url} className="max-sm:hidden">
-              <Trans>Open board</Trans>
-            </OpenButton>
+          {all.length > 1 && (
+            <Segments<string>
+              label={t`Product`}
+              value={picked?.id ?? ""}
+              options={[
+                ["", t`All`],
+                ...all.map((b): [string, string] => [b.id, productOf(products, b.inbox_id)?.inbox.name ?? b.name]),
+              ]}
+              onChange={(v) => set({ board: v })}
+            />
           )}
           {menu}
           {some && button}
@@ -66,8 +72,8 @@ function Roadmap({ boards, menu, notice }: { boards: Board[]; menu: React.ReactN
       }
     >
       {notice}
-      <Waiting boards={boards} />
       <Columns boards={boards} create={button} />
+      <Waiting boards={boards} />
       {some && <BoardBottom boards={boards} />}
       {writing && <NewIdea boards={boards} onClose={() => setWriting(false)} />}
     </Page>

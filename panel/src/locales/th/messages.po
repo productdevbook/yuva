@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {ยังไม่มีช่องทางใดส่งจากที่อยู่นี้ได้} other {ใช้ได้ใน # ช่องทาง}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {ยังไม่มีผู้สมัครรับ} other {# ผู้สมัครรับ}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, other {# ไอเดีย}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {กล่องข้อความ # กล่อง}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} วัน"
 msgid "{deleted} deleted"
 msgstr "ลบ {deleted} รายการแล้ว"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, other {การแจ้งเตือนแบบพุชจะส่งไปที่ # อุปกรณ์}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, other {ลงชื่อเข้าใช้อยู่บน # อุปกรณ์}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, other {# ฉบับร่าง}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} อยู่ใน Yuva แล้ว"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, other {คำเชิญหมดอายุ # รายการ}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} จะถูกลบ และไม่สามารถ�
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {สมัครรับ # รายชื่อ}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, other {# เหตุการณ์ส่งมาทางอีเมลด้วย}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "เอกสาร {name}"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} ยังไม่ได้รับอีเมล"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name} มี {total, plural, other {สมาชิก # คน}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {ไม่มีผู้ที่มีการ�
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {มีการสนทนา # รายการรอการตอบกลับ} other {มีการสนทนา # รายการรอการตอบกลับ}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, other {# คำเชิญรออยู่}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, other {# คนกำลังรอการตอบกลับ}}"
@@ -1975,6 +1955,10 @@ msgstr "เชื่อมต่อ <0>{name}</0> แล้ว เมื่อ�
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "เปิด<0>อนุญาตให้บอตส่ง</0>อยู่ ผู้ช่วยที่ได้รับอนุญาตให้เขียนข้อความจึงส่งการตอบกลับเอง เว้นแต่จะเชื่อมต่อแบบฉบับร่างเท่านั้น"
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>ทุกอย่างทำงานปกติ</0> ไม่มีเหตุขัดข้องที่กำลังเกิดขึ้น"
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "ยกเลิกการเผยแพร่รายการใน
 msgid "A whole number from 1 to 10,000,000"
 msgstr "จำนวนเต็มตั้งแต่ 1 ถึง 10,000,000"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "ลิงก์ของคำเชิญที่ถอนแล้วจะใช้ไม่ได้"
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "เวิร์กสเปซมีแท็กได้ไม่เกิน {MAX_TAGS} แท็ก ลบแท็กที่ไม่ใช้แล้วออก"
@@ -3280,6 +3260,10 @@ msgstr "เพิ่มผู้สมัครรับ"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "เพิ่มแท็ก"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "เพิ่มทีม"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "เหตุการณ์หนึ่งเชื่อมโยงก
 msgid "An incident was resolved or maintenance completed"
 msgstr "แก้ไขเหตุการณ์แล้วหรือการบำรุงรักษาเสร็จสิ้น"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "คำเชิญจะรออยู่ที่นี่จนกว่าจะได้รับการตอบรับ จากนั้นบุคคลนั้นจะปรากฏในสมาชิก"
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "ปัญหาที่เปิดจาก Yuva จะแสดงที่ตัวติดตามแบบนี้ บรรทัดสุดท้ายลิงก์กลับไปยังการสนทนา"
@@ -4382,6 +4362,7 @@ msgstr "ช่องทาง API"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "คีย์ API"
@@ -5024,6 +5005,7 @@ msgstr "ตอบกลับอัตโนมัติ"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "อัตโนมัติ"
@@ -5106,6 +5088,10 @@ msgstr "กลับไปที่รายการ"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "กลับไปที่ทีม"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "ปิดหน้าต่าง"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "ปิดแล้ว"
@@ -8351,10 +8336,6 @@ msgstr "ลากตัวกรองด้วยที่จับ หรื�
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "ลากแถวด้วยที่จับ หรือใช้เมนูของแถว นโยบายที่ปิดอยู่จะถูกข้าม สูงสุด 100"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "ลากแถวด้วยที่จับ หรือใช้เมนูของแถว สวิตช์เปิดหรือปิดกฎทันที สูงสุด 100"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "ลากแถวด้วยที่จับ หรือใช้เมนูของแถว เมื่อมีหลายข้อความตรงกับหน้าเดียวกัน ข้อความแรกที่ครบเวลาแล้วจะแสดง"
@@ -8416,6 +8397,7 @@ msgstr "รายการซ้ำ"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "อีเมล"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "ที่อยู่อีเมล"
 
@@ -8993,10 +8974,6 @@ msgstr "ทุกกล่องข้อความเปิดให้อย
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "ทุกภาษา เพิ่มหนึ่งภาษาเพื่อเก็บเฉพาะผู้ติดต่อที่ใช้ภาษานั้น ภาษาตุรกีจะรวมตุรกี (Türkiye) ด้วย"
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "สมาชิกแต่ละคนมีหนึ่งในสามบทบาท เจ้าของและผู้ดูแลเปลี่ยนบทบาทได้ มีเพียงเจ้าของที่แต่งตั้งเจ้าของได้"
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "ทุกตัวเลขเปิดรายงานของผลิตภัณฑ์นั้น"
@@ -9121,10 +9098,6 @@ msgstr "ทุกอย่างในพื้นที่ทำงานนี
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "ทุกอย่างของ {left} จะไปที่ {kept} ไม่มีใครต้องเขียนใหม่ การสนทนาที่เปิดอยู่ดำเนินต่อไปตามเดิม"
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "ทุกอย่างทำงานปกติ"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "เสร็จสิ้นโดยไม่ตรวจสอบ"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "เสร็จสิ้นแล้ว"
 
@@ -11202,6 +11176,10 @@ msgstr "กำลังตรวจสอบ"
 msgid "Invite"
 msgstr "เชิญ"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "เชิญเพื่อนร่วมทีม"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "เชิญสมาชิกและจัดการทีม"
@@ -11209,10 +11187,6 @@ msgstr "เชิญสมาชิกและจัดการทีม"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "เชิญผู้คน"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "เชิญเข้าสู่ {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "เชิญ {email} เป็น {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "คำเชิญ"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "คำเชิญที่คุณส่งจะรออยู่ที่นี่จนกว่าจะได้รับการตอบรับ และจะหมดอายุหลัง 7 วัน"
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "ยังไม่มีหน้าสถานะ สร้างห�
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "ไม่มีหัวเรื่อง"
 
@@ -17526,6 +17505,7 @@ msgstr "พอร์ต"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "โพสต์การอัปเดต"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "ให้คะแนนไม่ดี"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "ให้คะแนนดี"
 
@@ -18491,10 +18470,6 @@ msgstr "นำ {drop} ออก"
 msgid "Remove {email}"
 msgstr "นำ {email} ออก"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "นำ {first} ออก…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "นำ {first} ออก…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "เอาป้ายกำกับ {labelName} ออก"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "เอาป้ายกำกับออก"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "นำ {name} ออก"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "ตรวจสอบข้อความ"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "เพิกถอน"
 
@@ -19374,6 +19353,10 @@ msgstr "บทบาท"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "ที่อยู่แบบบทบาท เช่น postmaster@ หรือ noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "บทบาทของ {name}"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "ความพึงพอใจลดลงเหลือ {percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "พึงพอใจ"
 
@@ -23112,10 +23096,6 @@ msgstr "ใบรับรองของ {0} หมดอายุแล้ว"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "การเปลี่ยนแปลงนี้จะแยกรายงานที่ผ่านมาตามวันและเขตเวลาใหม่ด้วย"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "การเปลี่ยนแปลงมีผลทันที"
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "การเปลี่ยนแปลงถูกปฏิเสธ"
@@ -23397,10 +23377,6 @@ msgstr "ช่องทางอีเมลที่ส่งอีเมลย
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "โดเมนอีเมลยังไม่ได้รับการยืนยันสำหรับเวิร์กสเปซนี้"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "อีเมลเขียนว่า: {me} เชิญคุณเข้าสู่ {workspace} บน Yuva ในบทบาท {roleName} ลงชื่อเข้าใช้ด้วยที่อยู่อีเมลนี้เพื่อตอบรับ"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "ช่วงเวลาต้องอยู่ระหว่าง {l
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "อีเมลคำเชิญและแผงควบคุมใช้ภาษานี้"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "ลิงก์คำเชิญใช้ได้ 7 วัน"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "พวกเขาจะได้รับอีเมลพร้อม
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "พวกเขาจะได้รับแจ้งเตือน คนที่อนุมัติจะเป็นผู้ตั้งเวลาส่ง"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "พวกเขาจะได้รับลิงก์เข้าสู่ระบบทางอีเมล ใช้ได้ 7 วัน"
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "ไม่ทราบสาเหตุ"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "ผู้ส่งที่ไม่รู้จัก"
 
@@ -27373,6 +27350,10 @@ msgstr "อะไรอาจพัง"
 msgid "What can the role do?"
 msgstr "บทบาทนี้ทำอะไรได้บ้าง"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "แต่ละบทบาททำอะไรได้บ้าง"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "สิ่งที่เปลี่ยน"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "เกิดอะไรขึ้น"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "สิ่งที่เกิดขึ้นกับบทสนทนาโดยอัตโนมัติเมื่อเข้ามาหรือรอ กฎทำงานตามลำดับนี้ แต่ละกฎไม่เกินหนึ่งครั้งต่อทริกเกอร์ สิ่งที่กฎหนึ่งเปลี่ยนจะไม่เริ่มกฎอื่น"
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "สิ่งที่เกิดขึ้นกับการสนทนาโดยอัตโนมัติเมื่อเข้ามาหรือรออยู่ กฎทำงานตามลำดับนี้ เจ้าของและผู้ดูแลเป็นผู้เปลี่ยน"
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "หากเปิดการลงชื่อเข้าใช้สองปัจจัย สร้างรหัสผ่านแอปใน Zoho Accounts › Security › App passwords มิฉะนั้นใช้รหัสผ่านของคุณได้"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "ถอนคืน"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva ไม่ทราบเวอร์ชันของคุณใน App Store เพิ่มลิงก์ App Store ที่ใช้ได้ก่อน หรือเว้นว่างไว้"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva มี 3 บทบาท สมาชิกแต่ละคนมีหนึ่งบทบาท เจ้าของและผู้ดูแลเป็นผู้เปลี่ยนบทบาท"
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

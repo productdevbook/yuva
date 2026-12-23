@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ur\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# پوسٹ} other {# پوسٹس}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: شیڈول کے مطابق شائع کرنا ناکام ہوا"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# پوسٹ} other {# پوسٹس}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "براڈکاسٹ کا مسودہ بنائیں"
 msgid "Create post"
 msgstr "پوسٹ بنائیں"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "تاریخ"
@@ -148,6 +148,7 @@ msgstr "مسودہ جمع کر دیا گیا۔ مالک یا ایڈمن اسے �
 msgid "Drafts"
 msgstr "مسودے"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "کوئی پوسٹ مماثل نہیں۔"
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "ابھی کسی کو نہیں بتایا"
+msgid "No updates in this tab"
+msgstr "اس ٹیب میں کوئی اپ ڈیٹ نہیں"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "ایک سے تین لیبلز۔"
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "لسٹس کھولیں"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "صفحہ کھولیں"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "اس کے ذریعے بھیجیں"
 msgid "Settings"
 msgstr "ترتیبات"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "مزید دکھائیں"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "نئے کے طور پر دکھایا گیا"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "ویب چیٹ اور ایپس میں دکھایا جاتا ہے"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "جس API کلید نے اسے شیڈول کیا تھا اسے منسوخ
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "جس رکن نے اسے شیڈول کیا تھا شاید وہ اب شائع نہیں کر سکتا۔"
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "آپ جو خبریں شائع کرتے ہیں وہ یہاں دکھائی دیتی ہیں۔"
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "عوامی صفحہ دیکھیں"
 msgid "Web chat and apps"
 msgstr "ویب چیٹ اور ایپس"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "آپ کے پروڈکٹس میں نیا کیا ہے؛ یہ آپ کے چینج لاگ صفحے اور چیٹ ونڈو میں دکھائی دیتا ہے۔"
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "نیا کیا ہے؟"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "لکھیں کہ کیا بدلا۔ صارفین اسے صفحے، ویجیٹ اور ایپس میں دیکھتے ہیں۔"

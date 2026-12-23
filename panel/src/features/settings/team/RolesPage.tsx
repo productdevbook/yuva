@@ -1,6 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon, MinusIcon } from "lucide-react"
-
+import { LinkButton } from "@/components/LinkButton"
 import { SettingCard } from "@/components/SettingRow"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import type { Role } from "@/lib/api"
@@ -13,12 +12,8 @@ type Line = [label: React.ReactNode, roles: Role[]]
 
 function Can({ yes, label }: { yes: boolean; label: string }) {
   return (
-    <span className="grid place-items-center" aria-label={label}>
-      {yes ? (
-        <CheckIcon aria-hidden className="size-4 text-good" />
-      ) : (
-        <MinusIcon aria-hidden className="size-4 text-ink-quiet" />
-      )}
+    <span aria-label={label}>
+      <span aria-hidden>{yes ? "✓" : "–"}</span>
     </span>
   )
 }
@@ -37,7 +32,7 @@ function Matrix({ title, lines }: { title: React.ReactNode; lines: Line[] }) {
         >
           <span role="columnheader">{t`Permission`}</span>
           {ORDER.map((r) => (
-            <span key={r} role="columnheader" className="text-center">
+            <span key={r} role="columnheader">
               {text.role[r]}
             </span>
           ))}
@@ -51,7 +46,7 @@ function Matrix({ title, lines }: { title: React.ReactNode; lines: Line[] }) {
           >
             <span role="cell">{label}</span>
             {ORDER.map((r) => (
-              <span key={r} role="cell">
+              <span key={r} role="cell" className="flex items-center">
                 <Can yes={roles.includes(r)} label={roles.includes(r) ? t`Yes` : t`No`} />
               </span>
             ))}
@@ -73,10 +68,11 @@ export function RolesPage() {
     <SettingsPage
       part="roles"
       wide
-      intro={
-        <Trans>
-          Every member has one of three roles. Owners and admins change roles; only an owner makes an owner.
-        </Trans>
+      intro={<Trans>Yuva has three roles; every member has one. Owners and admins change roles.</Trans>}
+      actions={
+        <LinkButton to="/team" variant="outline">
+          <Trans>Back to the team</Trans>
+        </LinkButton>
       }
     >
       <div className="grid grid-cols-3 overflow-hidden rounded-xl border bg-card max-sm:grid-cols-1 sm:[&>*+*]:border-s max-sm:[&>*+*]:border-t">

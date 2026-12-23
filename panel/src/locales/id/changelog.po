@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: id\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, other {# kiriman}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: penerbitan terjadwal gagal"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, other {# kiriman}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Buat draf siaran massal"
 msgid "Create post"
 msgstr "Buat kiriman"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Tanggal"
@@ -148,6 +148,7 @@ msgstr "Draf dikirim. Pemilik atau admin dapat mempublikasikannya."
 msgid "Drafts"
 msgstr "Draf"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Tidak ada kiriman yang cocok."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Belum ada yang diberitahukan"
+msgid "No updates in this tab"
+msgstr "Tidak ada pembaruan di tab ini"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Satu sampai tiga label."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Buka milis"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Buka halaman"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Kirim melalui"
 msgid "Settings"
 msgstr "Pengaturan"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Tampilkan lebih banyak"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "ditampilkan sebagai baru"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Ditampilkan di chat web dan aplikasi"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Kunci API yang menjadwalkannya telah dicabut."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Anggota yang menjadwalkannya mungkin tidak lagi boleh menerbitkan."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Berita yang Anda terbitkan tercantum di sini."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Lihat halaman publik"
 msgid "Web chat and apps"
 msgstr "Chat web dan aplikasi"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Yang baru di produk Anda; tampil di halaman changelog dan di jendela chat."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Apa yang baru?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Tulis apa yang berubah. Pelanggan melihatnya di halaman, di widget, dan di aplikasi."

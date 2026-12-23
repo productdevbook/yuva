@@ -17,7 +17,7 @@ export function Waiting({ page }: { page: StatusPage }) {
   const { t, i18n } = useLingui()
   const { at } = useGo()
   const now = useMinute()
-  const open = (useOpenIncidents(page.id).data?.items ?? []).filter((i) => !isClosed(i))
+  const open = (useOpenIncidents(page.id).data?.items ?? []).filter((i) => !isClosed(i) && !i.published_at)
   const certs = (useStatusMonitors(page.id).data ?? []).flatMap((m) => {
     const expires = certExpiring(m, now)
     return expires ? [{ m, expires }] : []

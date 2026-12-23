@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# głos} few {# głosy} many {# głosów} other {# gło
 msgid "{0} linked"
 msgstr "Powiązano: {0}"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# pomysł} few {# pomysły} many {# pomysłów} other {# pomysłu}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "Powiązane opinie: {linked}"
@@ -58,6 +54,10 @@ msgstr "Dodaj kanał czatu internetowego"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "Dodaj pomysł"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Wszystkie"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Usuwa tablicę wraz z pomysłami, głosami, odpowiedziami i historią et
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Opis"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Przeciągnij kartę do innego etapu; postęp powiązanych opinii przesuwa się razem z nią."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "Żaden pomysł nie pasuje."
 msgid "No ideas yet"
 msgstr "Brak pomysłów"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Brak powiązanych opinii"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Nikt jeszcze nie głosował."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Brak dla tego produktu."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "Gdy zatwierdzisz czytelnika, jego kolejne sugestie pojawiają się od ra
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Otwarte"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Otwórz tablicę"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Wybierz pomysł z tej tablicy"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Wybierz pomysł, który zostaje. Głosy, powiązane opinie i komentarze przechodzą do niego."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Pomysł jest ukryty i zablokowany, a jego czytelnicy widzą notatkę wsk
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "pomysł, z którym go scalono"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "Pomysły, na które głosują klienci, i ich kolejność. Widać je na publicznej stronie planu rozwoju."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

@@ -12,7 +12,6 @@ import { MoreButton } from "@/features/inbox/MoreButton"
 import { ANY, ListFilter, type FilterField } from "@/features/public/ListFilter"
 import { useGo } from "@/features/public/useGo"
 import { IdeaCard } from "@/features/roadmap/IdeaCard"
-import { StageIcon } from "@/features/roadmap/StageIcon"
 import { ideasIn, useIdeas, type Board, type Ideas } from "@/features/roadmap/queries"
 import { MOVE_KEYS, useMove } from "@/features/roadmap/useMove"
 import { useAddress } from "@/hooks/use-address"
@@ -28,12 +27,14 @@ function Column({
   count,
   list,
   wide,
+  empty,
   children,
 }: {
   stage: IdeaStage
   count: number
   list: Ideas
   wide: boolean
+  empty: boolean
   children: React.ReactNode
 }) {
   const text = useEnumText()
@@ -44,17 +45,24 @@ function Column({
       ref={setNodeRef}
       aria-label={text.stage[stage]}
       className={cn(
-        "flex min-w-0 flex-col gap-2 rounded-xl border bg-muted/50 p-2",
+        "flex min-w-0 flex-col gap-2 rounded-xl border bg-background p-2",
         isOver && "border-brand bg-brand-tint",
         wide && "max-w-2xl"
       )}
     >
-      <h2 className="flex min-h-9 items-center gap-2 px-2 font-semibold [&_svg]:size-4 [&_svg]:text-ink-quiet">
-        <StageIcon stage={stage} />
+      <h2 className="flex items-center justify-between gap-2 px-2 py-1 text-sm leading-5 font-semibold">
         {text.stage[stage]}
-        <span className="ms-auto font-normal text-ink-quiet tabular-nums">{i18n.number(count)}</span>
+        <span className="font-normal text-ink-quiet tabular-nums">{i18n.number(count)}</span>
       </h2>
-      {list.isPending ? <RowSkeletons count={3} /> : <ItemGroup className="gap-2!">{children}</ItemGroup>}
+      {list.isPending ? (
+        <RowSkeletons count={3} />
+      ) : empty ? (
+        <p className="p-2 text-[13px] text-ink-quiet">
+          <Trans>None for this product.</Trans>
+        </p>
+      ) : (
+        <ItemGroup className="gap-2!">{children}</ItemGroup>
+      )}
       <MoreButton query={list} />
     </section>
   )
@@ -160,12 +168,19 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
           >
             <div
               className={cn(
-                "grid items-start gap-3",
+                "grid items-start gap-4",
                 !only && "md:grid-cols-2 xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none"
               )}
             >
               {stages.map((s) => (
-                <Column key={s} stage={s} count={total(s)} list={lists[s]} wide={!!only}>
+                <Column
+                  key={s}
+                  stage={s}
+                  count={total(s)}
+                  list={lists[s]}
+                  wide={!!only}
+                  empty={ideasIn(lists[s], boards).length === 0}
+                >
                   {ideasIn(lists[s], boards).map((d) => (
                     <IdeaCard
                       key={d.id}
@@ -180,9 +195,6 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
               ))}
             </div>
           </DndContext>
-          <p className="text-[13px] text-ink-quiet">
-            <Trans>Drag a card to another stage; the progress of linked feedback moves with it.</Trans>
-          </p>
         </>
       )}
       {move.dialog}

@@ -19,11 +19,6 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
-#. placeholder {0}: items.length
-#: src/features/help/Articles.tsx
-msgid "{0, plural, one {# article} other {# articles}}"
-msgstr "{0, plural, one {# ਲੇਖ} other {# ਲੇਖ}}"
-
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -78,6 +73,10 @@ msgstr "{0} ਹਾਂ, {1} ਨਹੀਂ"
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
 msgstr "{allVotes, plural, one {ਮਦਦਗਾਰ ਲੱਗਿਆ, # ਵੋਟ} other {ਮਦਦਗਾਰ ਲੱਗਿਆ, # ਵੋਟਾਂ}}"
+
+#: src/features/help/Articles.tsx
+msgid "{n, plural, one {# article} other {# articles}}"
+msgstr "{n, plural, one {# ਲੇਖ} other {# ਲੇਖ}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -271,6 +270,7 @@ msgstr "ਟਿੱਪਣੀਆਂ: {shown}। ਇਨਬਾਕਸ ਵਿੱਚ ਖ
 msgid "Compare with published"
 msgstr "ਪ੍ਰਕਾਸ਼ਿਤ ਨਾਲ ਤੁਲਨਾ ਕਰੋ"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Conversations"
 msgstr "ਗੱਲਬਾਤਾਂ"
@@ -486,6 +486,7 @@ msgstr "ਮਦਦ ਕੇਂਦਰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ"
 msgid "Help center settings"
 msgstr "ਮਦਦ ਕੇਂਦਰ ਦੀਆਂ ਸੈਟਿੰਗਾਂ"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -666,8 +667,8 @@ msgid "No article was read in this period."
 msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੋਈ ਲੇਖ ਨਹੀਂ ਪੜ੍ਹਿਆ ਗਿਆ।"
 
 #: src/features/help/Articles.tsx
-msgid "No articles yet"
-msgstr "ਅਜੇ ਕੋਈ ਲੇਖ ਨਹੀਂ"
+msgid "No articles in this tab"
+msgstr "ਇਸ ਟੈਬ ਵਿੱਚ ਕੋਈ ਲੇਖ ਨਹੀਂ"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
@@ -723,10 +724,6 @@ msgstr "ਇਸਨੂੰ ਸਿਰਫ਼ ਉਹ ਮੈਂਬਰ ਬਦਲ ਸਕ�
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "ਇਸ ਨੂੰ ਸਿਰਫ਼ ਉਹ ਸਾਥੀ ਪੜ੍ਹਦੇ ਹਨ ਜੋ ਇਹ ਇਨਬਾਕਸ ਦੇਖਦੇ ਹਨ। ਇਹ ਗਾਹਕ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾ ਸਕਦਾ।"
-
-#: src/features/help/HelpPage.tsx
-msgid "Open site"
-msgstr "ਸਾਈਟ ਖੋਲ੍ਹੋ"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -808,13 +805,16 @@ msgid "Readers wrote to you right after reading it."
 msgstr "ਪਾਠਕਾਂ ਨੇ ਇਸਨੂੰ ਪੜ੍ਹਨ ਤੋਂ ਤੁਰੰਤ ਬਾਅਦ ਤੁਹਾਨੂੰ ਲਿਖਿਆ।"
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "ਪੜ੍ਹੇ ਗਏ"
 
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "ਪੜ੍ਹੇ ਗਏ ਜੋ ਗੱਲਬਾਤ ਬਣੇ"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads, {days} days"
+msgstr "ਪੜ੍ਹੇ ਗਏ, {days} ਦਿਨ"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -922,10 +922,6 @@ msgstr "ਸੈਟਿੰਗਾਂ"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "ਢਾਲ"
-
-#: src/features/help/Articles.tsx
-msgid "Show more"
-msgstr "ਹੋਰ ਵਿਖਾਓ"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1060,6 +1056,7 @@ msgstr "ਅਣਪ੍ਰਕਾਸ਼ਿਤ"
 msgid "Untitled"
 msgstr "ਬਿਨਾਂ ਸਿਰਲੇਖ"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "ਅੱਪਡੇਟ ਕੀਤਾ"

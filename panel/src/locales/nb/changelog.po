@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nb\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# innlegg} other {# innlegg}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: planlagt publisering mislyktes"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# innlegg} other {# innlegg}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Opprett utkast til utsendelse"
 msgid "Create post"
 msgstr "Opprett innlegg"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Dato"
@@ -148,6 +148,7 @@ msgstr "Utkastn er indsendt. En ejer eller administrator kan publisere den."
 msgid "Drafts"
 msgstr "Utkast"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Ingen innlegg passer."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Ingenting fortalt ennå"
+msgid "No updates in this tab"
+msgstr "Ingen oppdateringer i denne fanen"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Én til tre etiketter."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Åpne lister"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Åpne siden"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Send via"
 msgid "Settings"
 msgstr "Innstillinger"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Vis mer"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "vist som nytt"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Vist i nettchatten og appene"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "API-nøkkelen som planla det, er tilbakekalt."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Medlemmet som planla det, kan kanskje ikke lenger publisere."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Nyhetene du publiserer, vises her."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Se den offentlige siden"
 msgid "Web chat and apps"
 msgstr "Nettchat og apper"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Nytt i produktene deres; vises på endringsloggsiden og i chattevinduet."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Hva er nytt?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Skriv hva som er endret. Kundene ser det på siden, i widgeten og i appene."

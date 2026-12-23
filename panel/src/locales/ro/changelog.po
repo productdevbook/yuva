@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ro\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# postare} few {# postări} other {# de postări}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: publicarea programată a eșuat"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# postare} few {# postări} other {# de postări}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Creează ciornă de mesaj în masă"
 msgid "Create post"
 msgstr "Creează postare"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Dată"
@@ -148,6 +148,7 @@ msgstr "Ciornă trimisă. Un proprietar sau un administrator o poate publica."
 msgid "Drafts"
 msgstr "Ciorne"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Nicio postare nu se potrivește."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Încă nimic comunicat"
+msgid "No updates in this tab"
+msgstr "Nicio noutate în această filă"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "De la una la trei etichete."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Deschide listele"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Deschide pagina"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Trimite prin"
 msgid "Settings"
 msgstr "Setări"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Arată mai mult"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "afișată ca nouă"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Afișată în chatul web și în aplicații"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Cheia API care a programat-o a fost revocată."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Membrul care a programat-o poate nu mai are dreptul să publice."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Noutățile pe care le publici apar aici."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Vezi pagina publică"
 msgid "Web chat and apps"
 msgstr "Chat web și aplicații"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Noutățile din produsele tale; apar pe pagina de noutăți și în fereastra de chat."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Ce e nou?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Scrie ce s-a schimbat. Clienții văd asta pe pagină, în widget și în aplicații."

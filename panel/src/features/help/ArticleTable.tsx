@@ -46,12 +46,16 @@ export function ArticleTable({
   list,
   stats,
   bulk,
+  hidden,
+  days,
 }: {
   center: HelpCenter
   collections: HelpCollection[]
   list: Rows<HelpArticleSummary>
   stats: { get: (id: string) => Stat | undefined; complete: boolean }
   bulk?: React.ReactNode
+  hidden?: string[]
+  days: number
 }) {
   const { t, i18n } = useLingui()
   const prefer = [i18n.locale, center.default_locale]
@@ -113,8 +117,8 @@ export function ArticleTable({
     },
     {
       key: "reads",
-      head: t`Reads`,
-      width: "minmax(64px,0.5fr)",
+      head: t`Reads, ${days} days`,
+      width: "minmax(96px,0.6fr)",
       num: true,
       from: "md",
       phone: false,
@@ -163,6 +167,7 @@ export function ArticleTable({
       selection={list.selection}
       cursorId={list.cursorId}
       bulk={bulk}
+      hidden={hidden}
     />
   )
 }

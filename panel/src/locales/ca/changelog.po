@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ca\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# publicació} other {# publicacions}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: ha fallat la publicació programada"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# publicació} other {# publicacions}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Crea un esborrany d’enviament"
 msgid "Create post"
 msgstr "Crea una publicació"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Data"
@@ -148,6 +148,7 @@ msgstr "Esborrany enviat. Un propietari o administrador el pot publicar."
 msgid "Drafts"
 msgstr "Esborranys"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Cap publicació coincideix."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Encara no has explicat res"
+msgid "No updates in this tab"
+msgstr "No hi ha novetats en aquesta pestanya"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "D’una a tres etiquetes."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Obre les llistes"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Obre la pàgina"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Envia mitjançant"
 msgid "Settings"
 msgstr "Configuració"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Mostra'n més"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "mostrades com a noves"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Es mostra al xat web i a les apps"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "La clau d’API que la va programar ha estat revocada."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Pot ser que el membre que la va programar ja no pugui publicar."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Aquí es llisten les novetats que publiqueu."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Mostra la pàgina pública"
 msgid "Web chat and apps"
 msgstr "Xat web i apps"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Les novetats dels vostres productes; es mostren a la pàgina de novetats i a la finestra del xat."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Què hi ha de nou?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Escriu què ha canviat. Els clients ho veuen a la pàgina, al widget i a les apps."

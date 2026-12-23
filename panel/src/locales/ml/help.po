@@ -19,11 +19,6 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
-#. placeholder {0}: items.length
-#: src/features/help/Articles.tsx
-msgid "{0, plural, one {# article} other {# articles}}"
-msgstr "{0, plural, one {# ലേഖനം} other {# ലേഖനങ്ങൾ}}"
-
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -78,6 +73,10 @@ msgstr "{0} അതെ, {1} അല്ല"
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
 msgstr "{allVotes, plural, one {സഹായകമെന്ന് കണ്ടെത്തി, # വോട്ട്} other {സഹായകമെന്ന് കണ്ടെത്തി, # വോട്ടുകൾ}}"
+
+#: src/features/help/Articles.tsx
+msgid "{n, plural, one {# article} other {# articles}}"
+msgstr "{n, plural, one {# ലേഖനം} other {# ലേഖനങ്ങൾ}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -271,6 +270,7 @@ msgstr "അഭിപ്രായങ്ങൾ: {shown}. ഇൻബോക്സി�
 msgid "Compare with published"
 msgstr "പ്രസിദ്ധീകരിച്ചതുമായി താരതമ്യം ചെയ്യുക"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Conversations"
 msgstr "സംഭാഷണങ്ങൾ"
@@ -486,6 +486,7 @@ msgstr "സഹായ കേന്ദ്രം ഇല്ലാതാക്കി"
 msgid "Help center settings"
 msgstr "സഹായ കേന്ദ്ര ക്രമീകരണങ്ങൾ"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -666,8 +667,8 @@ msgid "No article was read in this period."
 msgstr "ഈ കാലയളവിൽ ഒരു ലേഖനവും വായിച്ചിട്ടില്ല."
 
 #: src/features/help/Articles.tsx
-msgid "No articles yet"
-msgstr "ഇതുവരെ ലേഖനങ്ങളില്ല"
+msgid "No articles in this tab"
+msgstr "ഈ ടാബിൽ ലേഖനങ്ങളൊന്നുമില്ല"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
@@ -723,10 +724,6 @@ msgstr "പ്രസിദ്ധീകരിക്കാൻ കഴിയുന�
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "ഈ ഇൻബോക്സ് കാണുന്ന ടീമംഗങ്ങൾ മാത്രമേ ഇത് വായിക്കൂ. ഇത് ഉപഭോക്താവിന് അയയ്ക്കാനാകില്ല."
-
-#: src/features/help/HelpPage.tsx
-msgid "Open site"
-msgstr "സൈറ്റ് തുറക്കുക"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -808,13 +805,16 @@ msgid "Readers wrote to you right after reading it."
 msgstr "വായിച്ച ഉടൻ വായനക്കാർ നിങ്ങൾക്ക് എഴുതി."
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "വായനകൾ"
 
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "സംഭാഷണമായി മാറിയ വായനകൾ"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads, {days} days"
+msgstr "വായനകൾ, {days} ദിവസം"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -922,10 +922,6 @@ msgstr "ക്രമീകരണങ്ങൾ"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "പരിച"
-
-#: src/features/help/Articles.tsx
-msgid "Show more"
-msgstr "കൂടുതൽ കാണിക്കുക"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1060,6 +1056,7 @@ msgstr "പ്രസിദ്ധീകരിച്ചിട്ടില്ല"
 msgid "Untitled"
 msgstr "പേരില്ലാത്തത്"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "അപ്ഡേറ്റ് ചെയ്തു"

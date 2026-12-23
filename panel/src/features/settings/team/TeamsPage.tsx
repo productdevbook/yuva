@@ -14,11 +14,12 @@ import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { InviteButton } from "@/features/settings/team/InvitesPage"
 import { TeamTabs } from "@/features/settings/team/TeamTabs"
 import { useAddress } from "@/hooks/use-address"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
-import { useInboxes, useMembers, useTeams } from "@/lib/workspace"
+import { memberName, useInboxes, useMembers, useTeams } from "@/lib/workspace"
 
 function NewTeam({ onClose }: { onClose: () => void }) {
   const { t } = useLingui()
@@ -77,7 +78,7 @@ function Coverage() {
   const agents = (useMembers().data ?? []).filter((m) => m.role === "agent")
   const bareInboxes = inboxes.filter((i) => !teams.some((x) => x.inbox_ids.includes(i.id))).length
   const bareAgents = agents.filter((m) => !teams.some((x) => x.member_ids.includes(m.id))).length
-  if (teams.length === 0) return null
+  if (teams.length === 0 || (bareInboxes === 0 && bareAgents === 0)) return null
   return (
     <Lead>
       {bareInboxes === 0 ? (
@@ -107,6 +108,7 @@ export function TeamsPage() {
   const { t } = useLingui()
   const { canManage, membership } = useSession()
   const teams = useTeams()
+  const members = useMembers().data ?? []
   const { params, set } = useAddress()
   const adding = canManage && params.has("new")
   const name = membership.workspace.name
@@ -117,14 +119,7 @@ export function TeamsPage() {
       wide
       intro={<Trans>The people who work in {name} and their teams.</Trans>}
       nav={<TeamTabs current="teams" />}
-      actions={
-        canManage && (
-          <Button onClick={() => set({ new: "1" })}>
-            <PlusIcon data-icon="inline-start" />
-            <Trans>New team</Trans>
-          </Button>
-        )
-      }
+      actions={canManage && <InviteButton />}
     >
       <Coverage />
       {adding && <NewTeam onClose={() => set({ new: "" })} />}
@@ -146,18 +141,34 @@ export function TeamsPage() {
                       key={x.id}
                       to={`/team/teams/${x.id}`}
                       title={<span className="font-medium">{x.name}</span>}
-                      text={x.description || undefined}
+                      text={
+                        [
+                          x.description,
+                          members
+                            .filter((m) => x.member_ids.includes(m.id))
+                            .map(memberName)
+                            .join(", "),
+                        ]
+                          .filter(Boolean)
+                          .join(" · ") || undefined
+                      }
                       end={
-                        <span className="text-ink-quiet tabular-nums max-sm:hidden">
+                        <span className="text-[13px] text-ink-quiet tabular-nums">
                           <Plural value={x.member_ids.length} one="# member" other="# members" />
-                          {" · "}
-                          <Plural value={x.inbox_ids.length} one="# inbox" other="# inboxes" />
                         </span>
                       }
                     />
                   ))
                 }
               </SearchRows>
+            )}
+            {canManage && (
+              <div className="flex min-h-12 items-center px-4">
+                <Button variant="outline" size="sm" onClick={() => set({ new: "1" })}>
+                  <PlusIcon data-icon="inline-start" />
+                  <Trans>Add team</Trans>
+                </Button>
+              </div>
             )}
           </SettingCard>
         )}

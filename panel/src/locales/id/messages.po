@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {Belum ada kanal yang dapat mengirim dari sini} other {Dapat dipakai di # kanal}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, other {# pelanggan}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, other {# ide}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# kotak masuk}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} hari"
 msgid "{deleted} deleted"
 msgstr "{deleted} dihapus"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, other {Push dikirim ke # perangkat.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, other {Masuk di # perangkat.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, other {# draf}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} sudah ada di Yuva"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, other {# undangan kedaluwarsa}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} dihapus. Tindakan ini tidak dapat dibatalkan."
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {# langganan daftar.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, other {# peristiwa juga dikirim lewat e-mail.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "Dokumentasi {name}"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} belum menerima e-mail"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name} memiliki {total, plural, other {# anggota}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {tidak ada yang punya percakapan terbuka} other {# 
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# percakapan menunggu balasan} other {# percakapan menunggu balasan}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, other {# undangan menunggu}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, other {# orang menunggu balasan}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> terhubung. Jika tidak ada target yang dipilih, isu baru ma
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>Bot boleh mengirim</0> aktif, sehingga asisten yang diizinkan menulis pesan mengirim balasan sendiri, kecuali ia dihubungkan hanya untuk draf."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>Semua berjalan.</0> Tidak ada insiden yang sedang berlangsung."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "Publikasi entri Yang baru dibatalkan"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "Bilangan bulat dari 1 sampai 10.000.000"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "Tautan undangan yang ditarik tidak berfungsi lagi."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "Ruang kerja memiliki paling banyak {MAX_TAGS} tag. Hapus satu yang tidak lagi dipakai."
@@ -3280,6 +3260,10 @@ msgstr "Tambah pelanggan"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "Tambah tag"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "Tambah tim"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "Satu insiden dapat menghubungkan paling banyak 5.000 percakapan. Putuska
 msgid "An incident was resolved or maintenance completed"
 msgstr "Insiden diselesaikan atau pemeliharaan selesai"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "Undangan menunggu di sini sampai diterima; lalu orangnya muncul di Anggota."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Isu yang dibuka dari Yuva tampak seperti ini di pelacak; baris terakhirnya menaut kembali ke percakapan"
@@ -4382,6 +4362,7 @@ msgstr "Saluran API"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "Kunci API"
@@ -5024,6 +5005,7 @@ msgstr "Balasan otomatis"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Otomatis"
@@ -5106,6 +5088,10 @@ msgstr "Kembali ke daftar"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "Kembali ke tim"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "Tutup jendela"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Ditutup"
@@ -8351,10 +8336,6 @@ msgstr "Seret filter dengan gagangnya, atau pakai menunya; sakelar langsung meng
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "Seret baris dengan gagangnya, atau pakai menunya; kebijakan yang nonaktif dilewati. Paling banyak 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "Seret baris dengan gagangnya, atau pakai menunya; sakelar langsung mengaktifkan atau menonaktifkan aturan. Paling banyak 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "Seret baris dengan gagangnya, atau pakai menunya. Jika beberapa cocok dengan satu halaman, yang muncul adalah yang pertama yang waktunya sudah lewat."
@@ -8416,6 +8397,7 @@ msgstr "Duplikat"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "Email"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "Alamat email"
 
@@ -8993,10 +8974,6 @@ msgstr "Setiap kotak masuk terbuka untuk setidaknya satu tim"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Semua bahasa. Tambahkan satu untuk hanya menyimpan kontak yang memakainya; bahasa Turki juga menyertakan Turki (Türkiye)."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "Setiap anggota punya satu dari tiga peran. Pemilik dan admin mengubah peran; hanya pemilik yang menjadikan seseorang pemilik."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Setiap angka membuka laporan produk itu."
@@ -9121,10 +9098,6 @@ msgstr "Semua yang ada di ruang kerja ini dihapus untuk setiap anggota, dan widg
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "Semua milik {left} berpindah ke {kept}. Tidak ada yang perlu menulis ulang; percakapan terbuka berlanjut seperti semula."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "Semuanya berfungsi"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "Selesaikan tanpa memeriksa"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "Selesai"
 
@@ -11202,6 +11176,10 @@ msgstr "Sedang diselidiki"
 msgid "Invite"
 msgstr "Undang"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "Undang rekan tim"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "Mengundang anggota dan mengelola tim"
@@ -11209,10 +11187,6 @@ msgstr "Mengundang anggota dan mengelola tim"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Undang orang"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "Undang ke {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "Mengundang {email} sebagai {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Undangan"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "Undangan yang Anda kirim menunggu di sini hingga diterima; masa berlakunya habis setelah 7 hari."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "Belum ada halaman status. Buat satu dulu di Status."
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Tanpa subjek"
 
@@ -17526,6 +17505,7 @@ msgstr "Port"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "Terbitkan pembaruan"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "Dinilai buruk"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "Dinilai bagus"
 
@@ -18491,10 +18470,6 @@ msgstr "hapus {drop}"
 msgid "Remove {email}"
 msgstr "Hapus {email}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "Hapus {first}…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "Hapus {first}…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "Hapus label {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Hapus label"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "Hapus {name}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "Tinjau teksnya"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "Cabut"
 
@@ -19374,6 +19353,10 @@ msgstr "Peran"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "Alamat peran seperti postmaster@ atau noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "Peran untuk {name}"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "Kepuasan turun menjadi {percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "Puas"
 
@@ -23112,10 +23096,6 @@ msgstr "Sertifikat {0} telah kedaluwarsa"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "Perubahan ini juga membagi laporan lama menurut hari dan zona yang baru."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "Perubahan berlaku seketika."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "Perubahan ditolak"
@@ -23397,10 +23377,6 @@ msgstr "Saluran email yang mengirim email konfirmasi dan sambutan. Ia butuh akun
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "domain email belum diverifikasi untuk ruang kerja ini"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "E-mailnya berbunyi: {me} mengundang Anda ke {workspace} di Yuva sebagai {roleName}. Masuk dengan alamat e-mail ini untuk menerima."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "Interval harus {lo} sampai {hi} detik."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "E-mail undangan dan panel memakai bahasa ini."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "Tautan undangan berlaku selama 7 hari."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "Mereka menerima email berisi tautan dan baru menerima pemberitahuan sete
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Mereka mendapat notifikasi. Yang menyetujui akan menjadwalkannya."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "Mereka menerima tautan masuk lewat e-mail; berlaku 7 hari."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "alasan tidak diketahui"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "Pengirim tidak dikenal"
 
@@ -27373,6 +27350,10 @@ msgstr "Apa yang bisa rusak?"
 msgid "What can the role do?"
 msgstr "Apa yang bisa dilakukan peran ini?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "Apa yang bisa dilakukan setiap peran?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "Apa yang berubah"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "Apa yang terjadi"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Apa yang terjadi dengan sendirinya pada percakapan saat masuk atau menunggu. Aturan berjalan dalam urutan ini, masing-masing paling banyak sekali per pemicu; perubahan oleh satu aturan tidak pernah memicu aturan lain."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "Apa yang terjadi secara otomatis pada percakapan saat masuk atau menunggu. Aturan berjalan sesuai urutan ini; pemilik dan admin yang mengubahnya."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "Dengan masuk dua faktor, buat kata sandi aplikasi di Zoho Accounts › Security › App passwords; jika tidak, kata sandi Anda berfungsi."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "Tarik kembali"
 
@@ -28932,6 +28912,10 @@ msgstr "DKIM Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva tidak mengetahui versi Anda di App Store. Tambahkan dulu tautan App Store yang berfungsi, atau kosongkan kolom ini."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva punya tiga peran; setiap anggota punya satu. Pemilik dan admin yang mengubah peran."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

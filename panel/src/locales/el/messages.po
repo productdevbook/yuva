@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {Κανένα κανάλι δεν μπορεί να στείλει από αυτό ακόμη} one {Διαθέσιμο σε # κανάλι} other {Διαθέσιμο σε # κανάλια}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {Κανένας συνδρομητής ακόμη} one {# συνδρομητής} other {# συνδρομητές}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {# ιδέα} other {# ιδέες}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# εισερχόμενα} other {# εισερχόμενα}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} ημέρες"
 msgid "{deleted} deleted"
 msgstr "{deleted} διαγράφηκαν"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {Οι ειδοποιήσεις push στέλνονται σε # συσκευή.} other {Οι ειδοποιήσεις push στέλνονται σε # συσκευές.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {Συνδεδεμένοι σε # συσκευή.} other {Συνδεδεμένοι σε # συσκευές.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {# πρόχειρο} other {# πρόχειρα}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "Το {existing} είναι ήδη στο Yuva"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {Έληξε # πρόσκληση} other {Έληξαν # προσκλήσεις}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "Το {leftLabel} διαγράφεται. Αυτό δεν μπορεί ν
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# συνδρομή σε λίστα.} other {# συνδρομές σε λίστες.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {# συμβάν έρχεται και με e-mail.} other {# συμβάντα έρχονται και με e-mail.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "Τεκμηρίωση {name}"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "Το {name} δεν λαμβάνει ακόμη αλληλογραφία"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "Το {name} έχει {total, plural, one {# μέλος} other {# μέλη}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {κανένας με ανοιχτή συνομιλ�
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# συνομιλία περιμένει απάντηση} other {# συνομιλίες περιμένουν απάντηση}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {# πρόσκληση περιμένει} other {# προσκλήσεις περιμένουν}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {# άτομο περιμένει απάντηση} other {# άτομα περιμένουν απάντηση}}"
@@ -1975,6 +1955,10 @@ msgstr "Το <0>{name}</0> είναι συνδεδεμένο. Όταν κανε�
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "Η επιλογή <0>Τα bots μπορούν να στέλνουν</0> είναι ενεργή, οπότε ένας βοηθός με δικαίωμα γραφής μηνυμάτων στέλνει μόνος του απαντήσεις, εκτός αν συνδέθηκε μόνο για πρόχειρα."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>Όλα λειτουργούν.</0> Δεν υπάρχει ενεργό συμβάν."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "Μια καταχώριση «Τι νέο υπάρχει» αποσύρ�
 msgid "A whole number from 1 to 10,000,000"
 msgstr "Ένας ακέραιος αριθμός από 1 έως 10.000.000"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "Ο σύνδεσμος μιας ανακληθείσας πρόσκλησης σταματά να λειτουργεί."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "Ένας χώρος εργασίας έχει το πολύ {MAX_TAGS} ετικέτες. Διαγράψτε μία που δεν χρησιμοποιείτε πια."
@@ -3280,6 +3260,10 @@ msgstr "Προσθήκη συνδρομητή"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "Προσθήκη ετικέτας"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "Προσθήκη ομάδας"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "Ένα περιστατικό δέχεται το πολύ 5.000 συν�
 msgid "An incident was resolved or maintenance completed"
 msgstr "Ένα περιστατικό επιλύθηκε ή μια συντήρηση ολοκληρώθηκε"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "Μια πρόσκληση περιμένει εδώ μέχρι να γίνει αποδεκτή· τότε το άτομο εμφανίζεται στα Μέλη."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Ένα ζήτημα που ανοίγει από το Yuva μοιάζει έτσι στον tracker· η τελευταία γραμμή του συνδέει πίσω στη συνομιλία"
@@ -4382,6 +4362,7 @@ msgstr "Κανάλι API"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "Κλειδί API"
@@ -5024,6 +5005,7 @@ msgstr "Αυτόματη απάντηση"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Αυτόματα"
@@ -5106,6 +5088,10 @@ msgstr "Πίσω στη λίστα"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "Επιστροφή στην ομάδα"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "Κλείσιμο παραθύρου"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Κλειστές"
@@ -8351,10 +8336,6 @@ msgstr "Σύρετε ένα φίλτρο από τη λαβή του ή χρησ
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "Σύρετε μια γραμμή από τη λαβή της ή χρησιμοποιήστε το μενού της· μια πολιτική που είναι ανενεργή παραλείπεται. Έως 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "Σύρετε μια γραμμή από τη λαβή της ή χρησιμοποιήστε το μενού της· ο διακόπτης ενεργοποιεί ή απενεργοποιεί αμέσως τον κανόνα. Έως 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "Σύρετε μια γραμμή από τη λαβή της ή χρησιμοποιήστε το μενού της. Όταν ταιριάζουν πολλά σε μια σελίδα, εμφανίζεται το πρώτο του οποίου ο χρόνος πέρασε."
@@ -8416,6 +8397,7 @@ msgstr "Διπλότυπα"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "E-mail"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "Διεύθυνση e-mail"
 
@@ -8993,10 +8974,6 @@ msgstr "Κάθε εισερχόμενο είναι ανοιχτό σε τουλ�
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Όλες οι γλώσσες. Προσθέστε μία για να κρατήσετε μόνο τις επαφές που τη χρησιμοποιούν· τα τουρκικά κρατούν και τα τουρκικά (Τουρκία)."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "Κάθε μέλος έχει έναν από τρεις ρόλους. Οι κάτοχοι και οι διαχειριστές αλλάζουν ρόλους· μόνο ένας κάτοχος ορίζει κάτοχο."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Κάθε αριθμός ανοίγει την αναφορά του αντίστοιχου προϊόντος."
@@ -9121,10 +9098,6 @@ msgstr "Όλα σε αυτόν τον χώρο εργασίας διαγράφο
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "Όλα του {left} πηγαίνουν στο {kept}. Κανείς δεν χρειάζεται να γράψει ξανά· οι ανοιχτές συνομιλίες συνεχίζονται ως έχουν."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "Όλα λειτουργούν"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "Ολοκλήρωση χωρίς έλεγχο"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "Ολοκληρώθηκε"
 
@@ -11202,6 +11176,10 @@ msgstr "Σε διερεύνηση"
 msgid "Invite"
 msgstr "Πρόσκληση"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "Πρόσκληση συναδέλφου"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "Πρόσκληση μελών και διαχείριση ομάδων"
@@ -11209,10 +11187,6 @@ msgstr "Πρόσκληση μελών και διαχείριση ομάδων"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Πρόσκληση ατόμων"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "Πρόσκληση στο {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "Προσκάλεσε το {email} ως {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Προσκλήσεις"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "Οι προσκλήσεις που στέλνετε περιμένουν εδώ μέχρι να γίνουν αποδεκτές· λήγουν μετά από 7 ημέρες."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "Δεν υπάρχει ακόμη σελίδα κατάστασης. Δη
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Χωρίς θέμα"
 
@@ -17526,6 +17505,7 @@ msgstr "Θύρα"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "Δημοσίευση ενημέρωσης"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "Βαθμολογήθηκε άσχημα"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "Βαθμολογήθηκε καλά"
 
@@ -18491,10 +18470,6 @@ msgstr "αφαίρεση του {drop}"
 msgid "Remove {email}"
 msgstr "Αφαίρεση του {email}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "Αφαίρεση του {first}…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "Αφαίρεση του {first}…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "Αφαίρεση ετικέτας {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Αφαίρεση ετικετών"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "Αφαίρεση {name}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "Ελέγξτε το κείμενο"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "Ανάκληση"
 
@@ -19374,6 +19353,10 @@ msgstr "Ρόλος"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "Διευθύνσεις ρόλων όπως postmaster@ ή noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "Ρόλος για {name}"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "Η ικανοποίηση έπεσε στο {percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "Ικανοποιημένοι"
 
@@ -23112,10 +23096,6 @@ msgstr "Το πιστοποιητικό του {0} έχει λήξει"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "Η αλλαγή χωρίζει και τις παλιές αναφορές με βάση τη νέα ημέρα και ζώνη."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "Η αλλαγή ισχύει αμέσως."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "Η αλλαγή απορρίφθηκε"
@@ -23397,10 +23377,6 @@ msgstr "Το κανάλι e-mail που στέλνει τα e-mail επιβεβ�
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "το domain του email δεν έχει επαληθευτεί για αυτόν τον χώρο εργασίας"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "Το e-mail λέει: {me} σας προσκάλεσε στο {workspace} στο Yuva ως {roleName}. Συνδεθείτε με αυτή τη διεύθυνση e-mail για να αποδεχτείτε."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "Το διάστημα πρέπει να είναι από {lo} έως {h
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "Το e-mail πρόσκλησης και ο πίνακας χρησιμοποιούν αυτή τη γλώσσα."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "Ο σύνδεσμος πρόσκλησης ισχύει για 7 ημέρες."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "Λαμβάνουν ένα e-mail με σύνδεσμο και παίρν
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Λαμβάνουν ειδοποίηση. Όποιος την εγκρίνει, τη προγραμματίζει."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "Λαμβάνουν σύνδεσμο σύνδεσης μέσω e-mail· ισχύει 7 ημέρες."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "άγνωστος λόγος"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "Άγνωστος αποστολέας"
 
@@ -27373,6 +27350,10 @@ msgstr "Τι μπορεί να χαλάσει;"
 msgid "What can the role do?"
 msgstr "Τι μπορεί να κάνει ο ρόλος;"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "Τι μπορούν να κάνουν οι ρόλοι;"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "Τι άλλαξε"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "Τι συνέβη"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Τι συμβαίνει μόνο του στις συνομιλίες όταν φτάνουν ή περιμένουν. Οι κανόνες εκτελούνται με αυτή τη σειρά, ο καθένας το πολύ μία φορά ανά έναυσμα· ό,τι αλλάζει ένας κανόνας δεν ξεκινά ποτέ άλλον κανόνα."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "Ό,τι συμβαίνει αυτόματα στις συνομιλίες όταν φτάνουν ή περιμένουν. Οι κανόνες εκτελούνται με αυτή τη σειρά· τους αλλάζουν οι κάτοχοι και οι διαχειριστές."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "Με σύνδεση δύο παραγόντων, δημιουργήστε κωδικό εφαρμογής στο Zoho Accounts › Security › App passwords· αλλιώς λειτουργεί ο κωδικός σας."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "Ανάκληση"
 
@@ -28932,6 +28912,10 @@ msgstr "DKIM του Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Το Yuva δεν γνωρίζει την έκδοσή σας στο App Store. Προσθέστε πρώτα έναν σύνδεσμο App Store που λειτουργεί ή αφήστε το κενό."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Το Yuva έχει τρεις ρόλους· κάθε μέλος έχει έναν. Τους ρόλους αλλάζουν οι κάτοχοι και οι διαχειριστές."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

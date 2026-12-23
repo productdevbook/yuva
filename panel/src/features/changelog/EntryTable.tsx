@@ -2,10 +2,12 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { ListTable, type ListColumn } from "@/components/List"
 import { Pill } from "@/components/Pill"
+import { ProductMark } from "@/components/ProductMark"
 import { entryTitle, useLabelText } from "@/features/changelog/text"
 import type { Rows } from "@/hooks/use-rows"
 import type { Changelog, ChangelogEntrySummary, ChangelogLabel } from "@/lib/api"
 import { formatShort } from "@/lib/format"
+import { productOf, useProducts } from "@/lib/products"
 import { cn } from "@/lib/utils"
 import { memberName, useMemberMap } from "@/lib/workspace"
 
@@ -61,13 +63,16 @@ export function EntryTable({
   changelogs,
   mailed,
   bulk,
+  hidden,
 }: {
   list: Rows<ChangelogEntrySummary>
   changelogs: Changelog[]
   mailed: Map<string, number>
   bulk?: React.ReactNode
+  hidden?: string[]
 }) {
   const { t, i18n } = useLingui()
+  const products = useProducts()
   const members = useMemberMap()
   const labelText = useLabelText()
   const number = new Intl.NumberFormat(i18n.locale)
@@ -83,17 +88,22 @@ export function EntryTable({
       main: true,
       cell: (e) => {
         const author = e.created_by_member_id ? members.get(e.created_by_member_id) : undefined
+        const log = logOf(e)
+        const product = log ? productOf(products, log.inbox_id) : undefined
         const line = [
-          many ? logOf(e)?.name : undefined,
+          product?.inbox.name ?? (many ? log?.name : undefined),
           ...e.labels.map((l) => labelText[l]),
           author ? memberName(author) : undefined,
         ].filter(Boolean)
         return (
-          <span className="flex min-w-0 flex-col">
-            <span dir="auto" className="truncate font-medium">
-              {titleOf(e)}
+          <span className="flex min-w-0 items-center gap-3">
+            <ProductMark inbox={product?.inbox} />
+            <span className="flex min-w-0 flex-col">
+              <span dir="auto" className="truncate font-medium">
+                {titleOf(e)}
+              </span>
+              {line.length > 0 && <span className="truncate text-[13px] text-ink-quiet">{line.join(" · ")}</span>}
             </span>
-            {line.length > 0 && <span className="truncate text-[13px] text-ink-quiet">{line.join(" · ")}</span>}
           </span>
         )
       },
@@ -129,6 +139,7 @@ export function EntryTable({
       selection={list.selection}
       cursorId={list.cursorId}
       bulk={bulk}
+      hidden={hidden}
     />
   )
 }

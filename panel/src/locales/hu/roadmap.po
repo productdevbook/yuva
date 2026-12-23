@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# szavazat} other {# szavazat}}"
 msgid "{0} linked"
 msgstr "{0} kapcsolva"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# ötlet} other {# ötlet}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} kapcsolt visszajelzés"
@@ -58,6 +54,10 @@ msgstr "Webes csevegőcsatorna hozzáadása"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "Ötlet hozzáadása"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Összes"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Törli a táblát az ötleteivel, szavazataival, válaszaival és a szak
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Leírás"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Húzz egy kártyát egy másik szakaszba; a kapcsolt visszajelzések előrehaladása vele együtt mozog."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "Egy ötlet sem egyezik."
 msgid "No ideas yet"
 msgstr "Még nincs ötlet"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Nincs kapcsolt visszajelzés"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Még senki sem szavazott."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Ehhez a termékhez nincs."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "Miután jóváhagysz egy olvasót, a következő javaslatai azonnal megj
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Nyitott"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Tábla megnyitása"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Válassz egy ötletet erről a tábláról"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Válaszd ki a megmaradó ötletet. A szavazatok, a kapcsolt visszajelzések és a hozzászólások átkerülnek hozzá."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Az ötlet el lesz rejtve és zárolva, az olvasói pedig egy megjegyzés
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "az ötlet, amelybe összevonták"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "Az ötletek, amelyekre az ügyfelek szavaznak, és a sorrendjük. A nyilvános ütemterv-oldalon jelennek meg."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

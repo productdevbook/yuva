@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: vi\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, other {# bài đăng}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: xuất bản theo lịch thất bại"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, other {# bài đăng}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Tạo bản nháp thư hàng loạt"
 msgid "Create post"
 msgstr "Tạo bài đăng"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Ngày"
@@ -148,6 +148,7 @@ msgstr "Đã gửi bản nháp. Chủ sở hữu hoặc quản trị viên có t
 msgid "Drafts"
 msgstr "Bản nháp"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Không có bài đăng nào khớp."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Chưa thông báo gì"
+msgid "No updates in this tab"
+msgstr "Không có cập nhật nào trong thẻ này"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Từ một đến ba nhãn."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Mở danh sách"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Mở trang"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Gửi qua"
 msgid "Settings"
 msgstr "Cài đặt"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Hiện thêm"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "hiện là mới"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Hiện trong chat web và ứng dụng"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Khóa API đã lên lịch cho mục này đã bị thu hồi."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Thành viên đã lên lịch có thể không còn quyền xuất bản."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Tin tức bạn đăng sẽ hiển thị ở đây."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Xem trang công khai"
 msgid "Web chat and apps"
 msgstr "Chat web và ứng dụng"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Điểm mới trong sản phẩm của bạn; hiển thị trên trang nhật ký thay đổi và trong cửa sổ trò chuyện."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Có gì mới?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Hãy viết điều đã thay đổi. Khách hàng thấy nó trên trang, trong tiện ích và trong các ứng dụng."

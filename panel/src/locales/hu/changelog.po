@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# bejegyzés} other {# bejegyzés}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: az ütemezett közzététel sikertelen volt"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# bejegyzés} other {# bejegyzés}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Tömeges levél piszkozatának létrehozása"
 msgid "Create post"
 msgstr "Bejegyzés létrehozása"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Dátum"
@@ -148,6 +148,7 @@ msgstr "A piszkozat beküldve. Tulajdonos vagy adminisztrátor közzéteheti."
 msgid "Drafts"
 msgstr "Piszkozatok"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Nincs egyező bejegyzés."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Még senkit sem értesítettünk"
+msgid "No updates in this tab"
+msgstr "Ezen a lapon nincs újdonság"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Egy–három címke."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Listák megnyitása"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Oldal megnyitása"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Küldés ezen keresztül"
 msgid "Settings"
 msgstr "Beállítások"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Továbbiak megjelenítése"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "újdonságként megjelenítve"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Megjelenik a webes csevegésben és az alkalmazásokban"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Az API-kulcs, amely ütemezte, vissza lett vonva."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Lehet, hogy az ütemező tag már nem tehet közzé."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Az általad közzétett újdonságok itt jelennek meg."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Nyilvános oldal megtekintése"
 msgid "Web chat and apps"
 msgstr "Webes csevegés és alkalmazások"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Újdonságok a termékeidben; megjelennek a változásnapló-oldalon és a csevegőablakban."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Mi az újdonság?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Írd le, mi változott. Az ügyfelek látják az oldalon, a widgetben és az alkalmazásokban."

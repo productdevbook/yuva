@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# oy} other {# oy}}"
 msgid "{0} linked"
 msgstr "{0} bağlı"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# fikir} other {# fikir}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} bağlı geri bildirim"
@@ -57,7 +53,11 @@ msgstr "Web sohbeti kanalı ekle"
 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
-msgstr "Fikir ekle"
+msgstr "Fikri ekle"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Tümü"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Panoyu fikirleri, oyları, yanıtları ve aşama geçmişiyle birlikte s
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Açıklama"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Bir kartı başka bir aşamaya sürükleyin; bağlı geri bildirimlerin ilerlemesi de onunla birlikte değişir."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -245,7 +241,7 @@ msgstr "{stage} aşamasına taşındı"
 #: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "New idea"
-msgstr "Yeni fikir"
+msgstr "Fikir ekle"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "new ideas"
@@ -266,13 +262,13 @@ msgstr "Eşleşen fikir yok."
 msgid "No ideas yet"
 msgstr "Henüz fikir yok"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Bağlı geri bildirim yok"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Henüz kimse oy vermedi."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Bu ürün için yok."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "Bir okuru onayladığınızda sonraki önerileri hemen görünür"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Aç"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Panoyu aç"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Bu panodan bir fikir seçin"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Kalacak fikri seçin. Oylar, bağlı geri bildirimler ve yorumlar ona taşınır."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Fikir gizlenir ve kilitlenir; okurları diğer fikre yönlendiren bir no
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "birleştirildiği fikir"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "Müşterilerin oy verdiği fikirler ve sırası. Herkese açık yol haritası sayfanızda görünür."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

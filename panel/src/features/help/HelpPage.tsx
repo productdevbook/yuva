@@ -25,7 +25,6 @@ import { SearchGaps } from "@/features/help/SearchGaps"
 import { PageList } from "@/features/public/PageList"
 import { PagePreview } from "@/features/public/PagePreview"
 import { rangeOf } from "@/features/public/Tiles"
-import { OpenButton } from "@/features/public/OpenButton"
 import { PageSub } from "@/features/public/PageSub"
 import { useGo } from "@/features/public/useGo"
 import { usePageMenu } from "@/features/public/usePageMenu"
@@ -126,26 +125,12 @@ function Center({ center }: { center: HelpCenter }) {
       }
       actions={
         <>
-          {center.published && (
-            <OpenButton href={center.url}>
-              <Trans>Open site</Trans>
-            </OpenButton>
-          )}
           {menu.menu}
           {!empty && button}
         </>
       }
     >
       {menu.rest}
-      {part === "articles" && (
-        <HelpTop
-          center={center}
-          report={report.data}
-          loading={report.isPending}
-          days={days}
-          onDays={(d) => set({ days: d === 30 ? "" : String(d) })}
-        />
-      )}
       {part === "report" ? (
         <SearchGaps center={center} onWrite={setWriting} />
       ) : onCollections ? (
@@ -157,6 +142,15 @@ function Center({ center }: { center: HelpCenter }) {
         />
       ) : (
         <Articles center={center} collections={collections} create={button} report={report.data} />
+      )}
+      {part === "articles" && (
+        <HelpTop
+          center={center}
+          report={report.data}
+          loading={report.isPending}
+          days={days}
+          onDays={(d) => set({ days: d === 30 ? "" : String(d) })}
+        />
       )}
       {writing !== null && (
         <NewArticle

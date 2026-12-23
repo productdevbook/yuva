@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {Z njega še noben kanal ne more pošiljati} one {Uporabno v # kanalu} two {Uporabno v # kanalih} few {Uporabno v # kanalih} other {Uporabno v # kanalih}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {Še ni naročnikov} one {# naročnik} two {# naročnika} few {# naročniki} other {# naročnikov}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {# ideja} two {# ideji} few {# ideje} other {# idej}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# nabiralnik} two {# nabiralnika} few {# nabiralniki} other {# nabiralnikov}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} dni"
 msgid "{deleted} deleted"
 msgstr "Izbrisano: {deleted}"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {Potisna obvestila gredo na # napravo.} two {Potisna obvestila gredo na # napravi.} few {Potisna obvestila gredo na # naprave.} other {Potisna obvestila gredo na # naprav.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {Prijavljeni v # napravi.} two {Prijavljeni v # napravah.} few {Prijavljeni v # napravah.} other {Prijavljeni v # napravah.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {# osnutek} two {# osnutka} few {# osnutki} other {
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} že v Yuvi"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {# povabilo je poteklo} two {# povabili sta potekli} few {# povabila so potekla} other {# povabil je poteklo}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} bo izbrisan. Tega ni mogoče razveljaviti."
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# naročnina na seznam.} two {# naročnini na sezname.} few {# naročnine na sezname.} other {# naročnin na sezname.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {# dogodek prispe tudi po e-pošti.} two {# dogodka prispeta tudi po e-pošti.} few {# dogodki prispejo tudi po e-pošti.} other {# dogodkov prispe tudi po e-pošti.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "Dokumentacija {name}"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} še ne prejema pošte"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name} ima {total, plural, one {# člana} two {# člana} few {# člane} other {# članov}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {nihče nima odprtega pogovora} one {# z odprtim po
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# pogovor čaka na odgovor} other {Pogovori, ki čakajo na odgovor: #}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {# povabilo čaka} two {# povabili čakata} few {# povabila čakajo} other {# povabil čaka}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {# oseba čaka na odgovor} two {# osebi čakata na odgovor} few {# osebe čakajo na odgovor} other {# oseb čaka na odgovor}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> je povezan. Če nihče ne izbere cilja, gredo nove naloge 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "Možnost <0>Boti lahko pošiljajo</0> je vklopljena, zato pomočnik, ki sme pisati sporočila, odgovore pošlje sam, razen če je povezan samo za osnutke."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>Vse deluje.</0> Ni incidenta v teku."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "Vnos v Novostih je bil umaknjen"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "Celo število od 1 do 10.000.000"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "Povezava umaknjenega povabila ne deluje več."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "Delovni prostor ima največ {MAX_TAGS} oznak. Izbrišite tisto, ki je ne uporabljate več."
@@ -3280,6 +3260,10 @@ msgstr "Dodaj naročnika"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "Dodaj oznako"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "Dodaj ekipo"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "Z incidentom lahko povežete največ 5.000 pogovorov. Najprej nekaj pogo
 msgid "An incident was resolved or maintenance completed"
 msgstr "Incident je bil rešen ali vzdrževanje dokončano"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "Povabilo čaka tukaj, dokler ga nekdo ne sprejme; nato se oseba prikaže med Člani."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Naloga, odprta iz Yuve, v sledilniku izgleda takole; zadnja vrstica vodi nazaj na pogovor"
@@ -4382,6 +4362,7 @@ msgstr "Kanal API"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "Ključ API"
@@ -5024,6 +5005,7 @@ msgstr "Samodejni odgovor"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Samodejno"
@@ -5106,6 +5088,10 @@ msgstr "Nazaj na seznam"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "Nazaj na ekipo"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "Zapri okno"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Zaprto"
@@ -8351,10 +8336,6 @@ msgstr "Povlecite filter za ročaj ali uporabite njegov meni; stikalo ga takoj v
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "Povlecite vrstico za ročaj ali uporabite njen meni; izklopljeno pravilo se preskoči. Največ 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "Povlecite vrstico za ročaj ali uporabite njen meni; stikalo takoj vklopi ali izklopi pravilo. Največ 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "Povlecite vrstico za ročaj ali uporabite njen meni. Ko strani ustreza več sporočil, se prikaže prvo, katerega čas je potekel."
@@ -8416,6 +8397,7 @@ msgstr "Dvojniki"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "E-pošta"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "E-poštni naslov"
 
@@ -8993,10 +8974,6 @@ msgstr "Vsak nabiralnik je odprt vsaj eni ekipi"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Vsi jeziki. Dodajte enega, da obdržite samo stike, ki ga uporabljajo; turščina obdrži tudi turščino (Türkiye)."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "Vsak član ima eno od treh vlog. Vloge spreminjajo lastniki in skrbniki; lastnika imenuje le lastnik."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Vsako število odpre poročilo tega izdelka."
@@ -9121,10 +9098,6 @@ msgstr "Vse v tem delovnem prostoru se izbriše za vse člane, njegovi pripomoč
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "Vse iz {left} preide v {kept}. Nihče ne rabi pisati znova; odprti pogovori se nadaljujejo, kot so."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "Vse deluje"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "Dokončaj brez preverjanja"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "Končano"
 
@@ -11202,6 +11176,10 @@ msgstr "Preiskujemo"
 msgid "Invite"
 msgstr "Povabi"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "Povabi sodelavca"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "Vabljenje članov in upravljanje ekip"
@@ -11209,10 +11187,6 @@ msgstr "Vabljenje članov in upravljanje ekip"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Povabi osebe"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "Povabi v {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "Povabil(a) {email} kot {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Povabila"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "Poslana povabila čakajo tukaj, dokler niso sprejeta; po 7 dneh potečejo."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "Strani stanja še ni. Najprej jo ustvarite v razdelku Stanje."
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Brez zadeve"
 
@@ -17526,6 +17505,7 @@ msgstr "Vrata"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "Objavi posodobitev"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "Ocenjeno kot slabo"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "Ocenjeno kot dobro"
 
@@ -18491,10 +18470,6 @@ msgstr "odstrani {drop}"
 msgid "Remove {email}"
 msgstr "Odstrani {email}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "Odstrani {first}…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "Odstrani {first}…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "Odstrani oznako {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Odstrani oznake"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "Odstrani {name}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "Preglejte besedilo"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "Prekliči dostop"
 
@@ -19374,6 +19353,10 @@ msgstr "Vloga"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "Funkcijski naslovi, kot sta postmaster@ ali noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "Vloga za {name}"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "Zadovoljstvo je padlo na {percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "Zadovoljni"
 
@@ -23112,10 +23096,6 @@ msgstr "Potrdilo za {0} je poteklo"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "Sprememba tudi razdeli pretekla poročila po novem dnevu in pasu."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "Sprememba začne veljati takoj."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "Sprememba je bila zavrnjena"
@@ -23397,10 +23377,6 @@ msgstr "E-poštni kanal, ki pošilja potrditvena in pozdravna sporočila. Potreb
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "domena e-pošte ni preverjena za ta delovni prostor"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "V e-pošti piše: {me} vas vabi v {workspace} na Yuvi kot {roleName}. Za sprejem se prijavite s tem e-poštnim naslovom."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "Interval mora biti od {lo} do {hi} sekund."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "E-sporočilo z vabilom in plošča uporabljata ta jezik."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "Povezava povabila velja 7 dni."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "Prejmejo e-pošto s povezavo in obvestila začnejo prejemati šele, ko k
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Dobijo obvestilo. Kdor potrdi, ga načrtuje."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "Po e-pošti dobijo povezavo za prijavo; velja 7 dni."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "neznan razlog"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "Neznan pošiljatelj"
 
@@ -27373,6 +27350,10 @@ msgstr "Kaj se lahko pokvari?"
 msgid "What can the role do?"
 msgstr "Kaj lahko vloga počne?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "Kaj lahko počnejo vloge?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "Kaj se je spremenilo"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "Kaj se je zgodilo"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Kaj se s pogovori zgodi samo od sebe, ko prispejo ali čakajo. Pravila tečejo v tem vrstnem redu, vsako največ enkrat na sprožilec; kar pravilo spremeni, nikoli ne zažene drugega pravila."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "Kaj se s pogovori zgodi samo, ko prispejo ali čakajo. Pravila se izvajajo v tem vrstnem redu; spreminjajo jih lastniki in skrbniki."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "Pri dvostopenjski prijavi ustvarite geslo aplikacije v Zoho Accounts › Security › App passwords; sicer deluje vaše geslo."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "Umakni"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva ne pozna vaše različice v App Store. Najprej dodajte delujočo povezavo do App Store ali pustite prazno."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva ima tri vloge; vsak član ima eno. Vloge spreminjajo lastniki in skrbniki."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

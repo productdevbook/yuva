@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# ääni} other {# ääntä}}"
 msgid "{0} linked"
 msgstr "{0} linkitetty"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# idea} other {# ideaa}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} liitettyä palautetta"
@@ -58,6 +54,10 @@ msgstr "Lisää verkkochat-kanava"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "Lisää idea"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Kaikki"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Poistaa taulun ideoineen, ääninen, vastauksineen ja vaiheiden historio
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Kuvaus"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Vedä kortti toiseen vaiheeseen; linkitetyn palautteen eteneminen siirtyy sen mukana."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "Mikään idea ei täsmää."
 msgid "No ideas yet"
 msgstr "Ei vielä ideoita"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Ei linkitettyä palautetta"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Kukaan ei ole vielä äänestänyt."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Ei yhtään tälle tuotteelle."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "Kun hyväksyt lukijan, hänen seuraavat ehdotuksensa näkyvät heti"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Auki"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Avaa taulu"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Valitse tämän taulun idea"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Valitse idea, joka jää. Äänet, linkitetty palaute ja kommentit siirtyvät siihen."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Idea piilotetaan ja lukitaan, ja sen lukijat näkevät huomautuksen, jok
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "idea, johon se yhdistettiin"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "Ideat, joita asiakkaat äänestävät, ja niiden järjestys. Ne näkyvät julkisella tiekarttasivullanne."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

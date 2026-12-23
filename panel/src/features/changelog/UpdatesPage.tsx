@@ -13,7 +13,6 @@ import { Entries } from "@/features/changelog/Entries"
 import { NewEntry } from "@/features/changelog/NewEntry"
 import { useChangelogs, useUpdateChangelog } from "@/features/changelog/queries"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
-import { OpenButton } from "@/features/public/OpenButton"
 import { PageList } from "@/features/public/PageList"
 import { PageSub } from "@/features/public/PageSub"
 import { useGo } from "@/features/public/useGo"
@@ -59,16 +58,11 @@ function Updates({
       title={t`Updates`}
       sub={
         <PageSub name={one?.name} published={one?.published}>
-          <Trans>Shown in web chat and the apps</Trans>
+          <Trans>What is new in your products; it shows on your changelog page and in the chat window.</Trans>
         </PageSub>
       }
       actions={
         <>
-          {one?.published && (
-            <OpenButton href={one.url} className="max-sm:hidden">
-              <Trans>Open page</Trans>
-            </OpenButton>
-          )}
           {menu}
           {changelogs.some((c) => c.counts.entries > 0) && button}
         </>

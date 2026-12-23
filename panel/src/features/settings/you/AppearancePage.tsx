@@ -39,6 +39,35 @@ export function AppearancePage() {
           hint={<Trans>System follows your device's setting. Kept in this browser.</Trans>}
         />
         <SettingRow
+          name={<Trans>E-mail view</Trans>}
+          value={
+            <Segments<EmailView>
+              label={t`E-mail view`}
+              value={view}
+              options={[
+                ["original", t`Original`],
+                ["reading", t`Reading`],
+              ]}
+              onChange={setEmailView}
+            />
+          }
+          hint={<Trans>How HTML e-mails open. You can still switch each message.</Trans>}
+        />
+        <SettingRow
+          name={<Trans>Panel language</Trans>}
+          value={
+            <div className="max-w-[400px]">
+              <PickSelect
+                label={t`Panel language`}
+                value={i18n.locale}
+                options={Object.entries(locales) as [Locale, string][]}
+                onChange={(v) => changeLocale(v as Locale)}
+              />
+            </div>
+          }
+          hint={<Trans>Sign-in and notification e-mails come in this language too, in all your workspaces.</Trans>}
+        />
+        <SettingRow
           name={<Trans>Density</Trans>}
           value={
             <Segments<Density>
@@ -60,40 +89,11 @@ export function AppearancePage() {
           }
         />
         <SettingRow
-          name={<Trans>E-mail view</Trans>}
-          value={
-            <Segments<EmailView>
-              label={t`E-mail view`}
-              value={view}
-              options={[
-                ["original", t`Original`],
-                ["reading", t`Reading`],
-              ]}
-              onChange={setEmailView}
-            />
-          }
-          hint={<Trans>How HTML e-mails open. You can still switch each message.</Trans>}
-        />
-        <SettingRow
           name={<Trans>Single-key shortcuts</Trans>}
           value={
             <Switch aria-label={t`Single-key shortcuts`} checked={single} onCheckedChange={(on) => setSingleKeys(on)} />
           }
           hint={<Trans>When off, Esc, Enter, the arrow keys and shortcuts with a modifier still work.</Trans>}
-        />
-        <SettingRow
-          name={<Trans>Panel language</Trans>}
-          value={
-            <div className="max-w-[400px]">
-              <PickSelect
-                label={t`Panel language`}
-                value={i18n.locale}
-                options={Object.entries(locales) as [Locale, string][]}
-                onChange={(v) => changeLocale(v as Locale)}
-              />
-            </div>
-          }
-          hint={<Trans>Sign-in and notification e-mails come in this language too, in all your workspaces.</Trans>}
         />
       </SettingCard>
     </SettingsPage>

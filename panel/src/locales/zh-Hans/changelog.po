@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hans\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, other {# 篇帖子}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}：定时发布失败"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, other {# 篇帖子}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "创建群发草稿"
 msgid "Create post"
 msgstr "创建更新"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "日期"
@@ -148,6 +148,7 @@ msgstr "草稿已提交。所有者或管理员可以发布它。"
 msgid "Drafts"
 msgstr "草稿"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "没有匹配的更新。"
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "还没有发布任何动态"
+msgid "No updates in this tab"
+msgstr "此标签页中没有更新"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "一到三个标签。"
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "打开列表"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "打开页面"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "发送渠道"
 msgid "Settings"
 msgstr "设置"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "显示更多"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "显示为新"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "显示在网页聊天和应用中"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "安排此条目的 API 密钥已被吊销。"
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "安排它的成员可能已不再有发布权限。"
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "你发布的动态会列在这里。"
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "查看公开页面"
 msgid "Web chat and apps"
 msgstr "网页聊天和应用"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "你的产品有哪些新动态；显示在更新日志页面和聊天窗口中。"
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "有什么新内容?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "写下有哪些变化。客户可在页面、小组件和应用中看到。"

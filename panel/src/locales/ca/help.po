@@ -19,11 +19,6 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
-#. placeholder {0}: items.length
-#: src/features/help/Articles.tsx
-msgid "{0, plural, one {# article} other {# articles}}"
-msgstr "{0, plural, one {# article} other {# articles}}"
-
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -78,6 +73,10 @@ msgstr "{0} sí, {1} no"
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
 msgstr "{allVotes, plural, one {els ha resultat útil, # vot} other {els ha resultat útil, # vots}}"
+
+#: src/features/help/Articles.tsx
+msgid "{n, plural, one {# article} other {# articles}}"
+msgstr "{n, plural, one {# article} other {# articles}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -271,6 +270,7 @@ msgstr "Comentaris: {shown}. Obre’ls a la safata"
 msgid "Compare with published"
 msgstr "Compara amb el publicat"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Conversations"
 msgstr "Converses"
@@ -486,6 +486,7 @@ msgstr "Centre d’ajuda eliminat"
 msgid "Help center settings"
 msgstr "Configuració del centre d’ajuda"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -666,8 +667,8 @@ msgid "No article was read in this period."
 msgstr "No s’ha llegit cap article en aquest període."
 
 #: src/features/help/Articles.tsx
-msgid "No articles yet"
-msgstr "Encara no hi ha articles"
+msgid "No articles in this tab"
+msgstr "No hi ha articles en aquesta pestanya"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
@@ -723,10 +724,6 @@ msgstr "Només els membres que poden publicar poden canviar això."
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Només el llegeixen els companys que veuen aquesta safata. No es pot enviar a un client."
-
-#: src/features/help/HelpPage.tsx
-msgid "Open site"
-msgstr "Obre el lloc"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -808,13 +805,16 @@ msgid "Readers wrote to you right after reading it."
 msgstr "Els lectors et van escriure just després de llegir-lo."
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "Lectures"
 
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "lectures que han esdevingut conversa"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads, {days} days"
+msgstr "Lectures, {days} dies"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -922,10 +922,6 @@ msgstr "Configuració"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "Escut"
-
-#: src/features/help/Articles.tsx
-msgid "Show more"
-msgstr "Mostra'n més"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1060,6 +1056,7 @@ msgstr "Sense publicar"
 msgid "Untitled"
 msgstr "Sense títol"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Actualitzat"

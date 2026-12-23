@@ -27,10 +27,6 @@ msgstr "{0, plural, other {# 票}}"
 msgid "{0} linked"
 msgstr "{0} 件リンク済み"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, other {# 件のアイデア}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "リンク済みフィードバック {linked} 件"
@@ -58,6 +54,10 @@ msgstr "ウェブチャットチャンネルを追加"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "アイデアを追加"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "すべて"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "ボードを、そのアイデア、投票、返信、ステージ履歴
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "説明"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "カードを別のステージにドラッグします。リンクされたフィードバックの進行状況も一緒に移動します。"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "一致するアイデアはありません。"
 msgid "No ideas yet"
 msgstr "アイデアはまだありません"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "リンクされたフィードバックなし"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "まだ誰も投票していません。"
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "この製品にはありません。"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "読者を一度承認すると、その後の提案はすぐに表示さ
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "未解決"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "ボードを開く"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "このボードのアイデアを選択"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "残すアイデアを選んでください。投票、リンクされたフィードバック、コメントがそちらに移ります。"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "アイデアは非表示でロックされ、読者にはもう一方を
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "統合先のアイデア"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "顧客が投票するアイデアとその順番です。公開ロードマップページに表示されます。"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

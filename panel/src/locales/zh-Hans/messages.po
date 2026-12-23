@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {尚无渠道可通过它发送} other {可用于 # 个渠道}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {还没有订阅者} other {# 位订阅者}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, other {# 个想法}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# 个收件箱}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} 天"
 msgid "{deleted} deleted"
 msgstr "已删除 {deleted} 个"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, other {推送发送到 # 台设备。}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, other {已在 # 台设备上登录。}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, other {# 篇草稿}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "已在 Yuva 中 {existing}"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, other {# 个邀请已过期}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel}将被删除，此操作无法撤销。"
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {# 个列表订阅。}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, other {# 个事件也会通过邮件发送。}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "{name} 文档"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name}尚未收到邮件"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name}有 {total, plural, other {# 位成员}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {没有未处理对话的人} other {# 人有未处
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# 个对话等待回复} other {# 个对话等待回复}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, other {# 个邀请待接受}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, other {有 # 人正在等待回复}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0>已连接。无人选择目标时，新问题会发送到<1
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>允许机器人发送</0>已开启，因此获准撰写消息的助手会自行发送回复，除非它仅以草稿方式连接。"
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>一切正常。</0>没有进行中的事件。"
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "「最新动态」条目已取消发布"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "1 到 10,000,000 之间的整数"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "撤回的邀请链接将失效。"
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "一个工作区最多有 {MAX_TAGS} 个标记。请删除不再使用的标记。"
@@ -3280,6 +3260,10 @@ msgstr "添加订阅者"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "添加标记"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "添加团队"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "一个事件最多可关联 5,000 个对话。请先取消关联一些�
 msgid "An incident was resolved or maintenance completed"
 msgstr "某个事件已解决或某次维护已完成"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "邀请在被接受前会留在这里；接受后此人会出现在成员中。"
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "从 Yuva 开出的问题在跟踪器中如下所示；最后一行链接回该对话"
@@ -4382,6 +4362,7 @@ msgstr "API 渠道"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "API 密钥"
@@ -5024,6 +5005,7 @@ msgstr "自动回复"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "自动"
@@ -5106,6 +5088,10 @@ msgstr "返回列表"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "返回团队"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "关闭窗口"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "已关闭"
@@ -8351,10 +8336,6 @@ msgstr "拖动手柄可移动筛选器，也可使用其菜单；开关会立即
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "拖动手柄可移动行，也可使用其菜单；停用的策略会被跳过。最多 100 个。"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "拖动手柄可移动行，也可使用其菜单；开关会立即启用或停用规则。最多 100 个。"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "拖动手柄可移动行，也可使用其菜单。当多条消息适用于同一页面时，会显示第一条已到时间的消息。"
@@ -8416,6 +8397,7 @@ msgstr "重复项"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "电子邮件"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "电子邮件地址"
 
@@ -8993,10 +8974,6 @@ msgstr "每个收件箱至少对一个团队开放"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "所有语言。添加一种语言后,仅保留使用该语言的联系人;土耳其语也包含土耳其语(土耳其)。"
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "每位成员拥有三种角色之一。所有者和管理员可更改角色；只有所有者能任命所有者。"
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "每个数字都会打开该产品的报告。"
@@ -9121,10 +9098,6 @@ msgstr "此工作区中的一切都会为所有成员删除,其小部件、应�
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "{left}的所有内容都转到{kept}。无需任何人重新撰写；未处理的对话保持原样继续。"
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "一切正常"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "不检查直接完成"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "已完成"
 
@@ -11202,6 +11176,10 @@ msgstr "调查中"
 msgid "Invite"
 msgstr "邀请"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "邀请团队成员"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "邀请成员和管理团队"
@@ -11209,10 +11187,6 @@ msgstr "邀请成员和管理团队"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "邀请成员"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "邀请加入 {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "邀请 {email} 担任{role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "邀请"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "你发送的邀请会在此等待接受；7 天后过期。"
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "还没有状态页面。请先在“状态”中创建一个。"
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "无主题"
 
@@ -17526,6 +17505,7 @@ msgstr "端口"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "发布更新"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "评为差"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "评为好"
 
@@ -18491,10 +18470,6 @@ msgstr "移除 {drop}"
 msgid "Remove {email}"
 msgstr "移除 {email}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "移除{first}…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "移除{first}…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "移除标签 {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "移除标签"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "移除 {name}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "检查文本"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "撤销"
 
@@ -19374,6 +19353,10 @@ msgstr "角色"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "角色地址,如 postmaster@ 或 noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "{name} 的角色"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "满意度降至 {percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "满意"
 
@@ -23112,10 +23096,6 @@ msgstr "{0} 的证书已过期"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "此更改也会按新的日期和时区重新划分过去的报告。"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "更改立即生效。"
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "更改被拒绝"
@@ -23397,10 +23377,6 @@ msgstr "发送确认邮件和欢迎邮件的邮件渠道。它需要一个 SMTP 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "该邮箱域名尚未在此工作区中验证"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "邮件内容：{me} 邀请你以 {roleName} 身份加入 Yuva 上的 {workspace}。使用此邮箱地址登录即可接受。"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "间隔必须为 {lo} 到 {hi} 秒。"
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "邀请邮件和面板使用此语言。"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "邀请链接 7 天内有效。"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "他们会收到一封带链接的邮件,点击链接后才会收到通�
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "他们会收到通知。批准的人会为其排期。"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "他们会通过邮件收到登录链接，有效期 7 天。"
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "未知原因"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "未知发件人"
 
@@ -27373,6 +27350,10 @@ msgstr "什么可能出问题?"
 msgid "What can the role do?"
 msgstr "此角色能做什么？"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "各角色可以做什么？"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "更改了什么"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "发生了什么"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "会话到达或等待时自动发生的事。规则按此顺序运行，每个触发器最多运行一次；一条规则所做的更改不会触发其他规则。"
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "会话到达或等待时自动发生的事情。规则按此顺序运行；由所有者和管理员修改。"
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "如果开启了两步登录,请在 Zoho Accounts › 安全 › 应用专用密码中创建应用专用密码;否则你的密码即可使用。"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "撤回"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva 不知道你在 App Store 上的版本。请先添加有效的 App Store 链接，或将此处留空。"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva 有三种角色；每位成员拥有其中一种。角色由所有者和管理员更改。"
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

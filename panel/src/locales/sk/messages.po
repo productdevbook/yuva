@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {Zatiaľ z neho nemôže odosielať žiadny kanál} one {Použiteľné v # kanáli} few {Použiteľné v # kanáloch} many {Použiteľné v # kanála} other {Použiteľné v # kanáloch}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {Zatiaľ žiadni odberatelia} one {# odberateľ} few {# odberatelia} many {# odberateľa} other {# odberateľov}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {# nápad} few {# nápady} many {# nápadu} other {# nápadov}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# schránka} few {# schránky} many {# schránky} other {# schránok}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} dní"
 msgid "{deleted} deleted"
 msgstr "Odstránené: {deleted}"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {Push ide na # zariadenie.} few {Push ide na # zariadenia.} many {Push ide na # zariadenia.} other {Push ide na # zariadení.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {Prihlásené na # zariadení.} few {Prihlásené na # zariadeniach.} many {Prihlásené na # zariadenia.} other {Prihlásené na # zariadeniach.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {# koncept} few {# koncepty} many {# konceptu} othe
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} už v Yuve"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {# pozvánka vypršala} few {# pozvánky vypršali} many {# pozvánky vypršalo} other {# pozvánok vypršalo}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} bude odstránené. Túto akciu nemožno vrátiť späť."
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# odber zoznamu.} few {# odbery zoznamov.} many {# odberu zoznamov.} other {# odberov zoznamov.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {# udalosť prichádza aj e-mailom.} few {# udalosti prichádzajú aj e-mailom.} many {# udalosti prichádza aj e-mailom.} other {# udalostí prichádza aj e-mailom.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "Dokumentácia {name}"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} zatiaľ neprijíma poštu"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name} má {total, plural, one {# člena} few {# členov} many {# člena} other {# členov}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {žiadny s otvorenou konverzáciou} one {# s otvore
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# konverzácia čaká na odpoveď} other {Konverzácie čakajúce na odpoveď: #}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {# pozvánka čaká} few {# pozvánky čakajú} many {# pozvánky čaká} other {# pozvánok čaká}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {# človek čaká na odpoveď} few {# ľudia čakajú na odpoveď} many {# človeka čaká na odpoveď} other {# ľudí čaká na odpoveď}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> je pripojené. Keď nikto nevyberie cieľ, nové problémy
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>Boti smú odosielať</0> je zapnuté, takže asistent s oprávnením písať správy odosiela odpovede sám, ak nebol pripojený len pre koncepty."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>Všetko funguje.</0> Neprebieha žiadny incident."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "Bol stiahnutý záznam z Noviniek"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "Celé číslo od 1 do 10 000 000"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "Odkaz stiahnutej pozvánky prestane fungovať."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "Pracovný priestor má najviac {MAX_TAGS} štítkov. Odstráňte niektorý, ktorý už nepoužívate."
@@ -3280,6 +3260,10 @@ msgstr "Pridať odberateľa"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "Pridať štítok"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "Pridať tím"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "K incidentu možno prepojiť najviac 5 000 konverzácií. Najprv niektor
 msgid "An incident was resolved or maintenance completed"
 msgstr "Incident bol vyriešený alebo údržba dokončená"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "Pozvánka tu čaká, kým ju niekto neprijme; potom sa osoba zobrazí medzi Členmi."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Problém otvorený z Yuva vyzerá v trackeri takto; jeho posledný riadok odkazuje späť na konverzáciu"
@@ -4382,6 +4362,7 @@ msgstr "Kanál API"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "Kľúč API"
@@ -5024,6 +5005,7 @@ msgstr "Automatická odpoveď"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automaticky"
@@ -5106,6 +5088,10 @@ msgstr "Späť na zoznam"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "Späť na tím"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "Zavrieť okno"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Uzavreté"
@@ -8351,10 +8336,6 @@ msgstr "Filter presuňte za úchyt alebo použite jeho ponuku; prepínač ho oka
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "Riadok presuňte za úchyt alebo použite jeho ponuku; vypnutá politika sa preskočí. Najviac 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "Riadok presuňte za úchyt alebo použite jeho ponuku; prepínač pravidlo okamžite zapne alebo vypne. Najviac 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "Riadok presuňte za úchyt alebo použite jeho ponuku. Keď sa na stránku hodí viac správ, zobrazí sa prvá, ktorej čas už uplynul."
@@ -8416,6 +8397,7 @@ msgstr "Duplicity"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "E-mail"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "E-mailová adresa"
 
@@ -8993,10 +8974,6 @@ msgstr "Každá schránka je otvorená aspoň jednému tímu"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Všetky jazyky. Pridajte jazyk, aby sa ponechali iba kontakty, ktoré ho používajú; turečtina ponechá aj turečtinu (Turecko)."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "Každý člen má jednu z troch rolí. Roly menia vlastníci a správcovia; vlastníka menuje len vlastník."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Každé číslo otvorí report daného produktu."
@@ -9121,10 +9098,6 @@ msgstr "Všetko v tomto pracovnom priestore sa odstráni pre každého člena a 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "Všetko z {left} prejde do {kept}. Nikto nemusí písať znova; otvorené konverzácie pokračujú bez zmeny."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "Všetko funguje"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "Dokončiť bez kontroly"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "Dokončené"
 
@@ -11202,6 +11176,10 @@ msgstr "Skúma sa"
 msgid "Invite"
 msgstr "Pozvať"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "Pozvať kolegu"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "Pozývať členov a spravovať tímy"
@@ -11209,10 +11187,6 @@ msgstr "Pozývať členov a spravovať tímy"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Pozvať ľudí"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "Pozvať do {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "Pozval(a) {email} ako {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Pozvánky"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "Odoslané pozvánky tu čakajú, kým ich niekto neprijme; po 7 dňoch vypršia."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "Zatiaľ nie je žiadna stránka stavu. Najprv ju vytvorte v časti Stav.
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Bez predmetu"
 
@@ -17526,6 +17505,7 @@ msgstr "Port"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "Zverejniť aktualizáciu"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "Hodnotené ako zlé"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "Hodnotené ako dobré"
 
@@ -18491,10 +18470,6 @@ msgstr "odstrániť {drop}"
 msgid "Remove {email}"
 msgstr "Odstrániť {email}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "Odstrániť {first}…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "Odstrániť {first}…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "Odstrániť štítok {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Odstrániť štítky"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "Odobrať {name}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "Skontrolujte text"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "Odvolať"
 
@@ -19374,6 +19353,10 @@ msgstr "Rola"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "Funkčné adresy ako postmaster@ alebo noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "Rola pre {name}"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "Spokojnosť klesla na {percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "Spokojní"
 
@@ -23112,10 +23096,6 @@ msgstr "Certifikát {0} vypršal"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "Zmena tiež rozdelí minulé reporty podľa nového dňa a pásma."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "Zmena sa prejaví okamžite."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "Zmena bola zamietnutá"
@@ -23397,10 +23377,6 @@ msgstr "E-mailový kanál, ktorý odosiela potvrdzovacie a uvítacie správy. Po
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "doména e-mailu nie je pre tento pracovný priestor overená"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "V e-maile stojí: {me} vás pozýva do {workspace} v Yuve ako {roleName}. Na prijatie sa prihláste touto e-mailovou adresou."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "Interval musí byť {lo} až {hi} sekúnd."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "E-mail s pozvánkou aj panel používajú tento jazyk."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "Odkaz v pozvánke platí 7 dní."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "Dostanú e-mail s odkazom a upozornenia im začnú chodiť až po kliknu
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Dostanú upozornenie. Kto ju schváli, ten ju naplánuje."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "E-mailom dostanú prihlasovací odkaz; platí 7 dní."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "neznámy dôvod"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "Neznámy odosielateľ"
 
@@ -27373,6 +27350,10 @@ msgstr "Čo sa môže pokaziť?"
 msgid "What can the role do?"
 msgstr "Čo môže rola robiť?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "Čo môžu jednotlivé roly?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "Čo sa zmenilo"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "Čo sa stalo"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Čo sa s konverzáciami deje samo, keď prídu alebo čakajú. Pravidlá bežia v tomto poradí, každé najviac raz na spúšťač; čo pravidlo zmení, nikdy nespustí iné pravidlo."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "Čo sa s konverzáciami deje samo, keď prídu alebo čakajú. Pravidlá bežia v tomto poradí; menia ich vlastníci a správcovia."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "Pri dvojfázovom prihlásení vytvorte heslo aplikácie v Zoho Accounts › Security › App passwords; inak funguje vaše heslo."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "Stiahnuť"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva nepozná vašu verziu v App Store. Najprv pridajte funkčný odkaz na App Store alebo nechajte pole prázdne."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva má tri roly; každý člen má jednu. Roly menia vlastníci a správcovia."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

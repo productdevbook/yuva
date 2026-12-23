@@ -27,10 +27,6 @@ msgstr "{0, plural, other {# โหวต}}"
 msgid "{0} linked"
 msgstr "เชื่อมโยง {0}"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, other {# ไอเดีย}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "ความคิดเห็นที่เชื่อมโยง {linked}"
@@ -58,6 +54,10 @@ msgstr "เพิ่มช่องทางแชตเว็บ"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "เพิ่มไอเดีย"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "ทั้งหมด"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "ลบบอร์ดพร้อมไอเดีย โหวต ก�
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "คำอธิบาย"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "ลากการ์ดไปขั้นตอนอื่น ความคืบหน้าของความคิดเห็นที่เชื่อมโยงจะย้ายตามไปด้วย"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "ไม่มีไอเดียที่ตรงกัน"
 msgid "No ideas yet"
 msgstr "ยังไม่มีไอเดีย"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "ไม่มีความคิดเห็นที่เชื่อมโยง"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "ยังไม่มีใครโหวต"
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "ไม่มีสำหรับผลิตภัณฑ์นี้"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "เมื่อคุณอนุมัติผู้อ่าน ข�
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "เปิดอยู่"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "เปิดบอร์ด"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "เลือกไอเดียของบอร์ดนี้"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "เลือกไอเดียที่จะเก็บไว้ โหวต ความคิดเห็นที่เชื่อมโยง และคอมเมนต์จะย้ายไปที่ไอเดียนั้น"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "ไอเดียถูกซ่อนและล็อก ผู้�
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "ไอเดียที่ถูกรวมเข้าไป"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "ไอเดียที่ลูกค้าโหวตและลำดับของไอเดีย แสดงบนหน้าโรดแมปสาธารณะของคุณ"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

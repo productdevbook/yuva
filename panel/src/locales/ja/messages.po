@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {まだ送信できるチャンネルがありません} other {# 件のチャンネルで利用可能}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {まだ購読者はいません} other {# 人の購読者}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, other {# 件のアイデア}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {#件の受信箱}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} 日間"
 msgid "{deleted} deleted"
 msgstr "{deleted} 件を削除しました"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, other {プッシュ通知は # 台のデバイスに届きます。}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, other {# 台のデバイスでサインイン中です。}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, other {# 件の下書き}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "Yuva に登録済み: {existing}"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, other {# 件の招待が期限切れです}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} を削除します。この操作は元に戻せません。
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {# 件のリスト購読。}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, other {# 件のイベントはメールでも届きます。}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "{name} のドキュメント"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} はまだメールを受信していません"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name} には {total, plural, other {# 人のメンバー}}がいます"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {未解決の会話がある人はいません} oth
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {返信待ちの会話 # 件} other {返信待ちの会話 # 件}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, other {承諾待ちの招待が # 件あります}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, other {# 人が返信を待っています}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> は接続されています。対象が選ばれていな�
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>ボットの送信を許可</0>がオンのため、メッセージの作成を許可されたアシスタントは、下書きのみで接続されている場合を除き、自分で返信を送信します。"
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>すべて正常です。</0>進行中のインシデントはありません。"
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "「新着情報」のエントリが非公開になりました"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "1 から 10,000,000 までの整数"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "取り消した招待のリンクは使えなくなります。"
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "ワークスペースのタグは最大 {MAX_TAGS} 個です。使わなくなったタグを削除してください。"
@@ -3280,6 +3260,10 @@ msgstr "登録者を追加"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "タグを追加"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "チームを追加"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "1 件のインシデントにリンクできる会話は最大 5,000 件
 msgid "An incident was resolved or maintenance completed"
 msgstr "インシデントが解決されたか、メンテナンスが完了しました"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "招待は承諾されるまでここに表示されます。承諾されるとメンバーに表示されます。"
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Yuva から作成された課題は、トラッカー上でこのように表示されます。最終行から会話へのリンクが付きます。"
@@ -4382,6 +4362,7 @@ msgstr "API チャネル"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "API キー"
@@ -5024,6 +5005,7 @@ msgstr "自動返信"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "自動"
@@ -5106,6 +5088,10 @@ msgstr "リストに戻る"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "チームに戻る"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "ウィンドウを閉じる"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "完了"
@@ -8351,10 +8336,6 @@ msgstr "ハンドルをドラッグするかメニューを使って並べ替え
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "ハンドルをドラッグするかメニューを使って並べ替えます。オフのポリシーはスキップされます。最大 100 件です。"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "ハンドルをドラッグするかメニューを使って並べ替えます。スイッチでルールのオンとオフがすぐに切り替わります。最大 100 件です。"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "ハンドルをドラッグするかメニューを使って並べ替えます。1 つのページに複数が当てはまる場合は、時間が経過した最初のメッセージが表示されます。"
@@ -8416,6 +8397,7 @@ msgstr "重複"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "メール"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "メールアドレス"
 
@@ -8993,10 +8974,6 @@ msgstr "すべての受信トレイが少なくとも 1 つのチームに公開
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "すべての言語。言語を追加すると、その言語を使う連絡先のみに絞り込みます。トルコ語にはトルコ語(トルコ)も含まれます。"
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "各メンバーには 3 つのロールのいずれかがあります。ロールはオーナーと管理者が変更し、オーナーを任命できるのはオーナーだけです。"
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "各数値から、その製品のレポートが開きます。"
@@ -9121,10 +9098,6 @@ msgstr "このワークスペースのすべてが全メンバーに対して削
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "{left} のすべてが {kept} に移ります。書き直す必要はなく、未解決の会話はそのまま続きます。"
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "すべて正常です"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "確認せずに完了"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "完了"
 
@@ -11202,6 +11176,10 @@ msgstr "調査中"
 msgid "Invite"
 msgstr "招待"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "チームメンバーを招待"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "メンバーの招待とチームの管理"
@@ -11209,10 +11187,6 @@ msgstr "メンバーの招待とチームの管理"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "人を招待"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "{workspace} に招待"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "{email} を {role} として招待しました"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "招待"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "送信した招待は承諾されるまでここに表示され、7 日後に期限切れになります。"
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "ステータスページがまだありません。まず「ステータ
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "件名なし"
 
@@ -17526,6 +17505,7 @@ msgstr "ポート"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "更新を投稿"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "低評価"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "高評価"
 
@@ -18491,10 +18470,6 @@ msgstr "{drop} を削除"
 msgid "Remove {email}"
 msgstr "{email} を削除"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "{first} を削除…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "{first} を削除…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "ラベル「{labelName}」を外す"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "ラベルを削除"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "{name} を削除"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "文面を確認"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "取り消す"
 
@@ -19374,6 +19353,10 @@ msgstr "ロール"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "postmaster@ や noreply@ などの役割アドレス"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "{name} のロール"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "満足度が {percent} に低下しました"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "満足"
 
@@ -23112,10 +23096,6 @@ msgstr "{0} の証明書は期限切れです"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "この変更により、過去のレポートも新しい日付とタイムゾーンで区切り直されます。"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "変更はすぐに反映されます。"
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "変更は拒否されました"
@@ -23397,10 +23377,6 @@ msgstr "確認メールとウェルカムメールを送信するメールチャ
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "メールのドメインがこのワークスペースで確認されていません"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "メールの内容: {me} が Yuva の {workspace} に {roleName} として招待しました。承諾するにはこのメールアドレスでサインインしてください。"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "間隔は {lo} 秒から {hi} 秒にしてください。"
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "招待メールとパネルはこの言語を使います。"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "招待リンクの有効期限は 7 日間です。"
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "リンク付きのメールが届き、リンクをクリックした後
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "通知が届きます。承認した人がスケジュールします。"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "サインインリンクがメールで届きます。有効期間は 7 日間です。"
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "不明な理由"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "不明な送信者"
 
@@ -27373,6 +27350,10 @@ msgstr "何が壊れる可能性がありますか?"
 msgid "What can the role do?"
 msgstr "このロールでできること"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "各ロールでできること"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "変更内容"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "起きたこと"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "会話が届いたときや待機中に自動で行われる処理です。ルールはこの順に、トリガーごとに最大 1 回実行されます。あるルールによる変更が別のルールを起動することはありません。"
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "会話が届いたときや待機中に自動で行われる処理です。ルールはこの順に実行され、オーナーと管理者が変更します。"
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "2 段階認証の場合は、Zoho Accounts › セキュリティ › アプリパスワード でアプリパスワードを作成します。そうでなければ通常のパスワードが使えます。"
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "取り消す"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva は App Store のバージョンを把握していません。先に有効な App Store のリンクを追加するか、ここを空欄にしてください。"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva には 3 つのロールがあり、各メンバーはいずれか 1 つを持ちます。ロールはオーナーと管理者が変更します。"
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {منشور واحد} two {منشوران} few {# منشورات} many {# منشورًا} other {# منشور}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: فشل النشر المجدول"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {منشور واحد} two {منشوران} few {# منشورات} many {# منشورًا} other {# منشور}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "إنشاء مسودة رسالة جماعية"
 msgid "Create post"
 msgstr "إنشاء منشور"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "التاريخ"
@@ -148,6 +148,7 @@ msgstr "تم إرسال المسودة. يمكن للمالك أو المسؤو�
 msgid "Drafts"
 msgstr "المسودات"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "لا منشور مطابق."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "لم يُخبَر أحد بعد"
+msgid "No updates in this tab"
+msgstr "لا توجد تحديثات في هذا التبويب"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "من وسم إلى ثلاثة."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "افتح القوائم"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "فتح الصفحة"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "الإرسال عبر"
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "عرض المزيد"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "يُعرض كجديد"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "يظهر في دردشة الويب والتطبيقات"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "أُلغي مفتاح API الذي جدوله."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "قد لا يستطيع العضو الذي جدوله النشر بعد الآن."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "تظهر هنا الأخبار التي تنشرها."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "عرض الصفحة العامة"
 msgid "Web chat and apps"
 msgstr "دردشة الويب والتطبيقات"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "الجديد في منتجاتك؛ يظهر في صفحة سجل التغييرات وفي نافذة الدردشة."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "ما الجديد؟"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "اكتب ما تغيّر. يراه العملاء في الصفحة والأداة والتطبيقات."

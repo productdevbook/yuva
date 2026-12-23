@@ -19,11 +19,6 @@ msgstr "{0, plural, one {{1}} two {{2}} few {{2}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
-#. placeholder {0}: items.length
-#: src/features/help/Articles.tsx
-msgid "{0, plural, one {# article} other {# articles}}"
-msgstr "{0, plural, one {# članek} two {# članka} few {# članki} other {# člankov}}"
-
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -78,6 +73,10 @@ msgstr "da: {0}, ne: {1}"
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
 msgstr "{allVotes, plural, one {se jim zdi uporabno, # glas} two {se jim zdi uporabno, # glasova} few {se jim zdi uporabno, # glasovi} other {se jim zdi uporabno, # glasov}}"
+
+#: src/features/help/Articles.tsx
+msgid "{n, plural, one {# article} other {# articles}}"
+msgstr "{n, plural, one {# članek} two {# članka} few {# članki} other {# člankov}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -271,6 +270,7 @@ msgstr "Komentarji: {shown}. Odpri jih v nabiralniku"
 msgid "Compare with published"
 msgstr "Primerjaj z objavljeno"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Conversations"
 msgstr "Pogovori"
@@ -486,6 +486,7 @@ msgstr "Center za pomoč izbrisan"
 msgid "Help center settings"
 msgstr "Nastavitve centra za pomoč"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -666,8 +667,8 @@ msgid "No article was read in this period."
 msgstr "V tem obdobju ni bil prebran noben članek."
 
 #: src/features/help/Articles.tsx
-msgid "No articles yet"
-msgstr "Še ni člankov"
+msgid "No articles in this tab"
+msgstr "Na tem zavihku ni člankov"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
@@ -723,10 +724,6 @@ msgstr "To lahko spremenijo samo člani, ki smejo objavljati."
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Berejo ga samo sodelavci, ki vidijo ta nabiralnik. Stranki ga ni mogoče poslati."
-
-#: src/features/help/HelpPage.tsx
-msgid "Open site"
-msgstr "Odpri spletno mesto"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -808,13 +805,16 @@ msgid "Readers wrote to you right after reading it."
 msgstr "Bralci so vam napisali takoj po branju."
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "Branja"
 
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "branja, ki so postala pogovor"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads, {days} days"
+msgstr "Branja, {days} dni"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -922,10 +922,6 @@ msgstr "Nastavitve"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "Ščit"
-
-#: src/features/help/Articles.tsx
-msgid "Show more"
-msgstr "Pokaži več"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1060,6 +1056,7 @@ msgstr "Neobjavljeno"
 msgid "Untitled"
 msgstr "Brez naslova"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Posodobljeno"

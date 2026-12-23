@@ -27,10 +27,6 @@ msgstr "{0, plural, other {# 票}}"
 msgid "{0} linked"
 msgstr "已关联 {0} 条"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, other {# 个想法}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} 条已关联反馈"
@@ -58,6 +54,10 @@ msgstr "添加网页聊天渠道"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "添加创意"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "全部"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "删除看板及其想法、投票、回复和阶段历史。已关联的
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "描述"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "将卡片拖到另一个阶段；关联反馈的进度会随之移动。"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "没有匹配的想法。"
 msgid "No ideas yet"
 msgstr "还没有创意"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "没有关联的反馈"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "还没有人投票。"
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "此产品暂无。"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "你批准某位读者后，其之后的建议会立即显示"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "未结"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "打开看板"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "选择此看板的一个想法"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "选择要保留的想法。投票、关联反馈和评论会移到它那里。"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "该想法会被隐藏并锁定，其读者会看到指向另一个想法
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "合并到的想法"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "客户投票的想法及其顺序。它们显示在你的公开路线图页面上。"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

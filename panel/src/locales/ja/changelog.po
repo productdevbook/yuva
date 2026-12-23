@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ja\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, other {# 件の投稿}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}：予約公開に失敗しました"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, other {# 件の投稿}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "一斉配信のドラフトを作成"
 msgid "Create post"
 msgstr "投稿を作成"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "日付"
@@ -148,6 +148,7 @@ msgstr "下書きを提出しました。オーナーまたは管理者が公開
 msgid "Drafts"
 msgstr "ドラフト"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "一致する投稿はありません。"
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "まだ何も知らせていません"
+msgid "No updates in this tab"
+msgstr "このタブに更新情報はありません"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "1～3 個のラベル。"
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "リストを開く"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "ページを開く"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "送信元"
 msgid "Settings"
 msgstr "設定"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "さらに表示"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "新着として表示"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "ウェブチャットとアプリに表示"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "予約したAPIキーは失効しました。"
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "予約したメンバーは、もう公開できないかもしれません。"
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "公開したお知らせがここに表示されます。"
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "公開ページを見る"
 msgid "Web chat and apps"
 msgstr "ウェブチャットとアプリ"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "製品の新着情報です。変更履歴ページとチャットウィンドウに表示されます。"
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "新着情報"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "変更内容を書いてください。顧客はページ、ウィジェット、アプリで確認できます。"

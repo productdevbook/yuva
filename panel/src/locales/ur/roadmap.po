@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# ووٹ} other {# ووٹ}}"
 msgid "{0} linked"
 msgstr "{0} منسلک"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# خیال} other {# خیالات}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} لنک شدہ فیڈ بیک"
@@ -58,6 +54,10 @@ msgstr "ویب چیٹ چینل شامل کریں"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "آئیڈیا شامل کریں"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "سب"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "بورڈ کو اس کے خیالات، ووٹوں، جوابات اور 
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "وضاحت"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "کارڈ کو دوسرے مرحلے میں گھسیٹیں؛ منسلک رائے کی پیش رفت اس کے ساتھ منتقل ہوتی ہے۔"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "کوئی خیال مماثل نہیں۔"
 msgid "No ideas yet"
 msgstr "ابھی کوئی آئیڈیا نہیں"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "کوئی منسلک رائے نہیں"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "ابھی کسی نے ووٹ نہیں دیا۔"
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "اس پروڈکٹ کے لیے کچھ نہیں۔"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "جب آپ کسی قاری کو منظور کرتے ہیں تو ان کی
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "کھولیں"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "بورڈ کھولیں"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "اس بورڈ کا کوئی خیال منتخب کریں"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "وہ خیال منتخب کریں جو رہے گا۔ ووٹ، منسلک رائے اور تبصرے اس میں منتقل ہو جاتے ہیں۔"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "خیال چھپا اور مقفل ہو جاتا ہے، اور اس کے 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "وہ خیال جس میں یہ ضم ہوا"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "وہ آئیڈیاز جن پر گاہک ووٹ دیتے ہیں، اور ان کی ترتیب۔ یہ آپ کے عوامی روڈ میپ صفحے پر دکھائی دیتے ہیں۔"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

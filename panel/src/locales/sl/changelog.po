@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sl\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# objava} two {# objavi} few {# objave} other {# objav}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: objava po urniku ni uspela"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# objava} two {# objavi} few {# objave} other {# objav}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Ustvari osnutek množičnega sporočila"
 msgid "Create post"
 msgstr "Ustvari objavo"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Datum"
@@ -148,6 +148,7 @@ msgstr "Osnutek oddan. Objavi ga lahko lastnik ali skrbnik."
 msgid "Drafts"
 msgstr "Osnutki"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Nobena objava se ne ujema."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Še nič sporočenega"
+msgid "No updates in this tab"
+msgstr "Na tem zavihku ni novosti"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Od ena do tri oznake."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Odpri sezname"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Odpri stran"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Pošlji prek"
 msgid "Settings"
 msgstr "Nastavitve"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Pokaži več"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "prikazano kot novo"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Prikaže se v spletnem klepetu in aplikacijah"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Ključ API, ki ga je načrtoval, je bil preklican."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Član, ki ga je načrtoval, morda ne sme več objavljati."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Tukaj so navedene novosti, ki jih objavite."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Poglej javno stran"
 msgid "Web chat and apps"
 msgstr "Spletni klepet in aplikacije"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Novosti v vaših izdelkih; prikazane so na strani s spremembami in v oknu klepeta."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Kaj je novega?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Napišite, kaj se je spremenilo. Stranke to vidijo na strani, v pripomočku in v aplikacijah."

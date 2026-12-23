@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {Ingen kanal kan skicka från den ännu} one {Kan användas i # kanal} other {Kan användas i # kanaler}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {Inga prenumeranter ännu} one {# prenumerant} other {# prenumeranter}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {# idé} other {# idéer}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# inkorg} other {# inkorgar}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} dagar"
 msgid "{deleted} deleted"
 msgstr "{deleted} raderade"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {Push skickas till # enhet.} other {Push skickas till # enheter.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {Inloggad på # enhet.} other {Inloggad på # enheter.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {# utkast} other {# utkast}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} finns redan i Yuva"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {# inbjudan har gått ut} other {# inbjudningar har gått ut}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} raderas. Det går inte att ångra."
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# listprenumeration.} other {# listprenumerationer.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {# händelse kommer också med e-post.} other {# händelser kommer också med e-post.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "Dokumentation för {name}"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} tar inte emot e-post ännu"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name} har {total, plural, one {# medlem} other {# medlemmar}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {ingen med en öppen konversation} one {# med en ö
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# konversation väntar på svar} other {# konversationer väntar på svar}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {# inbjudan väntar} other {# inbjudningar väntar}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {# person väntar på svar} other {# personer väntar på svar}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> är ansluten. När ingen väljer ett mål går nya ärende
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>Botar får skicka</0> är på, så en assistent som får skriva meddelanden skickar svar själv, om den inte anslöts som endast utkast."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>Allt fungerar.</0> Ingen incident pågår."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "Ett inlägg i Nyheter avpublicerades"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "Ett heltal från 1 till 10 000 000"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "Länken i en återkallad inbjudan slutar fungera."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "En arbetsyta har högst {MAX_TAGS} taggar. Radera en som du inte längre använder."
@@ -3280,6 +3260,10 @@ msgstr "Lägg till prenumerant"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "Lägg till tagg"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "Lägg till team"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "En incident kan ha högst 5 000 länkade konversationer. Ta bort länken
 msgid "An incident was resolved or maintenance completed"
 msgstr "En incident löstes eller ett underhåll slutfördes"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "En inbjudan väntar här tills den accepteras; sedan syns personen under Medlemmar."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Ett ärende som öppnas från Yuva ser ut så här i spåraren; dess sista rad länkar tillbaka till konversationen"
@@ -4382,6 +4362,7 @@ msgstr "API-kanal"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "API-nyckel"
@@ -5024,6 +5005,7 @@ msgstr "Autosvar"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automatisk"
@@ -5106,6 +5088,10 @@ msgstr "Tillbaka till listan"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "Tillbaka till teamet"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "Stäng fönstret"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Stängd"
@@ -8351,10 +8336,6 @@ msgstr "Dra ett filter i handtaget, eller använd dess meny; reglaget slår på 
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "Dra en rad i handtaget, eller använd dess meny; en policy som är av hoppas över. Högst 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "Dra en rad i handtaget, eller använd dess meny; reglaget slår på eller av en regel direkt. Högst 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "Dra en rad i handtaget, eller använd dess meny. När flera passar en sida visas det första vars tid har gått."
@@ -8416,6 +8397,7 @@ msgstr "Dubbletter"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "E-post"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "E-postadress"
 
@@ -8993,10 +8974,6 @@ msgstr "Varje brevlåda är öppen för minst ett team"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Alla språk. Lägg till ett för att bara behålla kontakter som använder det; turkiska behåller också turkiska (Türkiye)."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "Varje medlem har en av tre roller. Ägare och administratörer ändrar roller; bara en ägare gör någon till ägare."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Varje siffra öppnar den produktens rapport."
@@ -9121,10 +9098,6 @@ msgstr "Allt i den här arbetsytan raderas för varje medlem, och dess widgetar,
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "Allt från {left} flyttas till {kept}. Ingen behöver skriva igen; öppna konversationer fortsätter som de är."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "Allt fungerar"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "Slutför utan att kontrollera"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "Slutförd"
 
@@ -11202,6 +11176,10 @@ msgstr "Utreds"
 msgid "Invite"
 msgstr "Bjud in"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "Bjud in en kollega"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "Bjuda in medlemmar och hantera team"
@@ -11209,10 +11187,6 @@ msgstr "Bjuda in medlemmar och hantera team"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Bjud in personer"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "Bjud in till {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "Bjöd in {email} som {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Inbjudningar"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "Inbjudningar du skickar väntar här tills de accepteras; de går ut efter 7 dagar."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "Det finns ingen statussida än. Skapa en under Status först."
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Ingen ämnesrad"
 
@@ -17526,6 +17505,7 @@ msgstr "Port"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "Posta en uppdatering"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "Betygsatt som dåligt"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "Betygsatt som bra"
 
@@ -18491,10 +18470,6 @@ msgstr "ta bort {drop}"
 msgid "Remove {email}"
 msgstr "Ta bort {email}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "Ta bort {first}…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "Ta bort {first}…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "Ta bort etiketten {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Ta bort etiketter"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "Ta bort {name}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "Granska texten"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "Återkalla"
 
@@ -19374,6 +19353,10 @@ msgstr "Roll"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "Rolladresser som postmaster@ eller noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "Roll för {name}"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "Nöjdheten sjönk till {percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "Nöjda"
 
@@ -23112,10 +23096,6 @@ msgstr "Certifikatet för {0} har gått ut"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "Ändringen delar också upp tidigare rapporter efter den nya dagen och zonen."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "Ändringen gäller direkt."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "Ändringen avvisades"
@@ -23397,10 +23377,6 @@ msgstr "E-postkanalen som skickar bekräftelse- och välkomstmejlen. Den behöve
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "e-postdomänen är inte verifierad för den här arbetsytan"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "I mejlet står det: {me} bjöd in dig till {workspace} på Yuva som {roleName}. Logga in med den här e-postadressen för att acceptera."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "Intervallet måste vara {lo} till {hi} sekunder."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "Inbjudningsmejlet och panelen använder det här språket."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "Inbjudningslänken gäller i 7 dagar."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "De får ett e-postmeddelande med en länk och får notiser först efter 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "De får en avisering. Den som godkänner det schemalägger det."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "De får en inloggningslänk via e-post; den gäller i 7 dagar."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "okänd orsak"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "Okänd avsändare"
 
@@ -27373,6 +27350,10 @@ msgstr "Vad kan gå sönder?"
 msgid "What can the role do?"
 msgstr "Vad får rollen göra?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "Vad kan rollerna göra?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "Vad som ändrades"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "Vad som hände"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Vad som händer med konversationer av sig självt när de kommer in eller väntar. Reglerna körs i den här ordningen, var och en högst en gång per utlösare; det en regel ändrar startar aldrig en annan regel."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "Det som händer av sig självt med konversationer när de kommer in eller väntar. Reglerna körs i den här ordningen; ägare och administratörer ändrar dem."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "Med tvåstegsinloggning, skapa ett applösenord i Zoho Accounts › Säkerhet › Applösenord; annars fungerar ditt lösenord."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "Återkalla"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva känner inte till din version i App Store. Lägg först till en fungerande App Store-länk eller lämna detta tomt."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva har tre roller; varje medlem har en. Ägare och administratörer ändrar roller."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

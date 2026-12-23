@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: sk\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# príspevok} few {# príspevky} many {# príspevku} other {# príspevkov}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: plánované zverejnenie zlyhalo"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# príspevok} few {# príspevky} many {# príspevku} other {# príspevkov}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Vytvoriť koncept hromadnej správy"
 msgid "Create post"
 msgstr "Vytvoriť príspevok"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Dátum"
@@ -148,6 +148,7 @@ msgstr "Koncept bol odoslaný. Zverejniť ho môže vlastník alebo správca."
 msgid "Drafts"
 msgstr "Koncepty"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Žiadny príspevok nezodpovedá."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Zatiaľ nič oznámené"
+msgid "No updates in this tab"
+msgstr "Na tejto karte nie sú žiadne novinky"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Jeden až tri štítky."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Otvoriť zoznamy"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Otvoriť stránku"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Odoslať cez"
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Zobraziť viac"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "zobrazené ako novinka"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Zobrazuje sa v chate na webe a v aplikáciách"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "Kľúč API, ktorý ho naplánoval, bol zrušený."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Člen, ktorý ho naplánoval, už možno nesmie zverejňovať."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Tu sa zobrazujú novinky, ktoré zverejníte."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Zobraziť verejnú stránku"
 msgid "Web chat and apps"
 msgstr "Chat na webe a aplikácie"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Novinky vo vašich produktoch; zobrazujú sa na stránke so zmenami a v okne chatu."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Čo je nové?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Napíšte, čo sa zmenilo. Zákazníci to uvidia na stránke, vo widgete aj v aplikáciách."

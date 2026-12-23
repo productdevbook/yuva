@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: gu\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# પોસ્ટ} other {# પોસ્ટ}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: શેડ્યૂલ મુજબ પ્રકાશન નિષ્ફળ ગયું"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# પોસ્ટ} other {# પોસ્ટ}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "બ્રૉડકાસ્ટનો ડ્રાફ્ટ બનાવ�
 msgid "Create post"
 msgstr "પોસ્ટ બનાવો"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "તારીખ"
@@ -148,6 +148,7 @@ msgstr "ડ્રાફ્ટ સબમિટ કર્યો. માલિક �
 msgid "Drafts"
 msgstr "ડ્રાફ્ટ"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "કોઈ પોસ્ટ મેળ ખાતી નથી."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "હજી કોઈને જણાવ્યું નથી"
+msgid "No updates in this tab"
+msgstr "આ ટૅબમાં કોઈ અપડેટ નથી"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "એક થી ત્રણ લેબલ."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "લિસ્ટ ખોલો"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "પેજ ખોલો"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "આના દ્વારા મોકલો"
 msgid "Settings"
 msgstr "સેટિંગ્સ"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "વધુ બતાવો"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "નવા તરીકે બતાવેલું"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "વેબ ચૅટ અને એપમાં બતાવેલું"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "જે API કીએ તેને શેડ્યૂલ કર્યુ�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "જે સભ્યએ તેને શેડ્યૂલ કર્યું હતું તે કદાચ હવે પ્રકાશિત કરી શકતા નથી."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "તમે પ્રકાશિત કરેલા સમાચાર અહીં દેખાય છે."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "જાહેર પેજ જુઓ"
 msgid "Web chat and apps"
 msgstr "વેબ ચૅટ અને એપ"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "તમારી પ્રોડક્ટ્સમાં નવું શું છે; તે તમારા ચેન્જલોગ પેજ પર અને ચેટ વિન્ડોમાં દેખાય છે."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "નવું શું છે?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "શું બદલાયું તે લખો. ગ્રાહકો તેને પેજ, વિજેટ અને ઍપમાં જુએ છે."

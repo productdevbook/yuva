@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: he\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {פוסט #} other {# פוסטים}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: הפרסום המתוזמן נכשל"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {פוסט #} other {# פוסטים}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "יצירת טיוטה של שליחה המונית"
 msgid "Create post"
 msgstr "יצירת פוסט"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "תאריך"
@@ -148,6 +148,7 @@ msgstr "הטיוטה נשלחה. בעלים או מנהל יכולים לפרס�
 msgid "Drafts"
 msgstr "טיוטות"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "אין פוסט תואם."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "עדיין לא סופר לאף אחד"
+msgid "No updates in this tab"
+msgstr "אין עדכונים בלשונית הזו"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "תווית אחת עד שלוש."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "פתיחת הרשימות"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "פתיחת העמוד"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "שליחה דרך"
 msgid "Settings"
 msgstr "הגדרות"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "הצג עוד"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "מוצג כחדש"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "מוצג בצ׳אט באתר ובאפליקציות"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "מפתח ה-API ששיבץ אותה בוטל."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "ייתכן שהחבר שתזמן אותה כבר לא יכול לפרסם."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "החדשות שאתם מפרסמים מופיעות כאן."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "הצגת הדף הציבורי"
 msgid "Web chat and apps"
 msgstr "צ׳אט באתר ואפליקציות"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "מה חדש במוצרים שלכם; מוצג בדף יומן השינויים ובחלון הצ׳אט."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "מה חדש?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "כתבו מה השתנה. הלקוחות רואים זאת בדף, בווידג׳ט ובאפליקציות."

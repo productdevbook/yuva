@@ -1,5 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro"
-import { ActivityIcon, MegaphoneIcon, WrenchIcon } from "lucide-react"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { ActivityIcon, MegaphoneIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Page } from "@/components/Page"
@@ -120,7 +120,16 @@ function Status({ page }: { page: Entity }) {
       title={t`Status`}
       sub={
         <PageSub name={page.name} published={page.published}>
-          <Trans>Tell your customers what works before they ask.</Trans>
+          {page.email_subscribers.enabled ? (
+            <Plural
+              value={page.email_subscribers.counts.subscribed}
+              _0="No subscribers yet"
+              one="# subscriber"
+              other="# subscribers"
+            />
+          ) : (
+            <Trans>Tell your customers what works before they ask.</Trans>
+          )}
         </PageSub>
       }
       nav={
@@ -137,10 +146,6 @@ function Status({ page }: { page: Entity }) {
               <Trans>Open page</Trans>
             </OpenButton>
           )}
-          <Button variant="outline" title={`${t`Plan maintenance`} (M)`} onClick={() => setTelling("maintenance")}>
-            <WrenchIcon data-icon="inline-start" />
-            <Trans>Plan maintenance</Trans>
-          </Button>
           {button}
           {menu.menu}
         </>

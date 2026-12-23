@@ -2,7 +2,8 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useRef } from "react"
 
 import { ListError } from "@/components/ListError"
-import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import { ListEmpty, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import { ListColumnsButton, ListPager, useHiddenColumns, usePager } from "@/components/ListControls"
 import { Button } from "@/components/ui/button"
 import { ArticleBulk, nameArticle } from "@/features/help/ArticleBulk"
 import { ArticleTable } from "@/features/help/ArticleTable"
@@ -66,10 +67,17 @@ export function Articles({
   const items = grouped ? loaded.toSorted((a, b) => rank(a) - rank(b) || a.position - b.position) : loaded
   const stats = new Map([...(report?.most_down ?? []), ...(report?.top_articles ?? [])].map((r) => [r.article_id, r]))
   const complete = !!report && report.top_articles.length < 20
+  const [hidden, setHidden] = useHiddenColumns("help-articles", ["helpful", "conversations"])
+  const scope = `${center.id}|${needle}|${state}|${visibility}|${collection}`
+  const pager = usePager(items, {
+    more: articles.hasNextPage,
+    loadMore: () => void articles.fetchNextPage(),
+    scope,
+  })
   const list = useRows({
     title: t`Articles`,
-    rows: items,
-    scope: `${center.id}|${needle}|${state}|${visibility}|${collection}`,
+    rows: pager.rows,
+    scope: `${scope}|${pager.page}`,
     selectable: () => true,
     to: (a) => at(`/knowledge/${center.id}/articles/${a.id}`, { locale: main }),
   })
@@ -79,7 +87,7 @@ export function Articles({
     title: t`Articles`,
     actions: [{ id: "help-search", label: search, run: () => input.current?.focus() }],
   })
-  const narrowed = !!q || !!state || !!visibility || !!collection
+  const narrowed = !!q || !!visibility || !!collection
   const blank = !!articles.data && items.length === 0 && !narrowed
   const { articles: all, published_articles: published } = center.counts
   const pick = (v: string) => set({ state: v === ANY ? "" : v })
@@ -130,6 +138,15 @@ export function Articles({
             <ListTools>
               <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
               <ListFilter fields={fields} />
+              <ListColumnsButton
+                columns={[
+                  { key: "helpful", label: t`Helpful` },
+                  { key: "conversations", label: t`Conversations` },
+                  { key: "updated", label: t`Updated` },
+                ]}
+                hidden={hidden}
+                onChange={setHidden}
+              />
             </ListTools>
             <FilterChips fields={fields} onClear={clear} />
           </>
@@ -142,7 +159,7 @@ export function Articles({
           <ListTable label={t`Articles`} columns={[]} rows={[]} rowKey={String} loading />
         ) : blank ? (
           <ListEmpty
-            title={<Trans>No articles yet</Trans>}
+            title={<Trans>No articles in this tab</Trans>}
             text={<Trans>Write the first answer your customers keep asking for.</Trans>}
             action={create}
           />
@@ -161,6 +178,8 @@ export function Articles({
             collections={collections}
             list={list}
             stats={{ get: (id) => stats.get(id), complete }}
+            hidden={hidden}
+            days={report?.days ?? 30}
             bulk={
               <ArticleBulk
                 center={center}
@@ -173,24 +192,10 @@ export function Articles({
           />
         )}
         {items.length > 0 && (
-          <ListFoot
-            range={<Plural value={items.length} one="# article" other="# articles" />}
-            page={
-              articles.hasNextPage && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={articles.isFetchingNextPage}
-                  onClick={() => void articles.fetchNextPage()}
-                >
-                  <Trans>Show more</Trans>
-                </Button>
-              )
-            }
-          />
+          <ListPager pager={pager} count={(n) => <Plural value={n} one="# article" other="# articles" />} />
         )}
       </ListFrame>
-      {items.length > 0 && (
+      {items.length > 0 && !hidden.includes("conversations") && (
         <p className="text-[13px] text-ink-quiet">
           <Trans>
             Reads, helpful and conversations count the last {report?.days ?? 30} days. Conversations are the ones a

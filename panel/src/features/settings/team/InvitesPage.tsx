@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { PlusIcon } from "lucide-react"
+import { MailIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
+import { Link } from "@hamur/adapter-react"
 
 import { PickSelect } from "@/components/PickSelect"
 import { Badge } from "@/components/ui/badge"
@@ -40,7 +41,7 @@ export function InviteDialog({ onClose }: { onClose: () => void }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const hint = useRoleHint()
-  const { isOwner, membership, me: self } = useSession()
+  const { isOwner } = useSession()
   const members = useMembers().data ?? []
   const invites = useInvites().data ?? []
   const [email, setEmail] = useState("")
@@ -62,14 +63,15 @@ export function InviteDialog({ onClose }: { onClose: () => void }) {
         : invited
           ? t`This address already has an invite; resend it from the Invites tab.`
           : undefined
-  const me = self.person.name || self.person.email
-  const workspace = membership.workspace.name
-  const roleName = text.role[role]
   return (
     <LinkForm
-      title={t`Invite to ${workspace}`}
-      description={<Trans>They get a sign-in link by e-mail; it is valid for 7 days.</Trans>}
+      title={<Trans>Invite a teammate</Trans>}
       submit={<Trans>Send invite</Trans>}
+      start={
+        <Link to="/settings/roles" className="text-[13px] font-medium text-link hover:underline">
+          <Trans>What can the roles do?</Trans>
+        </Link>
+      }
       busy={send.isPending}
       ready={EMAIL.test(sent) && !member && !invited}
       error={send.error}
@@ -78,7 +80,8 @@ export function InviteDialog({ onClose }: { onClose: () => void }) {
     >
       <TextField
         id="invite-email"
-        label={<Trans>E-mail address</Trans>}
+        label={<Trans>E-mail</Trans>}
+        hint={<Trans>The invite link is valid for 7 days.</Trans>}
         type="email"
         autoComplete="off"
         placeholder={t`teammate@company.com`}
@@ -121,12 +124,6 @@ export function InviteDialog({ onClose }: { onClose: () => void }) {
           <Trans>The invite e-mail and the panel use this language.</Trans>
         </p>
       </div>
-      <p className="text-[13px] text-ink-quiet">
-        <Trans>
-          The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to
-          accept.
-        </Trans>
-      </p>
     </LinkForm>
   )
 }
@@ -148,6 +145,11 @@ function InviteRow({ invite }: { invite: Invite }) {
   const ends = formatDate(invite.expires_at, i18n.locale)
   return (
     <SettingLine
+      lead={
+        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-tint text-brand-ink">
+          <MailIcon className="size-4" />
+        </span>
+      }
       title={<bdi>{email}</bdi>}
       text={[
         text.role[invite.role],
@@ -167,7 +169,7 @@ function InviteRow({ invite }: { invite: Invite }) {
             </span>
           )}
           <Button
-            variant="outline"
+            variant="ghost"
             size="sm"
             disabled={send.isPending}
             aria-label={t`Send the invite for ${email} again`}
@@ -182,7 +184,7 @@ function InviteRow({ invite }: { invite: Invite }) {
             aria-label={t`Withdraw the invite for ${email}`}
             onClick={() => withdraw.mutate()}
           >
-            <Trans>Withdraw</Trans>
+            <Trans>Revoke</Trans>
           </Button>
         </>
       }
@@ -190,12 +192,12 @@ function InviteRow({ invite }: { invite: Invite }) {
   )
 }
 
-export function InviteButton() {
+export function InviteButton({ variant }: { variant?: "outline" }) {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Button onClick={() => setOpen(true)}>
-        <PlusIcon data-icon="inline-start" />
+      <Button variant={variant} onClick={() => setOpen(true)}>
+        {!variant && <PlusIcon data-icon="inline-start" />}
         <Trans>Invite</Trans>
       </Button>
       {open && <InviteDialog onClose={() => setOpen(false)} />}
@@ -223,7 +225,8 @@ export function InvitesPage() {
             {rows.length === 0 ? (
               <ListEmpty
                 title={<Trans>No pending invites</Trans>}
-                text={<Trans>An invite waits here until it is accepted; then the person shows in Members.</Trans>}
+                text={<Trans>Invites you send wait here until they are accepted; they expire after 7 days.</Trans>}
+                action={<InviteButton variant="outline" />}
               />
             ) : (
               <SearchRows items={rows} text={(i) => i.email} label={t`Search invites`}>
@@ -233,9 +236,6 @@ export function InvitesPage() {
           </SettingCard>
         )}
       </Loaded>
-      <p className="text-[13px] text-ink-quiet">
-        <Trans>A withdrawn invite’s link stops working.</Trans>
-      </p>
     </SettingsPage>
   )
 }

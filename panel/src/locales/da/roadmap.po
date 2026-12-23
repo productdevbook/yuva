@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# stemme} other {# stemmer}}"
 msgid "{0} linked"
 msgstr "{0} tilknyttet"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# idé} other {# idéer}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} tilknyttet feedback"
@@ -58,6 +54,10 @@ msgstr "Tilføj en webchatkanal"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "Tilføj idé"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Alle"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Sletter tavlen med dens idéer, stemmer, svar og fasehistorik. Tilknytte
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Beskrivelse"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Træk et kort til en anden fase; fremdriften for tilknyttet feedback følger med."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "Ingen idé passer."
 msgid "No ideas yet"
 msgstr "Ingen idéer endnu"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Intet tilknyttet feedback"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Ingen har stemt endnu."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Ingen for dette produkt."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "Når du har godkendt en læser, vises deres næste forslag med det samme
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Åben"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Åbn tavlen"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Vælg en idé fra denne tavle"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Vælg den idé, der bliver. Stemmer, tilknyttet feedback og kommentarer flyttes til den."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Idéen skjules og låses, og dens læsere ser en note, der peger på den
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "den idé, den blev flettet ind i"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "De idéer, kunderne stemmer på, og deres rækkefølge. De vises på jeres offentlige roadmap-side."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

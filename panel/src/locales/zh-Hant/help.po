@@ -19,11 +19,6 @@ msgstr "{0, plural, one {{1}} other {{2}}}"
 msgid "{0, plural, one {# article read} other {# articles read}}"
 msgstr "{0, plural, one {# article read} other {# articles read}}"
 
-#. placeholder {0}: items.length
-#: src/features/help/Articles.tsx
-msgid "{0, plural, one {# article} other {# articles}}"
-msgstr "{0, plural, other {# 篇文章}}"
-
 #. placeholder {0}: c.truncated
 #: src/features/help/ImportCounts.tsx
 msgid "{0, plural, one {# body cut at 100,000 characters} other {# bodies cut at 100,000 characters}}"
@@ -78,6 +73,10 @@ msgstr "{0} 個有說明，{1} 個沒有說明"
 #: src/features/help/HelpTop.tsx
 msgid "{allVotes, plural, one {found it helpful, # vote} other {found it helpful, # votes}}"
 msgstr "{allVotes, plural, other {認為有說明，# 票}}"
+
+#: src/features/help/Articles.tsx
+msgid "{n, plural, one {# article} other {# articles}}"
+msgstr "{n, plural, other {# 篇文章}}"
 
 #: src/features/help/ImportCounts.tsx
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
@@ -271,6 +270,7 @@ msgstr "留言：{shown}。在收件匣中開啟"
 msgid "Compare with published"
 msgstr "與已發布版本比較"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Conversations"
 msgstr "對話"
@@ -486,6 +486,7 @@ msgstr "說明中心已刪除"
 msgid "Help center settings"
 msgstr "說明中心設定"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 #: src/features/help/SearchGaps.tsx
 msgid "Helpful"
@@ -666,8 +667,8 @@ msgid "No article was read in this period."
 msgstr "此期間沒有文章被閱讀。"
 
 #: src/features/help/Articles.tsx
-msgid "No articles yet"
-msgstr "尚無文章"
+msgid "No articles in this tab"
+msgstr "此分頁中沒有文章"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/ArticleDetails.tsx
@@ -723,10 +724,6 @@ msgstr "只有可以發布的成員才能變更此項。"
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "只有能看到此收件匣的團隊成員可以閱讀。無法傳送給客戶。"
-
-#: src/features/help/HelpPage.tsx
-msgid "Open site"
-msgstr "開啟站點"
 
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
@@ -808,13 +805,16 @@ msgid "Readers wrote to you right after reading it."
 msgstr "讀者在閱讀後立即給你寫了信。"
 
 #: src/features/help/ArticleDetails.tsx
-#: src/features/help/ArticleTable.tsx
 msgid "Reads"
 msgstr "閱讀量"
 
 #: src/features/help/HelpTop.tsx
 msgid "reads that became a conversation"
 msgstr "轉化為對話的閱讀"
+
+#: src/features/help/ArticleTable.tsx
+msgid "Reads, {days} days"
+msgstr "閱讀量，{days} 天"
 
 #. placeholder {0}: report?.days ?? 30
 #: src/features/help/Articles.tsx
@@ -922,10 +922,6 @@ msgstr "設定"
 #: src/features/help/text.ts
 msgid "Shield"
 msgstr "盾牌"
-
-#: src/features/help/Articles.tsx
-msgid "Show more"
-msgstr "顯示更多"
 
 #: src/features/help/HelpSettings.tsx
 msgid "Site link"
@@ -1060,6 +1056,7 @@ msgstr "未發佈"
 msgid "Untitled"
 msgstr "無標題"
 
+#: src/features/help/Articles.tsx
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "已更新"

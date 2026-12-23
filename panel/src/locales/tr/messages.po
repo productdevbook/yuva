@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {Henüz hiçbir kanal bu adresten gönderemiyor} one {# kanalda kullanılabilir} other {# kanalda kullanılabilir}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {Henüz abone yok} one {# abone} other {# abone}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {# fikir} other {# fikir}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# gelen kutusu}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} gün"
 msgid "{deleted} deleted"
 msgstr "{deleted} silindi"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {Anlık bildirimler # cihaza gider.} other {Anlık bildirimler # cihaza gider.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {# cihazda oturum açık.} other {# cihazda oturum açık.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {# taslak} other {# taslak}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} zaten Yuva'da"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {# davetin süresi doldu} other {# davetin süresi doldu}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} silinir. Bu işlem geri alınamaz."
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# liste aboneliği.} other {# liste aboneliği.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {# bildirim e-postayla da gelir.} other {# bildirim e-postayla da gelir.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "{name} belgeleri"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} henüz e-posta almıyor"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name} çalışma alanında {total, plural, one {# üye var} other {# üye var}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {hiçbirinin açık konuşması yok} one {# kişini
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# konuşma yanıt bekliyor} other {# konuşma yanıt bekliyor}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {# davet bekliyor} other {# davet bekliyor}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {# kişi yanıt bekliyor} other {# kişi yanıt bekliyor}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> bağlı. Kimse hedef seçmezse yeni issue’lar <1>{target
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>Botlar gönderebilir</0> açık; bu yüzden mesaj yazma izni olan bir asistan, yalnızca taslak olarak bağlanmadıysa yanıtları kendisi gönderir."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>Her şey çalışıyor.</0> Süren olay yok."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "Bir Yenilikler girdisinin yayını kaldırıldı"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "1 ile 10.000.000 arasında bir tam sayı"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "Geri çekilen bir davetin bağlantısı çalışmaz."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "Bir çalışma alanında en çok {MAX_TAGS} etiket olur. Artık kullanmadığınız birini silin."
@@ -3281,6 +3261,10 @@ msgstr "Abone ekle"
 msgid "Add tag"
 msgstr "Etiket ekle"
 
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "Ekip ekle"
+
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
@@ -3731,7 +3715,7 @@ msgstr "Tüm ürünler"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "All roles"
-msgstr "Tüm roller"
+msgstr "Bütün roller"
 
 #: src/features/overview/Aside.tsx
 msgid "All setup steps"
@@ -4065,10 +4049,6 @@ msgstr "Bir olaya en fazla 5.000 konuşma bağlanabilir. Önce bazılarının ba
 msgid "An incident was resolved or maintenance completed"
 msgstr "Bir olay çözüldü ya da bakım tamamlandı"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "Bir davet kabul edilene kadar burada bekler; sonra kişi Üyeler'de görünür."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Yuva'dan açılan bir issue, takip aracında böyle görünür; son satırı konuşmaya geri bağlantı verir"
@@ -4382,6 +4362,7 @@ msgstr "API kanalı"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "API anahtarı"
@@ -4758,7 +4739,7 @@ msgstr "{assignee} kişisine otomatik olarak atandı"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Assigned conversations"
-msgstr "Atanmış konuşmalar"
+msgstr "Üzerindeki konuşmalar"
 
 #: src/features/discussions/AssigneeSide.tsx
 msgid "Assigned to"
@@ -5024,6 +5005,7 @@ msgstr "Otomatik yanıt"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Otomatik"
@@ -5106,6 +5088,10 @@ msgstr "Listeye dön"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Diğer çalışma alanına dön"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "Ekibe dön"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "Pencereyi kapat"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Kapalı"
@@ -6400,7 +6385,7 @@ msgstr "Şirket"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Compare in the support report"
-msgstr "Destek raporunda karşılaştırın"
+msgstr "Destek raporunda karşılaştır"
 
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -8351,10 +8336,6 @@ msgstr "Bir filtreyi tutamacından sürükleyin ya da menüsünü kullanın; ana
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "Bir satırı tutamacından sürükleyin ya da menüsünü kullanın; kapalı bir politika atlanır. En fazla 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "Bir satırı tutamacından sürükleyin ya da menüsünü kullanın; anahtar bir kuralı hemen açar veya kapatır. En fazla 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "Bir satırı tutamacından sürükleyin ya da menüsünü kullanın. Bir sayfaya birden çok mesaj uyuyorsa süresi dolan ilk mesaj görünür."
@@ -8416,6 +8397,7 @@ msgstr "Yinelenenler"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "E-posta"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "E-posta adresi"
 
@@ -8453,7 +8434,7 @@ msgstr "E-posta içeriği"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "E-mail delay"
-msgstr "E-posta gecikmesi"
+msgstr "E-postayı gönderme zamanı"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "E-mail domains"
@@ -8993,10 +8974,6 @@ msgstr "Her gelen kutusu en az bir ekibe açık"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Tüm diller. Yalnızca bir dili kullanan kişileri tutmak için o dili ekleyin; Türkçe, Türkçe (Türkiye) kullananları da tutar."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "Her üyenin üç rolden biri vardır. Rolleri sahipler ve yöneticiler değiştirir; sahip yalnızca bir sahip tarafından atanır."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Her sayı o ürünün raporunu açar."
@@ -9121,10 +9098,6 @@ msgstr "Bu çalışma alanındaki her şey tüm üyeler için silinir; widget'la
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "{left} kaydına ait her şey {kept} kaydına geçer. Kimsenin yeniden yazması gerekmez; açık konuşmalar olduğu gibi devam eder."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "Her şey çalışıyor"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "Kontrol etmeden bitir"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "Biten"
 
@@ -10977,7 +10951,7 @@ msgstr "Microsoft 365'te bu, posta kutusu yönlendirmesi ya da bir posta akış�
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
-msgstr "Üzerinde çalışılıyor"
+msgstr "Yapılıyor"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "In some purchases the payment completes but no ticket e-mail is sent. Three customers reported it today."
@@ -11202,6 +11176,10 @@ msgstr "İnceleniyor"
 msgid "Invite"
 msgstr "Davet et"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "Ekip arkadaşı davet edin"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "Üye davet etme ve ekipleri yönetme"
@@ -11209,10 +11187,6 @@ msgstr "Üye davet etme ve ekipleri yönetme"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Kişileri davet et"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "{workspace} çalışma alanına davet edin"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "{email} adresini {role} olarak davet etti"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Davetler"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "Gönderdiğiniz davetler kabul edilene kadar burada durur; 7 gün sonra geçersiz olur."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "Henüz durum sayfası yok. Önce Durum bölümünde bir tane oluşturun.
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Konu yok"
 
@@ -17111,7 +17090,7 @@ msgstr "Hazır dönemler"
 
 #: src/features/settings/team/RolesPage.tsx
 msgid "Permission"
-msgstr "İzin"
+msgstr "Yetki"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Permission to send"
@@ -17526,6 +17505,7 @@ msgstr "Port"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "Güncelleme yaz"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "Kötü değerlendirdi"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "İyi değerlendirdi"
 
@@ -18491,10 +18470,6 @@ msgstr "{drop} kaldır"
 msgid "Remove {email}"
 msgstr "{email} adresini kaldır"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "{first} adlı üyeyi çıkar…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "{first} adlı üyeyi çıkar…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18511,7 +18485,7 @@ msgstr "Kaldır: {name}"
 
 #: src/features/settings/team/RemoveMember.tsx
 msgid "Remove {name} from the workspace?"
-msgstr "{name} çalışma alanından çıkarılsın mı?"
+msgstr "{name} kaldırılsın mı?"
 
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
@@ -18570,7 +18544,7 @@ msgstr "Uç noktayı kaldır…"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
-msgstr "Çalışma alanından çıkar…"
+msgstr "Çalışma alanından kaldır…"
 
 #: src/features/status/HttpFields.tsx
 msgid "Remove header {name}"
@@ -18606,6 +18580,10 @@ msgstr "{labelName} etiketini kaldır"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Etiketleri kaldır"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "{name} kişisini kaldır"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -18901,7 +18879,7 @@ msgstr "Slack ileti dizilerinde yazdığınız yanıtlar Yuva'ya sizin adınızl
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Replies, 7 days"
-msgstr "Yanıtlar, 7 gün"
+msgstr "Yanıt, 7 gün"
 
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
@@ -19308,6 +19286,7 @@ msgstr "Metni gözden geçir"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "İptal et"
 
@@ -19374,6 +19353,10 @@ msgstr "Rol"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "postmaster@ ya da noreply@ gibi rol adresleri"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "{name} için rol"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "Memnuniyet {percent} seviyesine düştü"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "Memnun"
 
@@ -20320,7 +20304,7 @@ msgstr "E-posta tasarımıyla gönder"
 
 #: src/features/settings/team/InvitesPage.tsx
 msgid "Send invite"
-msgstr "Daveti gönder"
+msgstr "Davet gönder"
 
 #: src/features/broadcasts/TriggerFields.tsx
 msgid "Send it after"
@@ -20948,7 +20932,7 @@ msgstr "Ekiple paylaşılan"
 
 #: src/lib/enums.ts
 msgid "Shipped"
-msgstr "Yayınlandı"
+msgstr "Çıktı"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Short name"
@@ -23112,10 +23096,6 @@ msgstr "{0} sertifikasının süresi doldu"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "Değişiklik, geçmiş raporları da yeni güne ve saat dilimine göre böler."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "Değişiklik hemen geçerli olur."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "Değişiklik reddedildi"
@@ -23397,10 +23377,6 @@ msgstr "Onay ve hoş geldin e-postalarını gönderen e-posta kanalı. SMTP hesa
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "e-posta alan adı bu çalışma alanı için doğrulanmamış"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "E-postada şu yazar: {me} sizi Yuva'da {workspace} çalışma alanına {roleName} olarak davet etti. Kabul etmek için bu e-posta adresiyle giriş yapın."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "Aralık {lo} ile {hi} saniye arasında olmalı."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "Davet e-postası ve panel bu dili kullanır."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "Davet bağlantısı 7 gün geçerli."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "Bir bağlantı içeren e-posta alırlar; bildirimleri yalnızca bağlant
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Bildirim alırlar. Onaylayan kişi bülteni zamanlar."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "E-postayla bir giriş bağlantısı alırlar; 7 gün geçerlidir."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "bilinmeyen neden"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "Bilinmeyen gönderen"
 
@@ -27371,7 +27348,11 @@ msgstr "Neler bozulabilir?"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "What can the role do?"
-msgstr "Rol neler yapabilir?"
+msgstr "Rol ne yapabilir?"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "Roller neler yapabilir?"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "Neler oldu"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Konuşmalar geldiğinde veya beklediğinde kendiliğinden ne olacağı. Kurallar bu sırayla, her tetikleyicide en fazla bir kez çalışır; bir kuralın değiştirdiği şey başka bir kuralı başlatmaz."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "Konuşmalar gelince ya da beklerken kendiliğinden yapılanlar. Sırayla çalışır; sahipler ve yöneticiler değiştirir."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "İki adımlı oturum açma kullanıyorsanız Zoho Accounts › Güvenlik › Uygulama şifreleri'nden bir uygulama şifresi oluşturun; kullanmıyorsanız şifreniz yeterli."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "Geri çek"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva, App Store'daki sürümünüzü bilmiyor. Önce çalışan bir App Store bağlantısı ekleyin ya da burayı boş bırakın."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva'da üç rol var; her üyenin bir rolü olur. Rolleri sahipler ve yöneticiler değiştirir."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

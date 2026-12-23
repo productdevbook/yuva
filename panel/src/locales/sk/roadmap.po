@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# hlas} few {# hlasy} many {# hlasu} other {# hlasov}}"
 msgid "{0} linked"
 msgstr "{0} prepojených"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# nápad} few {# nápady} many {# nápadu} other {# nápadov}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "Prepojená spätná väzba: {linked}"
@@ -58,6 +54,10 @@ msgstr "Pridať kanál webového chatu"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "Pridať nápad"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "Všetko"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "Odstráni nástenku s jej nápadmi, hlasmi, odpoveďami a históriou fá
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "Popis"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "Presuňte kartu do inej fázy; priebeh prepojenej spätnej väzby sa presunie s ňou."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "Žiadny nápad nezodpovedá."
 msgid "No ideas yet"
 msgstr "Zatiaľ žiadne nápady"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "Žiadna prepojená spätná väzba"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "Zatiaľ nikto nehlasoval."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "Pre tento produkt nič."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "Keď čitateľa schválite, jeho ďalšie návrhy sa zobrazia hneď"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Otvorené"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "Otvoriť nástenku"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "Vyberte nápad z tejto nástenky"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "Vyberte nápad, ktorý zostane. Hlasy, prepojená spätná väzba a komentáre sa presunú k nemu."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "Nápad je skrytý a uzamknutý a jeho čitatelia uvidia poznámku, ktor�
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "nápad, do ktorého bol zlúčený"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "Nápady, za ktoré hlasujú zákazníci, a ich poradie. Zobrazujú sa na vašej verejnej stránke plánu."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

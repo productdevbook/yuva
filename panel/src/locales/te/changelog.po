@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: te\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# పోస్ట్} other {# పోస్ట్‌లు}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: షెడ్యూల్ ప్రకారం ప్రచురణ విఫలమైంది"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# పోస్ట్} other {# పోస్ట్‌లు}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "బ్రాడ్‌కాస్ట్ డ్రాఫ్ట్‌న�
 msgid "Create post"
 msgstr "పోస్ట్‌ను సృష్టించండి"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "తేదీ"
@@ -148,6 +148,7 @@ msgstr "చిత్తుప్రతి సమర్పించబడిం�
 msgid "Drafts"
 msgstr "డ్రాఫ్ట్‌లు"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "సరిపోయే పోస్ట్ లేదు."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "ఇంకా ఎవరికీ చెప్పలేదు"
+msgid "No updates in this tab"
+msgstr "ఈ ట్యాబ్‌లో అప్‌డేట్‌లు లేవు"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "ఒకటి నుండి మూడు లేబుల్‌లు."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "లిస్ట్‌లను తెరవండి"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "పేజీని తెరవండి"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "దీని ద్వారా పంపండి"
 msgid "Settings"
 msgstr "సెట్టింగ్‌లు"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "మరింత చూపండి"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "కొత్తగా చూపబడింది"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "వెబ్ చాట్ మరియు యాప్‌లలో చూపబడింది"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "దీన్ని షెడ్యూల్ చేసిన API కీ �
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "దీన్ని షెడ్యూల్ చేసిన సభ్యుడు ఇకపై ప్రచురించలేకపోవచ్చు."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "మీరు ప్రచురించే వార్తలు ఇక్కడ కనిపిస్తాయి."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "పబ్లిక్ పేజీని చూడండి"
 msgid "Web chat and apps"
 msgstr "వెబ్ చాట్ మరియు యాప్‌లు"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "మీ ఉత్పత్తుల్లో కొత్తవి; ఇవి మీ చేంజ్‌లాగ్ పేజీలో మరియు చాట్ విండోలో కనిపిస్తాయి."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "కొత్తదేమిటి?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "ఏమి మారిందో రాయండి. కస్టమర్లు పేజీలో, విడ్జెట్‌లో మరియు యాప్‌లలో చూస్తారు."

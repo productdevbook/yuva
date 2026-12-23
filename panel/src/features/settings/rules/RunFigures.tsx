@@ -5,7 +5,7 @@ import { AttentionCard } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { useAutomationText } from "@/features/settings/rules/text"
 import type { AutomationRule } from "@/lib/api"
-import { formatDateTime } from "@/lib/format"
+import { formatDateTime, formatRelative } from "@/lib/format"
 
 export function failing(rules: AutomationRule[]) {
   return rules
@@ -21,6 +21,24 @@ export function RunFigures({ rule }: { rule: AutomationRule }) {
       <Plural value={runs.applied_30d} one="# applied" other="# applied" />
       {runs.failed_30d > 0 && (
         <Badge variant="outline" className="border-warn/40 text-warn">
+          <TriangleAlertIcon />
+          <Plural value={runs.failed_30d} one="# failed" other="# failed" />
+        </Badge>
+      )}
+    </span>
+  )
+}
+
+export function RunLine({ rule }: { rule: AutomationRule }) {
+  const { i18n } = useLingui()
+  const runs = rule.runs
+  if (!runs || (runs.applied_30d === 0 && runs.failed_30d === 0)) return null
+  return (
+    <span className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-ink-quiet tabular-nums">
+      <Plural value={runs.applied_30d} one="# applied in 30 days" other="# applied in 30 days" />
+      {runs.last_run_at && <span>· {formatRelative(runs.last_run_at, i18n.locale)}</span>}
+      {runs.failed_30d > 0 && (
+        <Badge variant="outline" className="ms-1 border-warn/40 text-warn">
           <TriangleAlertIcon />
           <Plural value={runs.failed_30d} one="# failed" other="# failed" />
         </Badge>

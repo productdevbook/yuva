@@ -10,9 +10,11 @@ import { FactsPane } from "@/components/Page"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { ChangeButton, SettingCard, SettingRow, OpenCount } from "@/components/SettingRow"
 import { CheckList, RadioList } from "@/components/SettingsBlocks"
+import { Pill } from "@/components/Pill"
+import { ProductMark } from "@/components/ProductMark"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { useCounts } from "@/features/inbox/queries"
+import { useConversations, useCounts } from "@/features/inbox/queries"
 import { LinkForm } from "@/features/linking/LinkForm"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
@@ -25,6 +27,7 @@ import { api, unwrap, type Member, type Role } from "@/lib/api"
 import { ROLES, useEnumText } from "@/lib/enums"
 import { formatDate, formatDuration, formatRelative } from "@/lib/format"
 import { keys } from "@/lib/keys"
+import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { useInboxes, useMembers, useTeams } from "@/lib/workspace"
 import { addDays, browserZone, localParts } from "@/lib/zones"
@@ -74,10 +77,10 @@ function RoleDialog({ m, onClose }: { m: Member; onClose: () => void }) {
   const { isOwner } = useSession()
   const save = useUpdateMember(m)
   const [role, setRole] = useState(m.role)
+  const name = m.name || m.email
   return (
     <LinkForm
-      title={t`Role`}
-      description={<Trans>The change takes effect at once.</Trans>}
+      title={<Trans>Role for {name}</Trans>}
       submit={<Trans>Save</Trans>}
       busy={save.isPending}
       ready
@@ -176,13 +179,13 @@ function Figures({ m }: { m: Member }) {
   const rated = v?.ratings ? v.ratings.good + v.ratings.bad : 0
   const figures: [React.ReactNode, React.ReactNode][] = [
     [<Trans key="r">Replies, 7 days</Trans>, v?.replies === undefined ? "–" : num.format(v.replies)],
-    [<Trans key="c">Closed</Trans>, v?.closed === undefined ? "–" : num.format(v.closed)],
+    [<Trans key="c">Finished</Trans>, v?.closed === undefined ? "–" : num.format(v.closed)],
     [
       <Trans key="f">First reply, median</Trans>,
       v?.first_reply_median_seconds === undefined ? "–" : formatDuration(v.first_reply_median_seconds, i18n.locale),
     ],
     [
-      <Trans key="s">Rated good</Trans>,
+      <Trans key="s">Satisfied</Trans>,
       !v?.ratings || rated === 0
         ? "–"
         : new Intl.NumberFormat(i18n.locale, { style: "percent" }).format(v.ratings.good / rated),
@@ -211,6 +214,44 @@ function Figures({ m }: { m: Member }) {
 
 type Editing = "title" | "role" | "teams" | "remove" | null
 
+function AssignedConversations({ m, open }: { m: Member; open?: number }) {
+  const { t } = useLingui()
+  const text = useEnumText()
+  const products = useProducts()
+  const list = useConversations({ assignee: m.id, status: ["open", "pending", "snoozed"] })
+  const items = list.data?.pages.flatMap((p) => p.items) ?? []
+  return (
+    <SettingCard
+      title={<Trans>Assigned conversations</Trans>}
+      count={open !== undefined && <OpenCount n={open} />}
+      action={
+        <LinkButton to={`/inbox?assignee=${m.id}`} variant="ghost" size="sm">
+          <Trans>Open in the inbox</Trans>
+        </LinkButton>
+      }
+    >
+      {items.slice(0, 10).map((c) => (
+        <Link
+          key={c.id}
+          to={`/inbox/${c.id}`}
+          className="flex min-h-[52px] items-center gap-3 px-4 py-2 outline-none hover:bg-muted/60 focus-visible:bg-muted/60"
+        >
+          <ProductMark inbox={productOf(products, c.inbox_id)?.inbox} size="xs" />
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate font-medium" dir="auto">
+              {c.contact.name || c.contact.email || t`Unknown sender`}
+            </span>
+            <span className="truncate text-[13px] leading-[18px] text-ink-quiet" dir="auto">
+              {c.subject || t`No subject`}
+            </span>
+          </span>
+          <Pill tone={c.status === "open" ? "info" : "neutral"}>{text.statusOf(c.status, c.kind)}</Pill>
+        </Link>
+      ))}
+    </SettingCard>
+  )
+}
+
 function MemberDetail({ m, editing, setEditing }: { m: Member; editing: Editing; setEditing: (e: Editing) => void }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
@@ -228,15 +269,7 @@ function MemberDetail({ m, editing, setEditing }: { m: Member; editing: Editing;
     <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_316px] max-xl:lg:grid-cols-[minmax(0,1fr)_280px]">
       <div className="flex min-w-0 flex-col gap-4">
         <Figures m={m} />
-        <SettingCard
-          title={<Trans>Assigned conversations</Trans>}
-          count={open !== undefined && <OpenCount n={open} />}
-          action={
-            <LinkButton to={`/inbox?assignee=${m.id}`} variant="ghost" size="sm">
-              <Trans>Open in the inbox</Trans>
-            </LinkButton>
-          }
-        />
+        <AssignedConversations m={m} open={open} />
         {canManage && (
           <SettingCard label={t`Member`}>
             <SettingRow
@@ -321,8 +354,8 @@ function MemberDetail({ m, editing, setEditing }: { m: Member; editing: Editing;
               )}
             </p>
             {removable && (
-              <Button variant="destructive" size="sm" onClick={() => setEditing("remove")}>
-                <Trans>Remove {first}…</Trans>
+              <Button variant="outline" onClick={() => setEditing("remove")}>
+                <Trans>Remove from workspace…</Trans>
               </Button>
             )}
           </div>

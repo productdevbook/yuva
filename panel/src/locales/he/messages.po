@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {עדיין אין ערוץ שיכול לשלוח ממנו} one {שמיש בערוץ # אחד} other {שמיש ב-# ערוצים}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {עדיין אין מנויים} one {מנוי #} two {# מנויים} other {# מנויים}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {רעיון #} other {# רעיונות}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {תיבות דואר: #}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} ימים"
 msgid "{deleted} deleted"
 msgstr "{deleted} נמחקו"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {ההתראה נשלחת למכשיר #.} other {ההתראה נשלחת ל-# מכשירים.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {מחובר במכשיר אחד.} two {מחובר בשני מכשירים.} other {מחובר ב־# מכשירים.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {טיוטה #} other {# טיוטות}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} כבר ב-Yuva"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {הזמנה # פגה} other {# הזמנות פגו}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} יימחק. לא ניתן לבטל פעולה זו."
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {מנוי # לרשימה.} other {# מנויים לרשימות.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {אירוע # מגיע גם בדוא״ל.} other {# אירועים מגיעים גם בדוא״ל.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "התיעוד של {name}"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} עדיין לא מקבל דואר"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "ב-{name} יש {total, plural, one {חבר צוות #} other {# חברי צוות}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {אין אף אחד עם שיחה פתוחה} one {
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {שיחה # ממתינה לתשובה} other {# שיחות ממתינות לתשובה}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {הזמנה # ממתינה} other {# הזמנות ממתינות}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {אדם # ממתין לתשובה} two {# אנשים ממתינים לתשובה} other {# אנשים ממתינים לתשובה}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> מחובר. כשאיש לא בוחר יעד, פניות ח
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "האפשרות <0>בוטים רשאים לשלוח</0> פעילה, ולכן עוזר שמורשה לכתוב הודעות שולח תשובות בעצמו, אלא אם חובר כטיוטות בלבד."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>הכול עובד.</0> אין תקרית פעילה."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "בוטל הפרסום של רשומה ב״מה חדש״"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "מספר שלם מ-1 עד 10,000,000"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "הקישור של הזמנה שבוטלה מפסיק לעבוד."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "בסביבת עבודה יש לכל היותר {MAX_TAGS} תגיות. מחקו תגית שאינכם משתמשים בה עוד."
@@ -3280,6 +3260,10 @@ msgstr "הוספת מנוי"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "הוספת תגית"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "הוספת צוות"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "אפשר לקשר לאירוע עד 5,000 שיחות. נתקו קודם 
 msgid "An incident was resolved or maintenance completed"
 msgstr "אירוע נפתר או תחזוקה הושלמה"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "הזמנה ממתינה כאן עד שתתקבל; אז האדם מופיע בחברים."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "כך נראית פנייה שנפתחה מ-Yuva במערכת המעקב; השורה האחרונה שלה מקשרת בחזרה לשיחה"
@@ -4382,6 +4362,7 @@ msgstr "ערוץ API"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "מפתח API"
@@ -5024,6 +5005,7 @@ msgstr "תשובה אוטומטית"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "אוטומטי"
@@ -5106,6 +5088,10 @@ msgstr "חזרה לרשימה"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "חזרה לצוות"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "סגירת החלון"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "סגורות"
@@ -8351,10 +8336,6 @@ msgstr "גררו מסנן בידית שלו, או השתמשו בתפריט של
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "גררו שורה בידית שלה, או השתמשו בתפריט שלה; מדיניות כבויה מדולגת. עד 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "גררו שורה בידית שלה, או השתמשו בתפריט שלה; המתג מפעיל או מכבה כלל מיד. עד 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "גררו שורה בידית שלה, או השתמשו בתפריט שלה. כשכמה הודעות מתאימות לדף, מוצגת הראשונה שהזמן שלה עבר."
@@ -8416,6 +8397,7 @@ msgstr "כפילויות"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "אימייל"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "כתובת אימייל"
 
@@ -8993,10 +8974,6 @@ msgstr "כל תיבת דואר פתוחה לצוות אחד לפחות"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "כל השפות. הוסיפו שפה כדי להשאיר רק אנשי קשר שמשתמשים בה; טורקית כוללת גם טורקית (טורקיה)."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "לכל חבר יש אחד משלושה תפקידים. בעלים ומנהלים משנים תפקידים; רק בעלים ממנה בעלים."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "כל מספר פותח את הדוח של אותו מוצר."
@@ -9121,10 +9098,6 @@ msgstr "כל מה שבסביבת העבודה הזאת נמחק עבור כל ח
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "כל מה ש-{left} עובר אל {kept}. אף אחד לא צריך לכתוב מחדש; שיחות פתוחות ממשיכות כפי שהן."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "הכול עובד"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "סיום בלי בדיקה"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "הסתיים"
 
@@ -11202,6 +11176,10 @@ msgstr "בבדיקה"
 msgid "Invite"
 msgstr "הזמנה"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "הזמנת עמית לצוות"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "הזמנת חברים וניהול צוותים"
@@ -11209,10 +11187,6 @@ msgstr "הזמנת חברים וניהול צוותים"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "הזמנת אנשים"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "הזמנה ל־{workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "הזמין/ה את {email} בתפקיד {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "הזמנות"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "ההזמנות שאתם שולחים ממתינות כאן עד שיתקבלו; הן פגות אחרי 7 ימים."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "אין עדיין דף סטטוס. צרו אחד קודם בסעיף ס�
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "ללא נושא"
 
@@ -17526,6 +17505,7 @@ msgstr "פורט"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "פרסום עדכון"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "דורג רע"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "דורג טוב"
 
@@ -18491,10 +18470,6 @@ msgstr "הסרת {drop}"
 msgid "Remove {email}"
 msgstr "הסרת {email}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "הסרת {first}…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "הסרת {first}…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "הסרת התווית {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "הסרת תוויות"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "הסרת {name}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "בדיקת הטקסט"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "ביטול הגישה"
 
@@ -19374,6 +19353,10 @@ msgstr "תפקיד"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "כתובות תפקיד כמו postmaster@ או noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "התפקיד של {name}"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "שביעות הרצון ירדה ל-{percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "מרוצים"
 
@@ -23112,10 +23096,6 @@ msgstr "התעודה של {0} פגה"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "השינוי גם מפצל דוחות קודמים לפי היום והאזור החדשים."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "השינוי נכנס לתוקף מיד."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "השינוי נדחה"
@@ -23397,10 +23377,6 @@ msgstr "ערוץ האימייל ששולח את אימיילי האישור וה
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "דומיין האימייל לא מאומת עבור סביבת עבודה זו"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "בהודעה כתוב: {me} הזמין אותך ל־{workspace} ב־Yuva בתפקיד {roleName}. כדי לאשר, התחבר עם כתובת הדואר הזו."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "המרווח חייב להיות בין {lo} ל-{hi} שניות."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "הודעת ההזמנה והלוח משתמשים בשפה הזו."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "קישור ההזמנה תקף ל-7 ימים."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "הם מקבלים הודעת דוא״ל עם קישור, ומתחילי�
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "הם מקבלים התראה. מי שמאשר קובע את המועד."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "הם מקבלים קישור כניסה בדואר; הוא בתוקף 7 ימים."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "סיבה לא ידועה"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "שולח לא ידוע"
 
@@ -27373,6 +27350,10 @@ msgstr "מה יכול להישבר?"
 msgid "What can the role do?"
 msgstr "מה התפקיד יכול לעשות?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "מה כל תפקיד יכול לעשות?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "מה השתנה"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "מה קרה"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "מה קורה לשיחות מעצמו כשהן מגיעות או ממתינות. הכללים רצים בסדר הזה, כל אחד לכל היותר פעם אחת לכל טריגר; מה שכלל משנה לא מפעיל אף פעם כלל אחר."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "מה שקורה לשיחות מעצמו כשהן מגיעות או ממתינות. הכללים פועלים בסדר הזה; בעלים ומנהלים משנים אותם."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "עם כניסה דו-שלבית, צור סיסמת אפליקציה ב-Zoho Accounts › Security › App passwords; אחרת הסיסמה שלך עובדת."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "משיכה"
 
@@ -28932,6 +28912,10 @@ msgstr "DKIM של Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva לא יודע מה הגרסה שלכם ב-App Store. הוסיפו קודם קישור תקין ל-App Store, או השאירו ריק."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "ב-Yuva יש שלושה תפקידים; לכל חבר יש אחד. בעלים ומנהלים משנים תפקידים."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

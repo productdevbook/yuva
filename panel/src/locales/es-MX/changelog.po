@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: es-MX\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# publicación} other {# publicaciones}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: falló la publicación programada"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# publicación} other {# publicaciones}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Crear borrador de envío"
 msgid "Create post"
 msgstr "Crear publicación"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Fecha"
@@ -148,6 +148,7 @@ msgstr "Borrador enviado. Un propietario o administrador puede publicarlo."
 msgid "Drafts"
 msgstr "Borradores"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Ninguna publicación coincide."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Aún no se ha avisado nada"
+msgid "No updates in this tab"
+msgstr "No hay novedades en esta pestaña"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "De una a tres etiquetas."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Abrir las listas"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Abrir página"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Enviar a través de"
 msgid "Settings"
 msgstr "Configuración"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Mostrar más"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "mostradas como nuevas"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Se muestra en el chat web y en las apps"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "La clave de API que la programó fue revocada."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Puede que el miembro que la programó ya no pueda publicar."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Aquí aparecen las novedades que publicas."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "Ver la página pública"
 msgid "Web chat and apps"
 msgstr "Chat web y apps"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Las novedades de tus productos; aparecen en tu página de novedades y en la ventana del chat."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "¿Qué hay de nuevo?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Escribe qué cambió. Los clientes lo ven en la página, en el widget y en las apps."

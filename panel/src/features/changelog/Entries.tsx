@@ -3,7 +3,8 @@ import { TriangleAlertIcon } from "lucide-react"
 import { useRef } from "react"
 
 import { ListError } from "@/components/ListError"
-import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import { ListEmpty, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
+import { ListColumnsButton, ListPager, useHiddenColumns, usePager } from "@/components/ListControls"
 import { LinkButton } from "@/components/LinkButton"
 import { Button } from "@/components/ui/button"
 import { EntryBulk } from "@/features/changelog/EntryBulk"
@@ -52,11 +53,18 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
     .filter((e) => !needle || e.translations.some((x) => x.title.toLowerCase().includes(needle)))
     .toSorted((a, b) => when(b).localeCompare(when(a)))
   const to = (e: ChangelogEntrySummary) => at(`/updates/${e.changelog_id}/entries/${e.id}`, { locale: main(e) })
+  const scope = `${one}|${state}|${label}|${locale}|${needle}`
+  const [hidden, setHidden] = useHiddenColumns("updates", ["mail"])
+  const pager = usePager(rows, {
+    more: !!one && single.hasNextPage,
+    loadMore: () => void single.fetchNextPage(),
+    scope,
+  })
   const list = useRows({
     title: t`Updates`,
-    rows,
+    rows: pager.rows,
     to,
-    scope: `${one}|${state}|${label}|${locale}|${needle}`,
+    scope: `${scope}|${pager.page}`,
     selectable: () => true,
   })
   const run = useBulkRun((id) => {
@@ -69,7 +77,7 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
     actions: [{ id: "updates-search", label: search, run: () => input.current?.focus() }],
   })
   const locales = [...new Set(changelogs.flatMap((c) => c.locales))]
-  const narrowed = !!(needle || state || label || locale)
+  const narrowed = !!(needle || label || locale)
   const blank = !loading && !error && items.length === 0 && !narrowed
   const failed = items.find((e) => e.schedule_failed)
   const counts = changelogs.reduce(
@@ -103,7 +111,6 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
       : []),
   ]
   const clear = () => set({ q: "", state: "", label: "", locale: "" })
-  const more = one && single.hasNextPage
   return (
     <>
       {failed?.schedule_failed && (
@@ -147,6 +154,14 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
             <ListTools>
               <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
               <ListFilter fields={fields} />
+              <ListColumnsButton
+                columns={[
+                  { key: "date", label: t`Date` },
+                  { key: "mail", label: t`E-mail` },
+                ]}
+                hidden={hidden}
+                onChange={setHidden}
+              />
             </ListTools>
             <FilterChips fields={fields} onClear={clear} />
           </>
@@ -159,8 +174,8 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
           <ListTable label={t`Updates`} columns={[]} rows={[]} rowKey={String} loading />
         ) : blank ? (
           <ListEmpty
-            title={<Trans>Nothing told yet</Trans>}
-            text={<Trans>Write what changed. Customers see it on the page, in the widget and in the apps.</Trans>}
+            title={<Trans>No updates in this tab</Trans>}
+            text={<Trans>The news you publish is listed here.</Trans>}
             action={create}
           />
         ) : rows.length === 0 ? (
@@ -177,6 +192,7 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
             list={list}
             changelogs={changelogs}
             mailed={mailed}
+            hidden={hidden}
             bulk={
               <EntryBulk
                 rows={rows}
@@ -188,21 +204,7 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
           />
         )}
         {rows.length > 0 && (
-          <ListFoot
-            range={<Plural value={rows.length} one="# post" other="# posts" />}
-            page={
-              more && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={single.isFetchingNextPage}
-                  onClick={() => void single.fetchNextPage()}
-                >
-                  <Trans>Show more</Trans>
-                </Button>
-              )
-            }
-          />
+          <ListPager pager={pager} count={(n) => <Plural value={n} one="# post" other="# posts" />} />
         )}
       </ListFrame>
       {!blank && <UpdatesStats changelogs={changelogs} mailed={mailed} />}

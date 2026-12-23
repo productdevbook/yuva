@@ -22,12 +22,12 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useCannedReplies, useInboxes } from "@/lib/workspace"
-import { FailingCard, failing, RunFigures } from "@/features/settings/rules/RunFigures"
+import { FailingCard, failing, RunLine } from "@/features/settings/rules/RunFigures"
 
 const LIST = "/settings/automation"
 
 export function RulesPage() {
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
   const { navigate } = useRouter()
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()
@@ -71,12 +71,11 @@ export function RulesPage() {
   return (
     <SettingsPage
       part="automation"
-      meta={rules.data && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(count)}</Badge>}
       wide
       intro={
         <Trans>
-          What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once
-          per trigger; what a rule changes never starts another rule.
+          What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins
+          change them.
         </Trans>
       }
       actions={add}
@@ -141,7 +140,6 @@ export function RulesPage() {
                   <SearchRows items={rows} text={(r) => r.name} label={t`Search rules`}>
                     {(shown) =>
                       shown.map((r) => {
-                        const n = rows.indexOf(r)
                         const { name } = r
                         const stuck = !!authority.problem(r, replies)
                         return (
@@ -154,25 +152,19 @@ export function RulesPage() {
                             disabled={order.isPending}
                           >
                             {(handle) => (
-                              <div className="flex min-h-[52px] items-center gap-2 pe-2 ps-4">
-                                {handle}
-                                <span className="w-5 shrink-0 text-end text-[13px] text-muted-foreground tabular-nums">
-                                  {n + 1}
-                                </span>
-                                <Link
-                                  to={`${LIST}/${r.id}`}
-                                  className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2"
-                                >
+                              <div className="flex min-h-[52px] items-start gap-2 py-2 pe-2 ps-4">
+                                <span className="flex min-h-10 items-center">{handle}</span>
+                                <Link to={`${LIST}/${r.id}`} className="flex min-w-0 flex-1 items-start gap-3 py-2">
                                   <span className="flex min-w-0 flex-1 flex-col">
                                     <span
-                                      className={cn("truncate font-medium", !r.enabled && "text-muted-foreground")}
+                                      className={cn("truncate font-semibold", !r.enabled && "text-muted-foreground")}
                                       dir="auto"
                                     >
                                       {name}
                                     </span>
-                                    <span className="truncate text-[13px] text-muted-foreground">{summary(r)}</span>
+                                    <span className="mt-1 text-[13px] leading-[18px]">{summary(r)}</span>
+                                    <RunLine rule={r} />
                                   </span>
-                                  <RunFigures rule={r} />
                                   {stuck && (
                                     <Badge variant="outline" className="border-warn/40 text-warn">
                                       <TriangleAlertIcon />
@@ -181,6 +173,7 @@ export function RulesPage() {
                                   )}
                                 </Link>
                                 <Switch
+                                  className="mt-2.5"
                                   aria-label={t`On: ${name}`}
                                   checked={r.enabled}
                                   disabled={toggle.isPending}
@@ -212,13 +205,6 @@ export function RulesPage() {
                   </div>
                 ) : null}
               </SettingCard>
-              {rows.length > 1 && (
-                <p className="text-[13px] text-ink-quiet">
-                  <Trans>
-                    Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100.
-                  </Trans>
-                </p>
-              )}
             </CardStack>
           )
         }}

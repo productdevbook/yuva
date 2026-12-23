@@ -27,10 +27,6 @@ msgstr "{0, plural, one {הצבעה #} other {# הצבעות}}"
 msgid "{0} linked"
 msgstr "{0} מקושרים"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {רעיון #} other {# רעיונות}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} משובים מקושרים"
@@ -58,6 +54,10 @@ msgstr "הוספת ערוץ צ׳אט אינטרנט"
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "הוספת רעיון"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "הכול"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "מוחק את הלוח עם הרעיונות, ההצבעות, התגוב
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "תיאור"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "גררו כרטיס לשלב אחר; ההתקדמות של משוב מקושר זזה איתו."
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "אין רעיון תואם."
 msgid "No ideas yet"
 msgstr "עדיין אין רעיונות"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "אין משוב מקושר"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "עדיין אף אחד לא הצביע."
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "אין למוצר הזה."
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "ברגע שתאשרו קורא, ההצעות הבאות שלו יופי�
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "פתיחה"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "פתיחת הלוח"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "בחרו רעיון מהלוח הזה"
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "בחרו את הרעיון שנשאר. הצבעות, משוב מקושר ותגובות עוברים אליו."
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "הרעיון מוסתר ונעול, והקוראים שלו רואים �
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "הרעיון שאליו מוזג"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "הרעיונות שהלקוחות מצביעים עליהם, והסדר שלהם. הם מוצגים בדף מפת הדרכים הציבורי שלכם."
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

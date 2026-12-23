@@ -27,10 +27,6 @@ msgstr "{0, plural, one {# ଭୋଟ୍} other {# ଭୋଟ୍}}"
 msgid "{0} linked"
 msgstr "{0} ଲିଙ୍କ୍ ହେଲା"
 
-#: src/features/roadmap/BoardPage.tsx
-msgid "{ideas, plural, one {# idea} other {# ideas}}"
-msgstr "{ideas, plural, one {# ଧାରଣା} other {# ଧାରଣା}}"
-
 #: src/features/roadmap/IdeaCard.tsx
 msgid "{linked} linked feedback"
 msgstr "{linked} ଲିଙ୍କ୍ ହୋଇଥିବା ମତାମତ"
@@ -58,6 +54,10 @@ msgstr "ୱେବ୍ ଚାଟ୍ ଚ୍ୟାନେଲ୍ ଯୋଗ କରନ�
 #: src/features/roadmap/NewIdea.tsx
 msgid "Add idea"
 msgstr "ଧାରଣା ଯୋଡ଼ନ୍ତୁ"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "All"
+msgstr "ସବୁ"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "All feedback"
@@ -112,10 +112,6 @@ msgstr "ବୋର୍ଡକୁ ତାହାର ଧାରଣା, ଭୋଟ୍, ଉ
 #: src/features/roadmap/NewIdea.tsx
 msgid "Description"
 msgstr "ବିବରଣୀ"
-
-#: src/features/roadmap/Columns.tsx
-msgid "Drag a card to another stage; the progress of linked feedback moves with it."
-msgstr "ଏକ କାର୍ଡକୁ ଅନ୍ୟ ପର୍ଯ୍ୟାୟକୁ ଟାଣନ୍ତୁ; ଲିଙ୍କ୍ ହୋଇଥିବା ମତାମତର ପ୍ରଗତି ତାହା ସହ ଘୁଞ୍ଚେ।"
 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
@@ -266,13 +262,13 @@ msgstr "କୌଣସି ଧାରଣା ମେଳ ଖାଉନାହିଁ।"
 msgid "No ideas yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଧାରଣା ନାହିଁ"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "No linked feedback"
-msgstr "ଲିଙ୍କ୍ ହୋଇଥିବା ମତାମତ ନାହିଁ"
-
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କେହି ଭୋଟ୍ ଦେଇନାହାନ୍ତି।"
+
+#: src/features/roadmap/Columns.tsx
+msgid "None for this product."
+msgstr "ଏହି ପ୍ରଡକ୍ଟ ପାଇଁ କିଛି ନାହିଁ।"
 
 #: src/features/roadmap/BoardSettings.tsx
 msgid "Off"
@@ -285,10 +281,6 @@ msgstr "ଆପଣ ଜଣେ ପାଠକଙ୍କୁ ଅନୁମୋଦନ କ�
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "ଖୋଲା"
-
-#: src/features/roadmap/BoardPage.tsx
-msgid "Open board"
-msgstr "ବୋର୍ଡ ଖୋଲନ୍ତୁ"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -306,6 +298,7 @@ msgstr "ଏହି ବୋର୍ଡର ଏକ ଧାରଣା ବାଛନ୍ତ�
 msgid "Pick the idea that stays. Votes, linked feedback and comments move to it."
 msgstr "ରହିବାକୁ ଥିବା ଧାରଣା ବାଛନ୍ତୁ। ଭୋଟ୍, ଲିଙ୍କ୍ ହୋଇଥିବା ମତାମତ ଓ ମନ୍ତବ୍ୟ ଏଥିକୁ ଯାଏ।"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/IdeaAside.tsx
 #: src/features/roadmap/NewIdea.tsx
 msgid "Product"
@@ -385,6 +378,10 @@ msgstr "ଧାରଣା ଲୁଚେ ଓ ଲକ୍ ହୁଏ, ଏବଂ ଏହ�
 #: src/features/roadmap/IdeaPage.tsx
 msgid "the idea it was merged into"
 msgstr "ଯେଉଁ ଧାରଣାରେ ମିଶିଲା"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "The ideas customers vote for, and their order. They show on your public roadmap page."
+msgstr "ଗ୍ରାହକମାନେ ଭୋଟ ଦେଉଥିବା ଧାରଣା ଓ ସେଗୁଡ଼ିକର କ୍ରମ। ଏଗୁଡ଼ିକ ଆପଣଙ୍କ ସାର୍ବଜନୀନ ରୋଡମ୍ୟାପ ପୃଷ୍ଠାରେ ଦେଖାଯାଏ।"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "The progress of the linked feedback does not change. Linked feedback: {linked}"

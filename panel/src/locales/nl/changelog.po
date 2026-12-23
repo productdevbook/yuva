@@ -7,15 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: nl\n"
 
-#. placeholder {0}: rows.length
-#: src/features/changelog/Entries.tsx
-msgid "{0, plural, one {# post} other {# posts}}"
-msgstr "{0, plural, one {# bericht} other {# berichten}}"
-
 #. placeholder {0}: titleOf(failed)
 #: src/features/changelog/Entries.tsx
 msgid "{0}: publishing on schedule failed"
 msgstr "{0}: geplande publicatie mislukt"
+
+#: src/features/changelog/Entries.tsx
+msgid "{n, plural, one {# post} other {# posts}}"
+msgstr "{n, plural, one {# bericht} other {# berichten}}"
 
 #: src/features/changelog/EntryNotices.tsx
 msgid "A member who may publish changes it."
@@ -91,6 +90,7 @@ msgstr "Concept van een mailing aanmaken"
 msgid "Create post"
 msgstr "Bericht aanmaken"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
 msgstr "Datum"
@@ -148,6 +148,7 @@ msgstr "Concept ingediend. Een eigenaar of beheerder kan het publiceren."
 msgid "Drafts"
 msgstr "Concepten"
 
+#: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "E-mail"
@@ -250,8 +251,8 @@ msgid "No post matches."
 msgstr "Geen bericht komt overeen."
 
 #: src/features/changelog/Entries.tsx
-msgid "Nothing told yet"
-msgstr "Nog niets verteld"
+msgid "No updates in this tab"
+msgstr "Geen updates op dit tabblad"
 
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
@@ -260,10 +261,6 @@ msgstr "Eén tot drie labels."
 #: src/features/changelog/useSubscribeList.tsx
 msgid "Open Lists"
 msgstr "Lijsten openen"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Open page"
-msgstr "Pagina openen"
 
 #: src/features/changelog/UpdatesStats.tsx
 msgid "page views"
@@ -382,17 +379,9 @@ msgstr "Versturen via"
 msgid "Settings"
 msgstr "Instellingen"
 
-#: src/features/changelog/Entries.tsx
-msgid "Show more"
-msgstr "Meer tonen"
-
 #: src/features/changelog/EntryDetails.tsx
 msgid "shown as new"
 msgstr "als nieuw getoond"
-
-#: src/features/changelog/UpdatesPage.tsx
-msgid "Shown in web chat and the apps"
-msgstr "Getoond in de webchat en de apps"
 
 #: src/features/changelog/NewEntry.tsx
 msgid "Start with a title. You write the text next."
@@ -438,6 +427,10 @@ msgstr "De API-sleutel die het heeft ingepland, is ingetrokken."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Het lid dat het heeft ingepland, mag misschien niet meer publiceren."
+
+#: src/features/changelog/Entries.tsx
+msgid "The news you publish is listed here."
+msgstr "Het nieuws dat je publiceert, staat hier."
 
 #: src/features/changelog/useSubscribeList.tsx
 msgid "The public pages hide the link: this list’s sign-up page is not available now."
@@ -512,10 +505,10 @@ msgstr "De openbare pagina bekijken"
 msgid "Web chat and apps"
 msgstr "Webchat en apps"
 
+#: src/features/changelog/UpdatesPage.tsx
+msgid "What is new in your products; it shows on your changelog page and in the chat window."
+msgstr "Wat er nieuw is in je producten; het staat op je changelogpagina en in het chatvenster."
+
 #: src/features/changelog/EntryPage.tsx
 msgid "What is new?"
 msgstr "Wat is er nieuw?"
-
-#: src/features/changelog/Entries.tsx
-msgid "Write what changed. Customers see it on the page, in the widget and in the apps."
-msgstr "Schrijf wat er is veranderd. Klanten zien het op de pagina, in de widget en in de apps."

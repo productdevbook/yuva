@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {Niciun canal nu poate trimite încă de aici} one {Poate fi folosit în # canal} few {Poate fi folosit în # canale} other {Poate fi folosit în # de canale}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {Niciun abonat încă} one {# abonat} few {# abonați} other {# de abonați}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {# idee} few {# idei} other {# de idei}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, one {# inbox} few {# inboxuri} other {# de inboxuri}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} zile"
 msgid "{deleted} deleted"
 msgstr "{deleted} șterse"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {Notificările push merg către # dispozitiv.} few {Notificările push merg către # dispozitive.} other {Notificările push merg către # de dispozitive.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {Conectat pe # dispozitiv.} few {Conectat pe # dispozitive.} other {Conectat pe # de dispozitive.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {# ciornă} few {# ciorne} other {# de ciorne}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} deja în Yuva"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {# invitație a expirat} few {# invitații au expirat} other {# de invitații au expirat}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel} se șterge. Acțiunea nu poate fi anulată."
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# abonare la o listă.} few {# abonări la liste.} other {# de abonări la liste.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {# eveniment vine și prin e-mail.} few {# evenimente vin și prin e-mail.} other {# de evenimente vin și prin e-mail.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "Documentația {name}"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name} nu primește încă e-mailuri"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name} are {total, plural, one {# membru} few {# membri} other {# de membri}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {niciuna cu o conversație deschisă} one {# cu o c
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# conversație așteaptă răspuns} other {Conversații care așteaptă răspuns: #}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {# invitație așteaptă} few {# invitații așteaptă} other {# de invitații așteaptă}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {# persoană așteaptă un răspuns} few {# persoane așteaptă un răspuns} other {# de persoane așteaptă un răspuns}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0> este conectat. Când nimeni nu alege o țintă, issue-uril
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>Boții pot trimite</0> este activat, deci un asistent cu permisiunea de a scrie mesaje trimite singur răspunsurile, cu excepția cazului în care a fost conectat doar pentru ciorne."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>Totul funcționează.</0> Niciun incident în desfășurare."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "O intrare din Noutăți a fost retrasă"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "Un număr întreg de la 1 la 10.000.000"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "Linkul unei invitații retrase nu mai funcționează."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "Un spațiu de lucru are cel mult {MAX_TAGS} de etichete. Șterge una pe care nu o mai folosești."
@@ -3280,6 +3260,10 @@ msgstr "Adaugă abonat"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "Adaugă etichetă"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "Adaugă echipă"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "La un incident se pot lega cel mult 5.000 de conversații. Dezleagă mai
 msgid "An incident was resolved or maintenance completed"
 msgstr "Un incident a fost rezolvat sau o mentenanță s-a încheiat"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "O invitație așteaptă aici până e acceptată; apoi persoana apare la Membri."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Un issue deschis din Yuva arată astfel în tracker; ultima linie trimite înapoi la conversație"
@@ -4382,6 +4362,7 @@ msgstr "Canal API"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "Cheie API"
@@ -5024,6 +5005,7 @@ msgstr "Răspuns automat"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automat"
@@ -5106,6 +5088,10 @@ msgstr "Înapoi la listă"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "Înapoi la echipă"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "Închide fereastra"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Închis"
@@ -8351,10 +8336,6 @@ msgstr "Trage un filtru de mâner sau folosește meniul; comutatorul îl porneș
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "Trage un rând de mâner sau folosește meniul; o politică oprită este sărită. Cel mult 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "Trage un rând de mâner sau folosește meniul; comutatorul pornește sau oprește imediat o regulă. Cel mult 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "Trage un rând de mâner sau folosește meniul. Când mai multe se potrivesc unei pagini, apare primul al cărui timp a trecut."
@@ -8416,6 +8397,7 @@ msgstr "Dubluri"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "E-mail"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "Adresă de e-mail"
 
@@ -8993,10 +8974,6 @@ msgstr "Fiecare căsuță este deschisă pentru cel puțin o echipă"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Toate limbile. Adaugă una pentru a păstra doar contactele care o folosesc; turca păstrează și turca (Türkiye)."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "Fiecare membru are unul din trei roluri. Proprietarii și administratorii schimbă rolurile; doar un proprietar numește un proprietar."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Fiecare număr deschide raportul acelui produs."
@@ -9121,10 +9098,6 @@ msgstr "Tot ce este în acest spațiu de lucru este șters pentru fiecare membru
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "Tot ce ține de {left} trece la {kept}. Nimeni nu trebuie să scrie din nou; conversațiile deschise continuă așa cum sunt."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "Totul funcționează"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "Finalizează fără verificare"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "Finalizat"
 
@@ -11202,6 +11176,10 @@ msgstr "În investigare"
 msgid "Invite"
 msgstr "Invită"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "Invită un coleg"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "Invitarea membrilor și gestionarea echipelor"
@@ -11209,10 +11187,6 @@ msgstr "Invitarea membrilor și gestionarea echipelor"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Invită persoane"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "Invitați în {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "A invitat {email} ca {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Invitații"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "Invitațiile trimise așteaptă aici până sunt acceptate; expiră după 7 zile."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "Nu există încă nicio pagină de stare. Creează mai întâi una la St
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Fără subiect"
 
@@ -17526,6 +17505,7 @@ msgstr "Port"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "Publică o actualizare"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "Evaluat ca slab"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "Evaluat ca bun"
 
@@ -18491,10 +18470,6 @@ msgstr "elimină {drop}"
 msgid "Remove {email}"
 msgstr "Elimină {email}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "Elimină {first}…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "Elimină {first}…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "Elimină eticheta {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Elimină etichete"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "Elimină pe {name}"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "Verifică textul"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "Revocă"
 
@@ -19374,6 +19353,10 @@ msgstr "Rol"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "Adrese de rol precum postmaster@ sau noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "Rol pentru {name}"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "Satisfacția a scăzut la {percent}"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "Mulțumiți"
 
@@ -23112,10 +23096,6 @@ msgstr "Certificatul {0} a expirat"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "Schimbarea împarte și rapoartele din trecut după noua zi și noul fus orar."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "Modificarea are efect imediat."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "Modificarea a fost refuzată"
@@ -23397,10 +23377,6 @@ msgstr "Canalul de e-mail care trimite mesajele de confirmare și de bun venit. 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "domeniul e-mailului nu este verificat pentru acest spațiu de lucru"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "E-mailul spune: {me} v-a invitat în {workspace} pe Yuva ca {roleName}. Conectați-vă cu această adresă de e-mail pentru a accepta."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "Intervalul trebuie să fie de la {lo} la {hi} secunde."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "E-mailul de invitație și panoul folosesc această limbă."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "Linkul de invitație este valabil 7 zile."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "Primesc un e-mail cu un link și primesc notificări doar după ce dau c
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Primesc o notificare. Cine îl aprobă îl programează."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "Primesc prin e-mail un link de conectare; e valabil 7 zile."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "motiv necunoscut"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "Expeditor necunoscut"
 
@@ -27373,6 +27350,10 @@ msgstr "Ce se poate strica?"
 msgid "What can the role do?"
 msgstr "Ce poate face rolul?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "Ce pot face rolurile?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "Ce s-a schimbat"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "Ce s-a întâmplat"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Ce se întâmplă singur cu conversațiile când sosesc sau așteaptă. Regulile rulează în această ordine, fiecare cel mult o dată pe declanșator; ce schimbă o regulă nu pornește niciodată altă regulă."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "Ce se întâmplă singur cu conversațiile când sosesc sau așteaptă. Regulile rulează în această ordine; proprietarii și administratorii le modifică."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "Cu autentificare în doi pași, creează o parolă de aplicație în Zoho Accounts › Security › App passwords; altfel parola ta funcționează."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "Retrage"
 
@@ -28932,6 +28912,10 @@ msgstr "DKIM Yuva"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva nu știe versiunea ta din App Store. Adaugă mai întâi un link App Store funcțional sau lasă câmpul gol."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva are trei roluri; fiecare membru are unul. Proprietarii și administratorii schimbă rolurile."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

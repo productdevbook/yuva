@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {아직 이 주소로 발송할 수 있는 채널이 없습니다} other {채널 #개에서 사용 가능}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {아직 구독자가 없습니다} other {구독자 #명}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, other {아이디어 #개}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {받은편지함 #개}}"
 
@@ -850,10 +850,6 @@ msgstr "{days}일"
 msgid "{deleted} deleted"
 msgstr "{deleted}개 삭제됨"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, other {푸시가 기기 #대로 전송됩니다.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, other {기기 #대에 로그인되어 있습니다.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, other {초안 #개}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "이미 Yuva에 있음 {existing}"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, other {초대 #개 만료됨}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "{leftLabel}을(를) 삭제합니다. 이 작업은 되돌릴 수 없습�
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, other {리스트 구독 #개.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, other {이벤트 #개도 이메일로 전달됩니다.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "{name} 문서"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "{name}은(는) 아직 메일을 받지 못합니다"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "{name}의 멤버는 {total, plural, other {#명}}입니다"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {열린 대화가 있는 사람 없음} other {열�
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {답장을 기다리는 대화 #건} other {답장을 기다리는 대화 #건}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, other {대기 중인 초대 #개}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, other {#명이 답장을 기다리고 있습니다}}"
@@ -1975,6 +1955,10 @@ msgstr "<0>{name}</0>이(가) 연결되었습니다. 아무도 대상을 고르�
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "<0>봇 발송 허용</0>이 켜져 있으면 메시지 작성이 허용된 어시스턴트는 초안 전용으로 연결되지 않은 한 직접 답장을 보냅니다."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>모두 정상입니다.</0> 진행 중인 장애가 없습니다."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "'새 소식' 항목의 게시가 취소되었습니다"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "1에서 10,000,000 사이의 정수"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "철회한 초대의 링크는 더 이상 작동하지 않습니다."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "워크스페이스에는 태그가 최대 {MAX_TAGS}개까지 있습니다. 더 이상 쓰지 않는 태그를 삭제하세요."
@@ -3280,6 +3260,10 @@ msgstr "구독자 추가"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "태그 추가"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "팀 추가"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "인시던트 하나에는 대화를 최대 5,000개까지 연결할 수 
 msgid "An incident was resolved or maintenance completed"
 msgstr "인시던트가 해결되었거나 점검이 완료되었습니다"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "초대는 수락될 때까지 여기에 있으며, 수락되면 멤버에 표시됩니다."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Yuva에서 만든 이슈는 트래커에 이렇게 표시되며, 마지막 줄이 대화로 연결됩니다"
@@ -4382,6 +4362,7 @@ msgstr "API 채널"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "API 키"
@@ -5024,6 +5005,7 @@ msgstr "자동 응답"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "자동"
@@ -5106,6 +5088,10 @@ msgstr "리스트로 돌아가기"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "팀으로 돌아가기"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "창 닫기"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "종료됨"
@@ -8351,10 +8336,6 @@ msgstr "핸들로 필터를 끌어 놓거나 메뉴를 사용하세요. 스위�
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "핸들로 행을 끌어 놓거나 메뉴를 사용하세요. 꺼진 정책은 건너뜁니다. 최대 100개입니다."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "핸들로 행을 끌어 놓거나 메뉴를 사용하세요. 스위치로 규칙을 즉시 켜고 끌 수 있습니다. 최대 100개입니다."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "핸들로 행을 끌어 놓거나 메뉴를 사용하세요. 한 페이지에 여러 메시지가 해당하면 시간이 지난 첫 번째 메시지가 표시됩니다."
@@ -8416,6 +8397,7 @@ msgstr "중복"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "이메일"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "이메일 주소"
 
@@ -8993,10 +8974,6 @@ msgstr "모든 받은 편지함이 최소 한 팀에 공개되어 있습니다"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "모든 언어. 언어를 추가하면 해당 언어를 쓰는 연락처만 남깁니다. 터키어는 터키어(튀르키예)도 포함합니다."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "각 멤버는 세 가지 역할 중 하나를 가집니다. 역할은 소유자와 관리자가 변경하며, 소유자 지정은 소유자만 할 수 있습니다."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "모든 숫자를 누르면 해당 제품의 보고서가 열립니다."
@@ -9121,10 +9098,6 @@ msgstr "이 워크스페이스의 모든 것이 모든 멤버에게서 삭제되
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "{left}의 모든 항목이 {kept}(으)로 이동합니다. 다시 작성할 필요가 없으며 열린 대화는 그대로 이어집니다."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "모두 정상 작동 중"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "확인 없이 마치기"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "완료됨"
 
@@ -11202,6 +11176,10 @@ msgstr "조사 중"
 msgid "Invite"
 msgstr "초대"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "팀원 초대"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "멤버 초대와 팀 관리"
@@ -11209,10 +11187,6 @@ msgstr "멤버 초대와 팀 관리"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "사람 초대"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "{workspace}에 초대"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "{email} 님을 {role}(으)로 초대했습니다"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "초대"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "보낸 초대는 수락될 때까지 여기에 있으며, 7일 후 만료됩니다."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "아직 상태 페이지가 없습니다. 먼저 상태에서 만드세�
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "제목 없음"
 
@@ -17526,6 +17505,7 @@ msgstr "포트"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "업데이트 게시"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "나쁨 평가"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "좋음 평가"
 
@@ -18491,10 +18470,6 @@ msgstr "{drop} 제거"
 msgid "Remove {email}"
 msgstr "{email} 제거"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "{first} 제거…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "{first} 제거…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "라벨 {labelName} 제거"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "레이블 제거"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "{name} 삭제"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "텍스트 검토"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "폐기"
 
@@ -19374,6 +19353,10 @@ msgstr "역할"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "postmaster@, noreply@ 같은 역할 주소"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "{name}의 역할"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "만족도가 {percent}(으)로 떨어졌습니다"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "만족"
 
@@ -23112,10 +23096,6 @@ msgstr "{0}의 인증서가 만료되었습니다"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "변경하면 과거 보고서도 새 날짜와 시간대로 나뉩니다."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "변경 사항은 즉시 적용됩니다."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "변경이 거부되었습니다"
@@ -23397,10 +23377,6 @@ msgstr "확인 메일과 환영 메일을 보내는 이메일 채널입니다. S
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "이메일 도메인이 이 워크스페이스에서 인증되지 않았습니다"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "이메일 내용: {me} 님이 Yuva의 {workspace}에 {roleName}(으)로 초대했습니다. 수락하려면 이 이메일 주소로 로그인하세요."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "간격은 {lo}초에서 {hi}초여야 합니다."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "초대 이메일과 패널에 이 언어가 사용됩니다."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "초대 링크는 7일 동안 유효합니다."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "링크가 담긴 메일을 받으며, 링크를 클릭한 후에야 알�
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "알림이 갑니다. 승인하는 사람이 예약합니다."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "이메일로 로그인 링크를 받으며, 7일 동안 유효합니다."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "알 수 없는 이유"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "알 수 없는 보낸 사람"
 
@@ -27373,6 +27350,10 @@ msgstr "무엇이 고장 날 수 있나요?"
 msgid "What can the role do?"
 msgstr "이 역할은 무엇을 할 수 있나요?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "역할별로 무엇을 할 수 있나요?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "변경된 내용"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "일어난 일"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "대화가 들어오거나 대기할 때 자동으로 일어나는 일입니다. 규칙은 이 순서대로, 트리거마다 최대 한 번 실행되며 한 규칙이 바꾼 내용이 다른 규칙을 시작하지 않습니다."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "대화가 들어오거나 대기할 때 자동으로 일어나는 일입니다. 규칙은 이 순서대로 실행되며, 소유자와 관리자가 변경합니다."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "2단계 로그인에서는 Zoho Accounts › 보안 › 앱 비밀번호에서 앱 비밀번호를 만드세요. 그렇지 않으면 내 비밀번호를 쓸 수 있습니다."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "철회"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "Yuva가 App Store에 있는 버전을 모릅니다. 먼저 작동하는 App Store 링크를 추가하거나 비워 두세요."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "Yuva에는 세 가지 역할이 있으며, 모든 멤버는 하나의 역할을 가집니다. 역할은 소유자와 관리자가 변경합니다."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

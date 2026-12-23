@@ -74,7 +74,9 @@ msgid "{0, plural, =0 {No channel can send from it yet} one {Usable in # channel
 msgstr "{0, plural, =0 {Egyetlen csatorna sem küldhet vele még} one {# csatornában használható} other {# csatornában használható}}"
 
 #. placeholder {0}: newsletter.counts.subscribed
+#. placeholder {0}: page.email_subscribers.counts.subscribed
 #: src/features/product/ProductParts.tsx
+#: src/features/status/StatusPage.tsx
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {Még nincs feliratkozó} one {# feliratkozó} other {# feliratkozó}}"
 
@@ -194,9 +196,7 @@ msgid "{0, plural, one {# idea} other {# ideas}}"
 msgstr "{0, plural, one {# ötlet} other {# ötlet}}"
 
 #. placeholder {0}: team.inbox_ids.length
-#. placeholder {0}: x.inbox_ids.length
 #: src/features/settings/team/TeamPage.tsx
-#: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# inbox} other {# inboxes}}"
 msgstr "{0, plural, other {# postafiók}}"
 
@@ -850,10 +850,6 @@ msgstr "{days} nap"
 msgid "{deleted} deleted"
 msgstr "{deleted} törölve"
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devices.}}"
-msgstr "{devices, plural, one {A push # eszközre megy.} other {A push # eszközre megy.}}"
-
 #: src/features/settings/you/ProfilePage.tsx
 msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
 msgstr "{devices, plural, one {Bejelentkezve # eszközön.} other {Bejelentkezve # eszközön.}}"
@@ -898,10 +894,6 @@ msgstr "{drafts, plural, one {# piszkozat} other {# piszkozat}}"
 #: src/features/migrations/ReviewStep.tsx
 msgid "{existing} already in Yuva"
 msgstr "{existing} már a Yuvában"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{expired, plural, one {# invite expired} other {# invites expired}}"
-msgstr "{expired, plural, one {# meghívó lejárt} other {# meghívó lejárt}}"
 
 #: src/features/settings/rules/RunFigures.tsx
 msgid "{failed, plural, one {“{name}” failed # time} other {“{name}” failed # times}}"
@@ -1059,10 +1051,6 @@ msgstr "A(z) {leftLabel} törlődik. Ez nem vonható vissza."
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{lists, plural, one {# list subscription.} other {# list subscriptions.}}"
 msgstr "{lists, plural, one {# listafeliratkozás.} other {# listafeliratkozás.}}"
-
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
-msgstr "{mailed, plural, one {# esemény e-mailben is érkezik.} other {# esemény e-mailben is érkezik.}}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1320,10 +1308,6 @@ msgstr "{name} dokumentáció"
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} does not receive mail yet"
 msgstr "A(z) {name} még nem fogad levelet"
-
-#: src/features/settings/team/MembersPage.tsx
-msgid "{name} has {total, plural, one {# member} other {# members}}"
-msgstr "A(z) {name} tagjainak száma: {total, plural, one {#} other {#}}"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "{name} is <0>team mail</0>: a shared mailbox kept out of support views and stats; automatic messages go out in {language}."
@@ -1825,10 +1809,6 @@ msgstr "{waiting, plural, =0 {egy sincs nyitott beszélgetéssel} one {# nyitott
 msgid "{waiting, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}"
 msgstr "{waiting, plural, one {# beszélgetés vár válaszra} other {# beszélgetés vár válaszra}}"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "{waiting, plural, one {# invite is waiting} other {# invites are waiting}}"
-msgstr "{waiting, plural, one {# meghívó vár} other {# meghívó vár}}"
-
 #: src/features/overview/Todo.tsx
 msgid "{waiting, plural, one {# person is waiting for a reply} other {# people are waiting for a reply}}"
 msgstr "{waiting, plural, one {# ember vár válaszra} other {# ember vár válaszra}}"
@@ -1975,6 +1955,10 @@ msgstr "A(z) <0>{name}</0> csatlakoztatva van. Ha senki nem választ célt, az �
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "<0>Bots may send</0> is on, so an assistant allowed to write messages sends replies itself, unless it was connected as drafts only."
 msgstr "A <0>Botok küldhetnek</0> be van kapcsolva, így az üzenetírásra jogosult asszisztens maga küldi a válaszokat, hacsak nem csak piszkozatokhoz csatlakoztattad."
+
+#: src/features/status/Now.tsx
+msgid "<0>Everything works.</0> No incident is running."
+msgstr "<0>Minden működik.</0> Nincs folyamatban lévő incidens."
 
 #: src/features/settings/slack/SlackPreview.tsx
 msgid "<0>SLA breached:</0> first reply, 1h 12m late"
@@ -2814,10 +2798,6 @@ msgstr "Visszavontak egy bejegyzést az Újdonságokból"
 msgid "A whole number from 1 to 10,000,000"
 msgstr "Egész szám 1 és 10 000 000 között"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working."
-msgstr "A visszavont meghívó linkje nem működik többé."
-
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
 msgstr "Egy munkaterületen legfeljebb {MAX_TAGS} címke lehet. Töröljön egyet, amelyet már nem használ."
@@ -3280,6 +3260,10 @@ msgstr "Feliratkozó hozzáadása"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Add tag"
 msgstr "Címke hozzáadása"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "Add team"
+msgstr "Csapat hozzáadása"
 
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -4065,10 +4049,6 @@ msgstr "Egy incidenshez legfeljebb 5000 beszélgetés kapcsolható. Előbb szün
 msgid "An incident was resolved or maintenance completed"
 msgstr "Egy incidens megoldódott vagy egy karbantartás befejeződött"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "An invite waits here until it is accepted; then the person shows in Members."
-msgstr "A meghívó itt vár, amíg el nem fogadják; aztán a személy a Tagok között jelenik meg."
-
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "A Yuvából megnyitott hibajegy így néz ki a követőben; az utolsó sora visszalink a beszélgetésre"
@@ -4382,6 +4362,7 @@ msgstr "API-csatorna"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "API key"
 msgstr "API-kulcs"
@@ -5024,6 +5005,7 @@ msgstr "Automatikus válasz"
 
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automatikus"
@@ -5106,6 +5088,10 @@ msgstr "Vissza a listához"
 #: src/app/SsoDialog.tsx
 msgid "Back to the other workspace"
 msgstr "Back to the other workspace"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Back to the team"
+msgstr "Vissza a csapathoz"
 
 #: src/features/conversation/useActions.ts
 msgid "Back to To do"
@@ -6270,7 +6256,6 @@ msgstr "Ablak bezárása"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Lezárva"
@@ -8351,10 +8336,6 @@ msgstr "Húzz egy szűrőt a fogantyújánál fogva, vagy használd a menüjét;
 msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
 msgstr "Húzz egy sort a fogantyújánál fogva, vagy használd a menüjét; a kikapcsolt szabályzatot kihagyjuk. Legfeljebb 100."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
-msgstr "Húzz egy sort a fogantyújánál fogva, vagy használd a menüjét; a kapcsoló azonnal be- vagy kikapcsolja a szabályt. Legfeljebb 100."
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
 msgstr "Húzz egy sort a fogantyújánál fogva, vagy használd a menüjét. Ha egy oldalhoz több is illik, az első jelenik meg, amelynek letelt az ideje."
@@ -8416,6 +8397,7 @@ msgstr "Duplikátumok"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
+#: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8427,7 +8409,6 @@ msgstr "E-mail"
 #: src/features/auth/EmailStep.tsx
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/settings/team/InvitesPage.tsx
 msgid "E-mail address"
 msgstr "E-mail-cím"
 
@@ -8993,10 +8974,6 @@ msgstr "Minden postafiók nyitott legalább egy csapat számára"
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Minden nyelv. Adj hozzá egyet, hogy csak az azt használó kontaktok maradjanak; a török a török (Törökország) nyelvet is megtartja."
 
-#: src/features/settings/team/RolesPage.tsx
-msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
-msgstr "Minden tagnak három szerepkör közül van egy. A szerepköröket a tulajdonosok és adminok módosítják; tulajdonost csak tulajdonos nevezhet ki."
-
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Minden szám megnyitja az adott termék jelentését."
@@ -9121,10 +9098,6 @@ msgstr "Ebben a munkaterületben minden törlődik minden tag számára, és a w
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
 msgstr "A(z) {left} minden eleme átkerül ide: {kept}. Senkinek nem kell újra írnia; a nyitott beszélgetések változatlanul folytatódnak."
-
-#: src/features/status/Now.tsx
-msgid "Everything works"
-msgstr "Minden működik"
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Example Ltd."
@@ -9490,6 +9463,7 @@ msgstr "Befejezés ellenőrzés nélkül"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportFigures.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Finished"
 msgstr "Befejezve"
 
@@ -11202,6 +11176,10 @@ msgstr "Kivizsgálás alatt"
 msgid "Invite"
 msgstr "Meghívás"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite a teammate"
+msgstr "Csapattárs meghívása"
+
 #: src/features/settings/team/RolesPage.tsx
 msgid "Invite members and manage teams"
 msgstr "Tagok meghívása és csapatok kezelése"
@@ -11209,10 +11187,6 @@ msgstr "Tagok meghívása és csapatok kezelése"
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Emberek meghívása"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Invite to {workspace}"
-msgstr "Meghívás ide: {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11230,6 +11204,10 @@ msgstr "Meghívta: {email}, szerepkör: {role}"
 #: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Meghívók"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invites you send wait here until they are accepted; they expire after 7 days."
+msgstr "Az elküldött meghívók itt várnak, amíg el nem fogadják őket; 7 nap után lejárnak."
 
 #: src/features/settings/products/Push.tsx
 msgid "iOS (APNs)"
@@ -14665,6 +14643,7 @@ msgstr "Még nincs állapotoldal. Előbb hozz létre egyet az Állapot részben.
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "No subject"
 msgstr "Nincs tárgy"
 
@@ -17526,6 +17505,7 @@ msgstr "Port"
 
 #: src/features/overview/Todo.tsx
 #: src/features/status/IncidentPage.tsx
+#: src/features/status/Now.tsx
 #: src/features/status/Waiting.tsx
 msgid "Post an update"
 msgstr "Frissítés közzététele"
@@ -18010,7 +17990,6 @@ msgid "Rated bad"
 msgstr "Rossznak értékelve"
 
 #: src/features/conversation/rating.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "Jónak értékelve"
 
@@ -18491,10 +18470,6 @@ msgstr "{drop} eltávolítása"
 msgid "Remove {email}"
 msgstr "{email} eltávolítása"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Remove {first}…"
-msgstr "{first} eltávolítása…"
-
 #: src/components/ListCard.tsx
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
@@ -18503,7 +18478,6 @@ msgstr "{first} eltávolítása…"
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
-#: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
@@ -18606,6 +18580,10 @@ msgstr "A(z) {labelName} címke eltávolítása"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Címkék eltávolítása"
+
+#: src/features/settings/team/RemoveMember.tsx
+msgid "Remove member {name}"
+msgstr "{name} eltávolítása"
 
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
@@ -19308,6 +19286,7 @@ msgstr "Ellenőrizd a szöveget"
 
 #: src/features/account/AppsBox.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Revoke"
 msgstr "Visszavonás"
 
@@ -19374,6 +19353,10 @@ msgstr "Szerep"
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Role addresses such as postmaster@ or noreply@"
 msgstr "Szerepköri címek, például postmaster@ vagy noreply@"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Role for {name}"
+msgstr "{name} szerepköre"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Role for new people"
@@ -19546,6 +19529,7 @@ msgstr "Az elégedettség {percent} értékre esett"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportFigures.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "Satisfied"
 msgstr "Elégedett"
 
@@ -23112,10 +23096,6 @@ msgstr "A(z) {0} tanúsítványa lejárt"
 msgid "The change also splits past reports by the new day and zone."
 msgstr "A módosítás a korábbi jelentéseket is az új nap és időzóna szerint osztja fel."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "The change takes effect at once."
-msgstr "A módosítás azonnal életbe lép."
-
 #: src/features/settings/rules/text.ts
 msgid "The change was refused"
 msgstr "A módosítást elutasították"
@@ -23397,10 +23377,6 @@ msgstr "Az e-mail-csatorna, amely a megerősítő és üdvözlő leveleket küld
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "az e-mail-domain nincs ellenőrizve ehhez a munkaterülethez"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "Az e-mailben ez áll: {me} meghívta Önt a(z) {workspace} munkaterületre a Yuván, {roleName} szerepkörrel. Az elfogadáshoz jelentkezzen be ezzel az e-mail-címmel."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
@@ -23714,6 +23690,10 @@ msgstr "Az időköznek {lo} és {hi} másodperc között kell lennie."
 #: src/features/settings/team/InvitesPage.tsx
 msgid "The invite e-mail and the panel use this language."
 msgstr "A meghívó e-mail és a panel ezt a nyelvet használja."
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The invite link is valid for 7 days."
+msgstr "A meghívó linkje 7 napig érvényes."
 
 #: src/features/broadcasts/lists/ExportDialog.tsx
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
@@ -24833,10 +24813,6 @@ msgstr "Kapnak egy levelet egy hivatkozással, és csak a rákattintás után ka
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Értesítést kapnak. Aki jóváhagyja, az ütemezi."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "They get a sign-in link by e-mail; it is valid for 7 days."
-msgstr "E-mailben kapnak egy belépési linket; 7 napig érvényes."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26242,6 +26218,7 @@ msgstr "ismeretlen ok"
 
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Unknown sender"
 msgstr "Ismeretlen feladó"
 
@@ -27373,6 +27350,10 @@ msgstr "Mi romolhat el?"
 msgid "What can the role do?"
 msgstr "Mit tehet a szerepkör?"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "What can the roles do?"
+msgstr "Mire jogosultak a szerepkörök?"
+
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
 msgstr "Mi változott"
@@ -27423,8 +27404,8 @@ msgid "What happened"
 msgstr "Mi történt"
 
 #: src/features/settings/rules/RulesPage.tsx
-msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Mi történik magától a beszélgetésekkel, amikor érkeznek vagy várnak. A szabályok ebben a sorrendben futnak, mindegyik eseményenként legfeljebb egyszer; amit egy szabály módosít, az nem indít másik szabályt."
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order; owners and admins change them."
+msgstr "Ami magától történik a beszélgetésekkel, amikor beérkeznek vagy várakoznak. A szabályok ebben a sorrendben futnak; a tulajdonosok és az adminok módosítják őket."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27988,7 +27969,6 @@ msgid "With two-factor sign-in, create an app password in Zoho Accounts › Secu
 msgstr "Kétlépcsős bejelentkezésnél hozz létre alkalmazásjelszót a Zoho Accounts › Security › App passwords alatt; egyébként a jelszavad működik."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
-#: src/features/settings/team/InvitesPage.tsx
 msgid "Withdraw"
 msgstr "Visszavonás"
 
@@ -28932,6 +28912,10 @@ msgstr "Yuva DKIM"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Yuva does not know your version in the App Store. Add a working App Store link first, or leave this empty."
 msgstr "A Yuva nem ismeri az App Store-ban lévő verziódat. Előbb adj meg egy működő App Store-hivatkozást, vagy hagyd üresen."
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Yuva has three roles; every member has one. Owners and admins change roles."
+msgstr "A Yuvában három szerepkör van; minden tagnak egy van. A szerepköröket a tulajdonosok és az adminok módosítják."
 
 #: src/features/migrations/text.ts
 msgid "Yuva held back a command that would have changed the mailbox"

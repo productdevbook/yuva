@@ -37,6 +37,7 @@ export function LinkForm({
   onSubmit,
   onClose,
   finalFocus,
+  start,
   children,
 }: {
   title: React.ReactNode
@@ -51,6 +52,7 @@ export function LinkForm({
   onSubmit: () => void
   onClose: () => void
   finalFocus?: () => HTMLElement | boolean
+  start?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
@@ -81,7 +83,7 @@ export function LinkForm({
           ready={ready}
           destructive={destructive}
           locked={locked}
-          start={remove && <RemoveButton removal={remove} id={remove.id} onDone={onClose} />}
+          start={remove ? <RemoveButton removal={remove} id={remove.id} onDone={onClose} /> : start}
           onCancel={onClose}
         />
       </form>
