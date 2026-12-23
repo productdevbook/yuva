@@ -2870,7 +2870,7 @@ msgstr "一个 ZIP 文件，包含你们保存的有关此人的所有内容。"
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr ""
+msgstr "一个 ZIP 文件。不含垃圾邮件、回收站、个人邮箱和草稿；附件仅列出名称。"
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx

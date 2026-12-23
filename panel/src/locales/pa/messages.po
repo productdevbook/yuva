@@ -2870,7 +2870,7 @@ msgstr "ਇਸ ਵਿਅਕਤੀ ਬਾਰੇ ਤੁਹਾਡੇ ਕੋਲ ਮ�
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr ""
+msgstr "ਇੱਕ ZIP ਫ਼ਾਈਲ। ਸਪੈਮ, ਰੱਦੀ, ਨਿੱਜੀ ਮੇਲਬਾਕਸ ਅਤੇ ਡਰਾਫਟ ਸ਼ਾਮਲ ਨਹੀਂ; ਅਟੈਚਮੈਂਟਾਂ ਦੇ ਸਿਰਫ਼ ਨਾਂ ਹਨ।"
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx

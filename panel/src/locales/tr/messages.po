@@ -2870,7 +2870,7 @@ msgstr "Bu kişi hakkında tuttuğunuz her şeyi içeren bir ZIP dosyası."
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr ""
+msgstr "Bir ZIP dosyası. Spam, çöp kutusu, kişisel posta kutuları ve taslaklar dışarıda kalır; eklerin yalnızca adı yer alır."
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx

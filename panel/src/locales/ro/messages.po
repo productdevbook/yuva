@@ -2870,7 +2870,7 @@ msgstr "Un fișier ZIP cu tot ce păstrați despre această persoană."
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr ""
+msgstr "Un fișier ZIP. Spamul, coșul de gunoi, căsuțele personale și ciornele sunt omise; atașamentele apar doar cu numele."
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx

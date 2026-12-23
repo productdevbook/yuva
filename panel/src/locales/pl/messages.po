@@ -2870,7 +2870,7 @@ msgstr "Plik ZIP ze wszystkim, co przechowujecie o tej osobie."
 
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
-msgstr ""
+msgstr "Plik ZIP. Pomija spam, kosz, skrzynki osobiste i szkice; załączniki są tylko wymienione z nazwy."
 
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
