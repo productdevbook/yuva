@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Přihlášeno na # zařízení.} few {Přihláše
 msgid "{domain} has no DMARC record"
 msgstr "{domain} nemá záznam DMARC"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} konverzací"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} zpráv"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} zablokováno"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# nápad} few {# nápady} many {# nápadu} other {# nápadů}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "Importováno konverzací: {imported}"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "Importováno: {imported} · přeskočeno: {skipped} · selhalo: {failed}"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "Importováno zpráv: {imported}"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} čeká na přiřazení"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} za minutu"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} za minutu · zbývá asi {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "Přeneste odběratele, kteří už souhlasili jinde. Každá adresa se n
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Přeneste historii schránky nebo helpdesku, ze kterého dnes odpovídáte, a pak přesměrujte jeho poštu. Yuva zdroj jen čte; nic se v něm nemění."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Přineste historii schránky nebo help desku; Yuva zdroj jen čte, nic se v něm nemění."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Příchozích konverzací ubylo {part}: nyní {a}, předtím {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Příchozích konverzací přibylo {part}: nyní {a}, předtím {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Konverzace zkopírovány"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Importuje se…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Importy"
@@ -13229,6 +13243,7 @@ msgstr "Už odeslané zprávy si svou kopii ponechají."
 msgid "Messages and feedback"
 msgstr "Zprávy a zpětná vazba"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Zprávy zkopírovány"
@@ -13508,6 +13523,10 @@ msgstr "Přesouvat nápady mezi fázemi plánu vývoje"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Přeneste schránky do Yuvy: najděte poskytovatele, připojte, prohledejte, zkopírujte a přepněte"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Přeneste historii ze staré schránky a helpdesku do Yuvy. Ve zdroji se nic nemění; Yuva jen čte."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Bez dopadu"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Tomuto filtru neodpovídá žádný import."
+msgid "No imports in this tab"
+msgstr "Na této kartě nejsou žádné importy"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Zobrazit jako tabulku"
 msgid "Show as sent"
 msgstr "Zobrazit jako odeslané"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Zobrazit konverzace"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Zobrazit kanál, odznak a vložení"
@@ -23756,6 +23779,10 @@ msgstr "Import už nečeká na spuštění. Podívejte se na jeho stav."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Import {stoppedName} se zastavil"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Importy, které spustíte, se zobrazí zde."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "čeká na potvrzení"
 msgid "Waiting: {pending}"
 msgstr "Čeká: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Čeká, dokud jej neobnovíte"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Upozornit na certifikát"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Když je zapnuto, ti s oprávněním „Plánovat a odesílat hromadné zprávy“ je plánují; když je vypnuto, jen píší koncepty a posílají testy."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Když jeden skončí, jeho přístupové údaje se smažou a importované konverzace zůstanou. Pozastavení a zrušení jsou v nabídce řádku."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Po dokončení importu se smažou přístupové údaje a importované konverzace zůstanou."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

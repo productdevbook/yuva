@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Bejelentkezve # eszközön.} other {Bejelentkezve
 msgid "{domain} has no DMARC record"
 msgstr "A(z) {domain} nem rendelkezik DMARC-rekorddal"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} beszélgetés"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} üzenet"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} letiltva"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ötlet} other {# ötlet}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} beszélgetés importálva"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} importálva · {skipped} kihagyva · {failed} sikertelen"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} üzenet importálva"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} hozzárendelésre vár"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} percenként"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} percenként · még kb. {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "Hozd át azokat a feliratkozókat, akik máshol már beleegyeztek. Minde
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Hozd át annak a postafióknak vagy helpdesknek az előzményeit, ahonnan ma válaszolsz, majd irányítsd át a leveleit. A Yuva csak olvassa a forrást; ott semmi sem változik."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Hozd át egy postafiók vagy helpdesk előzményeit; a Yuva csak olvassa a forrást, semmi nem változik benne."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "A beérkező beszélgetések {part} értékkel csökkentek: most {a}, ko
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "A beérkező beszélgetések {part} értékkel nőttek: most {a}, korábban {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Beszélgetések átmásolva"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Importálás…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Importálások"
@@ -13229,6 +13243,7 @@ msgstr "A már elküldött üzenetek megtartják a másolatukat."
 msgid "Messages and feedback"
 msgstr "Üzenetek és visszajelzések"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Üzenetek átmásolva"
@@ -13508,6 +13523,10 @@ msgstr "Ötletek áthelyezése az ütemterv szakaszai között"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Postafiókok átvitele a Yuvába: szolgáltató keresése, csatlakozás, átvizsgálás, másolás és átállás"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Hozza át a régi postafiók és ügyfélszolgálati rendszer előzményeit a Yuvába. A forrásban semmi sem változik; a Yuva csak olvas."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Nincs hatás"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Egy importálás sem felel meg ennek a szűrőnek."
+msgid "No imports in this tab"
+msgstr "Ezen a lapon nincs importálás"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Megjelenítés táblázatként"
 msgid "Show as sent"
 msgstr "Megjelenítés elküldöttként"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Beszélgetések megjelenítése"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Hírcsatorna, jelvény és beágyazás mutatása"
@@ -23756,6 +23779,10 @@ msgstr "Az import már nem vár indításra. Nézd meg az állapotát."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "A(z) {stoppedName} importja leállt"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Az elindított importálások itt jelennek meg."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "megerősítésre vár"
 msgid "Waiting: {pending}"
 msgstr "Várakozik: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Addig vár, amíg folytatja"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Figyelmeztetés a tanúsítványról"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Bekapcsolva a „Tömeges levelek ütemezése és küldése” jogosultsággal rendelkezők ütemezik őket; kikapcsolva csak piszkozatot írnak és tesztet küldenek."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Amikor egy befejeződik, a hozzáférési adatai törlődnek, az importált beszélgetések pedig megmaradnak. A szüneteltetés és a megszakítás a sor menüjében van."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Ha egy importálás befejeződik, a hozzáférési adatai törlődnek, az importált beszélgetések megmaradnak."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

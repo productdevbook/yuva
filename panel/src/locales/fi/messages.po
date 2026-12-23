@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Kirjautuneena # laitteella.} other {Kirjautuneena
 msgid "{domain} has no DMARC record"
 msgstr "{domain} ei ole DMARC-tietuetta"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} keskustelua"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} viestiä"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} estetty"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# idea} other {# ideaa}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} keskustelua tuotu"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} tuotu · {skipped} ohitettu · {failed} epäonnistui"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} viestiä tuotu"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} odottaa osoitusta"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} minuutissa"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} minuutissa · noin {left} jäljellä"
 
@@ -5369,10 +5387,6 @@ msgstr "Tuo tilaajat, jotka ovat jo suostuneet muualla. Jokainen osoite tarkiste
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Tuo historia postilaatikosta tai helpdeskistä, josta vastaat tänään, ja ohjaa sitten sen posti tänne. Yuva vain lukee lähdettä; siellä ei muuteta mitään."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Tuo postilaatikon tai tukipalvelun historia; Yuva vain lukee lähteen, mitään siellä ei muuteta."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Saapuvat keskustelut laskivat {part}: nyt {a}, aiemmin {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Saapuvat keskustelut nousivat {part}: nyt {a}, aiemmin {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Keskustelut kopioitu"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Tuodaan …"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Tuonnit"
@@ -13229,6 +13243,7 @@ msgstr "Jo lähetetyt viestit säilyttävät kopionsa."
 msgid "Messages and feedback"
 msgstr "Viestit ja palaute"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Viestit kopioitu"
@@ -13508,6 +13523,10 @@ msgstr "Siirrä ideoita tiekartan vaiheiden välillä"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Siirrä postilaatikot Yuvaan: etsi palveluntarjoaja, yhdistä, skannaa, kopioi ja vaihda"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Siirrä historia vanhasta postilaatikosta ja asiakaspalvelujärjestelmästä Yuvaan. Lähteessä mikään ei muutu; Yuva vain lukee."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Ei vaikutusta"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Mikään tuonti ei vastaa tätä suodatinta."
+msgid "No imports in this tab"
+msgstr "Tällä välilehdellä ei ole tuonteja"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Näytä taulukkona"
 msgid "Show as sent"
 msgstr "Näytä lähetettynä"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Näytä keskustelut"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Näytä syöte, merkki ja upotus"
@@ -23756,6 +23779,10 @@ msgstr "Tuonti ei enää odota alkamista. Katso sen tila."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Tuonti {stoppedName} pysähtyi"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Aloittamasi tuonnit näkyvät tässä."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "odottaa vahvistusta"
 msgid "Waiting: {pending}"
 msgstr "Odottaa: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Odottaa, kunnes jatkat"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Varoita varmenteesta"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Päällä ne, joilla on oikeus ”Ajasta ja lähetä joukkolähetyksiä”, ajastavat niitä; pois päältä he vain kirjoittavat luonnoksia ja lähettävät testejä."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Kun yksi päättyy, sen käyttötiedot poistetaan ja tuodut keskustelut säilyvät. Tauko ja peruutus ovat rivin valikossa."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Kun tuonti valmistuu, sen pääsytiedot poistetaan ja tuodut keskustelut jäävät."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Prijavljeni na # uređaju.} few {Prijavljeni na #
 msgid "{domain} has no DMARC record"
 msgstr "{domain} nema DMARC zapis"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} razgovora"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} poruka"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "blokirano: {done}"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ideja} few {# ideje} other {# ideja}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "Uvezeno razgovora: {imported}"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "Uvezeno: {imported} · preskočeno: {skipped} · neuspjelo: {failed}"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "Uvezeno poruka: {imported}"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "Čeka dodjelu: {queued}"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} u minuti"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} u minuti · preostalo oko {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "Prenesite pretplatnike koji su već pristali drugdje. Svaka se adresa pr
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Prenesite povijest sandučića ili helpdeska iz kojeg danas odgovarate, a zatim preusmjerite njegovu poštu. Yuva izvor samo čita; tamo se ništa ne mijenja."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Prenesite povijest poštanskog sandučića ili help deska; Yuva samo čita izvor, ondje se ništa ne mijenja."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Dolazni razgovori pali su za {part}: sada {a}, prije {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Dolazni razgovori porasli su za {part}: sada {a}, prije {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Razgovori kopirani"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Uvoz…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Uvozi"
@@ -13229,6 +13243,7 @@ msgstr "Već poslane poruke zadržavaju svoju kopiju."
 msgid "Messages and feedback"
 msgstr "Poruke i povratne informacije"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Poruke kopirane"
@@ -13508,6 +13523,10 @@ msgstr "Premještaj ideje između faza plana razvoja"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Prenesite pretince u Yuvu: pronađite pružatelja, povežite, skenirajte, kopirajte i prebacite"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Prenesite povijest iz starog poštanskog sandučića i službe za podršku u Yuvu. U izvoru se ništa ne mijenja; Yuva samo čita."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Bez utjecaja"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Nijedan uvoz ne odgovara ovom filtru."
+msgid "No imports in this tab"
+msgstr "Na ovoj kartici nema uvoza"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Prikaži kao tablicu"
 msgid "Show as sent"
 msgstr "Prikaži kao poslano"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Prikaži razgovore"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Prikaži feed, značku i ugradnju"
@@ -23756,6 +23779,10 @@ msgstr "Uvoz više ne čeka početak. Pogledajte njegovo stanje."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Uvoz {stoppedName} je zaustavljen"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Ovdje se prikazuju uvozi koje pokrenete."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "čeka potvrdu"
 msgid "Waiting: {pending}"
 msgstr "Čeka: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Čeka dok ga ne nastavite"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Upozori na certifikat"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Kad je uključeno, oni s dopuštenjem „Zakazivanje i slanje masovnih poruka“ zakazuju ih; kad je isključeno, samo pišu skice i šalju probne poruke."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Kad uvoz završi, podaci za pristup brišu se, a uvezeni razgovori ostaju. Pauza i otkazivanje nalaze se u izborniku retka."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Kad uvoz završi, podaci za pristup brišu se, a uvezeni razgovori ostaju."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

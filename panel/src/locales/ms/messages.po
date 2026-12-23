@@ -860,6 +860,14 @@ msgstr "{devices, plural, other {Log masuk pada # peranti.}}"
 msgid "{domain} has no DMARC record"
 msgstr "{domain} tiada rekod DMARC"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} perbualan"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} mesej"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} disekat"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {# idea}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} perbualan diimport"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} diimport · {skipped} dilangkau · {failed} gagal"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} mesej diimport"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} menunggu tugasan"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} seminit"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} seminit · lebih kurang {left} lagi"
 
@@ -5369,10 +5387,6 @@ msgstr "Bawa masuk pelanggan yang sudah bersetuju di tempat lain. Setiap alamat 
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Bawa sejarah peti mel atau help desk yang anda gunakan untuk menjawab hari ini, kemudian alihkan melnya. Yuva hanya membaca sumber; tiada apa yang diubah di sana."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Bawa masuk sejarah peti mel atau meja bantuan; Yuva hanya membaca sumber, tiada apa yang diubah di sana."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Perbualan masuk jatuh {part}: kini {a}, sebelum ini {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Perbualan masuk meningkat {part}: kini {a}, sebelum ini {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Perbualan disalin"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Mengimport…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Import"
@@ -13229,6 +13243,7 @@ msgstr "Mesej yang sudah dihantar mengekalkan salinannya."
 msgid "Messages and feedback"
 msgstr "Mesej dan maklum balas"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Mesej disalin"
@@ -13508,6 +13523,10 @@ msgstr "Alihkan idea antara peringkat pelan hala tuju"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Pindahkan peti mel ke Yuva: cari penyedia, sambung, imbas, salin dan tukar"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Pindahkan sejarah daripada peti mel dan meja bantuan lama anda ke Yuva. Tiada apa berubah di sumber; Yuva hanya membaca."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Tiada kesan"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Tiada import sepadan dengan penapis ini."
+msgid "No imports in this tab"
+msgstr "Tiada import dalam tab ini"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Tunjuk sebagai jadual"
 msgid "Show as sent"
 msgstr "Tunjuk sebagai dihantar"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Tunjukkan perbualan"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Tunjukkan suapan, lencana dan benaman"
@@ -23756,6 +23779,10 @@ msgstr "Import tidak lagi menunggu untuk bermula. Lihat keadaannya."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Import {stoppedName} berhenti"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Import yang anda mulakan dipaparkan di sini."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "menunggu pengesahan"
 msgid "Waiting: {pending}"
 msgstr "Menunggu: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Menunggu sehingga anda sambung"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Beri amaran tentang sijil"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Apabila dihidupkan, mereka yang mempunyai kebenaran “Jadual dan hantar siaran” menjadualkannya; apabila dimatikan, mereka hanya menulis draf dan menghantar ujian."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Apabila satu selesai, butiran aksesnya dipadam dan perbualan yang diimport kekal. Jeda dan batal ada dalam menu baris."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Apabila import selesai, butiran aksesnya dipadam dan perbualan yang diimport kekal."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

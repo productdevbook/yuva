@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Conectat pe # dispozitiv.} few {Conectat pe # dis
 msgid "{domain} has no DMARC record"
 msgstr "{domain} nu are înregistrare DMARC"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} conversații"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} mesaje"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} blocate"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# idee} few {# idei} other {# de idei}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} conversații importate"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} importate · {skipped} omise · {failed} eșuate"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} mesaje importate"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} așteaptă atribuirea"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} pe minut"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} pe minut · mai rămân aproximativ {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "Adu abonații care au fost deja de acord în altă parte. Fiecare adres�
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Adu istoricul unei căsuțe de e-mail sau al unui help desk din care răspunzi azi, apoi redirecționează-i e-mailul. Yuva doar citește sursa; acolo nu se schimbă nimic."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Adu istoricul unei căsuțe poștale sau al unui help desk; Yuva doar citește sursa, nimic de acolo nu se modifică."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Conversațiile primite au scăzut cu {part}: acum {a}, înainte {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Conversațiile primite au crescut cu {part}: acum {a}, înainte {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Conversații copiate"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Se importă…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Importuri"
@@ -13229,6 +13243,7 @@ msgstr "Mesajele deja trimise își păstrează copia."
 msgid "Messages and feedback"
 msgstr "Mesaje și feedback"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Mesaje copiate"
@@ -13508,6 +13523,10 @@ msgstr "Mută ideile între etapele foii de parcurs"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Mută căsuțele la Yuva: găsește furnizorul, conectează, scanează, copiază și comută"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Aduceți în Yuva istoricul din vechea cutie poștală și din vechiul help desk. La sursă nu se schimbă nimic; Yuva doar citește."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Fără impact"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Niciun import nu corespunde acestui filtru."
+msgid "No imports in this tab"
+msgstr "Niciun import în această filă"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Arată ca tabel"
 msgid "Show as sent"
 msgstr "Arată ca trimis"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Arată conversațiile"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Arată fluxul, insigna și încorporarea"
@@ -23756,6 +23779,10 @@ msgstr "Importul nu mai așteaptă să pornească. Uită-te la starea lui."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Importul {stoppedName} s-a oprit"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Importurile pe care le porniți apar aici."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "așteaptă confirmarea"
 msgid "Waiting: {pending}"
 msgstr "În așteptare: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Așteaptă până îl reluați"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Avertizează despre certificat"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Când e pornit, cei cu permisiunea „Programează și trimite mesaje în masă” le programează; când e oprit, scriu doar ciorne și trimit teste."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Când se termină una, datele de acces se șterg, iar conversațiile importate rămân. Pauza și anularea sunt în meniul rândului."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Când un import se termină, datele de acces se șterg, iar conversațiile importate rămân."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

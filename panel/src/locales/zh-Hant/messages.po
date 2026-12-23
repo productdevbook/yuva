@@ -860,6 +860,14 @@ msgstr "{devices, plural, other {已在 # 部裝置上登入。}}"
 msgid "{domain} has no DMARC record"
 msgstr "{domain} 沒有 DMARC 記錄"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} 個對話"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} 封郵件"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "已遮蔽 {done} 個"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {# 個創意}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "已匯入 {imported} 個對話"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "已匯入 {imported} 個 · 跳過 {skipped} 個 · 失敗 {failed} 個"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "已匯入 {imported} 封郵件"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} 個等待分配"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "每分鐘 {rate} 個"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "每分鐘 {rate} 個 · 約剩 {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "匯入已在別處同意的訂閱者。每個地址會先檢查,開始�
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "匯入你目前回覆所用信箱或客服平台的歷史紀錄，然後把它的郵件切換過來。Yuva 只讀取來源，不會變更那裡的任何內容。"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "匯入信箱或客服系統的歷史記錄；Yuva 只讀取來源，不會更改其中任何內容。"
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "新進對話減少了{part}：現在 {a}，之前 {b}。"
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "新進對話增加了{part}：現在 {a}，之前 {b}。"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "對話已複製"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "正在匯入…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "匯入記錄"
@@ -13229,6 +13243,7 @@ msgstr "已傳送的訊息會保留其副本。"
 msgid "Messages and feedback"
 msgstr "訊息和反饋"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "訊息已複製"
@@ -13508,6 +13523,10 @@ msgstr "在路線圖階段之間移動點子"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "把信箱遷移到 Yuva:查詢供應商、連線、掃描、複製和切換"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "把舊信箱和客服系統裡的紀錄搬到 Yuva。來源處不會有任何變動；Yuva 只讀取。"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "無影響"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "沒有符合此篩選條件的匯入。"
+msgid "No imports in this tab"
+msgstr "此分頁中沒有匯入"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "以表格顯示"
 msgid "Show as sent"
 msgstr "顯示為已傳送"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "顯示對話"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "顯示訂閱來源、徽章和嵌入"
@@ -23756,6 +23779,10 @@ msgstr "該匯入不再等待開始。請檢視其狀態。"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "{stoppedName}的匯入已停止"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "你開始的匯入會顯示在這裡。"
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "等待確認"
 msgid "Waiting: {pending}"
 msgstr "待處理:{pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "等待你繼續"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "憑證提醒"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "開啟時，擁有“安排併傳送群發”權限的人可安排群發；關閉時，他們只能撰寫草稿和傳送測試。"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "匯入完成後，其訪問憑據會被刪除，已匯入的對話會保留。暫停和取消在該行的選單中。"
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "匯入完成後，其存取資訊會被刪除，已匯入的對話保留。"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -860,6 +860,14 @@ msgstr "{devices, plural, other {기기 #대에 로그인되어 있습니다.}}"
 msgid "{domain} has no DMARC record"
 msgstr "{domain}에 DMARC 레코드가 없습니다"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "대화 {done} / {total}"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "메시지 {done} / {total}"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done}명 차단됨"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {아이디어 #개}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "대화 {imported}개를 가져왔습니다"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported}개 가져옴 · 건너뜀 {skipped}개 · 실패 {failed}개"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "메시지 {imported}개를 가져왔습니다"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "배정 대기 중 {queued}건"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "분당 {rate}건"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "분당 {rate}건 · 약 {left} 남음"
 
@@ -5369,10 +5387,6 @@ msgstr "이미 다른 곳에서 동의한 구독자를 가져옵니다. 각 주�
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "지금 답장하는 메일함이나 헬프데스크의 기록을 가져온 뒤 메일을 이곳으로 옮기세요. Yuva는 원본을 읽기만 하며 아무것도 바꾸지 않습니다."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "메일함이나 헬프데스크의 기록을 가져옵니다. Yuva는 원본을 읽기만 하며 아무것도 변경하지 않습니다."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "들어오는 대화가 {part} 감소했습니다. 현재 {a}, 이전 {b}
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "들어오는 대화가 {part} 증가했습니다. 현재 {a}, 이전 {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "대화를 복사했습니다"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "가져오는 중…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "가져오기 목록"
@@ -13229,6 +13243,7 @@ msgstr "이미 보낸 메시지에는 사본이 그대로 남습니다."
 msgid "Messages and feedback"
 msgstr "메시지와 피드백"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "메시지를 복사했습니다"
@@ -13508,6 +13523,10 @@ msgstr "로드맵 단계 사이에서 아이디어를 이동합니다"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "메일함을 Yuva로 이전: 제공업체 찾기, 연결, 스캔, 복사, 전환"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "예전 메일함과 헬프데스크의 기록을 Yuva로 옮기세요. 원본에서는 아무것도 바뀌지 않으며 Yuva는 읽기만 합니다."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "영향 없음"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "이 필터와 일치하는 가져오기가 없습니다."
+msgid "No imports in this tab"
+msgstr "이 탭에는 가져오기가 없습니다"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "표로 보기"
 msgid "Show as sent"
 msgstr "발송됨으로 표시"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "대화 보기"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "피드, 배지, 삽입 표시"
@@ -23756,6 +23779,10 @@ msgstr "가져오기가 더 이상 시작을 기다리고 있지 않습니다. �
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "{stoppedName} 가져오기가 중지되었습니다"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "시작한 가져오기가 여기에 표시됩니다."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "확인 대기 중"
 msgid "Waiting: {pending}"
 msgstr "대기 중: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "다시 시작할 때까지 기다립니다"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "인증서에 대해 경고"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "켜면 “일괄 발송 예약 및 발송” 권한이 있는 사람이 예약할 수 있고, 끄면 초안 작성과 테스트 발송만 할 수 있습니다."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "하나가 끝나면 접근 정보가 삭제되며 가져온 대화는 남습니다. 일시 중지와 취소는 행의 메뉴에 있습니다."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "가져오기가 끝나면 접근 정보는 삭제되고 가져온 대화는 남습니다."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -854,6 +854,14 @@ msgstr "{devices, plural, one {Signed in on # device.} other {Signed in on # dev
 msgid "{domain} has no DMARC record"
 msgstr "{domain} has no DMARC record"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} conversations"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} messages"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} blocked"
@@ -1013,8 +1021,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# idea} other {# ideas}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} conversations imported"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} imported · {skipped} skipped · {failed} failed"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} messages imported"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1627,10 +1643,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} waiting for assignment"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} a minute"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} a minute · about {left} left"
 
@@ -5363,10 +5381,6 @@ msgstr "Bring subscribers who already agreed elsewhere. Each address is checked 
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6803,6 +6817,7 @@ msgstr "Conversations coming in fell {part}: now {a}, before {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Conversations coming in rose {part}: now {a}, before {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Conversations copied"
@@ -10874,7 +10889,6 @@ msgid "Importing…"
 msgstr "Importing…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Imports"
@@ -13223,6 +13237,7 @@ msgstr "Messages already sent keep their copy."
 msgid "Messages and feedback"
 msgstr "Messages and feedback"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Messages copied"
@@ -13502,6 +13517,10 @@ msgstr "Move ideas between roadmap stages"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14446,8 +14465,8 @@ msgid "No impact"
 msgstr "No impact"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "No imports match this filter."
+msgid "No imports in this tab"
+msgstr "No imports in this tab"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21104,6 +21123,10 @@ msgstr "Show as a table"
 msgid "Show as sent"
 msgstr "Show as sent"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Show conversations"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Show feed, badge and embed"
@@ -23750,6 +23773,10 @@ msgstr "The import is no longer waiting to start. Look at its state."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "The import of {stoppedName} stopped"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "The imports you start show here."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27332,6 +27359,10 @@ msgstr "waiting to confirm"
 msgid "Waiting: {pending}"
 msgstr "Waiting: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Waits until you resume"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Warn about the certificate"
@@ -27753,8 +27784,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "When one finishes, its access details are deleted and the imported conversations stay."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

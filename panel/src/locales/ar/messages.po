@@ -860,6 +860,14 @@ msgstr "{devices, plural, zero {مسجّل الدخول على # جهاز.} one 
 msgid "{domain} has no DMARC record"
 msgstr "لا يوجد سجل DMARC لـ {domain}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} محادثة"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} رسالة"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "تم حظر {done}"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# فكرة} two {# فكرتان} few {# أفكار} many {# فكرة} other {# فكرة}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "استُوردت {imported} محادثة"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "استُورد {imported} · {skipped} متخطى · {failed} فاشل"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "استُوردت {imported} رسالة"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} بانتظار الإسناد"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} في الدقيقة"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} في الدقيقة · متبقٍ نحو {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "أحضر المشتركين الذين وافقوا بالفعل في م
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "اجلب سجل صندوق بريد أو مكتب دعم تردّ منه اليوم، ثم حوّل بريده. يقرأ Yuva المصدر فقط ولا يغيّر فيه شيئًا."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "أحضر سجل صندوق بريد أو نظام دعم؛ يقرأ Yuva المصدر فقط ولا يتغير فيه شيء."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "انخفض عدد المحادثات الواردة {part}: الآن {a}
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "ارتفع عدد المحادثات الواردة {part}: الآن {a}، وقبل {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "تم نسخ المحادثات"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "جارٍ الاستيراد…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "عمليات الاستيراد"
@@ -13229,6 +13243,7 @@ msgstr "تحتفظ الرسائل المرسلة سابقًا بنسختها."
 msgid "Messages and feedback"
 msgstr "الرسائل والملاحظات"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "تم نسخ الرسائل"
@@ -13508,6 +13523,10 @@ msgstr "نقل الأفكار بين مراحل خريطة الطريق"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "انقل صناديق البريد إلى Yuva: ابحث عن المزوّد، واتصل، وافحص، وانسخ، وحوّل"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "انقل السجل من صندوق بريدك القديم ومكتب المساعدة إلى Yuva. لا يتغير شيء في المصدر؛ Yuva يقرأ فقط."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "بلا تأثير"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "لا توجد عمليات استيراد تطابق هذا المرشّح."
+msgid "No imports in this tab"
+msgstr "لا توجد عمليات استيراد في هذا التبويب"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "عرض كجدول"
 msgid "Show as sent"
 msgstr "إظهار كمُرسَل"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "عرض المحادثات"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "إظهار الخلاصة والشارة والتضمين"
@@ -23756,6 +23779,10 @@ msgstr "لم يعد الاستيراد بانتظار البدء. اطّلع ع�
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "توقف استيراد {stoppedName}"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "تظهر هنا عمليات الاستيراد التي تبدأها."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "بانتظار التأكيد"
 msgid "Waiting: {pending}"
 msgstr "في الانتظار: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "ينتظر حتى تستأنف"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "التنبيه بشأن الشهادة"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "عند تفعيله، يجدول أصحاب إذن «جدولة الرسائل الجماعية وإرسالها» الرسائل؛ وعند إيقافه، يكتبون المسودات ويرسلون الاختبارات فقط."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "عند انتهاء أحدها، تُحذف بيانات الوصول وتبقى المحادثات المستوردة. الإيقاف المؤقت والإلغاء في قائمة الصف."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "عند انتهاء الاستيراد تُحذف بيانات الوصول وتبقى المحادثات المستوردة."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {# పరికరంలో సైన్ ఇన్
 msgid "{domain} has no DMARC record"
 msgstr "{domain}కు DMARC రికార్డ్ లేదు"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} సంభాషణలు"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} సందేశాలు"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} బ్లాక్ చేయబడ్డాయి"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ఆలోచన} other {# ఆలోచనలు}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} సంభాషణలు ఇంపోర్ట్ అయ్యాయి"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} దిగుమతి అయ్యాయి · {skipped} దాటవేయబడ్డాయి · {failed} విఫలమయ్యాయి"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} సందేశాలు ఇంపోర్ట్ అయ్యాయి"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} కేటాయింపు కోసం వేచి ఉన్నాయి"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "నిమిషానికి {rate}"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "నిమిషానికి {rate} · సుమారు {left} మిగిలింది"
 
@@ -5369,10 +5387,6 @@ msgstr "ఇప్పటికే మరెక్కడో అంగీకరి�
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "ఈరోజు మీరు సమాధానం ఇచ్చే మెయిల్‌బాక్స్ లేదా హెల్ప్ డెస్క్ చరిత్రను తీసుకురండి, తర్వాత దాని మెయిల్‌ను ఇక్కడికి మార్చండి. Yuva మూలాన్ని చదువుతుంది మాత్రమే; అక్కడ ఏదీ మారదు."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "మెయిల్‌బాక్స్ లేదా హెల్ప్ డెస్క్ చరిత్రను తీసుకురండి; Yuva మూలాన్ని మాత్రమే చదువుతుంది, అక్కడ ఏదీ మారదు."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "వచ్చే సంభాషణలు {part} తగ్గాయి: �
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "వచ్చే సంభాషణలు {part} పెరిగాయి: ఇప్పుడు {a}, ముందు {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "సంభాషణలు కాపీ అయ్యాయి"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "దిగుమతి అవుతోంది…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "దిగుమతులు"
@@ -13229,6 +13243,7 @@ msgstr "ఇప్పటికే పంపిన సందేశాల్లో 
 msgid "Messages and feedback"
 msgstr "సందేశాలు మరియు ఫీడ్‌బ్యాక్"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "సందేశాలు కాపీ అయ్యాయి"
@@ -13508,6 +13523,10 @@ msgstr "రోడ్‌మ్యాప్ దశల మధ్య ఆలోచన
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "మెయిల్‌బాక్స్‌లను Yuva కు తరలించండి: ప్రొవైడర్‌ను కనుగొని, కనెక్ట్ చేసి, స్కాన్ చేసి, కాపీ చేసి, మారండి"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "పాత మెయిల్‌బాక్స్, హెల్ప్ డెస్క్ చరిత్రను Yuva కి తీసుకురండి. మూలంలో ఏమీ మారదు; Yuva చదువుతుంది మాత్రమే."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "ప్రభావం లేదు"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "ఈ ఫిల్టర్‌కు సరిపోయే ఇంపోర్ట్ లేదు."
+msgid "No imports in this tab"
+msgstr "ఈ ట్యాబ్‌లో ఇంపోర్ట్‌లు లేవు"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "పట్టికగా చూపండి"
 msgid "Show as sent"
 msgstr "పంపినదిగా చూపండి"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "సంభాషణలు చూపించు"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "ఫీడ్, బ్యాడ్జ్, ఎంబెడ్ చూపండి"
@@ -23756,6 +23779,10 @@ msgstr "దిగుమతి ఇకపై ప్రారంభం కోసం
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "{stoppedName} దిగుమతి ఆగిపోయింది"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "మీరు ప్రారంభించిన ఇంపోర్ట్‌లు ఇక్కడ కనిపిస్తాయి."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "నిర్ధారణ కోసం వేచి ఉన్నారు
 msgid "Waiting: {pending}"
 msgstr "వేచి ఉన్నవి: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "మీరు కొనసాగించే వరకు వేచి ఉంటుంది"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "సర్టిఫికెట్ గురించి హెచ్చరించండి"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "ఆన్‌లో ఉంటే, “బ్రాడ్‌కాస్ట్‌లను షెడ్యూల్ చేసి పంపండి” అనుమతి ఉన్నవారు వాటిని షెడ్యూల్ చేస్తారు; ఆఫ్‌లో ఉంటే, డ్రాఫ్ట్‌లు రాసి టెస్ట్‌లు పంపగలరు."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "ఒకటి ముగిసినప్పుడు, దాని యాక్సెస్ వివరాలు తొలగించబడతాయి మరియు దిగుమతి చేసిన సంభాషణలు ఉంటాయి. పాజ్ మరియు రద్దు అడ్డు వరుస మెనూలో ఉన్నాయి."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "ఇంపోర్ట్ పూర్తయ్యాక దాని యాక్సెస్ వివరాలు తొలగించబడతాయి, ఇంపోర్ట్ అయిన సంభాషణలు ఉంటాయి."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -860,6 +860,14 @@ msgstr "{devices, plural, other {Đang đăng nhập trên # thiết bị.}}"
 msgid "{domain} has no DMARC record"
 msgstr "{domain} chưa có bản ghi DMARC"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} cuộc hội thoại"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} thư"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "Đã chặn {done}"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {# ý tưởng}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "Đã nhập {imported} cuộc hội thoại"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "Đã nhập {imported} · {skipped} bỏ qua · {failed} thất bại"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "Đã nhập {imported} thư"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} đang chờ giao"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} mỗi phút"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} mỗi phút · còn khoảng {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "Đưa vào những người đăng ký đã đồng ý ở nơi khác. M
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Đưa lịch sử của hộp thư hoặc help desk bạn đang dùng để trả lời hôm nay vào, rồi chuyển thư của nó sang đây. Yuva chỉ đọc nguồn; không có gì ở đó bị thay đổi."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Đưa lịch sử của một hộp thư hoặc hệ thống hỗ trợ vào; Yuva chỉ đọc nguồn, không thay đổi gì ở đó."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Cuộc trò chuyện đến giảm {part}: hiện {a}, trước {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Cuộc trò chuyện đến tăng {part}: hiện {a}, trước {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Đã sao chép cuộc trò chuyện"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Đang nhập…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Các lần nhập"
@@ -13229,6 +13243,7 @@ msgstr "Các tin nhắn đã gửi vẫn giữ bản sao của chúng."
 msgid "Messages and feedback"
 msgstr "Tin nhắn và phản hồi"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Đã sao chép tin nhắn"
@@ -13508,6 +13523,10 @@ msgstr "Chuyển ý tưởng giữa các giai đoạn của lộ trình"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Chuyển hộp thư sang Yuva: tìm nhà cung cấp, kết nối, quét, sao chép và chuyển đổi"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Chuyển lịch sử từ hộp thư và help desk cũ của bạn sang Yuva. Nguồn không thay đổi gì; Yuva chỉ đọc."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Không ảnh hưởng"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Không có lần nhập nào khớp bộ lọc này."
+msgid "No imports in this tab"
+msgstr "Không có lần nhập nào trong thẻ này"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Hiển thị dạng bảng"
 msgid "Show as sent"
 msgstr "Hiện như đã gửi"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Xem hội thoại"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Hiện nguồn cấp, huy hiệu và mã nhúng"
@@ -23756,6 +23779,10 @@ msgstr "Lần nhập không còn chờ bắt đầu. Hãy xem trạng thái củ
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Lần nhập {stoppedName} đã dừng"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Các lần nhập bạn bắt đầu sẽ hiện ở đây."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "đang chờ xác nhận"
 msgid "Waiting: {pending}"
 msgstr "Đang chờ: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Chờ đến khi bạn tiếp tục"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Cảnh báo về chứng chỉ"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Khi bật, những người có quyền “Lên lịch và gửi thư hàng loạt” sẽ lên lịch cho chúng; khi tắt, họ chỉ viết bản nháp và gửi thử."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Khi một lần nhập hoàn tất, thông tin truy cập của nó bị xóa và các cuộc trò chuyện đã nhập vẫn còn. Tạm dừng và hủy nằm trong menu của dòng."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Khi một lần nhập xong, thông tin truy cập bị xóa và các hội thoại đã nhập vẫn còn."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

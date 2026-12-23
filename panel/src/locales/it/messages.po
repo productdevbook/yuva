@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Accesso attivo su # dispositivo.} other {Accesso 
 msgid "{domain} has no DMARC record"
 msgstr "{domain} non ha un record DMARC"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} conversazioni"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} messaggi"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} bloccati"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# idea} other {# idee}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} conversazioni importate"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} importati · {skipped} saltati · {failed} non riusciti"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} messaggi importati"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} in attesa di assegnazione"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} al minuto"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} al minuto · mancano circa {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "Porta iscritti che hanno già accettato altrove. Ogni indirizzo viene co
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Porta lo storico di una casella o di un help desk da cui rispondi oggi, poi reindirizza la sua posta. Yuva legge solo l'origine; lì non cambia nulla."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Porta qui la cronologia di una casella o di un help desk; Yuva legge soltanto l’origine, lì non cambia nulla."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Le conversazioni in arrivo sono calate del {part}: ora {a}, prima {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Le conversazioni in arrivo sono aumentate del {part}: ora {a}, prima {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Conversazioni copiate"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Importazione…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Importazioni"
@@ -13229,6 +13243,7 @@ msgstr "I messaggi già inviati conservano la loro copia."
 msgid "Messages and feedback"
 msgstr "Messaggi e feedback"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Messaggi copiati"
@@ -13508,6 +13523,10 @@ msgstr "Spostare le idee tra le fasi della roadmap"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Sposta le caselle su Yuva: trova il provider, collega, analizza, copia e passa"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Porta in Yuva la cronologia della tua vecchia casella e del tuo help desk. Alla fonte non cambia nulla; Yuva legge soltanto."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Nessun impatto"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Nessuna importazione corrisponde a questo filtro."
+msgid "No imports in this tab"
+msgstr "Nessuna importazione in questa scheda"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Mostra come tabella"
 msgid "Show as sent"
 msgstr "Mostra come inviato"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Mostra le conversazioni"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Mostra feed, badge e incorporamento"
@@ -23756,6 +23779,10 @@ msgstr "L’importazione non è più in attesa di partire. Guarda il suo stato."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "L’importazione di {stoppedName} si è interrotta"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Le importazioni che avvii compaiono qui."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "in attesa di conferma"
 msgid "Waiting: {pending}"
 msgstr "In attesa: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Attende che tu la riprenda"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Avvisa per il certificato"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Se attivo, chi ha il permesso “Pianificare e inviare gli invii” li pianifica; se disattivato, scrive solo bozze e invia prove."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Quando un’importazione termina, i suoi dati di accesso vengono eliminati e le conversazioni importate restano. Pausa e annullamento sono nel menu della riga."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Quando un’importazione finisce, i suoi dati di accesso vengono eliminati e le conversazioni importate restano."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

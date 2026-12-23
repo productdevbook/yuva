@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
 
 import { Facts } from "@/components/Facts"
+import { Pill, type PillTone } from "@/components/Pill"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { Note } from "@/features/settings/Note"
@@ -42,6 +43,32 @@ export function StateBadge({ m }: { m: Migration }) {
           ? t`Copying ${percent}%`
           : text.state[m.state]}
     </Badge>
+  )
+}
+
+export function StatePill({ m }: { m: Migration }) {
+  const { t } = useLingui()
+  const text = useMigrationText()
+  const percent = percentOf(m)
+  const tone: PillTone = isWaiting(m)
+    ? "warn"
+    : m.state === "needs_attention"
+      ? "bad"
+      : m.state === "completed"
+        ? "good"
+        : m.state === "paused"
+          ? "warn"
+          : m.state === "copying" || m.state === "syncing"
+            ? "info"
+            : "neutral"
+  return (
+    <Pill tone={tone}>
+      {isWaiting(m)
+        ? t`Waiting`
+        : m.state === "copying" && m.counts.total > 0
+          ? t`Copying ${percent}%`
+          : text.state[m.state]}
+    </Pill>
   )
 }
 

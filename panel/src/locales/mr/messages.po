@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {# डिव्हाइसवर साइन इ
 msgid "{domain} has no DMARC record"
 msgstr "{domain} चा DMARC रेकॉर्ड नाही"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} संभाषणे"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} संदेश"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} ब्लॉक केले"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# आयडिया} other {# आयडिया}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} संभाषणे इम्पोर्ट झाली"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} इम्पोर्ट केले · {skipped} वगळले · {failed} अयशस्वी"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} संदेश इम्पोर्ट झाले"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} नियुक्तीची वाट पाहत आहेत"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "मिनिटाला {rate}"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "मिनिटाला {rate} · सुमारे {left} बाकी"
 
@@ -5369,10 +5387,6 @@ msgstr "जे सबस्क्रायबर आधीच इतरत्र
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "आज तुम्ही ज्या मेलबॉक्स किंवा हेल्प डेस्कवरून उत्तर देता त्याचा इतिहास आणा, मग त्याचा मेल इकडे वळवा. Yuva स्रोत फक्त वाचते; तिथे काहीही बदलत नाही."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "मेलबॉक्स किंवा हेल्प डेस्कचा इतिहास आणा; Yuva फक्त स्रोत वाचते, तिथे काहीही बदलत नाही."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "येणारी संभाषणे {part} कमी झाली: 
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "येणारी संभाषणे {part} वाढली: आता {a}, आधी {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "संभाषणे कॉपी केली"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "इम्पोर्ट होत आहे…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "इम्पोर्ट"
@@ -13229,6 +13243,7 @@ msgstr "आधीच पाठवलेल्या संदेशांमध�
 msgid "Messages and feedback"
 msgstr "संदेश आणि फीडबॅक"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "संदेश कॉपी केले"
@@ -13508,6 +13523,10 @@ msgstr "रोडमॅपच्या टप्प्यांदरम्य�
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "मेलबॉक्स Yuva मध्ये आणा: प्रदाता शोधा, कनेक्ट करा, स्कॅन करा, कॉपी करा आणि स्विच करा"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "जुन्या मेलबॉक्स आणि हेल्प डेस्कचा इतिहास Yuva मध्ये आणा. स्रोतात काहीही बदलत नाही; Yuva फक्त वाचते."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "परिणाम नाही"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "या फिल्टरशी कोणतेही इम्पोर्ट जुळत नाही."
+msgid "No imports in this tab"
+msgstr "या टॅबमध्ये इम्पोर्ट नाहीत"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "तक्ता म्हणून दाखवा"
 msgid "Show as sent"
 msgstr "पाठवलेले म्हणून दाखवा"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "संभाषणे दाखवा"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "फीड, बॅज आणि एम्बेड दाखवा"
@@ -23756,6 +23779,10 @@ msgstr "इम्पोर्ट आता सुरू होण्याची
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "{stoppedName} चे इम्पोर्ट थांबले"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "तुम्ही सुरू केलेले इम्पोर्ट इथे दिसतात."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "पुष्टीची प्रतीक्षा"
 msgid "Waiting: {pending}"
 msgstr "प्रतीक्षेत: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "तुम्ही पुन्हा सुरू करेपर्यंत थांबते"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "प्रमाणपत्राबद्दल सावध करा"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "चालू असताना “ब्रॉडकास्ट शेड्यूल करा आणि पाठवा” परवानगी असलेले ते शेड्यूल करतात; बंद असताना ते फक्त मसुदे लिहितात आणि चाचण्या पाठवतात."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "एक संपल्यावर त्याचे प्रवेशाचे तपशील हटवले जातात आणि इम्पोर्ट केलेली संभाषणे राहतात. थांबवा आणि रद्द करा ओळीच्या मेनूमध्ये आहेत."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "इम्पोर्ट पूर्ण झाल्यावर त्याची प्रवेश माहिती हटवली जाते आणि इम्पोर्ट केलेली संभाषणे राहतात."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -1,29 +1,35 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Badge } from "@/components/ui/badge"
+import { PauseIcon, PlayIcon } from "lucide-react"
 import { Link } from "@hamur/adapter-react"
 
+import { Box } from "@/components/Box"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
 import { ListError } from "@/components/ListError"
+import { PageTabs } from "@/components/PageTabs"
+import { Pill } from "@/components/Pill"
+import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { ListEmpty, ListFrame, ListTabs } from "@/components/List"
 import { AttentionCard } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
+import { Progress as Bar } from "@/components/ui/progress"
 import { useNumber } from "@/features/broadcasts/numbers"
-import { MigrationBar, StateAnnouncement, StateBadge, WaitingLine } from "@/features/migrations/parts"
-import { Note, OutLink } from "@/features/settings/Note"
-import { useMigrations, useMigrationStep, usePresets } from "@/features/migrations/queries"
+import { StateAnnouncement, StatePill, WaitingLine } from "@/features/migrations/parts"
+import { OutLink, Note } from "@/features/settings/Note"
+import { percentOf, useMigrations, useMigrationStep, usePresets } from "@/features/migrations/queries"
 import { isWaiting, needsReconnect } from "@/features/migrations/steps"
-import { guideUrl } from "@/features/migrations/text"
+import { guideUrl, isHelpdesk } from "@/features/migrations/text"
 import { useMigrationConfirms } from "@/features/migrations/useMigrationConfirms"
 import { RowMenu } from "@/features/settings/RowMenu"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useAddress } from "@/hooks/use-address"
 import type { Migration } from "@/lib/api"
-import { formatDate } from "@/lib/format"
+import { formatDate, formatDuration } from "@/lib/format"
+import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
-import { memberName, useInboxes, useMemberMap } from "@/lib/workspace"
+import { cn } from "@/lib/utils"
+import { memberName, useMemberMap } from "@/lib/workspace"
 
 const FINISHED: Migration["state"][] = ["completed", "cancelled", "removed"]
 
@@ -47,76 +53,169 @@ function Result() {
   return null
 }
 
-function RowText({ m }: { m: Migration }) {
-  const { i18n } = useLingui()
+function Progress({ m }: { m: Migration }) {
+  const { t, i18n } = useLingui()
   const num = useNumber()
-  const inboxes = useInboxes().data ?? []
-  const members = useMemberMap()
-  const presets = usePresets().data ?? []
-  if (m.state === "needs_attention" && m.state_reason) return <span className="text-late">{m.state_reason}</span>
-  if (isWaiting(m)) return <WaitingLine m={m} />
-  const creator = m.member_id ? members.get(m.member_id) : undefined
   const c = m.counts
+  const desk = isHelpdesk(m.source)
+  const done = num(c.imported + c.duplicate + c.skipped + c.failed)
+  const total = num(c.total)
   const imported = num(c.imported)
-  const skipped = num(c.skipped + c.duplicate)
-  const failed = num(c.failed)
-  const route = [
-    presets.find((p) => p.id === m.preset)?.name ?? m.preset,
-    m.inbox_id && inboxes.find((i) => i.id === m.inbox_id)?.name,
-  ]
+  const rate = num(m.rate_per_minute ?? 0)
+  const left = m.seconds_left ? formatDuration(m.seconds_left, i18n.locale) : ""
+  if (m.state === "needs_attention" && m.state_reason) return <p className="text-[13px] text-late">{m.state_reason}</p>
+  if (c.total <= 0) return isWaiting(m) ? <WaitingLine m={m} /> : null
+  const finished = FINISHED.includes(m.state) || m.state === "syncing"
   return (
-    <>
-      {route.filter(Boolean).join(" → ")}
-      {" · "}
-      {[creator ? memberName(creator) : m.via, formatDate(m.created_at, i18n.locale)].filter(Boolean).join(", ")}
-      {c.imported + c.failed + c.skipped > 0 && (
-        <>
-          {" · "}
-          <Trans>
-            {imported} imported · {skipped} skipped · {failed} failed
-          </Trans>
-        </>
-      )}
-    </>
+    <div className="flex flex-col gap-2">
+      <p className="flex flex-wrap items-baseline gap-x-2 text-[13px] tabular-nums">
+        <b className="font-semibold">
+          {finished ? (
+            desk ? (
+              <Trans>{imported} conversations imported</Trans>
+            ) : (
+              <Trans>{imported} messages imported</Trans>
+            )
+          ) : desk ? (
+            <Trans>
+              {done} / {total} conversations
+            </Trans>
+          ) : (
+            <Trans>
+              {done} / {total} messages
+            </Trans>
+          )}
+        </b>
+        {isWaiting(m) ? (
+          <WaitingLine m={m} />
+        ) : m.state === "copying" && (m.rate_per_minute ?? 0) > 0 ? (
+          <span className="text-ink-quiet">
+            {left ? (
+              <Trans>
+                {rate} a minute · about {left} left
+              </Trans>
+            ) : (
+              <Trans>{rate} a minute</Trans>
+            )}
+          </span>
+        ) : m.state === "paused" ? (
+          <span className="text-ink-quiet">
+            <Trans>Waits until you resume</Trans>
+          </span>
+        ) : null}
+      </p>
+      <Bar
+        value={percentOf(m)}
+        className={cn(
+          "[&_[data-slot=progress-track]]:h-2",
+          m.state === "completed" && "[&_[data-slot=progress-indicator]]:bg-good"
+        )}
+        aria-label={desk ? t`Conversations copied` : t`Messages copied`}
+      />
+    </div>
   )
 }
 
-function RowEnd({ m }: { m: Migration }) {
-  const { t } = useLingui()
+function ImportCard({ m }: { m: Migration }) {
+  const { t, i18n } = useLingui()
+  const num = useNumber()
+  const products = useProducts()
+  const members = useMemberMap()
+  const presets = usePresets().data ?? []
   const ask = useMigrationConfirms(m)
   const pause = useMigrationStep(m.id, "pause")
   const resume = useMigrationStep(m.id, "resume")
   const retry = useMigrationStep(m.id, "retry")
   const can = (a: Migration["actions"][number]) => m.actions.includes(a)
   const reconnect = needsReconnect(m)
+  const product = productOf(products, m.inbox_id ?? null)
+  const preset = presets.find((p) => p.id === m.preset)?.name ?? m.preset
+  const creator = m.member_id ? members.get(m.member_id) : undefined
+  const c = m.counts
+  const imported = num(c.imported)
+  const skipped = num(c.skipped + c.duplicate)
+  const failed = num(c.failed)
+  const facts = [
+    c.imported + c.failed + c.skipped > 0 && t`${imported} imported · ${skipped} skipped · ${failed} failed`,
+    formatDate(m.created_at, i18n.locale),
+    creator ? memberName(creator) : m.via,
+  ].filter(Boolean)
   return (
-    <span className="flex shrink-0 items-center gap-2">
-      <ErrorAlert error={pause.error ?? resume.error ?? retry.error ?? ask.error} />
-      {reconnect && (
-        <LinkButton size="sm" to={`/migrations/${m.id}/connect`}>
-          {m.preset === "microsoft" ? <Trans>Sign in again</Trans> : <Trans>Reconnect</Trans>}
-        </LinkButton>
-      )}
-      <StateBadge m={m} />
-      <RowMenu
-        name={m.source_address}
-        actions={[
-          can("pause") && { label: t`Pause`, run: () => pause.mutate() },
-          can("resume") && !reconnect && { label: t`Resume`, run: () => resume.mutate() },
-          can("retry") && { label: t`Retry failed items`, run: () => retry.mutate() },
-          can("finish") && { label: t`Finish`, run: ask.finish },
-          can("cancel") && { label: t`Cancel migration`, run: ask.cancel, destructive: true },
-          can("remove_history") && { label: t`Remove imported history`, run: ask.removeHistory, destructive: true },
-          can("delete") && { label: t`Delete`, run: ask.remove, destructive: true },
-        ]}
-      />
-      {ask.dialog}
-    </span>
+    <Box
+      label={m.source_address}
+      title={
+        <span className="flex min-w-0 items-center gap-2">
+          {product && <ProductMark inbox={product.inbox} size="sm" />}
+          <Link to={`/migrations/${m.id}`} className="truncate outline-none hover:underline focus-visible:underline">
+            {preset} · {m.source_address}
+          </Link>
+        </span>
+      }
+      actions={<StatePill m={m} />}
+      foot={
+        <span className="ms-auto flex flex-wrap items-center gap-2">
+          <ErrorAlert error={pause.error ?? resume.error ?? retry.error ?? ask.error} />
+          {reconnect && (
+            <LinkButton size="sm" to={`/migrations/${m.id}/connect`}>
+              {m.preset === "microsoft" ? <Trans>Sign in again</Trans> : <Trans>Reconnect</Trans>}
+            </LinkButton>
+          )}
+          {can("pause") && (
+            <Button variant="outline" size="sm" disabled={pause.isPending} onClick={() => pause.mutate()}>
+              <PauseIcon data-icon="inline-start" />
+              <Trans>Pause</Trans>
+            </Button>
+          )}
+          {can("resume") && !reconnect && (
+            <Button variant="outline" size="sm" disabled={resume.isPending} onClick={() => resume.mutate()}>
+              <PlayIcon data-icon="inline-start" />
+              <Trans>Resume</Trans>
+            </Button>
+          )}
+          {m.state === "completed" && m.inbox_id && (
+            <LinkButton variant="outline" size="sm" to={`/inbox?product=${m.inbox_id}`}>
+              <Trans>Show conversations</Trans>
+            </LinkButton>
+          )}
+          {can("cancel") ? (
+            <Button variant="outline" size="sm" disabled={ask.pending} onClick={ask.cancel}>
+              <Trans>Cancel migration</Trans>
+            </Button>
+          ) : (
+            can("remove_history") && (
+              <Button variant="outline" size="sm" disabled={ask.pending} onClick={ask.removeHistory}>
+                <Trans>Remove imported history</Trans>
+              </Button>
+            )
+          )}
+          <RowMenu
+            name={m.source_address}
+            actions={[
+              can("retry") && { label: t`Retry failed items`, run: () => retry.mutate() },
+              can("finish") && { label: t`Finish`, run: ask.finish },
+              can("cancel") &&
+                can("remove_history") && {
+                  label: t`Remove imported history`,
+                  run: ask.removeHistory,
+                  destructive: true,
+                },
+              can("delete") && { label: t`Delete`, run: ask.remove, destructive: true },
+            ]}
+          />
+          {ask.dialog}
+        </span>
+      }
+    >
+      <div className="flex flex-col gap-2 px-4 pt-3 pb-4">
+        <Progress m={m} />
+        <p className="text-[13px] text-ink-quiet">{facts.join(" · ")}</p>
+      </div>
+    </Box>
   )
 }
 
 export default function MigrationsPage() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const { canManage } = useSession()
   const { params } = useAddress()
   const list = useMigrations()
@@ -132,10 +231,10 @@ export default function MigrationsPage() {
       wide
       intro={
         <Trans>
-          Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed.
+          Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only
+          reads.
         </Trans>
       }
-      meta={all.length > 0 && <Badge variant="outline">{all.length}</Badge>}
       actions={
         canManage && (
           <LinkButton to="/migrations/new">
@@ -189,57 +288,41 @@ export default function MigrationsPage() {
         />
       ) : (
         <>
-          <ListFrame>
-            <ListTabs
-              label={t`Show`}
-              current={show}
-              tabs={[
-                { key: "all", label: t`All imports`, count: all.length, to: "/settings/migrations" },
-                {
-                  key: "active",
-                  label: t`Active`,
-                  count: all.filter((m) => !FINISHED.includes(m.state)).length,
-                  to: "/settings/migrations?show=active",
-                },
-                {
-                  key: "finished",
-                  label: t`Finished`,
-                  count: all.filter((m) => FINISHED.includes(m.state)).length,
-                  to: "/settings/migrations?show=finished",
-                },
-              ]}
-            />
-            {items.length === 0 ? (
-              <ListEmpty title={<Trans>No imports match this filter.</Trans>} />
-            ) : (
-              <ul aria-label={t`Imports`} className="[&>*+*]:border-t">
-                {items.map((m) => (
-                  <li key={m.id} className="flex min-w-0 flex-col gap-2 px-4 py-3 max-sm:px-3">
-                    <div className="flex min-w-0 items-start gap-3">
-                      <div className="flex min-w-0 flex-1 flex-col">
-                        <Link
-                          to={`/migrations/${m.id}`}
-                          className="truncate font-medium outline-none hover:underline focus-visible:underline"
-                        >
-                          {m.source_address}
-                        </Link>
-                        <span className="text-[13px] leading-[18px] text-ink-quiet">
-                          <RowText m={m} />
-                        </span>
-                      </div>
-                      <RowEnd m={m} />
-                    </div>
-                    {m.state === "copying" && <MigrationBar m={m} />}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </ListFrame>
+          <PageTabs
+            label={t`Show`}
+            current={show}
+            tabs={[
+              { key: "all", label: t`All imports`, count: all.length, to: "/settings/migrations" },
+              {
+                key: "active",
+                label: t`Active`,
+                count: all.filter((m) => !FINISHED.includes(m.state)).length,
+                to: "/settings/migrations?show=active",
+              },
+              {
+                key: "finished",
+                label: t`Finished`,
+                count: all.filter((m) => FINISHED.includes(m.state)).length,
+                to: "/settings/migrations?show=finished",
+              },
+            ].map((tab) => ({ ...tab, count: <Pill>{i18n.number(tab.count)}</Pill> }))}
+          />
+          {items.length === 0 ? (
+            <Box>
+              <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
+                <h3 className="text-base font-semibold">
+                  <Trans>No imports in this tab</Trans>
+                </h3>
+                <p className="max-w-[420px] text-ink-quiet">
+                  <Trans>The imports you start show here.</Trans>
+                </p>
+              </div>
+            </Box>
+          ) : (
+            items.map((m) => <ImportCard key={m.id} m={m} />)
+          )}
           <p className="text-[13px] text-ink-quiet">
-            <Trans>
-              When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel
-              are in the row’s menu.
-            </Trans>
+            <Trans>When one finishes, its access details are deleted and the imported conversations stay.</Trans>
           </p>
           {list.hasNextPage && (
             <Button

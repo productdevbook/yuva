@@ -860,6 +860,14 @@ msgstr "{devices, plural, other {# 台のデバイスでサインイン中です
 msgid "{domain} has no DMARC record"
 msgstr "{domain} に DMARC レコードがありません"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} 件の会話"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} 件のメッセージ"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} 件をブロックしました"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {# 件のアイデア}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} 件の会話をインポートしました"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} 件をインポート · スキップ {skipped} 件 · 失敗 {failed} 件"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} 件のメッセージをインポートしました"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "割り当て待ち {queued} 件"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "1 分あたり {rate} 件"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "1 分あたり {rate} 件 · 残り約 {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "すでに別の場所で同意した登録者を取り込みます。各
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "いま返信に使っているメールボックスやヘルプデスクの履歴を取り込み、そのあとメールを切り替えます。Yuva は移行元を読み取るだけで、何も変更しません。"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "メールボックスまたはヘルプデスクの履歴を取り込みます。Yuva は元のデータを読み取るだけで、何も変更しません。"
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "新規の会話が {part} 減少しました。現在 {a}、以前 {b}�
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "新規の会話が {part} 増加しました。現在 {a}、以前 {b}。"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "会話をコピーしました"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "インポート中…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "インポート"
@@ -13229,6 +13243,7 @@ msgstr "送信済みのメッセージのファイルはそのまま残ります
 msgid "Messages and feedback"
 msgstr "メッセージとフィードバック"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "メッセージをコピーしました"
@@ -13508,6 +13523,10 @@ msgstr "アイデアをロードマップのステージ間で移動する"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "メールボックスを Yuva に移行: プロバイダーの検出、接続、スキャン、コピー、切り替え"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "以前のメールボックスやヘルプデスクの履歴を Yuva に移します。元の側では何も変わりません。Yuva は読むだけです。"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "影響なし"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "このフィルターに一致するインポートはありません。"
+msgid "No imports in this tab"
+msgstr "このタブにインポートはありません"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "表で表示"
 msgid "Show as sent"
 msgstr "送信済みとして表示"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "会話を表示"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "フィード、バッジ、埋め込みを表示"
@@ -23756,6 +23779,10 @@ msgstr "インポートは開始待ちではなくなりました。状態を確
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "{stoppedName} のインポートが停止しました"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "開始したインポートがここに表示されます。"
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "確認待ち"
 msgid "Waiting: {pending}"
 msgstr "待機中: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "再開するまで待機します"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "証明書について警告"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "オンの場合、「一斉配信の予約と送信」権限を持つ人が予約できます。オフの場合は、下書きの作成とテスト送信のみ行えます。"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "完了すると、アクセス情報は削除され、インポートされた会話は残ります。一時停止とキャンセルは行のメニューにあります。"
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "インポートが終わるとアクセス情報は削除され、インポートした会話は残ります。"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

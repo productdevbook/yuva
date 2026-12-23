@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {# ಸಾಧನದಲ್ಲಿ ಸೈನ್ ಇನ
 msgid "{domain} has no DMARC record"
 msgstr "{domain} ಗೆ DMARC ದಾಖಲೆ ಇಲ್ಲ"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} ಸಂಭಾಷಣೆಗಳು"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} ಸಂದೇಶಗಳು"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ಐಡಿಯಾ} other {# ಐಡಿಯಾಗಳು}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} ಸಂಭಾಷಣೆಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} ಆಮದು · {skipped} ಬಿಟ್ಟಿವೆ · {failed} ವಿಫಲ"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} ಸಂದೇಶಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} ನಿಯೋಜನೆಗಾಗಿ ಕಾಯುತ್ತಿವೆ"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "ನಿಮಿಷಕ್ಕೆ {rate}"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "ನಿಮಿಷಕ್ಕೆ {rate} · ಸುಮಾರು {left} ಉಳಿದಿದೆ"
 
@@ -5369,10 +5387,6 @@ msgstr "ಬೇರೆಡೆ ಈಗಾಗಲೇ ಒಪ್ಪಿದ ಚಂದಾದ
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "ಇಂದು ನೀವು ಉತ್ತರಿಸುವ ಮೇಲ್‌ಬಾಕ್ಸ್ ಅಥವಾ ಹೆಲ್ಪ್ ಡೆಸ್ಕ್‌ನ ಇತಿಹಾಸವನ್ನು ತನ್ನಿ, ನಂತರ ಅದರ ಮೇಲ್ ಅನ್ನು ಇಲ್ಲಿಗೆ ಬದಲಿಸಿ. Yuva ಮೂಲವನ್ನು ಓದುತ್ತದೆ ಮಾತ್ರ; ಅಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "ಮೇಲ್‌ಬಾಕ್ಸ್ ಅಥವಾ ಸಹಾಯ ಡೆಸ್ಕ್‌ನ ಇತಿಹಾಸವನ್ನು ತನ್ನಿ; Yuva ಮೂಲವನ್ನು ಮಾತ್ರ ಓದುತ್ತದೆ, ಅಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "ಬರುತ್ತಿರುವ ಸಂಭಾಷಣೆಗಳು {part} ಇ
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "ಬರುತ್ತಿರುವ ಸಂಭಾಷಣೆಗಳು {part} ಏರಿವೆ: ಈಗ {a}, ಮೊದಲು {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "ಸಂಭಾಷಣೆಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "ಆಮದು ಮಾಡಲಾಗುತ್ತಿದೆ…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "ಆಮದುಗಳು"
@@ -13229,6 +13243,7 @@ msgstr "ಈಗಾಗಲೇ ಕಳುಹಿಸಿದ ಸಂದೇಶಗಳು ತ
 msgid "Messages and feedback"
 msgstr "ಸಂದೇಶಗಳು ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "ಸಂದೇಶಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ"
@@ -13508,6 +13523,10 @@ msgstr "ರೋಡ್‌ಮ್ಯಾಪ್ ಹಂತಗಳ ನಡುವೆ ಆಲ
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗಳನ್ನು Yuva ಗೆ ಸರಿಸಿ: ಪೂರೈಕೆದಾರರನ್ನು ಹುಡುಕಿ, ಸಂಪರ್ಕಿಸಿ, ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ನಕಲಿಸಿ ಮತ್ತು ಬದಲಾಯಿಸಿ"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "ಹಳೆಯ ಮೇಲ್‌ಬಾಕ್ಸ್ ಮತ್ತು ಹೆಲ್ಪ್ ಡೆಸ್ಕ್‌ನ ಇತಿಹಾಸವನ್ನು Yuva ಗೆ ತನ್ನಿ. ಮೂಲದಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ; Yuva ಓದುತ್ತದೆ ಮಾತ್ರ."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "ಪರಿಣಾಮವಿಲ್ಲ"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "ಈ ಫಿಲ್ಟರ್‌ಗೆ ಹೊಂದುವ ಇಂಪೋರ್ಟ್ ಇಲ್ಲ."
+msgid "No imports in this tab"
+msgstr "ಈ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಆಮದುಗಳಿಲ್ಲ"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "ಕೋಷ್ಟಕವಾಗಿ ತೋರಿಸಿ"
 msgid "Show as sent"
 msgstr "ಕಳುಹಿಸಿದಂತೆ ತೋರಿಸಿ"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "ಸಂಭಾಷಣೆಗಳನ್ನು ತೋರಿಸಿ"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "ಫೀಡ್, ಬ್ಯಾಡ್ಜ್ ಮತ್ತು ಎಂಬೆಡ್ ತೋರಿಸಿ"
@@ -23756,6 +23779,10 @@ msgstr "ಆಮದು ಇನ್ನು ಆರಂಭಕ್ಕಾಗಿ ಕಾಯು
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "{stoppedName} ಆಮದು ನಿಂತಿತು"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "ನೀವು ಆರಂಭಿಸಿದ ಆಮದುಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "ದೃಢೀಕರಣಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ"
 msgid "Waiting: {pending}"
 msgstr "ಕಾಯುತ್ತಿರುವವು: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "ನೀವು ಮುಂದುವರಿಸುವವರೆಗೆ ಕಾಯುತ್ತದೆ"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "ಪ್ರಮಾಣಪತ್ರದ ಬಗ್ಗೆ ಎಚ್ಚರಿಸಿ"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "ಆನ್ ಆಗಿದ್ದಾಗ, “ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗಳನ್ನು ನಿಗದಿಪಡಿಸಿ ಮತ್ತು ಕಳುಹಿಸಿ” ಅನುಮತಿ ಇರುವವರು ಅವುಗಳನ್ನು ನಿಗದಿಪಡಿಸುತ್ತಾರೆ; ಆಫ್ ಆಗಿದ್ದಾಗ ಡ್ರಾಫ್ಟ್‌ಗಳನ್ನು ಬರೆದು ಪರೀಕ್ಷೆಗಳನ್ನು ಮಾತ್ರ ಕಳುಹಿಸುತ್ತಾರೆ."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "ಒಂದು ಮುಗಿದಾಗ, ಅದರ ಪ್ರವೇಶ ವಿವರಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಆಮದಾದ ಸಂಭಾಷಣೆಗಳು ಉಳಿಯುತ್ತವೆ. ವಿರಾಮ ಮತ್ತು ರದ್ದು ಸಾಲಿನ ಮೆನುವಿನಲ್ಲಿವೆ."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "ಆಮದು ಮುಗಿದಾಗ ಅದರ ಪ್ರವೇಶ ವಿವರಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ, ಆಮದು ಮಾಡಿದ ಸಂಭಾಷಣೆಗಳು ಉಳಿಯುತ್ತವೆ."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -860,6 +860,14 @@ msgstr "{devices, plural, other {已在 # 台设备上登录。}}"
 msgid "{domain} has no DMARC record"
 msgstr "{domain} 没有 DMARC 记录"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} 个会话"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} 封邮件"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "已屏蔽 {done} 个"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, other {# 个创意}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "已导入 {imported} 个会话"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "已导入 {imported} 个 · 跳过 {skipped} 个 · 失败 {failed} 个"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "已导入 {imported} 封邮件"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} 个等待分配"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "每分钟 {rate} 个"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "每分钟 {rate} 个 · 约剩 {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "导入已在别处同意的订阅者。每个地址会先检查,开始�
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "导入你目前回复所用邮箱或帮助台的历史记录，然后把它的邮件切换过来。Yuva 只读取来源，不会改动那里的任何内容。"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "导入邮箱或客服系统的历史记录；Yuva 只读取来源，不会更改其中任何内容。"
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "新进对话减少了{part}：现在 {a}，之前 {b}。"
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "新进对话增加了{part}：现在 {a}，之前 {b}。"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "对话已复制"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "正在导入…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "导入记录"
@@ -13229,6 +13243,7 @@ msgstr "已发送的消息会保留其副本。"
 msgid "Messages and feedback"
 msgstr "消息和反馈"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "消息已复制"
@@ -13508,6 +13523,10 @@ msgstr "在路线图阶段之间移动想法"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "把邮箱迁移到 Yuva:查找服务商、连接、扫描、复制和切换"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "把旧邮箱和帮助台里的历史搬到 Yuva。来源处不会有任何改动；Yuva 只读取。"
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "无影响"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "没有符合此筛选条件的导入。"
+msgid "No imports in this tab"
+msgstr "此标签页中没有导入"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "以表格显示"
 msgid "Show as sent"
 msgstr "显示为已发送"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "显示会话"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "显示订阅源、徽章和嵌入"
@@ -23756,6 +23779,10 @@ msgstr "该导入不再等待开始。请查看其状态。"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "{stoppedName}的导入已停止"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "你开始的导入会显示在这里。"
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "等待确认"
 msgid "Waiting: {pending}"
 msgstr "待处理:{pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "等待你继续"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "证书提醒"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "开启时，拥有“安排并发送群发”权限的人可安排群发；关闭时，他们只能撰写草稿和发送测试。"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "导入完成后，其访问凭据会被删除，已导入的对话会保留。暂停和取消在该行的菜单中。"
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "导入完成后，其访问信息会被删除，已导入的会话保留。"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Συνδεδεμένοι σε # συσκευή.} 
 msgid "{domain} has no DMARC record"
 msgstr "Το {domain} δεν έχει εγγραφή DMARC"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} συνομιλίες"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} μηνύματα"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} αποκλείστηκαν"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ιδέα} other {# ιδέες}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "Εισήχθησαν {imported} συνομιλίες"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "Εισήχθησαν: {imported} · παραλείφθηκαν: {skipped} · απέτυχαν: {failed}"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "Εισήχθησαν {imported} μηνύματα"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} περιμένουν ανάθεση"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} το λεπτό"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} το λεπτό · απομένουν περίπου {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "Φέρτε συνδρομητές που έχουν ήδη συναιν�
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Φέρτε το ιστορικό ενός γραμματοκιβωτίου ή help desk από το οποίο απαντάτε σήμερα και μετά μεταφέρετε την αλληλογραφία του. Το Yuva μόνο διαβάζει την πηγή· τίποτα δεν αλλάζει εκεί."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Φέρτε το ιστορικό ενός γραμματοκιβωτίου ή help desk· το Yuva διαβάζει μόνο την πηγή, τίποτα σε αυτήν δεν αλλάζει."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Οι εισερχόμενες συνομιλίες μειώθηκαν κ
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Οι εισερχόμενες συνομιλίες αυξήθηκαν κατά {part}: τώρα {a}, πριν {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Οι συνομιλίες αντιγράφηκαν"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Εισαγωγή…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Εισαγωγές"
@@ -13229,6 +13243,7 @@ msgstr "Τα μηνύματα που έχουν ήδη σταλεί κρατού
 msgid "Messages and feedback"
 msgstr "Μηνύματα και σχόλια"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Τα μηνύματα αντιγράφηκαν"
@@ -13508,6 +13523,10 @@ msgstr "Μετακίνηση ιδεών ανάμεσα στα στάδια το�
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Μεταφέρετε γραμματοκιβώτια στο Yuva: βρείτε τον πάροχο, συνδέστε, σαρώστε, αντιγράψτε και αλλάξτε"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Μεταφέρετε το ιστορικό από το παλιό γραμματοκιβώτιο και το help desk σας στο Yuva. Στην πηγή δεν αλλάζει τίποτα· το Yuva μόνο διαβάζει."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Καμία επίπτωση"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Καμία εισαγωγή δεν ταιριάζει με αυτό το φίλτρο."
+msgid "No imports in this tab"
+msgstr "Δεν υπάρχουν εισαγωγές σε αυτή την καρτέλα"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Εμφάνιση ως πίνακα"
 msgid "Show as sent"
 msgstr "Εμφάνιση ως απεσταλμένο"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Εμφάνιση συνομιλιών"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Εμφάνιση ροής, σήματος και ενσωμάτωσης"
@@ -23756,6 +23779,10 @@ msgstr "Η εισαγωγή δεν περιμένει πλέον να ξεκιν
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Η εισαγωγή του {stoppedName} σταμάτησε"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Οι εισαγωγές που ξεκινάτε εμφανίζονται εδώ."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "περιμένει επιβεβαίωση"
 msgid "Waiting: {pending}"
 msgstr "Σε αναμονή: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Περιμένει μέχρι να τη συνεχίσετε"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Προειδοποίηση για το πιστοποιητικό"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Όταν είναι ενεργό, όσοι έχουν το δικαίωμα «Προγραμματισμός και αποστολή μαζικών αποστολών» τις προγραμματίζουν· όταν είναι απενεργοποιημένο, γράφουν μόνο πρόχειρα και στέλνουν δοκιμές."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Όταν τελειώνει μία, τα στοιχεία πρόσβασής της διαγράφονται και οι εισηγμένες συνομιλίες μένουν. Η παύση και η ακύρωση βρίσκονται στο μενού της γραμμής."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Όταν τελειώσει μια εισαγωγή, τα στοιχεία πρόσβασης διαγράφονται και οι συνομιλίες μένουν."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

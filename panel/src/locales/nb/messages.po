@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Logget inn på # enhet.} other {Logget inn på # 
 msgid "{domain} has no DMARC record"
 msgstr "{domain} har ingen DMARC-post"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} samtaler"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} meldinger"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} blokkert"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# idé} other {# ideer}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} samtaler importert"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} importert · {skipped} hoppet over · {failed} mislyktes"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} meldinger importert"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} venter på tildeling"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} i minuttet"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} i minuttet · omtrent {left} igjen"
 
@@ -5369,10 +5387,6 @@ msgstr "Hent abonnenter som allerede har sagt ja andre steder. Hver adresse sjek
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Hent historikken fra en postboks eller helpdesk du svarer fra i dag, og flytt deretter e-posten over. Yuva leser bare kilden; ingenting endres der."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Ta med historikken fra en postboks eller et helpdesk-system; Yuva bare leser kilden, ingenting der endres."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Innkommende samtaler sank {part}: nå {a}, før {b}."
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Innkommende samtaler økte {part}: nå {a}, før {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Samtaler kopiert"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Importerer …"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Importer"
@@ -13229,6 +13243,7 @@ msgstr "Meldinger som allerede er sendt, beholder kopien sin."
 msgid "Messages and feedback"
 msgstr "Meldinger og tilbakemeldinger"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Meldinger kopiert"
@@ -13508,6 +13523,10 @@ msgstr "Flytt idéer mellom veikartets trinn"
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Flytt postbokser til Yuva: finn leverandøren, koble til, skann, kopier og bytt"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Flytt historikken fra den gamle postkassen og helpdesken til Yuva. Ingenting endres ved kilden; Yuva bare leser."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Ingen påvirkning"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Ingen importer passer med dette filteret."
+msgid "No imports in this tab"
+msgstr "Ingen importer i denne fanen"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Vis som tabell"
 msgid "Show as sent"
 msgstr "Vis som sendt"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Vis samtaler"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Vis feed, merke og innbygging"
@@ -23756,6 +23779,10 @@ msgstr "Importen venter ikke lenger på å starte. Se tilstanden."
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Importen av {stoppedName} stoppet"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Importene du starter, vises her."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "venter på bekreftelse"
 msgid "Waiting: {pending}"
 msgstr "Venter: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Venter til du fortsetter"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Varsle om sertifikatet"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Når det er på, planlegger de med tillatelsen «Planlegge og sende utsendelser» dem; når det er av, skriver de bare utkast og sender tester."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Når en er ferdig, slettes tilgangsopplysningene og de importerte samtalene blir værende. Pause og avbryt finner du i menyen til raden."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Når en import er ferdig, slettes tilgangsopplysningene, og de importerte samtalene blir værende."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

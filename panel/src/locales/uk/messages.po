@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {Вхід виконано на # пристрої
 msgid "{domain} has no DMARC record"
 msgstr "У {domain} немає запису DMARC"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} розмов"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} листів"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "заблоковано: {done}"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# ідея} few {# ідеї} many {# ідей} other {# ідеї}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "Імпортовано розмов: {imported}"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "Імпортовано: {imported} · пропущено: {skipped} · з помилкою: {failed}"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "Імпортовано листів: {imported}"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "Чекають призначення: {queued}"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "{rate} на хвилину"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "{rate} на хвилину · залишилося приблизно {left}"
 
@@ -5369,10 +5387,6 @@ msgstr "Додайте підписників, які вже дали згоду
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "Перенесіть історію поштової скриньки чи хелпдеску, з якого ви відповідаєте сьогодні, а потім перемкніть його пошту. Yuva лише читає джерело; там нічого не змінюється."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "Перенесіть історію поштової скриньки або служби підтримки; Yuva лише читає джерело, там нічого не змінюється."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "Потік вхідних розмов знизився на {part}: з�
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "Потік вхідних розмов зріс на {part}: зараз {a}, раніше {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "Розмови скопійовано"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "Імпорт…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "Імпорти"
@@ -13229,6 +13243,7 @@ msgstr "У вже надісланих повідомленнях копія з�
 msgid "Messages and feedback"
 msgstr "Повідомлення та відгуки"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "Повідомлення скопійовано"
@@ -13508,6 +13523,10 @@ msgstr "Переміщувати ідеї між етапами дорожньо
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "Перенесення скриньок до Yuva: знайти провайдера, підключити, просканувати, скопіювати й перемкнути"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "Перенесіть історію зі старої поштової скриньки та служби підтримки в Yuva. У джерелі нічого не змінюється; Yuva лише читає."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "Без впливу"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "Жоден імпорт не відповідає цьому фільтру."
+msgid "No imports in this tab"
+msgstr "У цій вкладці немає імпортів"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "Показати як таблицю"
 msgid "Show as sent"
 msgstr "Показувати як надіслане"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "Показати розмови"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Показувати стрічку, значок і вбудовування"
@@ -23756,6 +23779,10 @@ msgstr "Імпорт більше не чекає запуску. Подивіт
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "Імпорт {stoppedName} зупинено"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "Тут з’являються імпорти, які ви запускаєте."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "чекає підтвердження"
 msgid "Waiting: {pending}"
 msgstr "Очікують: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "Чекає, доки ви не продовжите"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "Попереджати про сертифікат"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "Якщо ввімкнено, ті, хто має дозвіл «Планувати й надсилати розсилки», планують їх; якщо вимкнено, вони лише пишуть чернетки й надсилають тести."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "Коли імпорт завершується, дані доступу видаляються, а імпортовані розмови залишаються. Пауза та скасування — в меню рядка."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "Коли імпорт завершується, дані доступу видаляються, а імпортовані розмови лишаються."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"

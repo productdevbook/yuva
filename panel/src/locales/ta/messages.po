@@ -860,6 +860,14 @@ msgstr "{devices, plural, one {# சாதனத்தில் உள்நு�
 msgid "{domain} has no DMARC record"
 msgstr "{domain} க்கு DMARC பதிவு இல்லை"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} conversations"
+msgstr "{done} / {total} உரையாடல்கள்"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{done} / {total} messages"
+msgstr "{done} / {total} செய்திகள்"
+
 #: src/features/contact/PeopleBulk.tsx
 msgid "{done} blocked"
 msgstr "{done} தடுக்கப்பட்டன"
@@ -1019,8 +1027,16 @@ msgid "{ideas, plural, one {# idea} other {# ideas}}"
 msgstr "{ideas, plural, one {# யோசனை} other {# யோசனைகள்}}"
 
 #: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} conversations imported"
+msgstr "{imported} உரையாடல்கள் இறக்குமதியாயின"
+
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{imported} imported · {skipped} skipped · {failed} failed"
 msgstr "{imported} இறக்குமதி · {skipped} தவிர்க்கப்பட்டவை · {failed} தோல்வி"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "{imported} messages imported"
+msgstr "{imported} செய்திகள் இறக்குமதியாயின"
 
 #: src/features/migrations/MapTarget.tsx
 msgid "{inboxName} has no e-mail channel for {address} yet. History is stored in that channel, so replies after the switch go out from the same address."
@@ -1633,10 +1649,12 @@ msgid "{queued} waiting for assignment"
 msgstr "{queued} ஒதுக்கீட்டுக்காகக் காத்திருக்கின்றன"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute"
 msgstr "நிமிடத்திற்கு {rate}"
 
 #: src/features/migrations/CopyStep.tsx
+#: src/features/migrations/MigrationsPage.tsx
 msgid "{rate} a minute · about {left} left"
 msgstr "நிமிடத்திற்கு {rate} · சுமார் {left} மீதம்"
 
@@ -5369,10 +5387,6 @@ msgstr "ஏற்கெனவே வேறிடத்தில் ஒப்ப�
 msgid "Bring the history of a mailbox or help desk you answer from today, then switch its mail over. Yuva only reads the source; nothing there is changed."
 msgstr "இன்று நீங்கள் பதிலளிக்கும் அஞ்சல்பெட்டி அல்லது ஹெல்ப் டெஸ்க்கின் வரலாற்றைக் கொண்டு வாருங்கள், பின் அதன் அஞ்சலை இங்கே மாற்றுங்கள். Yuva மூலத்தைப் படிக்க மட்டுமே செய்யும்; அங்கு எதுவும் மாறாது."
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Bring the history of a mailbox or help desk; Yuva only reads the source, nothing there is changed."
-msgstr "அஞ்சல்பெட்டி அல்லது உதவி மையத்தின் வரலாற்றைக் கொண்டு வாருங்கள்; Yuva மூலத்தை மட்டுமே படிக்கும், அங்கு எதுவும் மாற்றப்படாது."
-
 #: src/features/broadcasts/BroadcastPage.tsx
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
@@ -6809,6 +6823,7 @@ msgstr "வரும் உரையாடல்கள் {part} குறைந
 msgid "Conversations coming in rose {part}: now {a}, before {b}."
 msgstr "வரும் உரையாடல்கள் {part} அதிகரித்தன: இப்போது {a}, முன்பு {b}."
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Conversations copied"
 msgstr "உரையாடல்கள் நகலெடுக்கப்பட்டன"
@@ -10880,7 +10895,6 @@ msgid "Importing…"
 msgstr "இறக்குமதி செய்கிறது…"
 
 #: src/features/migrations/Frame.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/pages.ts
 msgid "Imports"
 msgstr "இறக்குமதிகள்"
@@ -13229,6 +13243,7 @@ msgstr "ஏற்கனவே அனுப்பிய செய்திகள�
 msgid "Messages and feedback"
 msgstr "செய்திகள் மற்றும் கருத்துகள்"
 
+#: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/parts.tsx
 msgid "Messages copied"
 msgstr "செய்திகள் நகலெடுக்கப்பட்டன"
@@ -13508,6 +13523,10 @@ msgstr "சாலை வரைபட நிலைகளுக்கு இடை
 #: src/features/settings/connections/apiText.ts
 msgid "Move mailboxes to Yuva: find the provider, connect, scan, copy and switch"
 msgstr "அஞ்சல்பெட்டிகளை Yuva-வுக்கு மாற்றுங்கள்: வழங்குநரைக் கண்டறிந்து, இணைத்து, ஸ்கேன் செய்து, நகலெடுத்து, மாறுங்கள்"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Move the history from your old mailbox and help desk into Yuva. Nothing changes at the source; Yuva only reads."
+msgstr "பழைய அஞ்சல்பெட்டி மற்றும் உதவி மேசையின் வரலாற்றை Yuva-க்கு நகர்த்துங்கள். மூலத்தில் எதுவும் மாறாது; Yuva படிக்கமட்டுமே செய்யும்."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Move the selected or the one under the cursor to the inbox"
@@ -14452,8 +14471,8 @@ msgid "No impact"
 msgstr "தாக்கம் இல்லை"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "No imports match this filter."
-msgstr "இந்த வடிகட்டிக்குப் பொருந்தும் இறக்குமதி இல்லை."
+msgid "No imports in this tab"
+msgstr "இந்தத் தாவலில் இறக்குமதிகள் இல்லை"
 
 #: src/features/migrations/MigrationsPage.tsx
 msgid "No imports yet"
@@ -21110,6 +21129,10 @@ msgstr "அட்டவணையாகக் காட்டு"
 msgid "Show as sent"
 msgstr "அனுப்பியதாகக் காட்டு"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Show conversations"
+msgstr "உரையாடல்களைக் காட்டு"
+
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "ஊட்டம், பேட்ஜ், உட்பொதிவைக் காட்டு"
@@ -23756,6 +23779,10 @@ msgstr "இறக்குமதி இனி தொடங்கக் காத
 #: src/features/migrations/MigrationsPage.tsx
 msgid "The import of {stoppedName} stopped"
 msgstr "{stoppedName} இறக்குமதி நின்றது"
+
+#: src/features/migrations/MigrationsPage.tsx
+msgid "The imports you start show here."
+msgstr "நீங்கள் தொடங்கும் இறக்குமதிகள் இங்கே தெரியும்."
 
 #: src/components/FromInput.tsx
 msgid "The inbox address"
@@ -27338,6 +27365,10 @@ msgstr "உறுதிப்படுத்தலுக்காகக் க�
 msgid "Waiting: {pending}"
 msgstr "காத்திருப்பவை: {pending}"
 
+#: src/features/migrations/MigrationsPage.tsx
+msgid "Waits until you resume"
+msgstr "நீங்கள் தொடரும் வரை காத்திருக்கும்"
+
 #: src/features/status/HttpFields.tsx
 msgid "Warn about the certificate"
 msgstr "சான்றிதழ் குறித்து எச்சரி"
@@ -27759,8 +27790,8 @@ msgid "When on, those with the “Schedule and send broadcasts” permission sch
 msgstr "இயக்கத்தில் இருந்தால், “ஒளிபரப்புகளைத் திட்டமிட்டு அனுப்பு” அனுமதி உள்ளவர்கள் அவற்றைத் திட்டமிடுவர்; அணைந்திருந்தால், வரைவுகளை எழுதி சோதனைகளை மட்டுமே அனுப்புவர்."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay. Pause and cancel are in the row’s menu."
-msgstr "ஒன்று முடிந்ததும் அதன் அணுகல் விவரங்கள் நீக்கப்படும், இறக்குமதி செய்த உரையாடல்கள் இருக்கும். இடைநிறுத்தமும் ரத்தும் வரிசையின் மெனுவில் உள்ளன."
+msgid "When one finishes, its access details are deleted and the imported conversations stay."
+msgstr "இறக்குமதி முடிந்ததும் அணுகல் விவரங்கள் நீக்கப்படும், இறக்குமதியான உரையாடல்கள் இருக்கும்."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
