@@ -921,10 +921,6 @@ msgstr "{files, plural, one {# फाइल} other {# फाइल}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} स्वतःच्या खात्यात पत्ते जोडतात; तुम्ही फक्त मंजुरीची वाट पाहणारे पत्ते मंजूर करता."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} स्वतःच्या खात्यात नाव आणि ईमेल बदलतात."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} {when} परत येतो"
@@ -944,10 +940,6 @@ msgstr "{first} यांचा प्रवेश लगेच जातो; �
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} ने संभाषणाला <0/> रेटिंग दिले"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} या टीमचे इनबॉक्स पाहतात."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "प्रमाणपत्र {date} रोजी संपते"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "ब्राउझरच्या सेटिंग्जमध्य�
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "तपशील"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "पाठवले नाही"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "रिपोर्टमध्ये उघडा"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "इनबॉक्समध्ये उघडा"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "पाठवणाऱ्याचा पत्ता किंवा नाव"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "प्रेषकाचे पत्ते"
 
@@ -21475,10 +21466,6 @@ msgstr "पॅनेलमध्ये दिसते."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "डार्क मोडमध्ये लोगोऐवजी दाखवला जातो."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "सहीमध्ये {first} यांच्या नावाशेजारी दिसते."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "ते तुम्हाला आता दिसणार नाह�
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "या चॅनेलवरून तुम्ही या पत्त्यावरून पाठवू शकत नाही."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "तुम्ही तुमचे नाव प्रोफाइलमध्ये बदलता."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

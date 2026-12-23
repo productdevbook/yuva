@@ -921,10 +921,6 @@ msgstr "{files, plural, one {# αρχείο} other {# αρχεία}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "Ο/Η {first} προσθέτει διευθύνσεις στον δικό του/της λογαριασμό· εσείς εγκρίνετε μόνο όσες περιμένουν έγκριση."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "Ο/Η {first} αλλάζει το όνομα και το e-mail στον δικό του/της λογαριασμό."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "Το {first} επιστρέφει {when}"
@@ -944,10 +940,6 @@ msgstr "{first} χάνει αμέσως την πρόσβαση· οι συνο�
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "Ο/Η {first} βαθμολόγησε τη συνομιλία <0/>"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} βλέπει τα εισερχόμενα αυτών των ομάδων."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "Το πιστοποιητικό λήγει στις {date}"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "Οι ειδοποιήσεις επιφάνειας εργασίας εί
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "Λεπτομέρειες"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "Δεν στάλθηκε"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "Άνοιγμα στις Αναφορές"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Άνοιγμα στα εισερχόμενα"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "διεύθυνση ή όνομα αποστολέα"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "Διευθύνσεις αποστολέα"
 
@@ -21475,10 +21466,6 @@ msgstr "Εμφανίζεται στον πίνακα."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "Εμφανίζεται αντί για το λογότυπο στη σκούρα λειτουργία."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "Εμφανίζεται δίπλα στο όνομα {first} στις υπογραφές."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "Δεν το βλέπετε πια"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "Δεν μπορείτε να στείλετε από αυτή τη διεύθυνση μέσω αυτού του καναλιού."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "Αλλάζετε το όνομά σας στο προφίλ σας."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

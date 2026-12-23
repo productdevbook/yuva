@@ -921,10 +921,6 @@ msgstr "{files, plural, one {# файл} few {# файли} many {# файлів
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} додає адреси у своєму обліковому записі; вам лише потрібно схвалити ті, що чекають схвалення."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} змінює ім’я та e-mail у своєму обліковому записі."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} повернеться {when}"
@@ -944,10 +940,6 @@ msgstr "{first} одразу втрачає доступ; розмови лиш�
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} оцінив(ла) розмову <0/>"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} бачить вхідні цих команд."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "Сертифікат спливає {date}"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "Сповіщення на робочому столі заблокова
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "Подробиці"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "Не надіслано"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "Відкрити у звітах"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Відкрити у вхідних"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "адреса або ім'я відправника"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "Адреси відправників"
 
@@ -21475,10 +21466,6 @@ msgstr "Показується в панелі."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "Показується замість логотипа в темній темі."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "Показується поруч з іменем {first} у підписах."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "Ви більше цього не побачите"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "Не можна надсилати з цієї адреси через цей канал."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "Ім’я змінюється у вашому профілі."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

@@ -921,10 +921,6 @@ msgstr "{files, plural, one {# dosya} other {# dosya}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} adresleri kendi hesabından ekler; siz yalnızca onay bekleyenleri onaylarsınız."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} adını ve e-postasını kendi hesabından değiştirir."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first}: {when} geri gelecek"
@@ -944,10 +940,6 @@ msgstr "{first} erişimini hemen kaybeder; konuşmaları atanmamış olur, yanı
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} konuşmayı değerlendirdi <0/>"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} bu ekiplerin gelen kutularını görür."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "Sertifikanın süresi {date} tarihinde doluyor"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "Masaüstü bildirimleri bu site için tarayıcı ayarlarında engelli, b
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "Bilgiler"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "Gönderilmedi"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "Raporlar'da aç"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Gelen kutusunda aç"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "gönderenin adresi veya adı"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "Gönderen adresleri"
 
@@ -21475,10 +21466,6 @@ msgstr "Panelde bu adla görünür."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "Koyu modda logonun yerine gösterilir."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "İmzalarda {first} adının yanında görünür."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "Artık göremiyorsunuz"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "Bu kanal üzerinden bu adresle gönderemezsin."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "Adınızı profilinizden değiştirirsiniz."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

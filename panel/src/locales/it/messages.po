@@ -921,10 +921,6 @@ msgstr "{files, plural, one {# file} other {# file}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} aggiunge indirizzi nel proprio account; tu approvi solo quelli in attesa di approvazione."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} modifica nome ed e-mail nel proprio account."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} torna {when}"
@@ -944,10 +940,6 @@ msgstr "{first} perde subito l’accesso; le sue conversazioni restano senza ass
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} ha valutato la conversazione <0/>"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} vede le caselle di questi team."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "Il certificato scade il {date}"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "Le notifiche sul desktop sono bloccate per questo sito nelle impostazion
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "Dettagli"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "Non inviati"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "Apri in Rapporti"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Apri nella casella"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "indirizzo o nome del mittente"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "Indirizzi mittente"
 
@@ -21475,10 +21466,6 @@ msgstr "Mostrato nel pannello."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "Mostrato al posto del logo in modalità scura."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "Compare accanto al nome di {first} nelle firme."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "Non lo vedi più"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "Non puoi inviare da questo indirizzo tramite questo canale."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "Cambi il tuo nome nel tuo profilo."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

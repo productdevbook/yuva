@@ -921,10 +921,6 @@ msgstr "{files, plural, one {# கோப்பு} other {# கோப்பு�
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} தனது கணக்கில் முகவரிகளைச் சேர்க்கிறார்; ஒப்புதலுக்காகக் காத்திருப்பவற்றை மட்டுமே நீங்கள் ஒப்புக்கொள்கிறீர்கள்."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} தனது கணக்கில் பெயரையும் மின்னஞ்சலையும் மாற்றுகிறார்."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} {when} திரும்பும்"
@@ -944,10 +940,6 @@ msgstr "{first} உடனே அணுகலை இழப்பார்; அவ
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} உரையாடலுக்கு <0/> மதிப்பிட்டார்"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} இந்தக் குழுக்களின் இன்பாக்ஸ்களைப் பார்ப்பார்."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "சான்றிதழ் {date} அன்று காலாவதி
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "உலாவியின் அமைப்புகளில் இந�
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "விவரங்கள்"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "அனுப்பப்படவில்லை"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "அறிக்கைகளில் திற"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "இன்பாக்ஸில் திற"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "அனுப்புநரின் முகவரி அல்லது பெயர்"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "அனுப்புநர் முகவரிகள்"
 
@@ -21475,10 +21466,6 @@ msgstr "பலகையில் காட்டப்படும்."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "இருண்ட பயன்முறையில் லோகோவுக்குப் பதிலாகக் காட்டப்படும்."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "கையொப்பங்களில் {first} இன் பெயருக்கு அருகில் காட்டப்படும்."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "இனி உங்களால் இதைக் காண முட�
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "இந்த சேனல் வழியாக இந்த முகவரியிலிருந்து அனுப்ப முடியாது."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "உங்கள் பெயரை உங்கள் சுயவிவரத்தில் மாற்றலாம்."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

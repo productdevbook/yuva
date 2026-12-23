@@ -921,10 +921,6 @@ msgstr "{files, plural, other {# berkas}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} menambahkan alamat di akunnya sendiri; Anda hanya menyetujui yang menunggu persetujuan."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} mengubah nama dan e-mail di akunnya sendiri."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} kembali {when}"
@@ -944,10 +940,6 @@ msgstr "{first} langsung kehilangan akses; percakapannya menjadi tidak ditugaska
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} menilai percakapan <0/>"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} melihat kotak masuk tim-tim ini."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "Sertifikat berakhir {date}"
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "Notifikasi desktop diblokir untuk situs ini di pengaturan browser, sehin
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "Detail"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "Tidak terkirim"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "Buka di Laporan"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Buka di kotak masuk"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "alamat atau nama pengirim"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "Alamat pengirim"
 
@@ -21475,10 +21466,6 @@ msgstr "Ditampilkan di panel."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "Ditampilkan sebagai ganti logo dalam mode gelap."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "Ditampilkan di samping nama {first} dalam tanda tangan."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "Anda tidak dapat melihatnya lagi"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "Anda tidak dapat mengirim dari alamat ini lewat saluran ini."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "Anda mengubah nama di profil Anda."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

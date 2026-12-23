@@ -921,10 +921,6 @@ msgstr "{files, plural, one {# ఫైల్} other {# ఫైల్‌లు}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} తన ఖాతాలో చిరునామాలను జోడిస్తారు; ఆమోదం కోసం వేచి ఉన్నవాటిని మాత్రమే మీరు ఆమోదిస్తారు."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} తన ఖాతాలో పేరు మరియు ఇ-మెయిల్‌ను మార్చుకుంటారు."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} {when} తిరిగి వస్తుంది"
@@ -944,10 +940,6 @@ msgstr "{first} వెంటనే యాక్సెస్ కోల్పో�
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} సంభాషణకు <0/> రేటింగ్ ఇచ్చారు"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} ఈ బృందాల ఇన్‌బాక్స్‌లను చూస్తారు."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "సర్టిఫికెట్ {date}న ముగుస్తుం�
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "బ్రౌజర్ సెట్టింగ్‌లలో ఈ సై
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "వివరాలు"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "పంపబడలేదు"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "నివేదికలలో తెరవండి"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "ఇన్‌బాక్స్‌లో తెరవండి"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "పంపినవారి చిరునామా లేదా పేరు"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "పంపేవారి చిరునామాలు"
 
@@ -21475,10 +21466,6 @@ msgstr "ప్యానెల్‌లో చూపబడుతుంది."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "డార్క్ మోడ్‌లో లోగోకు బదులుగా చూపబడుతుంది."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "సంతకాల్లో {first} పేరు పక్కన కనిపిస్తుంది."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "మీరు ఇకపై దీన్ని చూడలేరు"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "ఈ ఛానెల్ ద్వారా మీరు ఈ చిరునామా నుండి పంపలేరు."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "మీ పేరును మీ ప్రొఫైల్‌లో మార్చుకుంటారు."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

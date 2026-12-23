@@ -921,10 +921,6 @@ msgstr "{files, plural, one {# ଫାଇଲ୍} other {# ଫାଇଲ୍}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} ନିଜ ଖାତାରେ ଠିକଣା ଯୋଡ଼ନ୍ତି; ଆପଣ କେବଳ ଅନୁମୋଦନ ଅପେକ୍ଷାରେ ଥିବାଗୁଡ଼ିକୁ ଅନୁମୋଦନ କରନ୍ତି।"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} ନିଜ ଖାତାରେ ନାମ ଏବଂ ଇ-ମେଲ୍ ବଦଳାନ୍ତି।"
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} {when} ଫେରେ"
@@ -944,10 +940,6 @@ msgstr "{first} ତୁରନ୍ତ ଆକ୍ସେସ୍ ହରାନ୍ତି; 
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} କଥାବାର୍ତ୍ତାକୁ <0/> ରେଟିଂ ଦେଲେ"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} ଏହି ଟିମ୍‌ଗୁଡ଼ିକର ଇନବକ୍ସ ଦେଖନ୍ତି।"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -5818,7 +5810,6 @@ msgstr "ସାର୍ଟିଫିକେଟ୍ {date}ରେ ମିଆଦ ଶେଷ
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -8144,6 +8135,7 @@ msgstr "ବ୍ରାଉଜର ସେଟିଂସରେ ଏହି ସାଇଟ୍
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "ବିବରଣୀ"
@@ -15344,7 +15336,6 @@ msgid "Not sent"
 msgstr "ପଠାଯାଇନାହିଁ"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -16544,7 +16535,6 @@ msgid "Open in Reports"
 msgstr "ରିପୋର୍ଟରେ ଖୋଲନ୍ତୁ"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "ଇନବକ୍ସରେ ଖୋଲନ୍ତୁ"
 
@@ -20750,6 +20740,7 @@ msgid "sender address or name"
 msgstr "ପ୍ରେରକଙ୍କ ଠିକଣା କିମ୍ବା ନାମ"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "ପ୍ରେରକ ଠିକଣା"
 
@@ -21475,10 +21466,6 @@ msgstr "ପ୍ୟାନେଲ୍ରେ ଦେଖାଯାଏ।"
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "ଡାର୍କ ମୋଡ୍‌ରେ ଲୋଗୋ ବଦଳରେ ଦେଖାଯାଏ।"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "ସ୍ୱାକ୍ଷରରେ {first}ଙ୍କ ନାମ ପାଖରେ ଦେଖାଯାଏ।"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -28858,10 +28845,6 @@ msgstr "ଆପଣ ଏହାକୁ ଆଉ ଦେଖିପାରିବେ ନା�
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "ଆପଣ ଏହି ଚ୍ୟାନେଲ୍ ଦ୍ୱାରା ଏହି ଠିକଣାରୁ ପଠାଇପାରିବେ ନାହିଁ।"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "ଆପଣ ନିଜ ନାମ ପ୍ରୋଫାଇଲରେ ବଦଳାନ୍ତି।"
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"
