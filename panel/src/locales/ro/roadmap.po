@@ -113,6 +113,10 @@ msgstr "Șterge panoul împreună cu ideile, voturile, răspunsurile și istoric
 msgid "Description"
 msgstr "Descriere"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Toți cei care urmăresc ideea află când trece mai departe."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Feedback despre acest produs care nu aparține încă niciunei idei."
@@ -161,6 +165,10 @@ msgstr "Leagă o problemă"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Leagă de o idee"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Feedback legat"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Mută la"
 msgid "Move to a stage"
 msgstr "Mută la o etapă"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Idee mutată la {stage}"
@@ -274,6 +283,10 @@ msgstr "Niciuna pentru acest produs."
 msgid "Off"
 msgstr "Oprit"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "După ce aprobi un cititor, următoarele lui sugestii apar imediat"
@@ -281,6 +294,10 @@ msgstr "După ce aprobi un cititor, următoarele lui sugestii apar imediat"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Deschisă"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Deschide ideea"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Arată ce planifici, lasă clienții să voteze și anunță-i când se 
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Etapă"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "voturi"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Voturi"
 
@@ -439,6 +458,10 @@ msgstr "Voturile și răspunsurile funcționează în ambele cazuri. Autorii mar
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Cine a votat"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Nu se va face"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

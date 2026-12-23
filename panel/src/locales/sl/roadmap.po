@@ -113,6 +113,10 @@ msgstr "Izbriše tablo z idejami, glasovi, odgovori in zgodovino faz. Povezane p
 msgid "Description"
 msgstr "Opis"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Vsi, ki sledijo ideji, izvedo, ko se premakne."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Povratne informacije o tem izdelku, ki še ne spadajo k nobeni ideji."
@@ -161,6 +165,10 @@ msgstr "Poveži težavo"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Poveži z idejo"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Povezane povratne informacije"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Premakni v"
 msgid "Move to a stage"
 msgstr "Premakni v fazo"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Ideja premaknjena v fazo {stage}"
@@ -274,6 +283,10 @@ msgstr "Za ta izdelek ni nič."
 msgid "Off"
 msgstr "Izklopljeno"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "V redu"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Ko odobrite bralca, se njegovi naslednji predlogi pojavijo takoj"
@@ -281,6 +294,10 @@ msgstr "Ko odobrite bralca, se njegovi naslednji predlogi pojavijo takoj"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Odpri"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Odpri idejo"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Pokažite, kaj načrtujete, pustite stranke glasovati in jim sporočite,
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Faza"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "glasovi"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Glasovi"
 
@@ -439,6 +458,10 @@ msgstr "Glasovi in odgovori delujejo v obeh primerih. Avtorji, označeni kot nez
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Kdo je glasoval"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Ne bo narejeno"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

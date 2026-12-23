@@ -86,10 +86,6 @@ msgstr "יצירת יומן שינויים"
 msgid "Create draft broadcast"
 msgstr "יצירת טיוטה של שליחה המונית"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "יצירת פוסט"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "תווית"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "תוויות"
 
@@ -232,6 +227,10 @@ msgstr "יוצר שליחה המונית כטיוטה ופותח אותה. דב�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "יוצר טיוטת שליחה המונית מהפוסט; שום דבר לא נשלח לפני שתבדקו אותה."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown נתמך."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "עמוד ציבורי"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "פרסום"
 
@@ -314,6 +314,7 @@ msgstr "פרסום עכשיו"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "מפורסם"
@@ -329,6 +330,14 @@ msgstr "הקוראים רואים אותו ב-{where}, וכחדש בצ׳אט ב�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "הסרה"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "שמירת טיוטה"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "נשמר"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "הגדרות"
 msgid "shown as new"
 msgstr "מוצג כחדש"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "התחילו בכותרת. את הטקסט כותבים אחר כך."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "מנויים שנשלח אליהם דוא״ל, מתוך {mails} פוסט
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "ספרו ללקוחות מה חדש, בדף ציבורי, בווידג׳ט ובדואר."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "טקסט"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "כותרת"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "התרגום נמחק"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "סוג"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

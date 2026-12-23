@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
 
+import { ChipPick } from "@/components/ChipPick"
 import { PickSelect } from "@/components/PickSelect"
 import { RadioList } from "@/components/SettingsBlocks"
 import { Button } from "@/components/ui/button"
@@ -40,7 +41,13 @@ export function useRuleInbox(inboxId: string) {
   return (useInboxes().data ?? []).find((i) => i.id === inboxId)
 }
 
-export function WhenFields({ draft, set, inbox, onInbox }: PartProps & { onInbox: (inboxId: string) => void }) {
+export function WhenFields({
+  draft,
+  set,
+  inbox,
+  onInbox,
+  chips,
+}: PartProps & { onInbox: (inboxId: string) => void; chips?: boolean }) {
   const { t, i18n } = useLingui()
   const text = useAutomationText()
   const inboxes = useInboxes().data ?? []
@@ -69,15 +76,24 @@ export function WhenFields({ draft, set, inbox, onInbox }: PartProps & { onInbox
         <span className="text-sm font-medium">
           <Trans>Event</Trans>
         </span>
-        <RadioList
-          id="rule-trigger"
-          label={t`Event`}
-          value={draft.trigger}
-          onChange={(trigger: AutomationTrigger) => set({ trigger })}
-          options={triggers.map((x) => ({ value: x, title: text.trigger[x] }))}
-        />
+        {chips ? (
+          <ChipPick
+            label={t`Event`}
+            value={draft.trigger}
+            options={triggers.map((x) => [x, text.trigger[x]] as const)}
+            onChange={(trigger: AutomationTrigger) => set({ trigger })}
+          />
+        ) : (
+          <RadioList
+            id="rule-trigger"
+            label={t`Event`}
+            value={draft.trigger}
+            onChange={(trigger: AutomationTrigger) => set({ trigger })}
+            options={triggers.map((x) => ({ value: x, title: text.trigger[x] }))}
+          />
+        )}
         {draft.trigger === "idle" && (
-          <div className="flex flex-wrap items-center gap-2 ps-6">
+          <div className={chips ? "flex flex-wrap items-center gap-2" : "flex flex-wrap items-center gap-2 ps-6"}>
             <Input
               type="number"
               aria-label={t`Quiet for (minutes)`}

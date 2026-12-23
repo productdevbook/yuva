@@ -1777,10 +1777,18 @@ msgstr "Minuté {spent} z {whole} ({month})"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "Zatiaľ {spent}. Keď sa rozpočet minie, AI agent sa zastaví do {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# človek odoberá túto stránku} few {# ľudia odoberajú túto stránku} many {# človeka odoberá túto stránku} other {# ľudí odoberá túto stránku}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "Odberateľov: {subscribed}"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {Zobrazí sa na stránke stavu a e-mailom odíde # odberateľovi.} few {Zobrazí sa na stránke stavu a e-mailom odíde # odberateľom.} many {Zobrazí sa na stránke stavu a e-mailom odíde # odberateľa.} other {Zobrazí sa na stránke stavu a e-mailom odíde # odberateľom.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Smerovanie správcu"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Správcovia vidia každú schránku a spravujú produkty, kanály a členov."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Dotknuté komponenty"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Môže odosielať"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Po odpovedi každú konverzáciu zatvoriť"
 msgid "Close everything"
 msgstr "Zavrieť všetko"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Zatvárať neaktívne konverzácie"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Denná dostupnosť"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Denná dostupnosť, 30 dní"
 
@@ -7501,6 +7516,7 @@ msgstr "Zástupcovia"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Odstrániť pravidlo"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "Odstrániť pravidlo {0}?"
@@ -8983,6 +9000,10 @@ msgstr "Udalosti"
 msgid "Every"
 msgstr "Každý"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "Každých {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "Žiadnu adresu tohto kontaktu nemožno doručiť."
@@ -9909,6 +9930,10 @@ msgstr "Voľné úložisko"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Voľné nastavenia, ktoré vaša integrácia číta, ako objekt JSON."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Frekvencia"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Piatok"
@@ -10744,6 +10769,7 @@ msgstr "Ak"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "Ak {provider} pošle na túto adresu potvrdenie, dorazí do tejto schránky ako konverzácia; otvorte ju tam."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Ak sa zhodujú všetky tieto"
@@ -11609,6 +11635,7 @@ msgstr "Jeho história sa odstráni. Incidenty, ktoré ho spomínali, ho už nes
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "Jeho zoznamy by sa stratili: tento e-mail sa neposiela na zoznamy."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Jeho protokol zaniká s ním. To, čo už zmenil, zostane v konverzáciách."
@@ -12047,6 +12074,10 @@ msgstr "Naposledy prečítané {when}"
 msgid "Last response"
 msgstr "Posledná odpoveď"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Posledný výsledok"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Posledný beh {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "Posledná verzia nájdená v App Store: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Trvalo"
+msgid "lasted {span}"
+msgstr "trvalo {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "Môj e-mail s lístkom neprišiel; kedy príde?"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Nová verejná stránka"
 msgid "New reply in <0>{title}</0>"
 msgstr "Nová odpoveď v <0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Nové pravidlo"
@@ -17946,6 +17979,7 @@ msgstr "Verejné stránky"
 msgid "Publish"
 msgstr "Zverejniť"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Zverejniť incident"
@@ -19681,6 +19715,7 @@ msgstr "Sobota"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Ukladajte, na čo sa zákazníci pýtajú, tu alebo na karte „Vyskúš
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Uložené"
 
@@ -22185,7 +22221,6 @@ msgstr "spustené"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Začaté"
 
@@ -22457,10 +22492,6 @@ msgstr "Predmet (voliteľný)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Formulár na odber"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "prihlásený(á) na odber"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Motív a jazyk"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Potom"
@@ -24958,6 +24990,10 @@ msgstr "Dostanú e-mail s odkazom a upozornenia im začnú chodiť až po kliknu
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Dostanú upozornenie. Kto ju schváli, ten ju naplánuje."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "Dostanú e-mail, keď sa incident otvorí, aktualizuje a vyrieši, pokiaľ oznámenie nevypnete."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "Záznam TXT"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Typ"
 
@@ -26746,7 +26783,6 @@ msgstr "Nahrané {step} %"
 msgid "Uploading…"
 msgstr "Nahráva sa…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Dostupnosť"
@@ -27542,7 +27578,6 @@ msgstr "Čo uvidia zákazníci"
 msgid "What did they agree to?"
 msgstr "S čím súhlasili?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Čo majú zákazníci vedieť?"
@@ -27551,9 +27586,9 @@ msgstr "Čo majú zákazníci vedieť?"
 msgid "What do these customers need to know?"
 msgstr "Čo majú títo zákazníci vedieť?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Čo nefunguje?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Čo poviete návštevníkom?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

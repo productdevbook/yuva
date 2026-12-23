@@ -6,7 +6,7 @@ import { ListBulk, ListEmpty, ListFoot, ListFrame, ListTable, ListTabs, type Lis
 import { Button } from "@/components/ui/button"
 import { useGo } from "@/features/public/useGo"
 import { IncidentState, startOf } from "@/features/status/IncidentState"
-import { useIncidentMutations, useIncidents, useStatusEach } from "@/features/status/queries"
+import { useIncidentMutations, useIncidents, useStatusComponents, useStatusEach } from "@/features/status/queries"
 import { isClosed, useStatusText } from "@/features/status/text"
 import { useAddress } from "@/hooks/use-address"
 import { useRows } from "@/hooks/use-rows"
@@ -29,6 +29,7 @@ export function Incidents({ page }: { page: StatusPage }) {
   const text = useStatusText()
   const errorText = useErrorText()
   const query = useIncidents(page.id)
+  const names = new Map((useStatusComponents(page.id).data ?? []).map((c) => [c.id, c.name]))
   const m = useIncidentMutations(page.id)
   const each = useStatusEach()
   const [confirm, dialog] = useConfirm()
@@ -57,22 +58,39 @@ export function Incidents({ page }: { page: StatusPage }) {
           (e: unknown) => void toast(errorText(e))
         ),
     })
+  const lasted = (i: StatusIncident) => {
+    if (!i.resolved_at) return undefined
+    const span = formatSpan(
+      Math.max(60, Math.round((Date.parse(i.resolved_at) - Date.parse(startOf(i))) / 1000)),
+      i18n.locale
+    )
+    return t`lasted ${span}`
+  }
   const columns: ListColumn<StatusIncident>[] = [
     {
       key: "what",
       head: t`What happened`,
       width: "minmax(220px,2fr)",
       main: true,
-      cell: (i) => (
-        <span className="flex min-w-0 flex-col">
-          <span dir="auto" className="truncate font-medium">
-            {i.title}
+      cell: (i) => {
+        const line = [
+          i.kind === "maintenance" ? text.kind.maintenance : undefined,
+          formatShort(startOf(i), i18n.locale),
+          lasted(i),
+          i.components
+            .map((c) => names.get(c.component_id))
+            .filter(Boolean)
+            .join(", "),
+        ].filter(Boolean)
+        return (
+          <span className="flex min-w-0 flex-col">
+            <span dir="auto" className="truncate font-medium">
+              {i.title}
+            </span>
+            <span className="truncate text-[13px] text-ink-quiet">{line.join(" · ")}</span>
           </span>
-          <span className="truncate text-[13px] text-ink-quiet">
-            {i.kind === "maintenance" ? text.kind.maintenance : text.impact[i.impact]}
-          </span>
-        </span>
-      ),
+        )
+      },
     },
     {
       key: "state",
@@ -80,22 +98,6 @@ export function Incidents({ page }: { page: StatusPage }) {
       width: "minmax(110px,0.7fr)",
       end: true,
       cell: (i) => <IncidentState incident={i} />,
-    },
-    {
-      key: "lasted",
-      head: t`Lasted`,
-      width: "minmax(96px,0.6fr)",
-      from: "md",
-      phone: false,
-      cell: (i) =>
-        i.resolved_at &&
-        formatSpan(Math.max(60, Math.round((Date.parse(i.resolved_at) - Date.parse(startOf(i))) / 1000)), i18n.locale),
-    },
-    {
-      key: "date",
-      head: t`Started`,
-      width: "minmax(110px,0.7fr)",
-      cell: (i) => <span className="text-ink-quiet">{formatShort(startOf(i), i18n.locale)}</span>,
     },
   ]
   const tabs: [(typeof VIEWS)[number], string][] = [

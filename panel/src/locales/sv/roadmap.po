@@ -113,6 +113,10 @@ msgstr "Raderar tavlan med dess idéer, röster, svar och fashistorik. Länkad f
 msgid "Description"
 msgstr "Beskrivning"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Alla som följer idén får veta när den flyttas."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Feedback om den här produkten som ännu inte hör till någon idé."
@@ -161,6 +165,10 @@ msgstr "Länka en issue"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Länka till en idé"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Länkad feedback"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Flytta till"
 msgid "Move to a stage"
 msgstr "Flytta till en fas"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Idén flyttades till {stage}"
@@ -274,6 +283,10 @@ msgstr "Inga för den här produkten."
 msgid "Off"
 msgstr "Av"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "När du godkänner en läsare visas deras nästa förslag direkt"
@@ -281,6 +294,10 @@ msgstr "När du godkänner en läsare visas deras nästa förslag direkt"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Öppna"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Öppna idén"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Visa vad du planerar, låt kunder rösta och berätta för dem när det 
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Fas"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "röster"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Röster"
 
@@ -439,6 +458,10 @@ msgstr "Röster och svar fungerar i båda fallen. Författare markerade som skr�
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Vem som röstade"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Görs inte"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

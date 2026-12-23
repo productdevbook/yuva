@@ -1777,10 +1777,18 @@ msgstr "נוצלו {spent} מתוך {whole} ב{month}"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "{spent} עד כה. כשהתקציב נגמר, סוכן ה-AI נעצר עד {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {אדם # מנוי לעמוד הזה} two {# אנשים מנויים לעמוד הזה} other {# אנשים מנויים לעמוד הזה}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} מנויים"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {מוצג בעמוד הסטטוס ונשלח בדוא״ל למנוי #.} two {מוצג בעמוד הסטטוס ונשלח בדוא״ל ל־# מנויים.} other {מוצג בעמוד הסטטוס ונשלח בדוא״ל ל־# מנויים.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "ניתוב מנהל"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "מנהלים רואים כל תיבת דואר נכנס ומנהלים מוצרים, ערוצים וחברים."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "רכיבים מושפעים"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "יכול לשלוח"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "סגרו כל שיחה לאחר התשובה"
 msgid "Close everything"
 msgstr "סגירת הכול"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "סגירת שיחות לא פעילות"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "זמינות יומית"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "זמינות יומית, 30 ימים"
 
@@ -7501,6 +7516,7 @@ msgstr "נציגים"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "מחיקת הכלל"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "למחוק את הכלל {0}?"
@@ -8983,6 +9000,10 @@ msgstr "אירועים"
 msgid "Every"
 msgstr "כל"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "כל {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "כל הכתובות של איש הקשר הזה אינן ניתנות למסירה."
@@ -9909,6 +9930,10 @@ msgstr "אחסון פנוי"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "הגדרות חופשיות שהאינטגרציה שלכם קוראת, כאובייקט JSON."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "תדירות"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "יום שישי"
@@ -10744,6 +10769,7 @@ msgstr "אם"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "אם {provider} שולח אישור לכתובת הזאת, הוא מגיע לתיבת הדואר הזאת כשיחה; פתח אותו שם."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "אם כל אלה מתקיימים"
@@ -11609,6 +11635,7 @@ msgstr "ההיסטוריה שלו נמחקת. אירועים שהזכירו או
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "הרשימות שלו יאבדו: הדוא״ל הזה לא נשלח לרשימות."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "היומן שלו נמחק איתו. מה שכבר שינה נשאר בשיחות."
@@ -12047,6 +12074,10 @@ msgstr "נקרא לאחרונה {when}"
 msgid "Last response"
 msgstr "תגובה אחרונה"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "תוצאה אחרונה"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "הרצה אחרונה {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "הגרסה האחרונה שנמצאה ב-App Store: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "נמשך"
+msgid "lasted {span}"
+msgstr "נמשך {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "הדוא״ל עם הכרטיס שלי לא הגיע; מתי הוא יג�
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "עמוד ציבורי חדש"
 msgid "New reply in <0>{title}</0>"
 msgstr "תגובה חדשה ב-<0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "כלל חדש"
@@ -17946,6 +17979,7 @@ msgstr "דפים ציבוריים"
 msgid "Publish"
 msgstr "פרסום"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "פרסום אירוע"
@@ -19681,6 +19715,7 @@ msgstr "יום שבת"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "שמרו את מה שהלקוחות שואלים, כאן או בלשונ
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "נשמר"
 
@@ -22185,7 +22221,6 @@ msgstr "התחיל"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "התחיל"
 
@@ -22457,10 +22492,6 @@ msgstr "נושא (אופציונלי)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "טופס הרשמה"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "רשום כמנוי"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "ערכת נושא ושפה"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "אז"
@@ -24958,6 +24990,10 @@ msgstr "הם מקבלים הודעת דוא״ל עם קישור, ומתחילי�
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "הם מקבלים התראה. מי שמאשר קובע את המועד."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "הם מקבלים דוא״ל כשתקרית נפתחת, מתעדכנת ונפתרת, אלא אם תכבו את ההודעה."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "רשומת TXT"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "סוג"
 
@@ -26746,7 +26783,6 @@ msgstr "הועלה {step}%"
 msgid "Uploading…"
 msgstr "מעלה…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "זמינות"
@@ -27542,7 +27578,6 @@ msgstr "מה הלקוחות יראו"
 msgid "What did they agree to?"
 msgstr "על מה הם הסכימו?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "מה לקוחות צריכים לדעת?"
@@ -27551,9 +27586,9 @@ msgstr "מה לקוחות צריכים לדעת?"
 msgid "What do these customers need to know?"
 msgstr "מה הלקוחות האלה צריכים לדעת?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "מה לא עובד?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "מה אתם אומרים למבקרים?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

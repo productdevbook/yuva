@@ -86,10 +86,6 @@ msgstr "Δημιουργία αρχείου αλλαγών"
 msgid "Create draft broadcast"
 msgstr "Δημιουργία πρόχειρου μαζικής αποστολής"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Δημιουργία ανάρτησης"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Ετικέτα"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Ετικέτες"
 
@@ -232,6 +227,10 @@ msgstr "Δημιουργεί μια πρόχειρη μαζική αποστολ
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Δημιουργεί πρόχειρο μαζικής αποστολής από την ανάρτηση· τίποτα δεν στέλνεται μέχρι να το ελέγξετε."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Υποστηρίζεται Markdown."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Δημόσια σελίδα"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Δημοσίευση"
 
@@ -314,6 +314,7 @@ msgstr "Δημοσίευση τώρα"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Δημοσιευμένη"
@@ -329,6 +330,14 @@ msgstr "Οι αναγνώστες το βλέπουν στο {where} και ως
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Αφαίρεση"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Αποθήκευση πρόχειρου"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Αποθηκεύτηκε"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Ρυθμίσεις"
 msgid "shown as new"
 msgstr "εμφανίστηκε ως νέο"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Ξεκινήστε με έναν τίτλο. Το κείμενο το γράφετε μετά."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "συνδρομητές που έλαβαν e-mail, από {mails} ανα
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Πείτε στους πελάτες τι νέο υπάρχει, σε δημόσια σελίδα, στο widget και με email."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Κείμενο"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Τίτλος"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Η μετάφραση διαγράφηκε"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Τύπος"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

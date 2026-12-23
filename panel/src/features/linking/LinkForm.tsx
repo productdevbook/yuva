@@ -3,6 +3,7 @@ import { PanelDialog } from "@/components/PanelDialog"
 import { RemoveButton, type Removal } from "@/components/RemoveButton"
 import { SubmitRow } from "@/components/SubmitRow"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { cn } from "@/lib/utils"
 
 export function LinkField({
   id,
@@ -38,6 +39,7 @@ export function LinkForm({
   onClose,
   finalFocus,
   start,
+  className,
   children,
 }: {
   title: React.ReactNode
@@ -53,6 +55,7 @@ export function LinkForm({
   onClose: () => void
   finalFocus?: () => HTMLElement | boolean
   start?: React.ReactNode
+  className?: string
   children: React.ReactNode
 }) {
   return (
@@ -60,7 +63,7 @@ export function LinkForm({
       title={title}
       description={description}
       onClose={() => !locked && onClose()}
-      className="max-h-[90svh] overflow-y-auto"
+      className={cn("max-h-[90svh] overflow-y-auto", className)}
       finalFocus={finalFocus}
     >
       <form

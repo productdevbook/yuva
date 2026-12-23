@@ -113,6 +113,10 @@ msgstr "ลบบอร์ดพร้อมไอเดีย โหวต ก�
 msgid "Description"
 msgstr "คำอธิบาย"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "ทุกคนที่ติดตามไอเดียนี้จะรู้เมื่อไอเดียย้ายขั้น"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "ความคิดเห็นเกี่ยวกับผลิตภัณฑ์นี้ที่ยังไม่อยู่ในไอเดียใด"
@@ -161,6 +165,10 @@ msgstr "เชื่อมโยงปัญหา"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "เชื่อมโยงกับไอเดีย"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "ความคิดเห็นที่เชื่อมโยง"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "ย้ายไปที่"
 msgid "Move to a stage"
 msgstr "ย้ายไปยังขั้น"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "ย้ายไอเดียไปยัง {stage} แล้ว"
@@ -274,6 +283,10 @@ msgstr "ไม่มีสำหรับผลิตภัณฑ์นี้"
 msgid "Off"
 msgstr "ปิด"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "เมื่อคุณอนุมัติผู้อ่าน ข้อเสนอถัดไปของเขาจะปรากฏทันที"
@@ -281,6 +294,10 @@ msgstr "เมื่อคุณอนุมัติผู้อ่าน ข�
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "เปิดอยู่"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "เปิดไอเดีย"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "แสดงสิ่งที่วางแผนไว้ ให้�
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "ขั้น"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "โหวต"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "โหวต"
 
@@ -439,6 +458,10 @@ msgstr "โหวตและการตอบกลับใช้ได้ท
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "ใครโหวต"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

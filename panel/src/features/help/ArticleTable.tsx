@@ -48,6 +48,7 @@ export function ArticleTable({
   bulk,
   hidden,
   days,
+  sort,
 }: {
   center: HelpCenter
   collections: HelpCollection[]
@@ -56,6 +57,7 @@ export function ArticleTable({
   bulk?: React.ReactNode
   hidden?: string[]
   days: number
+  sort?: (key: "article" | "reads") => ListColumn<HelpArticleSummary>["sort"]
 }) {
   const { t, i18n } = useLingui()
   const prefer = [i18n.locale, center.default_locale]
@@ -70,6 +72,7 @@ export function ArticleTable({
       head: t`Article`,
       width: "minmax(240px,2fr)",
       main: true,
+      sort: sort?.("article"),
       cell: (a) => {
         const c = collections.find((x) => x.id === a.collection_id)
         return (
@@ -119,6 +122,7 @@ export function ArticleTable({
       key: "reads",
       head: t`Reads, ${days} days`,
       width: "minmax(96px,0.6fr)",
+      sort: sort?.("reads"),
       num: true,
       from: "md",
       phone: false,

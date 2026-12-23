@@ -1777,10 +1777,18 @@ msgstr "{month} മാസത്തിൽ {whole}-ൽ {spent} ചെലവായ�
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "ഇതുവരെ {spent}. ബജറ്റ് തീർന്നാൽ AI ഏജന്റ് {day} വരെ നിർത്തും."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# പേർ ഈ പേജ് സബ്സ്ക്രൈബ് ചെയ്തിട്ടുണ്ട്} other {# പേർ ഈ പേജ് സബ്സ്ക്രൈബ് ചെയ്തിട്ടുണ്ട്}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} സബ്സ്ക്രൈബ് ചെയ്തു"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {ഇത് സ്റ്റാറ്റസ് പേജിൽ കാണിക്കുകയും # സബ്സ്ക്രൈബർക്ക് ഇ-മെയിലായി പോകുകയും ചെയ്യും.} other {ഇത് സ്റ്റാറ്റസ് പേജിൽ കാണിക്കുകയും # സബ്സ്ക്രൈബർമാർക്ക് ഇ-മെയിലായി പോകുകയും ചെയ്യും.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "അഡ്മിൻ റൂട്ടിംഗ്"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "അഡ്മിനുകൾ എല്ലാ ഇൻബോക്സും കാണുകയും ഉൽപ്പന്നങ്ങളും ചാനലുകളും അംഗങ്ങളെയും നിയന്ത്രിക്കുകയും ചെയ്യുന്നു."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "ബാധിച്ച ഘടകങ്ങൾ"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "അയയ്ക്കാം"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "മറുപടിക്ക് ശേഷം ഓരോ സംഭാഷണ
 msgid "Close everything"
 msgstr "എല്ലാം അടയ്ക്കുക"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "നിഷ്ക്രിയ സംഭാഷണങ്ങൾ അടയ്ക്കുക"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "ദിവസേനയുള്ള അപ്ടൈം"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "ദിവസേനയുള്ള അപ്ടൈം, 30 ദിവസം"
 
@@ -7501,6 +7516,7 @@ msgstr "പ്രതിനിധികൾ"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "നിയമം ഇല്ലാതാക്കുക"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "{0} നിയമം ഇല്ലാതാക്കണോ?"
@@ -8983,6 +9000,10 @@ msgstr "ഇവന്റുകൾ"
 msgid "Every"
 msgstr "എല്ലാം"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "ഓരോ {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "ഈ കോൺടാക്റ്റിന്റെ എല്ലാ വിലാസങ്ങളിലും എത്തിക്കാൻ കഴിയില്ല."
@@ -9909,6 +9930,10 @@ msgstr "ശേഷിക്കുന്ന സംഭരണം"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "നിങ്ങളുടെ ഇന്റഗ്രേഷൻ വായിക്കുന്ന സ്വതന്ത്ര രൂപത്തിലുള്ള ക്രമീകരണങ്ങൾ, JSON ഒബ്ജക്റ്റായി."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "ആവൃത്തി"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "വെള്ളിയാഴ്ച"
@@ -10744,6 +10769,7 @@ msgstr "എങ്കിൽ"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "{provider} ആ വിലാസത്തിലേക്ക് ഒരു സ്ഥിരീകരണം മെയിൽ ചെയ്താൽ, അത് ഈ ഇൻബോക്സിൽ ഒരു സംഭാഷണമായി എത്തും; അവിടെ തുറക്കുക."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "ഇവയെല്ലാം പൊരുത്തപ്പെട്ടാൽ"
@@ -11609,6 +11635,7 @@ msgstr "അതിന്റെ ചരിത്രം ഇല്ലാതാകു�
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "ഇതിന്റെ ലിസ്റ്റുകൾ നഷ്ടപ്പെടും: ഈ ഇ-മെയിൽ ലിസ്റ്റുകളിലേക്ക് അയയ്ക്കുന്നില്ല."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "ഇതിന്റെ ലോഗും ഒപ്പം പോകും. ഇത് ഇതിനകം മാറ്റിയത് സംഭാഷണങ്ങളിൽ നിലനിൽക്കും."
@@ -12047,6 +12074,10 @@ msgstr "അവസാനം വായിച്ചത് {when}"
 msgid "Last response"
 msgstr "അവസാന പ്രതികരണം"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "അവസാന ഫലം"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "അവസാന റൺ {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "App Store-ൽ അവസാനം കണ്ടെത്തിയ പതിപ്പ്: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "നീണ്ടുനിന്നത്"
+msgid "lasted {span}"
+msgstr "{span} നീണ്ടു"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "എന്റെ ടിക്കറ്റ് ഇ-മെയിൽ എത�
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "പുതിയ പൊതു പേജ്"
 msgid "New reply in <0>{title}</0>"
 msgstr "<0>{title}</0>-ൽ പുതിയ മറുപടി"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "പുതിയ നിയമം"
@@ -17946,6 +17979,7 @@ msgstr "പൊതു പേജുകൾ"
 msgid "Publish"
 msgstr "പ്രസിദ്ധീകരിക്കുക"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "സംഭവം പ്രസിദ്ധീകരിക്കുക"
@@ -19681,6 +19715,7 @@ msgstr "ശനിയാഴ്ച"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "ഉപഭോക്താക്കൾ ചോദിക്കുന്ന�
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "സേവ് ചെയ്തു"
 
@@ -22185,7 +22221,6 @@ msgstr "തുടങ്ങി"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "ആരംഭിച്ചു"
 
@@ -22457,10 +22492,6 @@ msgstr "വിഷയം (ഓപ്ഷണൽ)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "സബ്സ്ക്രൈബ് ഫോം"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "സബ്സ്ക്രൈബ് ചെയ്തു"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "തീമും ഭാഷയും"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "എങ്കിൽ"
@@ -24958,6 +24990,10 @@ msgstr "അവർക്ക് ഒരു ലിങ്കുള്ള മെയി
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "അവർക്ക് അറിയിപ്പ് ലഭിക്കും. അംഗീകരിക്കുന്നയാൾ ഇത് ഷെഡ്യൂൾ ചെയ്യും."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "നിങ്ങൾ അറിയിപ്പ് ഓഫാക്കിയില്ലെങ്കിൽ, ഒരു സംഭവം തുറക്കുമ്പോഴും അപ്ഡേറ്റ് ചെയ്യുമ്പോഴും പരിഹരിക്കുമ്പോഴും അവർക്ക് ഇ-മെയിൽ ലഭിക്കും."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "TXT റെക്കോർഡ്"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "തരം"
 
@@ -26746,7 +26783,6 @@ msgstr "{step}% അപ്‌ലോഡ് ചെയ്തു"
 msgid "Uploading…"
 msgstr "അപ്‌ലോഡ് ചെയ്യുന്നു…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "അപ്‌ടൈം"
@@ -27542,7 +27578,6 @@ msgstr "ഉപഭോക്താക്കൾ കാണുന്നത്"
 msgid "What did they agree to?"
 msgstr "അവർ എന്തിന് സമ്മതിച്ചു?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "ഉപഭോക്താക്കൾ എന്താണ് അറിയേണ്ടത്?"
@@ -27551,9 +27586,9 @@ msgstr "ഉപഭോക്താക്കൾ എന്താണ് അറിയ�
 msgid "What do these customers need to know?"
 msgstr "ഈ ഉപഭോക്താക്കൾ എന്താണ് അറിയേണ്ടത്?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "എന്താണ് പ്രവർത്തിക്കാത്തത്?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "സന്ദർശകരോട് നിങ്ങൾ എന്ത് പറയുന്നു?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

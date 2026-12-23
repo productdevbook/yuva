@@ -86,10 +86,6 @@ msgstr "ചേഞ്ച്‌ലോഗ് ഉണ്ടാക്കുക"
 msgid "Create draft broadcast"
 msgstr "ബ്രോഡ്കാസ്റ്റിന്റെ ഡ്രാഫ്റ്റ് ഉണ്ടാക്കുക"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "പോസ്റ്റ് സൃഷ്ടിക്കുക"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "ലേബൽ"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "ലേബലുകൾ"
 
@@ -232,6 +227,10 @@ msgstr "ഒരു ഡ്രാഫ്റ്റ് ബ്രോഡ്കാസ്�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "പോസ്റ്റിൽ നിന്ന് ഒരു ഡ്രാഫ്റ്റ് ബ്രോഡ്കാസ്റ്റ് ഉണ്ടാക്കുന്നു; നിങ്ങൾ അവലോകനം ചെയ്യുന്നതിന് മുമ്പ് ഒന്നും അയയ്ക്കില്ല."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown പ്രവർത്തിക്കും."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "പൊതു പേജ്"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "പ്രസിദ്ധീകരിക്കുക"
 
@@ -314,6 +314,7 @@ msgstr "ഇപ്പോൾ പ്രസിദ്ധീകരിക്കുക"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "പ്രസിദ്ധീകരിച്ചത്"
@@ -329,6 +330,14 @@ msgstr "വായനക്കാർ ഇത് {where}-ൽ, വെബ് ചാ�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "ഡ്രാഫ്റ്റ് സേവ് ചെയ്യുക"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "സേവ് ചെയ്തു"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "ക്രമീകരണങ്ങൾ"
 msgid "shown as new"
 msgstr "പുതിയതായി കാണിച്ചത്"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "ഒരു ശീർഷകത്തോടെ തുടങ്ങുക. വാചകം അടുത്തതായി നിങ്ങൾ എഴുതും."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "{mails} പോസ്റ്റുകളിൽ നിന്ന് ഇ-മ�
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "പുതിയതെന്താണെന്ന് ഉപഭോക്താക്കളെ പൊതു പേജിലും വിജറ്റിലും മെയിലിലും അറിയിക്കുക."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "ടെക്സ്റ്റ്"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "ശീർഷകം"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "വിവർത്തനം ഇല്ലാതാക്കി"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "തരം"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

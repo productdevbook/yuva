@@ -113,6 +113,10 @@ msgstr "Poistaa taulun ideoineen, ääninen, vastauksineen ja vaiheiden historio
 msgid "Description"
 msgstr "Kuvaus"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Kaikki ideaa seuraavat saavat tiedon, kun se siirtyy."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Tätä tuotetta koskeva palaute, joka ei kuulu vielä mihinkään ideaan."
@@ -161,6 +165,10 @@ msgstr "Liitä tehtävä"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Linkitä ideaan"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Liitetty palaute"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Siirrä kohteeseen"
 msgid "Move to a stage"
 msgstr "Siirrä vaiheeseen"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Idea siirrettiin vaiheeseen {stage}"
@@ -274,6 +283,10 @@ msgstr "Ei yhtään tälle tuotteelle."
 msgid "Off"
 msgstr "Pois"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Kun hyväksyt lukijan, hänen seuraavat ehdotuksensa näkyvät heti"
@@ -281,6 +294,10 @@ msgstr "Kun hyväksyt lukijan, hänen seuraavat ehdotuksensa näkyvät heti"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Auki"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Avaa idea"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Näytä, mitä suunnittelet, anna asiakkaiden äänestää ja kerro heil
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Vaihe"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "ääntä"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Äänet"
 
@@ -439,6 +458,10 @@ msgstr "Äänet ja vastaukset toimivat molemmissa tapauksissa. Roskapostiksi mer
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Ketkä äänestivät"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Ei tehdä"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

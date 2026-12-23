@@ -86,10 +86,6 @@ msgstr "Changelog aanmaken"
 msgid "Create draft broadcast"
 msgstr "Concept van een mailing aanmaken"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Bericht aanmaken"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Label"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Labels"
 
@@ -232,6 +227,10 @@ msgstr "Maakt een conceptmailing en opent die. Er wordt niets verzonden voordat 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Maakt van het bericht een mailingconcept; er wordt niets verzonden voordat je het hebt gecontroleerd."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown werkt."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Openbare pagina"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Publiceren"
 
@@ -314,6 +314,7 @@ msgstr "Nu publiceren"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Gepubliceerd"
@@ -329,6 +330,14 @@ msgstr "Lezers zien het op {where} en als nieuw in de webchat en de apps."
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Verwijderen"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Concept opslaan"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Opgeslagen"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Instellingen"
 msgid "shown as new"
 msgstr "als nieuw getoond"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Begin met een titel. De tekst schrijf je daarna."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "abonnees gemaild, uit {mails} berichten"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Vertel klanten wat er nieuw is, op een openbare pagina, in de widget en per mail."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Tekst"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Titel"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Vertaling verwijderd"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Type"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

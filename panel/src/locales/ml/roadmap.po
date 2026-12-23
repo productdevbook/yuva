@@ -113,6 +113,10 @@ msgstr "ബോർഡിനെ അതിന്റെ ആശയങ്ങൾ, വ�
 msgid "Description"
 msgstr "വിവരണം"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "ഈ ആശയം പിന്തുടരുന്ന എല്ലാവർക്കും അത് നീങ്ങുമ്പോൾ അറിയാം."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "ഇതുവരെ ഒരു ആശയത്തിലും ഉൾപ്പെടാത്ത, ഈ ഉൽപ്പന്നത്തെക്കുറിച്ചുള്ള ഫീഡ്ബാക്ക്."
@@ -161,6 +165,10 @@ msgstr "ഒരു ഇഷ്യൂ ബന്ധിപ്പിക്കുക"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "ഒരു ആശയത്തിലേക്ക് ലിങ്ക് ചെയ്യുക"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "ലിങ്ക് ചെയ്ത ഫീഡ്ബാക്ക്"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "ഇതിലേക്ക് നീക്കുക"
 msgid "Move to a stage"
 msgstr "ഒരു ഘട്ടത്തിലേക്ക് നീക്കുക"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "ആശയം {stage}-ലേക്ക് നീക്കി"
@@ -274,6 +283,10 @@ msgstr "ഈ ഉൽപ്പന്നത്തിന് ഒന്നുമില�
 msgid "Off"
 msgstr "ഓഫ്"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "ശരി"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "നിങ്ങൾ ഒരു വായനക്കാരനെ അംഗീകരിച്ചാൽ, അവരുടെ അടുത്ത നിർദ്ദേശങ്ങൾ ഉടൻ കാണിക്കും"
@@ -281,6 +294,10 @@ msgstr "നിങ്ങൾ ഒരു വായനക്കാരനെ അംഗ
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "തുറന്നത്"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "ആശയം തുറക്കുക"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "നിങ്ങൾ ആസൂത്രണം ചെയ്യുന്ന�
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "ഘട്ടം"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "വോട്ടുകൾ"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "വോട്ടുകൾ"
 
@@ -439,6 +458,10 @@ msgstr "വോട്ടുകളും മറുപടികളും രണ്�
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "ആര് വോട്ട് ചെയ്തു"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

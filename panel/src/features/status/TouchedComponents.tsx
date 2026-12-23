@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
+import { ChipPick } from "@/components/ChipPick"
 import { PickSelect } from "@/components/PickSelect"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
+import { Field, FieldTitle } from "@/components/ui/field"
 import { useStatusComponents } from "@/features/status/queries"
 import { COMPONENT_STATES, useStatusText } from "@/features/status/text"
 import type { StatusComponentStateValue } from "@/lib/api"
@@ -24,27 +24,31 @@ export function TouchedComponents({
   const text = useStatusText()
   const components = useStatusComponents(pageId).data ?? []
   if (components.length === 0) return null
+  const picked = components.filter((c) => c.id in value)
   return (
-    <FieldSet>
-      <FieldLegend variant="label">
-        <Trans>What does not work?</Trans>
-      </FieldLegend>
-      <FieldGroup className="gap-2">
-        {components.map(({ id, name }) => (
-          <Field key={id} orientation="horizontal" className="min-h-8">
-            <Checkbox
-              id={`touched-${id}`}
-              checked={id in value}
-              onCheckedChange={(on) =>
-                onChange(
-                  on
-                    ? { ...value, [id]: fallback }
-                    : Object.fromEntries(Object.entries(value).filter(([other]) => other !== id))
-                )
-              }
-            />
-            <FieldLabel htmlFor={`touched-${id}`}>{name}</FieldLabel>
-            {id in value && (
+    <Field>
+      <FieldTitle>
+        <Trans>Affected components</Trans>
+      </FieldTitle>
+      <ChipPick
+        label={t`Affected components`}
+        value={Object.keys(value)}
+        options={components.map((c) => [c.id, c.name] as const)}
+        onChange={(id) =>
+          onChange(
+            id in value
+              ? Object.fromEntries(Object.entries(value).filter(([other]) => other !== id))
+              : { ...value, [id]: fallback }
+          )
+        }
+      />
+      {picked.length > 0 && (
+        <div className="flex flex-col divide-y rounded-lg border">
+          {picked.map(({ id, name }) => (
+            <div key={id} className="flex min-h-11 items-center gap-3 ps-3 pe-1.5">
+              <span dir="auto" className="min-w-0 flex-1 truncate text-sm">
+                {name}
+              </span>
               <div className="w-44 shrink-0">
                 <PickSelect
                   label={t`State of ${name} while it is open`}
@@ -53,10 +57,10 @@ export function TouchedComponents({
                   onChange={(s) => onChange({ ...value, [id]: s as StatusComponentStateValue })}
                 />
               </div>
-            )}
-          </Field>
-        ))}
-      </FieldGroup>
-    </FieldSet>
+            </div>
+          ))}
+        </div>
+      )}
+    </Field>
   )
 }

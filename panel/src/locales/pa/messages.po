@@ -1777,10 +1777,18 @@ msgstr "{month} ਵਿੱਚ {whole} ਵਿੱਚੋਂ {spent} ਖਰਚ ਹੋ
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "ਹੁਣ ਤੱਕ {spent}। ਬਜਟ ਖਤਮ ਹੋਣ 'ਤੇ AI ਏਜੰਟ {day} ਤੱਕ ਰੁਕ ਜਾਂਦਾ ਹੈ।"
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# ਵਿਅਕਤੀ ਨੇ ਇਹ ਪੰਨਾ ਸਬਸਕ੍ਰਾਈਬ ਕੀਤਾ ਹੈ} other {# ਲੋਕਾਂ ਨੇ ਇਹ ਪੰਨਾ ਸਬਸਕ੍ਰਾਈਬ ਕੀਤਾ ਹੈ}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} ਗਾਹਕ ਬਣੇ"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {ਇਹ ਸਟੇਟਸ ਪੰਨੇ 'ਤੇ ਦਿਖਦਾ ਹੈ ਅਤੇ # ਸਬਸਕ੍ਰਾਈਬਰ ਨੂੰ ਈ-ਮੇਲ ਰਾਹੀਂ ਜਾਂਦਾ ਹੈ।} other {ਇਹ ਸਟੇਟਸ ਪੰਨੇ 'ਤੇ ਦਿਖਦਾ ਹੈ ਅਤੇ # ਸਬਸਕ੍ਰਾਈਬਰਾਂ ਨੂੰ ਈ-ਮੇਲ ਰਾਹੀਂ ਜਾਂਦਾ ਹੈ।}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "ਐਡਮਿਨ ਰੂਟਿੰਗ"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "ਐਡਮਿਨ ਹਰ ਇਨਬਾਕਸ ਵੇਖਦੇ ਹਨ ਅਤੇ ਉਤਪਾਦ, ਚੈਨਲ ਅਤੇ ਮੈਂਬਰ ਸੰਭਾਲਦੇ ਹਨ।"
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "ਪ੍ਰਭਾਵਿਤ ਹਿੱਸੇ"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "ਭੇਜ ਸਕਦਾ ਹੈ"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "ਜਵਾਬ ਦੇਣ ਤੋਂ ਬਾਅਦ ਹਰ ਗੱਲਬਾਤ 
 msgid "Close everything"
 msgstr "ਸਭ ਕੁਝ ਬੰਦ ਕਰੋ"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "ਨਾ-ਸਰਗਰਮ ਗੱਲਬਾਤਾਂ ਬੰਦ ਕਰੋ"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "ਰੋਜ਼ਾਨਾ ਅਪਟਾਈਮ"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "ਰੋਜ਼ਾਨਾ ਅਪਟਾਈਮ, 30 ਦਿਨ"
 
@@ -7501,6 +7516,7 @@ msgstr "ਪ੍ਰਤੀਨਿਧ"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "ਨਿਯਮ ਮਿਟਾਓ"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "ਨਿਯਮ {0} ਮਿਟਾਉਣਾ ਹੈ?"
@@ -8983,6 +9000,10 @@ msgstr "ਇਵੈਂਟ"
 msgid "Every"
 msgstr "ਹਰ"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "ਹਰ {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "ਇਸ ਸੰਪਰਕ ਦਾ ਹਰ ਪਤਾ ਡਿਲੀਵਰ ਨਹੀਂ ਹੋ ਸਕਦਾ।"
@@ -9909,6 +9930,10 @@ msgstr "ਖਾਲੀ ਸਟੋਰੇਜ"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "ਖੁੱਲ੍ਹੀਆਂ ਸੈਟਿੰਗਾਂ ਜੋ ਤੁਹਾਡਾ ਇੰਟੀਗ੍ਰੇਸ਼ਨ JSON ਆਬਜੈਕਟ ਵਜੋਂ ਪੜ੍ਹਦਾ ਹੈ।"
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "ਬਾਰੰਬਾਰਤਾ"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "ਸ਼ੁੱਕਰਵਾਰ"
@@ -10744,6 +10769,7 @@ msgstr "ਜੇ"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "ਜੇ {provider} ਉਸ ਪਤੇ ਉੱਤੇ ਪੁਸ਼ਟੀ ਮੇਲ ਕਰਦਾ ਹੈ, ਤਾਂ ਉਹ ਇਸ ਇਨਬਾਕਸ ਵਿੱਚ ਗੱਲਬਾਤ ਵਜੋਂ ਆਉਂਦੀ ਹੈ; ਉਸਨੂੰ ਉੱਥੇ ਖੋਲ੍ਹੋ।"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "ਜੇ ਇਹ ਸਾਰੇ ਮੇਲ ਖਾਣ"
@@ -11609,6 +11635,7 @@ msgstr "ਇਸ ਦਾ ਇਤਿਹਾਸ ਹਟ ਜਾਂਦਾ ਹੈ। ਜਿ
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "ਇਸਦੀਆਂ ਸੂਚੀਆਂ ਗੁਆਚ ਜਾਣਗੀਆਂ: ਇਹ ਈ-ਮੇਲ ਸੂਚੀਆਂ ਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ।"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "ਇਸਦਾ ਲੌਗ ਇਸਦੇ ਨਾਲ ਜਾਂਦਾ ਹੈ। ਜੋ ਇਸਨੇ ਪਹਿਲਾਂ ਹੀ ਬਦਲਿਆ ਉਹ ਗੱਲਬਾਤਾਂ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।"
@@ -12047,6 +12074,10 @@ msgstr "ਆਖ਼ਰੀ ਵਾਰ ਪੜ੍ਹਿਆ {when}"
 msgid "Last response"
 msgstr "ਆਖਰੀ ਜਵਾਬ"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "ਆਖਰੀ ਨਤੀਜਾ"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "ਆਖਰੀ ਰਨ {when}: <0>{outcome}</0>।"
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "App Store ਵਿੱਚ ਮਿਲਿਆ ਆਖਰੀ ਵਰਜਨ: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "ਚੱਲਿਆ"
+msgid "lasted {span}"
+msgstr "{span} ਚੱਲਿਆ"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "ਮੇਰੀ ਟਿਕਟ ਦੀ ਈ-ਮੇਲ ਨਹੀਂ ਆਈ; ਕ�
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "ਨਵਾਂ ਜਨਤਕ ਪੰਨਾ"
 msgid "New reply in <0>{title}</0>"
 msgstr "<0>{title}</0> ਵਿੱਚ ਨਵਾਂ ਜਵਾਬ"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "ਨਵਾਂ ਨਿਯਮ"
@@ -17946,6 +17979,7 @@ msgstr "ਜਨਤਕ ਪੰਨੇ"
 msgid "Publish"
 msgstr "ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "ਘਟਨਾ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ"
@@ -19681,6 +19715,7 @@ msgstr "ਸ਼ਨੀਵਾਰ"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "ਗਾਹਕ ਜੋ ਪੁੱਛਦੇ ਹਨ ਉਹ ਇੱਥੇ ਜਾ
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "ਸੇਵ ਕੀਤਾ"
 
@@ -22185,7 +22221,6 @@ msgstr "ਸ਼ੁਰੂ ਹੋਇਆ"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "ਸ਼ੁਰੂ ਹੋਇਆ"
 
@@ -22457,10 +22492,6 @@ msgstr "ਵਿਸ਼ਾ (ਵਿਕਲਪਿਕ)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "ਸਬਸਕ੍ਰਾਈਬ ਫਾਰਮ"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "ਸਬਸਕ੍ਰਾਈਬ ਹੋਇਆ"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "ਥੀਮ ਅਤੇ ਭਾਸ਼ਾ"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "ਫਿਰ"
@@ -24958,6 +24990,10 @@ msgstr "ਉਨ੍ਹਾਂ ਨੂੰ ਲਿੰਕ ਵਾਲੀ ਮੇਲ ਮਿ�
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "ਉਨ੍ਹਾਂ ਨੂੰ ਸੂਚਨਾ ਮਿਲਦੀ ਹੈ। ਜੋ ਮਨਜ਼ੂਰ ਕਰਦਾ ਹੈ ਉਹੀ ਇਸਨੂੰ ਸ਼ਡਿਊਲ ਕਰਦਾ ਹੈ।"
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "ਘਟਨਾ ਖੁੱਲ੍ਹਣ, ਅੱਪਡੇਟ ਹੋਣ ਅਤੇ ਹੱਲ ਹੋਣ 'ਤੇ ਉਹਨਾਂ ਨੂੰ ਈ-ਮੇਲ ਮਿਲਦੀ ਹੈ, ਜਦ ਤੱਕ ਤੁਸੀਂ ਸੂਚਨਾ ਬੰਦ ਨਾ ਕਰੋ।"
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "TXT ਰਿਕਾਰਡ"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "ਕਿਸਮ"
 
@@ -26746,7 +26783,6 @@ msgstr "{step}% ਅੱਪਲੋਡ ਹੋਇਆ"
 msgid "Uploading…"
 msgstr "ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "ਅਪਟਾਈਮ"
@@ -27542,7 +27578,6 @@ msgstr "ਗਾਹਕਾਂ ਨੂੰ ਕੀ ਦਿਸੇਗਾ"
 msgid "What did they agree to?"
 msgstr "ਉਹ ਕਿਸ ਲਈ ਸਹਿਮਤ ਹੋਏ?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "ਗਾਹਕਾਂ ਨੂੰ ਕੀ ਜਾਣਨ ਦੀ ਲੋੜ ਹੈ?"
@@ -27551,9 +27586,9 @@ msgstr "ਗਾਹਕਾਂ ਨੂੰ ਕੀ ਜਾਣਨ ਦੀ ਲੋੜ ਹੈ
 msgid "What do these customers need to know?"
 msgstr "ਇਨ੍ਹਾਂ ਗਾਹਕਾਂ ਨੂੰ ਕੀ ਜਾਣਨ ਦੀ ਲੋੜ ਹੈ?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "ਕੀ ਕੰਮ ਨਹੀਂ ਕਰਦਾ?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "ਤੁਸੀਂ ਵਿਜ਼ਿਟਰਾਂ ਨੂੰ ਕੀ ਦੱਸਦੇ ਹੋ?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

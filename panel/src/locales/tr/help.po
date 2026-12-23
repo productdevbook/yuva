@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# makale} other {# makale}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# taslak kaydedildi} other {# taslak kaydedildi}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# arama, sonuç yok} other {# arama, sonuç yok}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Taslağı ve revizyonları silinir. Diğer diller kalır."
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Dil"
 
@@ -873,10 +876,6 @@ msgstr "Kaydet"
 msgid "Saved"
 msgstr "Kaydedildi"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Ara"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Makalelerde ara"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Kimler okuyabilir"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Ziyaretçilerin yazdığı ama hiçbir şey bulamayan sözcükler. Her biri için yeni bir makale en hızlı çözümdür."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Yaz"
+msgid "Write an article"
+msgstr "Makale yaz"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

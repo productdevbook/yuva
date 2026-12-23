@@ -1777,10 +1777,18 @@ msgstr "{month}已用 {spent}，共 {whole}"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "目前已用 {spent}。預算用完後，AI 代理會停止到{day}。"
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, other {# 人訂閱了此頁面}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "已訂閱 {subscribed}"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, other {會顯示在狀態頁上，並透過郵件寄給 # 位訂閱者。}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "管理員路由"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "管理員可以查看所有收件匣，並管理產品、頻道和成員。"
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "受影響的元件"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "可以傳送"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "回覆後關閉每則對話"
 msgid "Close everything"
 msgstr "全部關閉"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "關閉閒置對話"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "每日正常執行時間"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "每日正常執行時間，30 天"
 
@@ -7501,6 +7516,7 @@ msgstr "代理人"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "刪除規則"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "刪除規則 {0}？"
@@ -8983,6 +9000,10 @@ msgstr "事件"
 msgid "Every"
 msgstr "每個"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "每 {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "此聯絡人的所有位址均無法送達。"
@@ -9909,6 +9930,10 @@ msgstr "可用儲存空間"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "你的整合讀取的自由格式設定，以 JSON 物件表示。"
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "頻率"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "星期五"
@@ -10744,6 +10769,7 @@ msgstr "如果"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "如果 {provider} 向該地址傳送確認郵件,它會作為一個對話到達此收件匣;請在那裡開啟。"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "如果以下條件全部符合"
@@ -11609,6 +11635,7 @@ msgstr "其歷史記錄將被刪除。曾提到它的事件不再提到它。"
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "它的清單會遺失：此郵件不傳送給清單。"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "其日誌也會一併刪除。它已更改的內容會保留在對話中。"
@@ -12047,6 +12074,10 @@ msgstr "最近讀取 {when}"
 msgid "Last response"
 msgstr "最近一次響應"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "最近結果"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "上次運行於{when}：<0>{outcome}</0>。"
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "上次在 App Store 找到的版本：{version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "持續時間"
+msgid "lasted {span}"
+msgstr "持續 {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "我的門票郵件沒收到，什麼時候能收到？"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "新建公開頁面"
 msgid "New reply in <0>{title}</0>"
 msgstr "<0>{title}</0> 中有新回覆"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "新增規則"
@@ -17946,6 +17979,7 @@ msgstr "公開頁面"
 msgid "Publish"
 msgstr "發布"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "發布事件"
@@ -19681,6 +19715,7 @@ msgstr "星期六"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "在此處或「試一試」中儲存客戶提出的問題。變更後重
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "已儲存"
 
@@ -22185,7 +22221,6 @@ msgstr "已開始"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "已開始"
 
@@ -22457,10 +22492,6 @@ msgstr "主題（選填）"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "訂閱表單"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "已訂閱"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "主題與語言"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "則"
@@ -24958,6 +24990,10 @@ msgstr "他們會收到一封附有連結的郵件,點擊連結後才會收到�
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "他們會收到通知。核准的人會為其排程。"
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "除非你關閉通知，否則事件開啟、更新和解決時他們都會收到郵件。"
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "TXT 記錄"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "類型"
 
@@ -26746,7 +26783,6 @@ msgstr "已上傳 {step}%"
 msgid "Uploading…"
 msgstr "上傳中…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "可用率"
@@ -27542,7 +27578,6 @@ msgstr "客戶會看到的內容"
 msgid "What did they agree to?"
 msgstr "他們同意了什麼?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "客戶需要知道什麼？"
@@ -27551,9 +27586,9 @@ msgstr "客戶需要知道什麼？"
 msgid "What do these customers need to know?"
 msgstr "這些客戶需要知道什麼？"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "什麼無法正常運作?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "你要告訴訪客什麼？"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

@@ -1,67 +1,128 @@
-import { Trans } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
-import { PickSelect } from "@/components/PickSelect"
-import { Field, FieldTitle } from "@/components/ui/field"
+import { ChipPick } from "@/components/ChipPick"
+import { ErrorAlert } from "@/components/ErrorAlert"
+import { ProductMark } from "@/components/ProductMark"
+import { Segments } from "@/components/SettingsBlocks"
+import { SheetPage } from "@/components/SheetPage"
+import { Button } from "@/components/ui/button"
+import { Field, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { LabelPicker } from "@/features/changelog/LabelPicker"
-import { useCreateEntry } from "@/features/changelog/queries"
-import { LinkField, LinkForm } from "@/features/linking/LinkForm"
+import { Spinner } from "@/components/ui/spinner"
+import { Textarea } from "@/components/ui/textarea"
+import { useCreateEntry, usePublishNew } from "@/features/changelog/queries"
+import { LABELS, useLabelText } from "@/features/changelog/text"
 import { usePublicError } from "@/features/public/errors"
-import { useGo } from "@/features/public/useGo"
-import type { Changelog, ChangelogLabel } from "@/lib/api"
+import type { Changelog, ChangelogEntry, ChangelogLabel } from "@/lib/api"
+import { productOf, useProducts } from "@/lib/products"
+import { toast } from "@/lib/toast"
 
 export function NewEntry({ changelogs, onClose }: { changelogs: Changelog[]; onClose: () => void }) {
-  const { go } = useGo()
+  const { t } = useLingui()
   const errorText = usePublicError()
+  const labelText = useLabelText()
+  const products = useProducts()
   const [id, setId] = useState(changelogs[0].id)
   const changelog = changelogs.find((c) => c.id === id) ?? changelogs[0]
   const create = useCreateEntry(changelog.id)
+  const publish = usePublishNew(changelog.id)
+  const [made, setMade] = useState<ChangelogEntry>()
   const [title, setTitle] = useState("")
-  const [labels, setLabels] = useState<ChangelogLabel[]>(["new"])
+  const [label, setLabel] = useState<ChangelogLabel>("new")
+  const [body, setBody] = useState("")
   const locale = changelog.default_locale
+  const busy = create.isPending || publish.isPending
+  const ready = title.trim().length >= 3 && !busy
+  const save = async (live: boolean) => {
+    const entry =
+      made ??
+      (await create.mutateAsync({ locale, title: title.trim(), body: body.trim() || undefined, labels: [label] }))
+    setMade(entry)
+    if (live) await publish.mutateAsync(entry.id)
+    toast(live ? t`Published` : t`Saved`)
+    onClose()
+  }
+  const run = (live: boolean) => () => void save(live).catch(() => undefined)
+  const nameOf = (c: Changelog) => productOf(products, c.inbox_id)?.inbox.name ?? c.name
   return (
-    <LinkForm
+    <SheetPage
       title={<Trans>New post</Trans>}
-      description={<Trans>Start with a title. You write the text next.</Trans>}
-      submit={<Trans>Create post</Trans>}
-      ready={title.trim().length >= 3}
-      busy={create.isPending}
-      error={errorText(create.error)}
       onClose={onClose}
-      onSubmit={() =>
-        create.mutate(
-          { locale, title: title.trim(), labels },
-          { onSuccess: (e) => go(`/updates/${changelog.id}/entries/${e.id}`, { locale }) }
-        )
+      footer={
+        <span className="ms-auto flex gap-2">
+          <Button variant="outline" disabled={!ready} onClick={run(false)}>
+            {create.isPending && !made && <Spinner data-icon="inline-start" />}
+            <Trans>Save draft</Trans>
+          </Button>
+          {changelog.can_publish && (
+            <Button disabled={!ready} onClick={run(true)}>
+              {publish.isPending && <Spinner data-icon="inline-start" />}
+              <Trans>Publish</Trans>
+            </Button>
+          )}
+        </span>
       }
     >
-      {changelogs.length > 1 && (
-        <LinkField id="entry-changelog" label={<Trans>Product</Trans>}>
-          <PickSelect
-            id="entry-changelog"
-            value={changelog.id}
-            options={changelogs.map((c) => [c.id, c.name])}
-            onChange={setId}
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="entry-title">
+            <Trans>Title</Trans>
+          </FieldLabel>
+          <Input
+            id="entry-title"
+            value={title}
+            maxLength={200}
+            autoFocus
+            dir="auto"
+            disabled={!!made}
+            onChange={(e) => setTitle(e.target.value)}
           />
-        </LinkField>
-      )}
-      <LinkField id="entry-title" label={<Trans>Title</Trans>}>
-        <Input
-          id="entry-title"
-          value={title}
-          maxLength={200}
-          autoFocus
-          dir="auto"
-          onChange={(e) => setTitle(e.target.value)}
-        />
-      </LinkField>
-      <Field>
-        <FieldTitle>
-          <Trans>Labels</Trans>
-        </FieldTitle>
-        <LabelPicker value={labels} onChange={setLabels} />
-      </Field>
-    </LinkForm>
+        </Field>
+        {changelogs.length > 1 && (
+          <Field>
+            <FieldTitle>
+              <Trans>Product</Trans>
+            </FieldTitle>
+            <ChipPick
+              label={t`Product`}
+              value={changelog.id}
+              options={changelogs.map((c) => [
+                c.id,
+                <>
+                  <ProductMark inbox={productOf(products, c.inbox_id)?.inbox} size="xs" />
+                  {nameOf(c)}
+                </>,
+              ])}
+              onChange={(v) => !made && setId(v)}
+            />
+          </Field>
+        )}
+        <Field>
+          <FieldTitle>
+            <Trans>Type</Trans>
+          </FieldTitle>
+          <Segments label={t`Type`} value={label} options={LABELS.map((l) => [l, labelText[l]])} onChange={setLabel} />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="entry-body">
+            <Trans>Text</Trans>
+          </FieldLabel>
+          <Textarea
+            id="entry-body"
+            dir="auto"
+            maxLength={50000}
+            className="min-h-40"
+            value={body}
+            disabled={!!made}
+            onChange={(e) => setBody(e.target.value)}
+          />
+          <FieldDescription>
+            <Trans>Markdown works.</Trans>
+          </FieldDescription>
+        </Field>
+      </FieldGroup>
+      <ErrorAlert error={errorText(create.error ?? publish.error)} />
+    </SheetPage>
   )
 }

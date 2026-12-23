@@ -1777,10 +1777,18 @@ msgstr "{month}の使用額：{spent} / {whole}"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "これまでに {spent}。予算を使い切ると、AI エージェントは{day}まで停止します。"
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, other {# 人がこのページを購読しています}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "登録 {subscribed} 件"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, other {ステータスページに表示され、# 人の購読者にメールで届きます。}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "管理者ルーティング"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "管理者はすべての受信トレイを見ることができ、プロダクト、チャネル、メンバーを管理します。"
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "影響を受けるコンポーネント"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "送信可"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "返信後に各会話を閉じる"
 msgid "Close everything"
 msgstr "すべて完了にする"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "非アクティブな会話を閉じる"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "日別の稼働率"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "日別の稼働率（30 日間）"
 
@@ -7501,6 +7516,7 @@ msgstr "代理人"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "ルールを削除"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "ルール {0} を削除しますか？"
@@ -8983,6 +9000,10 @@ msgstr "イベント"
 msgid "Every"
 msgstr "すべて"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "{span}ごと"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "この連絡先のすべてのアドレスに配信できません。"
@@ -9909,6 +9930,10 @@ msgstr "空きストレージ"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "連携が読み取る自由形式の設定（JSON オブジェクト）。"
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "頻度"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "金曜日"
@@ -10744,6 +10769,7 @@ msgstr "もし"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "{provider} がそのアドレスに確認メールを送ると、この受信トレイに会話として届きます。そこで開いてください。"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "次のすべてに一致する場合"
@@ -11609,6 +11635,7 @@ msgstr "履歴は削除されます。これを挙げていたインシデント
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "リストが失われます。このメールはリストには送信されません。"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "ログも一緒に削除されます。すでに行われた変更は会話に残ります。"
@@ -12047,6 +12074,10 @@ msgstr "最終読み取り {when}"
 msgid "Last response"
 msgstr "最終応答"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "最新の結果"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "最終実行 {when}：<0>{outcome}</0>。"
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "App Store で最後に見つかったバージョン: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "継続時間"
+msgid "lasted {span}"
+msgstr "{span}続いた"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "チケットのメールが届きません。いつ届きますか？"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "新しい公開ページ"
 msgid "New reply in <0>{title}</0>"
 msgstr "<0>{title}</0> に新しい返信"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "新しいルール"
@@ -17946,6 +17979,7 @@ msgstr "公開ページ"
 msgid "Publish"
 msgstr "公開"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "インシデントを公開"
@@ -19681,6 +19715,7 @@ msgstr "土曜日"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "お客様からの質問を、ここか「試す」で保存します。
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "保存しました"
 
@@ -22185,7 +22221,6 @@ msgstr "開始"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "開始済み"
 
@@ -22457,10 +22492,6 @@ msgstr "件名（任意）"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "登録フォーム"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "購読済み"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "テーマと言語"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "実行内容"
@@ -24958,6 +24990,10 @@ msgstr "リンク付きのメールが届き、リンクをクリックした後
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "通知が届きます。承認した人がスケジュールします。"
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "通知をオフにしない限り、インシデントの発生・更新・解決時にメールが届きます。"
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "TXT レコード"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "種類"
 
@@ -26746,7 +26783,6 @@ msgstr "アップロード済み {step}%"
 msgid "Uploading…"
 msgstr "アップロード中…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "稼働率"
@@ -27542,7 +27578,6 @@ msgstr "顧客に表示される内容"
 msgid "What did they agree to?"
 msgstr "何に同意しましたか?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "お客様が知っておくべきことは何ですか？"
@@ -27551,9 +27586,9 @@ msgstr "お客様が知っておくべきことは何ですか？"
 msgid "What do these customers need to know?"
 msgstr "このお客様に伝えるべきことは何ですか？"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "何が動いていませんか?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "訪問者に何を伝えますか？"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

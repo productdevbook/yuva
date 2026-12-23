@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# стаття} few {# статті} many {# стате
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# пошук без результату} few {# пошуки без результату} many {# пошуків без результату} other {# пошуку без результату}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Його чернетка й ревізії видаляються. Ін
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Мова"
 
@@ -873,10 +876,6 @@ msgstr "Зберегти"
 msgid "Saved"
 msgstr "Збережено"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Пошук"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Шукати статті"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Хто може це читати"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Слова, які вводили відвідувачі й нічого не знайшли. Нова стаття для кожного — найшвидше рішення."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Писати"
+msgid "Write an article"
+msgstr "Написати статтю"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

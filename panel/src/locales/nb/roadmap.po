@@ -113,6 +113,10 @@ msgstr "Sletter tavlen med idéer, stemmer, svar og fasehistorikk. Koblede tilba
 msgid "Description"
 msgstr "Beskrivelse"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Alle som følger ideen, får beskjed når den flyttes."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Tilbakemeldinger om dette produktet som ikke hører til noen idé ennå."
@@ -161,6 +165,10 @@ msgstr "Koble til en sak"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Koble til en idé"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Koblet tilbakemelding"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Flytt til"
 msgid "Move to a stage"
 msgstr "Flytt til en fase"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Idéen er flyttet til {stage}"
@@ -274,6 +283,10 @@ msgstr "Ingen for dette produktet."
 msgid "Off"
 msgstr "Av"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Når du godkjenner en leser, vises de neste forslagene deres med en gang"
@@ -281,6 +294,10 @@ msgstr "Når du godkjenner en leser, vises de neste forslagene deres med en gang
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Åpen"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Åpne ideen"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Vis hva du planlegger, la kundene stemme, og si fra når det er levert."
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Fase"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "stemmer"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Stemmer"
 
@@ -439,6 +458,10 @@ msgstr "Stemmer og svar fungerer uansett. Forfattere markert som spam må alltid
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Hvem som stemte"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Blir ikke gjort"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

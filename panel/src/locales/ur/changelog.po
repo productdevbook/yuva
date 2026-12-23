@@ -86,10 +86,6 @@ msgstr "چینج لاگ بنائیں"
 msgid "Create draft broadcast"
 msgstr "براڈکاسٹ کا مسودہ بنائیں"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "پوسٹ بنائیں"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "لیبل"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "لیبلز"
 
@@ -232,6 +227,10 @@ msgstr "ایک مسودہ براڈکاسٹ بنا کر کھولتا ہے۔ آپ 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "پوسٹ سے براڈکاسٹ کا مسودہ بناتا ہے؛ آپ کے جائزے سے پہلے کچھ نہیں بھیجا جاتا۔"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown کام کرتا ہے۔"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "عوامی صفحہ"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "شائع کریں"
 
@@ -314,6 +314,7 @@ msgstr "ابھی شائع کریں"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "شائع شدہ"
@@ -329,6 +330,14 @@ msgstr "قارئین اسے {where} پر، اور ویب چیٹ اور ایپس 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "ہٹائیں"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "مسودہ محفوظ کریں"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "محفوظ ہوا"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "ترتیبات"
 msgid "shown as new"
 msgstr "نئے کے طور پر دکھایا گیا"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "عنوان سے شروع کریں۔ متن آپ بعد میں لکھیں گے۔"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "سبسکرائبرز کو ای میل کی گئی، {mails} پوسٹس �
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "صارفین کو بتائیں کہ کیا نیا ہے، عوامی صفحے پر، ویجیٹ میں اور میل کے ذریعے۔"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "متن"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "عنوان"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "ترجمہ حذف ہو گیا"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "قسم"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

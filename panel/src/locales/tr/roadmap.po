@@ -113,6 +113,10 @@ msgstr "Panoyu fikirleri, oyları, yanıtları ve aşama geçmişiyle birlikte s
 msgid "Description"
 msgstr "Açıklama"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Fikri takip eden herkes, fikir başka aşamaya geçince haber alır."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Bu ürünle ilgili, henüz hiçbir fikre bağlanmamış geri bildirimler."
@@ -161,6 +165,10 @@ msgstr "Issue bağla"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Bir fikre bağla"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Bağlı geri bildirimler"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Şuraya taşı"
 msgid "Move to a stage"
 msgstr "Bir aşamaya taşı"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "{stage} aşamasına taşındı"
@@ -274,6 +283,10 @@ msgstr "Bu ürün için yok."
 msgid "Off"
 msgstr "Kapalı"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "Tamam"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Bir okuru onayladığınızda sonraki önerileri hemen görünür"
@@ -281,6 +294,10 @@ msgstr "Bir okuru onayladığınızda sonraki önerileri hemen görünür"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Aç"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Fikri aç"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Planladıklarınızı gösterin, müşterileriniz oy versin, yayına ç�
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Aşama"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "oy"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Oylar"
 
@@ -439,6 +458,10 @@ msgstr "Oylar ve yanıtlar her durumda çalışır. Spam olarak işaretlenen yaz
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Kimler oy verdi"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Yapılmayacak"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

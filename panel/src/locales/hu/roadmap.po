@@ -113,6 +113,10 @@ msgstr "Törli a táblát az ötleteivel, szavazataival, válaszaival és a szak
 msgid "Description"
 msgstr "Leírás"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Mindenki, aki követi az ötletet, értesül, amikor továbblép."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Visszajelzések erről a termékről, amelyek még egyetlen ötlethez sem tartoznak."
@@ -161,6 +165,10 @@ msgstr "Hibajegy kapcsolása"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Összekapcsolás egy ötlettel"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Csatolt visszajelzések"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Áthelyezés ide"
 msgid "Move to a stage"
 msgstr "Áthelyezés szakaszba"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Az ötlet áthelyezve ide: {stage}"
@@ -274,6 +283,10 @@ msgstr "Ehhez a termékhez nincs."
 msgid "Off"
 msgstr "Ki"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Miután jóváhagysz egy olvasót, a következő javaslatai azonnal megjelennek"
@@ -281,6 +294,10 @@ msgstr "Miután jóváhagysz egy olvasót, a következő javaslatai azonnal megj
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Nyitott"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Ötlet megnyitása"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Mutasd meg, mit tervezel, hagyd, hogy az ügyfelek szavazzanak, és szó
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Szakasz"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "szavazat"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Szavazatok"
 
@@ -439,6 +458,10 @@ msgstr "A szavazatok és a válaszok így is működnek. A spamnek jelölt szerz
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Kik szavaztak"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Nem lesz megvalósítva"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

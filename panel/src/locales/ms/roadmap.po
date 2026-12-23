@@ -113,6 +113,10 @@ msgstr "Memadam papan beserta idea, undi, balasan dan sejarah peringkatnya. Makl
 msgid "Description"
 msgstr "Penerangan"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Semua yang mengikuti idea ini dimaklumkan apabila ia beralih peringkat."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Maklum balas tentang produk ini yang belum menjadi milik mana-mana idea."
@@ -161,6 +165,10 @@ msgstr "Pautkan isu"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Paut kepada idea"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Maklum balas yang dipautkan"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Alih ke"
 msgid "Move to a stage"
 msgstr "Alihkan ke peringkat"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Idea dialihkan ke {stage}"
@@ -274,6 +283,10 @@ msgstr "Tiada untuk produk ini."
 msgid "Off"
 msgstr "Mati"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Setelah anda meluluskan seorang pembaca, cadangan mereka yang seterusnya muncul serta-merta"
@@ -281,6 +294,10 @@ msgstr "Setelah anda meluluskan seorang pembaca, cadangan mereka yang seterusnya
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Buka"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Buka idea"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Tunjukkan apa yang anda rancang, biarkan pelanggan mengundi, dan beritah
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Peringkat"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "undi"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Undian"
 
@@ -439,6 +458,10 @@ msgstr "Undi dan balasan berfungsi dalam kedua-dua kes. Penulis yang ditandakan 
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Siapa yang mengundi"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Tidak akan dibuat"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

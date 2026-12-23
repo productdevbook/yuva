@@ -1,6 +1,6 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { TriangleAlertIcon } from "lucide-react"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 
 import { ListError } from "@/components/ListError"
 import { ListEmpty, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
@@ -13,7 +13,8 @@ import { EntryTable, whenOf as when } from "@/features/changelog/EntryTable"
 import { entryTitle, LABELS, useFailureText, useLabelText } from "@/features/changelog/text"
 import { UpdatesStats } from "@/features/changelog/UpdatesStats"
 import { Callout } from "@/features/public/Callout"
-import { ANY, FilterChips, ListFilter, type FilterField } from "@/features/public/ListFilter"
+import { ANY, PickChips, PickFilter, type FilterField } from "@/features/public/ListFilter"
+import { useListSort } from "@/features/public/listSort"
 import { useMailed } from "@/features/changelog/useMailed"
 import { useBulkRun } from "@/features/public/useBulkRun"
 import { useGo } from "@/features/public/useGo"
@@ -48,12 +49,19 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
   const logOf = (e: ChangelogEntrySummary) => changelogs.find((c) => c.id === e.changelog_id)
   const main = (e: ChangelogEntrySummary) => logOf(e)?.default_locale ?? ""
   const titleOf = (e: ChangelogEntrySummary) => entryTitle(e.translations, i18n.locale, main(e))
+  const sort = useListSort(["post"])
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = single
+  useEffect(() => {
+    if (sort.key && hasNextPage && !isFetchingNextPage) void fetchNextPage()
+  }, [sort.key, hasNextPage, isFetchingNextPage, fetchNextPage])
+  const byTitle = (a: ChangelogEntrySummary, b: ChangelogEntrySummary) =>
+    titleOf(a).localeCompare(titleOf(b), i18n.locale)
   const rows = items
     .filter((e) => !locale || e.translations.some((x) => x.locale === locale))
     .filter((e) => !needle || e.translations.some((x) => x.title.toLowerCase().includes(needle)))
-    .toSorted((a, b) => when(b).localeCompare(when(a)))
+    .toSorted((a, b) => (sort.key ? (sort.desc ? byTitle(b, a) : byTitle(a, b)) : when(b).localeCompare(when(a))))
   const to = (e: ChangelogEntrySummary) => at(`/updates/${e.changelog_id}/entries/${e.id}`, { locale: main(e) })
-  const scope = `${one}|${state}|${label}|${locale}|${needle}`
+  const scope = `${one}|${state}|${label}|${locale}|${needle}|${sort.key}|${sort.desc}`
   const [hidden, setHidden] = useHiddenColumns("updates", ["mail"])
   const pager = usePager(rows, {
     more: !!one && single.hasNextPage,
@@ -153,7 +161,7 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
           <>
             <ListTools>
               <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
-              <ListFilter fields={fields} />
+              <PickFilter fields={fields} />
               <ListColumnsButton
                 columns={[
                   { key: "date", label: t`Date` },
@@ -163,7 +171,7 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
                 onChange={setHidden}
               />
             </ListTools>
-            <FilterChips fields={fields} onClear={clear} />
+            <PickChips fields={fields} onClear={clear} />
           </>
         )}
         {error && items.length === 0 ? (
@@ -193,6 +201,7 @@ export function Entries({ changelogs, create }: { changelogs: Changelog[]; creat
             changelogs={changelogs}
             mailed={mailed}
             hidden={hidden}
+            sort={sort.head("post")}
             bulk={
               <EntryBulk
                 rows={rows}

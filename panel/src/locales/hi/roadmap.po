@@ -113,6 +113,10 @@ msgstr "बोर्ड को उसके आइडिया, वोट, ज�
 msgid "Description"
 msgstr "विवरण"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "इस आइडिया को फ़ॉलो करने वाले सभी लोगों को इसके आगे बढ़ने पर पता चलता है।"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "इस उत्पाद का वह फ़ीडबैक जो अभी किसी आइडिया से नहीं जुड़ा।"
@@ -161,6 +165,10 @@ msgstr "इश्यू लिंक करें"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "आइडिया से जोड़ें"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "लिंक किया गया फ़ीडबैक"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "यहाँ ले जाएँ"
 msgid "Move to a stage"
 msgstr "किसी चरण में ले जाएँ"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "आइडिया को {stage} में ले जाया गया"
@@ -274,6 +283,10 @@ msgstr "इस प्रोडक्ट के लिए कुछ नहीं�
 msgid "Off"
 msgstr "बंद"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "ठीक है"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "किसी पाठक को मंज़ूर करने के बाद उसके अगले सुझाव तुरंत दिखते हैं"
@@ -281,6 +294,10 @@ msgstr "किसी पाठक को मंज़ूर करने के 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "खुला"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "आइडिया खोलें"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "दिखाएँ कि आप क्या योजना बना 
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "चरण"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "वोट"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "वोट"
 
@@ -439,6 +458,10 @@ msgstr "वोट और जवाब दोनों तरह काम कर
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "किसने वोट दिया"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

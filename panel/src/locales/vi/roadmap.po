@@ -113,6 +113,10 @@ msgstr "Xóa bảng cùng các ý tưởng, phiếu bầu, câu trả lời và 
 msgid "Description"
 msgstr "Mô tả"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Mọi người theo dõi ý tưởng đều biết khi nó chuyển giai đoạn."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Phản hồi về sản phẩm này chưa thuộc ý tưởng nào."
@@ -161,6 +165,10 @@ msgstr "Liên kết một vấn đề"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Liên kết với một ý tưởng"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Phản hồi đã liên kết"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Chuyển đến"
 msgid "Move to a stage"
 msgstr "Chuyển sang giai đoạn"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Đã chuyển ý tưởng sang {stage}"
@@ -274,6 +283,10 @@ msgstr "Không có cho sản phẩm này."
 msgid "Off"
 msgstr "Tắt"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Khi bạn duyệt một người đọc, các gợi ý tiếp theo của họ hiện ngay"
@@ -281,6 +294,10 @@ msgstr "Khi bạn duyệt một người đọc, các gợi ý tiếp theo của
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Mở"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Mở ý tưởng"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Hiển thị những gì bạn lên kế hoạch, để khách hàng b�
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Giai đoạn"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "phiếu bầu"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Lượt bình chọn"
 
@@ -439,6 +458,10 @@ msgstr "Phiếu bầu và phản hồi hoạt động ở cả hai cách. Tác g
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Ai đã bỏ phiếu"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Sẽ không làm"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

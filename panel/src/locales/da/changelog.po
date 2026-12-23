@@ -86,10 +86,6 @@ msgstr "Opret ændringslog"
 msgid "Create draft broadcast"
 msgstr "Opret kladde til udsendelse"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Opret opslag"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Etiket"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Etiketter"
 
@@ -232,6 +227,10 @@ msgstr "Laver en kladde til en udsendelse og åbner den. Intet sendes, før du h
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Opretter en udsendelseskladde fra indlægget; intet sendes, før du har gennemgået den."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown virker."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Offentlig side"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Udgiv"
 
@@ -314,6 +314,7 @@ msgstr "Udgiv nu"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Udgivet"
@@ -329,6 +330,14 @@ msgstr "Læsere ser det på {where} og som nyt i webchatten og apps."
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Fjern"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Gem kladde"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Gemt"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Indstillinger"
 msgid "shown as new"
 msgstr "vist som nyt"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Start med en titel. Teksten skriver du bagefter."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "abonnenter mailet, fra {mails} indlæg"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Fortæl kunderne, hvad der er nyt, på en offentlig side, i widgetten og pr. mail."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Tekst"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Titel"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Oversættelsen er slettet"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Type"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

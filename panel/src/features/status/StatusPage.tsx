@@ -157,10 +157,10 @@ function Status({ page }: { page: Entity }) {
       ) : part === "monitors" ? (
         <Monitors page={page} onAdd={() => setWatching(true)} />
       ) : part === "subscribers" ? (
-        <div className="grid items-start gap-4 lg:grid-cols-2">
+        <>
           <Reach page={page} />
           <RecentNotices page={page} />
-        </div>
+        </>
       ) : (
         <>
           <Now page={page} />

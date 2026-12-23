@@ -82,6 +82,10 @@ msgstr "{n, plural, other {# bài viết}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, other {# lượt tìm, không có kết quả}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Bản nháp và các bản sửa đổi của nó bị xóa. Các ngôn 
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Ngôn ngữ"
 
@@ -873,10 +876,6 @@ msgstr "Lưu"
 msgid "Saved"
 msgstr "Đã lưu"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Tìm kiếm"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Tìm bài viết"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Ai đọc được bài này"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Những từ khách truy cập đã gõ mà không tìm thấy gì. Một bài viết mới cho mỗi từ là cách khắc phục nhanh nhất."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Viết"
+msgid "Write an article"
+msgstr "Viết một bài viết"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

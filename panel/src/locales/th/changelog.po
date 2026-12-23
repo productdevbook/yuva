@@ -86,10 +86,6 @@ msgstr "สร้างบันทึกการเปลี่ยนแปล
 msgid "Create draft broadcast"
 msgstr "สร้างฉบับร่างบรอดคาสต์"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "สร้างโพสต์"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "ป้ายกำกับ"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "ป้ายกำกับ"
 
@@ -232,6 +227,10 @@ msgstr "สร้างบรอดคาสต์ฉบับร่างแล
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "สร้างบรอดคาสต์ฉบับร่างจากโพสต์ ไม่มีการส่งก่อนที่คุณจะตรวจสอบ"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "ใช้ Markdown ได้"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "หน้าสาธารณะ"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "เผยแพร่"
 
@@ -314,6 +314,7 @@ msgstr "เผยแพร่ทันที"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "เผยแพร่แล้ว"
@@ -329,6 +330,14 @@ msgstr "ผู้อ่านเห็นที่ {where} และในรู
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "นำออก"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "บันทึกฉบับร่าง"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "บันทึกแล้ว"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "การตั้งค่า"
 msgid "shown as new"
 msgstr "แสดงเป็นของใหม่"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "เริ่มด้วยชื่อเรื่อง แล้วเขียนข้อความต่อ"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "ผู้สมัครรับที่ได้รับอีเม
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "บอกลูกค้าว่ามีอะไรใหม่ บนหน้าสาธารณะ ในวิดเจ็ต และทางอีเมล"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "ข้อความ"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "ชื่อเรื่อง"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "ลบคำแปลแล้ว"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "ประเภท"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

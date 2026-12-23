@@ -1777,10 +1777,18 @@ msgstr "{spent} / {whole} käytetty ({month})"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "Tähän mennessä {spent}. Kun budjetti on käytetty, tekoälyagentti pysähtyy, kunnes on {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# henkilö tilaa tämän sivun} other {# henkilöä tilaa tämän sivun}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} tilaajaa"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {Näkyy tilasivulla ja lähtee sähköpostilla # tilaajalle.} other {Näkyy tilasivulla ja lähtee sähköpostilla # tilaajalle.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Ylläpitäjän reititys"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Ylläpitäjät näkevät kaikki postilaatikot ja hallitsevat tuotteita, kanavia ja jäseniä."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Häiriön koskemat osat"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Voi lähettää"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Sulje jokainen keskustelu vastauksen jälkeen"
 msgid "Close everything"
 msgstr "Sulje kaikki"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Sulje epäaktiiviset keskustelut"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Päivittäinen käytettävyys"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Päivittäinen käytettävyys, 30 päivää"
 
@@ -7501,6 +7516,7 @@ msgstr "Edustajat"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Poista sääntö"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "Poistetaanko sääntö {0}?"
@@ -8983,6 +9000,10 @@ msgstr "Tapahtumat"
 msgid "Every"
 msgstr "Jokainen"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "{span} välein"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "Kaikki tämän yhteystiedon osoitteet ovat toimittamattomia."
@@ -9909,6 +9930,10 @@ msgstr "Vapaa tallennustila"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Vapaamuotoiset asetukset, jotka integraatiosi lukee JSON-oliona."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Tiheys"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Perjantai"
@@ -10744,6 +10769,7 @@ msgstr "Jos"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "Jos {provider} lähettää vahvistuksen kyseiseen osoitteeseen, se saapuu tähän postilaatikkoon keskusteluna; avaa se siellä."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Jos kaikki nämä täsmäävät"
@@ -11609,6 +11635,7 @@ msgstr "Sen historia poistetaan. Häiriöt, jotka mainitsivat sen, eivät enää
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "Sen listat katoaisivat: tätä sähköpostia ei lähetetä listoille."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Sen loki poistuu sen mukana. Se, mitä se jo muutti, jää keskusteluihin."
@@ -12047,6 +12074,10 @@ msgstr "Viimeksi luettu {when}"
 msgid "Last response"
 msgstr "Viimeisin vastaus"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Viimeisin tulos"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Viimeisin ajo {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "Viimeksi App Storesta löytynyt versio: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Kesti"
+msgid "lasted {span}"
+msgstr "kesti {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "Lippusähköpostini ei saapunut; milloin se saapuu?"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Uusi julkinen sivu"
 msgid "New reply in <0>{title}</0>"
 msgstr "Uusi vastaus keskustelussa <0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Uusi sääntö"
@@ -17946,6 +17979,7 @@ msgstr "Julkiset sivut"
 msgid "Publish"
 msgstr "Julkaise"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Julkaise vika"
@@ -19681,6 +19715,7 @@ msgstr "Lauantai"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Tallenna asiakkaiden kysymyksiä täällä tai Kokeile-välilehdellä. A
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Tallennettu"
 
@@ -22185,7 +22221,6 @@ msgstr "aloitettu"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Aloitettu"
 
@@ -22457,10 +22492,6 @@ msgstr "Aihe (valinnainen)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Tilauslomake"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "tilannut"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Teema ja kieli"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Sitten"
@@ -24958,6 +24990,10 @@ msgstr "He saavat viestin, jossa on linkki, ja saavat ilmoituksia vasta kun naps
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "He saavat ilmoituksen. Se, joka hyväksyy sen, ajastaa sen."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "He saavat sähköpostin, kun häiriö avataan, päivitetään ja ratkaistaan, ellet laita ilmoitusta pois."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "TXT-tietue"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Tyyppi"
 
@@ -26746,7 +26783,6 @@ msgstr "Ladattu {step} %"
 msgid "Uploading…"
 msgstr "Ladataan …"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Käytettävyys"
@@ -27542,7 +27578,6 @@ msgstr "Mitä asiakkaat näkevät"
 msgid "What did they agree to?"
 msgstr "Mihin he suostuivat?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Mitä asiakkaiden tulee tietää?"
@@ -27551,9 +27586,9 @@ msgstr "Mitä asiakkaiden tulee tietää?"
 msgid "What do these customers need to know?"
 msgstr "Mitä näiden asiakkaiden täytyy tietää?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Mikä ei toimi?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Mitä kerrot kävijöille?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

@@ -82,6 +82,10 @@ msgstr "{n, plural, other {# artikel}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, other {# carian, tiada hasil}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Draf dan semakannya dipadam. Bahasa lain kekal."
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Bahasa"
 
@@ -873,10 +876,6 @@ msgstr "Simpan"
 msgid "Saved"
 msgstr "Disimpan"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Cari"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Cari artikel"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Siapa boleh membaca ini"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Perkataan yang ditaip pengunjung dan tidak menemui apa-apa. Artikel baharu untuk setiap satu ialah pembetulan terpantas."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Tulis"
+msgid "Write an article"
+msgstr "Tulis artikel"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

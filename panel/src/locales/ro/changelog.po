@@ -86,10 +86,6 @@ msgstr "Creează jurnal de modificări"
 msgid "Create draft broadcast"
 msgstr "Creează ciornă de mesaj în masă"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Creează postare"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Etichetă"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Etichete"
 
@@ -232,6 +227,10 @@ msgstr "Creează un mesaj în masă ca ciornă și îl deschide. Nimic nu se tri
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Creează un mesaj în masă ca ciornă din postare; nu se trimite nimic înainte să îl verifici."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown funcționează."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Pagină publică"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Publică"
 
@@ -314,6 +314,7 @@ msgstr "Publică acum"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Publicată"
@@ -329,6 +330,14 @@ msgstr "Cititorii o văd la {where} și ca nouă în chatul web și în aplicaț
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Elimină"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Salvează ciorna"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Salvat"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Setări"
 msgid "shown as new"
 msgstr "afișată ca nouă"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Începe cu un titlu. Textul îl scrii apoi."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "abonați cărora li s-a trimis e-mail, din {mails} postări"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Spune-le clienților ce e nou, pe o pagină publică, în widget și prin e-mail."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Text"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Titlu"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Traducere ștearsă"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Tip"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

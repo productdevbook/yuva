@@ -113,6 +113,10 @@ msgstr "Deletes the board with its ideas, votes, replies and stage history. Link
 msgid "Description"
 msgstr "Description"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Everyone who follows the idea hears when it moves."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Feedback about this product that belongs to no idea yet."
@@ -161,6 +165,10 @@ msgstr "Link an issue"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Link to an idea"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Linked feedback"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Move to"
 msgid "Move to a stage"
 msgstr "Move to a stage"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Moved to {stage}"
@@ -274,6 +283,10 @@ msgstr "None for this product."
 msgid "Off"
 msgstr "Off"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Once you approve a reader, their next suggestions appear at once"
@@ -281,6 +294,10 @@ msgstr "Once you approve a reader, their next suggestions appear at once"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Open"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Open the idea"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Show what you plan, let customers vote, and tell them when it ships."
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Stage"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "votes"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Votes"
 
@@ -439,6 +458,10 @@ msgstr "Votes and replies work either way. Authors marked as spam always wait."
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Who voted"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

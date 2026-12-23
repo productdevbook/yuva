@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
@@ -8,7 +8,9 @@ import { ScopeChip } from "@/components/ScopeChip"
 import { SettingsPart } from "@/components/SettingsPart"
 import { Stats } from "@/components/Stats"
 import { Button } from "@/components/ui/button"
+import { RowSkeletons } from "@/components/RowSkeletons"
 import { useHelpReport } from "@/features/help/centerQueries"
+import { Box, BoxRow, BoxRows } from "@/features/public/Box"
 import { CommentsLink } from "@/features/help/CommentsLink"
 import { useGo } from "@/features/public/useGo"
 import { useAddress } from "@/hooks/use-address"
@@ -86,6 +88,9 @@ export function SearchGaps({ center, onWrite }: { center: HelpCenter; onWrite: (
   const r = report.data
   const number = new Intl.NumberFormat(i18n.locale)
   const value = (n?: number) => (n === undefined ? "" : number.format(n))
+  const gaps = r?.no_result_queries ?? []
+  const d = days
+  const many = center.locales.length > 1
   if (report.error && !r) return <ErrorAlert error={report.error} onRetry={() => void report.refetch()} />
   return (
     <>
@@ -98,42 +103,41 @@ export function SearchGaps({ center, onWrite }: { center: HelpCenter; onWrite: (
         />
         <ScopeChip />
       </div>
-      <SettingsPart
-        title={<Trans>Searches with no result</Trans>}
-        text={<Trans>Words visitors typed that found nothing. A new article for each is the fastest fix.</Trans>}
-      >
-        <DataTable
-          label={t`Searches with no result`}
-          rows={r?.no_result_queries ?? []}
-          loading={report.isPending}
-          empty={<Trans>Every search found something.</Trans>}
-          rowKey={(q) => `${q.locale}:${q.query}`}
-          columns={[
-            {
-              key: "query",
-              head: t`Search`,
-              text: true,
-              cell: (q) => (
-                <span dir="auto" className="font-medium">
-                  {q.query === SCRUBBED ? <Trans>An address, a link or a number</Trans> : q.query}
-                </span>
-              ),
-            },
-            { key: "language", head: t`Language`, text: true, from: "sm", cell: (q) => language(q.locale) },
-            { key: "searches", head: t`Searches`, cell: (q) => number.format(q.searches) },
-            {
-              key: "write",
-              head: <span className="sr-only">{t`Write`}</span>,
-              cell: (q) =>
-                q.query !== SCRUBBED && (
-                  <Button variant="outline" size="sm" onClick={() => onWrite(q.query)}>
-                    <Trans>Write</Trans>
-                  </Button>
-                ),
-            },
-          ]}
-        />
-      </SettingsPart>
+      <Box title={t`Searches with no result`} side={t`Last ${d} days`} label={t`Searches with no result`}>
+        {report.isPending ? (
+          <RowSkeletons count={3} />
+        ) : gaps.length === 0 ? (
+          <p className="px-4 py-6 text-sm text-muted-foreground">
+            <Trans>Every search found something.</Trans>
+          </p>
+        ) : (
+          <BoxRows>
+            {gaps.map((q) => {
+              const searches = q.searches
+              const scrubbed = q.query === SCRUBBED
+              return (
+                <BoxRow
+                  key={`${q.locale}:${q.query}`}
+                  title={scrubbed ? <Trans>An address, a link or a number</Trans> : `“${q.query}”`}
+                  text={
+                    <>
+                      <Plural value={searches} one="# search, no result" other="# searches, no result" />
+                      {many && ` · ${language(q.locale)}`}
+                    </>
+                  }
+                  action={
+                    !scrubbed && (
+                      <Button variant="outline" size="sm" onClick={() => onWrite(q.query)}>
+                        <Trans>Write an article</Trans>
+                      </Button>
+                    )
+                  }
+                />
+              )
+            })}
+          </BoxRows>
+        )}
+      </Box>
       <SettingsPart title={<Trans>What visitors read</Trans>}>
         <Stats
           loading={report.isPending}

@@ -117,6 +117,20 @@ export function useCreateEntry(changelogId: string) {
   })
 }
 
+export function usePublishNew(changelogId: string) {
+  const refresh = useRefresh()
+  return useMutation({
+    mutationFn: (entryId: string) =>
+      unwrap(
+        api.POST("/v1/changelogs/{changelogId}/entries/{entryId}/publish", {
+          params: { path: { changelogId, entryId } },
+          body: {},
+        })
+      ),
+    onSettled: () => refresh(),
+  })
+}
+
 export function useBulkEntries() {
   const refresh = useRefresh()
   return useMutation({

@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# cikk} other {# cikk}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# keresés találat nélkül} other {# keresés találat nélkül}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "A piszkozata és változatai törlődnek. A többi nyelv megmarad."
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Nyelv"
 
@@ -873,10 +876,6 @@ msgstr "Mentés"
 msgid "Saved"
 msgstr "Mentve"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Keresés"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Cikkek keresése"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Ki olvashatja"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Szavak, amelyeket a látogatók beírtak, és nem találtak semmit. Mindegyikre új cikket írni a leggyorsabb megoldás."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Írás"
+msgid "Write an article"
+msgstr "Cikk írása"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

@@ -82,6 +82,10 @@ msgstr "{n, plural, other {# 件の記事}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, other {# 件の検索、結果なし}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "下書きとリビジョンは削除されます。他の言語は残り
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "言語"
 
@@ -873,10 +876,6 @@ msgstr "保存"
 msgid "Saved"
 msgstr "保存しました"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "検索"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "記事を検索"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "閲覧できる人"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "訪問者が入力して何も見つからなかった言葉。それぞれに新しい記事を書くのが最も早い対処です。"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "書く"
+msgid "Write an article"
+msgstr "記事を書く"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

@@ -86,10 +86,6 @@ msgstr "चेंजलॉग तयार करा"
 msgid "Create draft broadcast"
 msgstr "ब्रॉडकास्टचा ड्राफ्ट तयार करा"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "पोस्ट तयार करा"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "लेबल"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "लेबल"
 
@@ -232,6 +227,10 @@ msgstr "मसुदा ब्रॉडकास्ट तयार करून
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "पोस्टमधून मसुदा ब्रॉडकास्ट बनवते; तुम्ही तपासेपर्यंत काहीही पाठवले जात नाही."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown चालते."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "सार्वजनिक पृष्ठ"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "प्रकाशित करा"
 
@@ -314,6 +314,7 @@ msgstr "आता प्रकाशित करा"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "प्रकाशित"
@@ -329,6 +330,14 @@ msgstr "वाचकांना ते {where} वर, आणि वेब च�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "काढा"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "ड्राफ्ट सेव्ह करा"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "सेव्ह केले"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "सेटिंग्ज"
 msgid "shown as new"
 msgstr "नवीन म्हणून दाखवले"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "शीर्षकाने सुरू करा. मजकूर तुम्ही नंतर लिहाल."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "{mails} पोस्टमधून सबस्क्रायबरन
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "ग्राहकांना काय नवीन आहे ते सांगा, सार्वजनिक पेजवर, विजेटमध्ये आणि मेलने."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "मजकूर"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "शीर्षक"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "भाषांतर हटवले"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "प्रकार"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

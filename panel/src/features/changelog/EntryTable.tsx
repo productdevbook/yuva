@@ -64,12 +64,14 @@ export function EntryTable({
   mailed,
   bulk,
   hidden,
+  sort,
 }: {
   list: Rows<ChangelogEntrySummary>
   changelogs: Changelog[]
   mailed: Map<string, number>
   bulk?: React.ReactNode
   hidden?: string[]
+  sort?: ListColumn<ChangelogEntrySummary>["sort"]
 }) {
   const { t, i18n } = useLingui()
   const products = useProducts()
@@ -86,6 +88,7 @@ export function EntryTable({
       head: t`Post`,
       width: "minmax(240px,2fr)",
       main: true,
+      sort,
       cell: (e) => {
         const author = e.created_by_member_id ? members.get(e.created_by_member_id) : undefined
         const log = logOf(e)

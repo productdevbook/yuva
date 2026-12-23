@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# article} other {# articles}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# recherche sans résultat} other {# recherches sans résultat}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Son brouillon et ses révisions sont supprimés. Les autres langues rest
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Langue"
 
@@ -873,10 +876,6 @@ msgstr "Enregistrer"
 msgid "Saved"
 msgstr "Enregistré"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Rechercher"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Rechercher des articles"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Qui peut le lire"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Mots saisis par les visiteurs qui n’ont rien trouvé. Un nouvel article pour chacun est la solution la plus rapide."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Écrire"
+msgid "Write an article"
+msgstr "Écrire un article"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

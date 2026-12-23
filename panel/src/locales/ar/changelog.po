@@ -86,10 +86,6 @@ msgstr "إنشاء سجل تغييرات"
 msgid "Create draft broadcast"
 msgstr "إنشاء مسودة رسالة جماعية"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "إنشاء منشور"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "الوسم"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "الوسوم"
 
@@ -232,6 +227,10 @@ msgstr "ينشئ رسالة جماعية مسودة ويفتحها. لا يُر�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "ينشئ مسودة رسالة جماعية من المنشور؛ ولا يُرسل شيء قبل أن تراجعها."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "يدعم Markdown."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "صفحة عامة"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "نشر"
 
@@ -314,6 +314,7 @@ msgstr "نشر الآن"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "منشورة"
@@ -329,6 +330,14 @@ msgstr "يراه القرّاء في {where}، وكجديد في دردشة ال
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "إزالة"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "حفظ المسودة"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "تم الحفظ"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "الإعدادات"
 msgid "shown as new"
 msgstr "يُعرض كجديد"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "ابدأ بعنوان. ثم تكتب النص."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "مشتركون راسلناهم، من {mails} منشورات"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "أخبر العملاء بالجديد، في صفحة عامة وفي الأداة وبالبريد."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "النص"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "العنوان"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "تم حذف الترجمة"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "النوع"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

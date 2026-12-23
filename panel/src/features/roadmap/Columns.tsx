@@ -10,8 +10,9 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import { ItemGroup } from "@/components/ui/item"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { ANY, ListFilter, type FilterField } from "@/features/public/ListFilter"
-import { useGo } from "@/features/public/useGo"
 import { IdeaCard } from "@/features/roadmap/IdeaCard"
+import { IdeaDrawer } from "@/features/roadmap/IdeaDrawer"
+import { useDrawer } from "@/features/public/useDrawer"
 import { ideasIn, useIdeas, type Board, type Ideas } from "@/features/roadmap/queries"
 import { MOVE_KEYS, useMove } from "@/features/roadmap/useMove"
 import { useAddress } from "@/hooks/use-address"
@@ -72,7 +73,7 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
   const { t } = useLingui()
   const text = useEnumText()
   const { params, set } = useAddress()
-  const { at } = useGo()
+  const drawer = useDrawer("idea")
   const move = useMove()
   const input = useRef<HTMLInputElement>(null)
   const only = IDEA_STAGES.find((s) => s === params.get("stage"))
@@ -92,7 +93,7 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
   const total = (s: IdeaStage) => boards.reduce((n, b) => n + b.counts[s], 0)
   const stages = only ? [only] : IDEA_STAGES.filter((s) => s !== "closed" || total(s) > 0)
   const rows = stages.flatMap((s) => ideasIn(lists[s], boards))
-  const to = (idea: { id: string }) => at(`/board/ideas/${idea.id}`)
+  const to = (idea: { id: string }) => drawer.to(idea.id)
   const title = t`Roadmap`
   const list = useRows({ title, rows, to, scope: `${only}|${q}` })
   const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }))
@@ -198,6 +199,7 @@ export function Columns({ boards, create }: { boards: Board[]; create: React.Rea
         </>
       )}
       {move.dialog}
+      {drawer.id && <IdeaDrawer key={drawer.id} id={drawer.id} boards={boards} onClose={drawer.close} />}
     </>
   )
 }

@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# article} other {# articles}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# search, no result} other {# searches, no result}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Its draft and revisions are deleted. The other languages stay."
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Language"
 
@@ -873,10 +876,6 @@ msgstr "Save"
 msgid "Saved"
 msgstr "Saved"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Search"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Search articles"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Who can read this"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Words visitors typed that found nothing. A new article for each is the fastest fix."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Write"
+msgid "Write an article"
+msgstr "Write an article"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

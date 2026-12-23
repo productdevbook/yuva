@@ -113,6 +113,10 @@ msgstr "Menghapus papan beserta ide, suara, balasan, dan riwayat tahapnya. Masuk
 msgid "Description"
 msgstr "Deskripsi"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Semua yang mengikuti ide ini diberi tahu saat ide berpindah tahap."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Masukan tentang produk ini yang belum termasuk ide mana pun."
@@ -161,6 +165,10 @@ msgstr "Tautkan isu"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Tautkan ke ide"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Masukan tertaut"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Pindahkan ke"
 msgid "Move to a stage"
 msgstr "Pindahkan ke tahap"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Ide dipindahkan ke {stage}"
@@ -274,6 +283,10 @@ msgstr "Tidak ada untuk produk ini."
 msgid "Off"
 msgstr "Nonaktif"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Setelah Anda menyetujui seorang pembaca, saran berikutnya darinya langsung muncul"
@@ -281,6 +294,10 @@ msgstr "Setelah Anda menyetujui seorang pembaca, saran berikutnya darinya langsu
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Terbuka"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Buka ide"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Tunjukkan rencana Anda, biarkan pelanggan memberi suara, dan beri tahu m
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Tahap"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "suara"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Suara"
 
@@ -439,6 +458,10 @@ msgstr "Suara dan balasan berfungsi di kedua mode. Penulis yang ditandai spam se
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Siapa yang memberi suara"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Tidak akan dikerjakan"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

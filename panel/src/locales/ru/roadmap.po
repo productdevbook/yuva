@@ -113,6 +113,10 @@ msgstr "Удаляет доску вместе с её идеями, голос�
 msgid "Description"
 msgstr "Описание"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Все, кто следит за идеей, узнают, когда она переходит на другой этап."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Отзывы об этом продукте, которые пока не относятся ни к одной идее."
@@ -161,6 +165,10 @@ msgstr "Связать задачу"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Связать с идеей"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Связанные отзывы"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Переместить в"
 msgid "Move to a stage"
 msgstr "Перенести на этап"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Идея перенесена на этап {stage}"
@@ -274,6 +283,10 @@ msgstr "Для этого продукта нет."
 msgid "Off"
 msgstr "Выкл."
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Когда вы одобрите читателя, его следующие предложения появятся сразу"
@@ -281,6 +294,10 @@ msgstr "Когда вы одобрите читателя, его следующ
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Открыть"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Открыть идею"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Показывайте, что планируете, дайте клие
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Этап"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "голоса"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Голоса"
 
@@ -439,6 +458,10 @@ msgstr "Голоса и ответы работают в любом случае
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Кто голосовал"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Не будет сделано"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

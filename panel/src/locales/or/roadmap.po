@@ -113,6 +113,10 @@ msgstr "ବୋର୍ଡକୁ ତାହାର ଧାରଣା, ଭୋଟ୍, ଉ
 msgid "Description"
 msgstr "ବିବରଣୀ"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "ଏହି ଧାରଣାକୁ ଅନୁସରଣ କରୁଥିବା ସମସ୍ତେ ଏହା ଆଗକୁ ଗଲେ ଜାଣନ୍ତି।"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "ଏହି ଉତ୍ପାଦ ବିଷୟରେ ମତାମତ ଯାହା ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଧାରଣାର ନୁହେଁ।"
@@ -161,6 +165,10 @@ msgstr "ଏକ ଇସ୍ୟୁ ଲିଙ୍କ୍ କରନ୍ତୁ"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "ଏକ ଧାରଣା ସହ ଲିଙ୍କ୍ କରନ୍ତୁ"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "ଲିଙ୍କ୍ ହୋଇଥିବା ମତାମତ"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "ଏଠାକୁ ନିଅନ୍ତୁ"
 msgid "Move to a stage"
 msgstr "କୌଣସି ପର୍ଯ୍ୟାୟକୁ ନିଅନ୍ତୁ"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "ଧାରଣା {stage} କୁ ନିଆଗଲା"
@@ -274,6 +283,10 @@ msgstr "ଏହି ପ୍ରଡକ୍ଟ ପାଇଁ କିଛି ନାହି�
 msgid "Off"
 msgstr "ବନ୍ଦ"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "ଠିକ୍ ଅଛି"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "ଆପଣ ଜଣେ ପାଠକଙ୍କୁ ଅନୁମୋଦନ କଲେ, ସେମାନଙ୍କ ପରବର୍ତ୍ତୀ ପରାମର୍ଶ ତୁରନ୍ତ ଦେଖାଯାଏ"
@@ -281,6 +294,10 @@ msgstr "ଆପଣ ଜଣେ ପାଠକଙ୍କୁ ଅନୁମୋଦନ କ�
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "ଖୋଲା"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "ଧାରଣା ଖୋଲନ୍ତୁ"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "ଆପଣ କ'ଣ ଯୋଜନା କରୁଛନ୍ତି ଦେଖା�
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "ପର୍ଯ୍ୟାୟ"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "ଭୋଟ୍"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "ଭୋଟ"
 
@@ -439,6 +458,10 @@ msgstr "ଭୋଟ୍ ଓ ଉତ୍ତର ଉଭୟ ପ୍ରକାରେ କା�
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "କିଏ ଭୋଟ୍ ଦେଲା"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

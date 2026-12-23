@@ -1777,10 +1777,18 @@ msgstr "Δαπανήθηκαν {spent} από {whole} ({month})"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "{spent} ως τώρα. Όταν εξαντληθεί ο προϋπολογισμός, ο πράκτορας ΤΝ σταματά έως {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# άτομο έχει εγγραφεί σε αυτή τη σελίδα} other {# άτομα έχουν εγγραφεί σε αυτή τη σελίδα}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "συνδρομητές: {subscribed}"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {Εμφανίζεται στη σελίδα κατάστασης και στέλνεται με e-mail σε # συνδρομητή.} other {Εμφανίζεται στη σελίδα κατάστασης και στέλνεται με e-mail σε # συνδρομητές.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Δρομολόγηση διαχειριστή"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Οι διαχειριστές βλέπουν κάθε εισερχόμενο και διαχειρίζονται προϊόντα, κανάλια και μέλη."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Επηρεαζόμενα στοιχεία"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Μπορεί να στείλει"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Κλείσιμο κάθε συνομιλίας μετά την απάν�
 msgid "Close everything"
 msgstr "Κλείσιμο όλων"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Κλείσιμο ανενεργών συνομιλιών"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Ημερήσια διαθεσιμότητα"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Ημερήσια διαθεσιμότητα, 30 ημέρες"
 
@@ -7501,6 +7516,7 @@ msgstr "Εντεταλμένοι"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Διαγραφή κανόνα"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "Διαγραφή του κανόνα {0};"
@@ -8983,6 +9000,10 @@ msgstr "Συμβάντα"
 msgid "Every"
 msgstr "Κάθε"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "Κάθε {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "Καμία διεύθυνση αυτής της επαφής δεν μπορεί να παραδοθεί."
@@ -9909,6 +9930,10 @@ msgstr "Ελεύθερος αποθηκευτικός χώρος"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Ελεύθερες ρυθμίσεις που διαβάζει η ενσωμάτωσή σας, ως αντικείμενο JSON."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Συχνότητα"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Παρασκευή"
@@ -10744,6 +10769,7 @@ msgstr "Αν"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "Αν το {provider} στείλει επιβεβαίωση σε αυτή τη διεύθυνση, φτάνει σε αυτά τα εισερχόμενα ως συνομιλία· ανοίξτε την εκεί."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Αν ταιριάζουν όλα αυτά"
@@ -11609,6 +11635,7 @@ msgstr "Το ιστορικό του διαγράφεται. Τα περιστα
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "Οι λίστες του θα χάνονταν: αυτό το e-mail δεν στέλνεται σε λίστες."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Το αρχείο καταγραφής του φεύγει μαζί του. Όσα έχει ήδη αλλάξει παραμένουν στις συνομιλίες."
@@ -12047,6 +12074,10 @@ msgstr "Τελευταία ανάγνωση {when}"
 msgid "Last response"
 msgstr "Τελευταία απόκριση"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Τελευταίο αποτέλεσμα"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Τελευταία εκτέλεση {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "Τελευταία έκδοση που βρέθηκε στο App Store: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Διήρκεσε"
+msgid "lasted {span}"
+msgstr "διήρκεσε {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "Το e-mail με το εισιτήριό μου δεν έφτασε· π
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Νέα δημόσια σελίδα"
 msgid "New reply in <0>{title}</0>"
 msgstr "Νέα απάντηση στο <0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Νέος κανόνας"
@@ -17946,6 +17979,7 @@ msgstr "Δημόσιες σελίδες"
 msgid "Publish"
 msgstr "Δημοσίευση"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Δημοσίευση περιστατικού"
@@ -19681,6 +19715,7 @@ msgstr "Σάββατο"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Αποθηκεύστε όσα ρωτούν οι πελάτες, εδώ �
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
@@ -22185,7 +22221,6 @@ msgstr "ξεκίνησε"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Ξεκίνησε"
 
@@ -22457,10 +22492,6 @@ msgstr "Θέμα (προαιρετικό)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Φόρμα εγγραφής"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "εγγράφηκε"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Θέμα και γλώσσα"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Τότε"
@@ -24958,6 +24990,10 @@ msgstr "Λαμβάνουν ένα e-mail με σύνδεσμο και παίρν
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Λαμβάνουν ειδοποίηση. Όποιος την εγκρίνει, τη προγραμματίζει."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "Λαμβάνουν e-mail όταν ένα συμβάν ανοίγει, ενημερώνεται και επιλύεται, εκτός αν απενεργοποιήσετε την ειδοποίηση."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "Εγγραφή TXT"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Τύπος"
 
@@ -26746,7 +26783,6 @@ msgstr "Ανέβηκε {step}%"
 msgid "Uploading…"
 msgstr "Μεταφόρτωση…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Διαθεσιμότητα"
@@ -27542,7 +27578,6 @@ msgstr "Τι θα βλέπουν οι πελάτες"
 msgid "What did they agree to?"
 msgstr "Σε τι συμφώνησαν;"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Τι χρειάζεται να ξέρουν οι πελάτες;"
@@ -27551,9 +27586,9 @@ msgstr "Τι χρειάζεται να ξέρουν οι πελάτες;"
 msgid "What do these customers need to know?"
 msgstr "Τι πρέπει να ξέρουν αυτοί οι πελάτες;"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Τι δεν λειτουργεί;"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Τι λέτε στους επισκέπτες;"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

@@ -113,6 +113,10 @@ msgstr "보드를 아이디어, 투표, 답글, 단계 기록과 함께 삭제�
 msgid "Description"
 msgstr "설명"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "아이디어를 팔로우하는 모든 사람이 단계가 바뀔 때 알림을 받습니다."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "아직 어떤 아이디어에도 속하지 않은 이 제품에 대한 피드백입니다."
@@ -161,6 +165,10 @@ msgstr "이슈 연결"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "아이디어에 연결"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "연결된 의견"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "이동할 곳"
 msgid "Move to a stage"
 msgstr "단계로 이동"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "{stage}(으)로 이동했습니다"
@@ -274,6 +283,10 @@ msgstr "이 제품에는 없습니다."
 msgid "Off"
 msgstr "끔"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "독자를 승인하면 다음 제안부터 바로 표시됩니다"
@@ -281,6 +294,10 @@ msgstr "독자를 승인하면 다음 제안부터 바로 표시됩니다"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "열림"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "아이디어 열기"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "계획을 보여 주고, 고객이 투표하게 하고, 출시되면 알
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "단계"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "투표"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "투표"
 
@@ -439,6 +458,10 @@ msgstr "투표와 답글은 어느 쪽이든 동작합니다. 스팸으로 표�
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "투표한 사람"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "하지 않음"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

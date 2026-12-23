@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# article} other {# articles}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# cerca sense resultat} other {# cerques sense resultat}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "S’eliminen l’esborrany i les revisions. Els altres idiomes es manten
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Idioma"
 
@@ -873,10 +876,6 @@ msgstr "Desa"
 msgid "Saved"
 msgstr "Desat"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Cerca"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Cerca articles"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Qui el pot llegir"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Paraules que els visitants han escrit i no han trobat res. Un article nou per a cadascuna és la solució més ràpida."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Escriu"
+msgid "Write an article"
+msgstr "Escriu un article"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

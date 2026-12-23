@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# άρθρο} other {# άρθρα}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# αναζήτηση χωρίς αποτέλεσμα} other {# αναζητήσεις χωρίς αποτέλεσμα}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Το πρόχειρο και οι αναθεωρήσεις της δια
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Γλώσσα"
 
@@ -873,10 +876,6 @@ msgstr "Αποθήκευση"
 msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Αναζήτηση"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Αναζήτηση άρθρων"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Ποιος μπορεί να το διαβάσει"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Λέξεις που πληκτρολόγησαν οι επισκέπτες και δεν βρήκαν τίποτα. Ένα νέο άρθρο για καθεμία είναι η ταχύτερη λύση."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Γραφή"
+msgid "Write an article"
+msgstr "Γράψτε ένα άρθρο"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

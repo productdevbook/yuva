@@ -86,10 +86,6 @@ msgstr "Tạo nhật ký thay đổi"
 msgid "Create draft broadcast"
 msgstr "Tạo bản nháp thư hàng loạt"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Tạo bài đăng"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Nhãn"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Nhãn"
 
@@ -232,6 +227,10 @@ msgstr "Tạo một thư hàng loạt nháp và mở nó. Không có gì đượ
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Tạo thư hàng loạt nháp từ bài đăng; không có gì được gửi trước khi bạn xem lại."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Hỗ trợ Markdown."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Trang công khai"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Xuất bản"
 
@@ -314,6 +314,7 @@ msgstr "Xuất bản ngay"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Đã xuất bản"
@@ -329,6 +330,14 @@ msgstr "Người đọc thấy nó ở {where}, và là mục mới trong chat w
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Gỡ"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Lưu bản nháp"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Đã lưu"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Cài đặt"
 msgid "shown as new"
 msgstr "hiện là mới"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Bắt đầu bằng tiêu đề. Bạn viết nội dung ở bước tiếp theo."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "người đăng ký đã nhận e-mail, từ {mails} bài đăng"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Cho khách hàng biết có gì mới, trên trang công khai, trong tiện ích và qua thư."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Văn bản"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Tiêu đề"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Đã xóa bản dịch"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Loại"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

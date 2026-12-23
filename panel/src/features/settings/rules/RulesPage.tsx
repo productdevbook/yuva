@@ -23,6 +23,8 @@ import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useCannedReplies, useInboxes } from "@/lib/workspace"
 import { FailingCard, failing, RunLine } from "@/features/settings/rules/RunFigures"
+import { RuleDrawer } from "@/features/settings/rules/RuleDrawer"
+import { useDrawer } from "@/features/public/useDrawer"
 
 const LIST = "/settings/automation"
 
@@ -37,6 +39,8 @@ export function RulesPage() {
   const replies = useCannedReplies().data ?? []
   const inboxes = useInboxes().data ?? []
   const rules = useAutomationRules()
+  const drawer = useDrawer("rule")
+  const open = drawer.id === "new" ? null : rules.data?.find((r) => r.id === drawer.id)
   const toggle = useChange(
     ({ id, enabled }: { id: string; enabled: boolean }) =>
       unwrap(
@@ -63,7 +67,7 @@ export function RulesPage() {
   }
   const count = rules.data?.length ?? 0
   const add = count < LIMIT && (
-    <LinkButton to={`${LIST}/new`}>
+    <LinkButton to={drawer.to("new")}>
       <PlusIcon data-icon="inline-start" />
       <Trans>Add rule</Trans>
     </LinkButton>
@@ -154,7 +158,7 @@ export function RulesPage() {
                             {(handle) => (
                               <div className="flex min-h-[52px] items-start gap-2 py-2 pe-2 ps-4">
                                 <span className="flex min-h-10 items-center">{handle}</span>
-                                <Link to={`${LIST}/${r.id}`} className="flex min-w-0 flex-1 items-start gap-3 py-2">
+                                <Link to={drawer.to(r.id)} className="flex min-w-0 flex-1 items-start gap-3 py-2">
                                   <span className="flex min-w-0 flex-1 flex-col">
                                     <span
                                       className={cn("truncate font-semibold", !r.enabled && "text-muted-foreground")}
@@ -209,6 +213,9 @@ export function RulesPage() {
           )
         }}
       </Loaded>
+      {(drawer.id === "new" ? count < LIMIT : !!open) && (
+        <RuleDrawer key={drawer.id} rule={open ?? null} onClose={drawer.close} />
+      )}
     </SettingsPage>
   )
 }

@@ -113,6 +113,10 @@ msgstr "Verwijdert het bord met zijn ideeën, stemmen, antwoorden en fasegeschie
 msgid "Description"
 msgstr "Beschrijving"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Iedereen die het idee volgt, hoort het als het verschuift."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Feedback over dit product die nog bij geen enkel idee hoort."
@@ -161,6 +165,10 @@ msgstr "Een issue koppelen"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Koppelen aan een idee"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Gekoppelde feedback"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Verplaatsen naar"
 msgid "Move to a stage"
 msgstr "Naar een fase verplaatsen"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Idee verplaatst naar {stage}"
@@ -274,6 +283,10 @@ msgstr "Geen voor dit product."
 msgid "Off"
 msgstr "Uit"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Zodra je een lezer goedkeurt, verschijnen zijn volgende suggesties meteen"
@@ -281,6 +294,10 @@ msgstr "Zodra je een lezer goedkeurt, verschijnen zijn volgende suggesties metee
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Open"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Idee openen"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Toon wat je plant, laat klanten stemmen en vertel ze wanneer het uitkomt
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Fase"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "stemmen"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Stemmen"
 
@@ -439,6 +458,10 @@ msgstr "Stemmen en antwoorden werken in beide gevallen. Auteurs die als spam zij
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Wie heeft gestemd"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Wordt niet gedaan"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

@@ -82,6 +82,10 @@ msgstr "{n, plural, other {# 篇文章}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, other {# 次搜索，无结果}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "其草稿和修订会被删除。其他语言保留。"
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "语言"
 
@@ -873,10 +876,6 @@ msgstr "保存"
 msgid "Saved"
 msgstr "已保存"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "搜索"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "搜索文章"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "谁可以阅读"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "访客输入但没有找到结果的词。为每个词写一篇新文章是最快的解决办法。"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "撰写"
+msgid "Write an article"
+msgstr "撰写文章"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

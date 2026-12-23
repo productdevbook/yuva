@@ -82,6 +82,10 @@ msgstr "{n, plural, other {문서 #개}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, other {검색 #회, 결과 없음}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "초안과 수정 이력이 삭제됩니다. 다른 언어는 유지됩�
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "언어"
 
@@ -873,10 +876,6 @@ msgstr "저장"
 msgid "Saved"
 msgstr "저장됨"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "검색"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "문서 검색"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "읽을 수 있는 사람"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "방문자가 입력했지만 아무것도 찾지 못한 단어입니다. 각각에 대해 새 문서를 쓰는 것이 가장 빠른 해결책입니다."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "작성"
+msgid "Write an article"
+msgstr "문서 작성"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

@@ -1777,10 +1777,18 @@ msgstr "Đã dùng {spent} trong {whole} ({month})"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "Đến nay là {spent}. Khi hết ngân sách, trợ lý AI dừng cho đến {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, other {# người đăng ký trang này}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} đã đăng ký"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, other {Hiển thị trên trang trạng thái và gửi qua e-mail tới # người đăng ký.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Định tuyến quản trị"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Quản trị viên thấy mọi hộp thư đến và quản lý sản phẩm, kênh và thành viên."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Thành phần bị ảnh hưởng"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Có thể gửi"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Đóng từng cuộc trò chuyện sau khi trả lời"
 msgid "Close everything"
 msgstr "Đóng tất cả"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Đóng các cuộc trò chuyện không hoạt động"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Thời gian hoạt động hằng ngày"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Thời gian hoạt động hằng ngày, 30 ngày"
 
@@ -7501,6 +7516,7 @@ msgstr "Người được ủy quyền"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Xóa quy tắc"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "Xóa quy tắc {0}?"
@@ -8983,6 +9000,10 @@ msgstr "Sự kiện"
 msgid "Every"
 msgstr "Mỗi"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "Mỗi {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "Mọi địa chỉ của liên hệ này đều không thể gửi tới."
@@ -9909,6 +9930,10 @@ msgstr "Dung lượng trống"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Cài đặt tự do mà tích hợp của bạn đọc, dưới dạng đối tượng JSON."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Tần suất"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Thứ Sáu"
@@ -10744,6 +10769,7 @@ msgstr "Nếu"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "Nếu {provider} gửi thư xác nhận đến địa chỉ đó, thư sẽ đến hộp thư này dưới dạng một cuộc trò chuyện; hãy mở nó ở đó."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Nếu tất cả những điều sau khớp"
@@ -11609,6 +11635,7 @@ msgstr "Lịch sử của nó bị xóa. Các sự cố từng nhắc đến nó
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "Các danh sách của đối tượng này sẽ bị mất: e-mail này không gửi đến danh sách."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Nhật ký của nó đi theo. Những gì nó đã thay đổi vẫn còn trong cuộc trò chuyện."
@@ -12047,6 +12074,10 @@ msgstr "Đọc lần cuối {when}"
 msgid "Last response"
 msgstr "Phản hồi gần nhất"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Kết quả gần nhất"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Lần chạy gần nhất {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "Phiên bản tìm thấy gần nhất trên App Store: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Kéo dài"
+msgid "lasted {span}"
+msgstr "kéo dài {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "E-mail vé của tôi chưa đến; khi nào sẽ đến?"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Trang công khai mới"
 msgid "New reply in <0>{title}</0>"
 msgstr "Phản hồi mới trong <0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Quy tắc mới"
@@ -17946,6 +17979,7 @@ msgstr "Trang công khai"
 msgid "Publish"
 msgstr "Xuất bản"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Công bố sự cố"
@@ -19681,6 +19715,7 @@ msgstr "Thứ Bảy"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Lưu những gì khách hàng hỏi, tại đây hoặc trong “Dùng t
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Đã lưu"
 
@@ -22185,7 +22221,6 @@ msgstr "đã bắt đầu"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Đã bắt đầu"
 
@@ -22457,10 +22492,6 @@ msgstr "Chủ đề (không bắt buộc)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Biểu mẫu đăng ký"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "đã đăng ký"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Giao diện và ngôn ngữ"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Thì"
@@ -24958,6 +24990,10 @@ msgstr "Họ sẽ nhận được thư kèm liên kết và chỉ nhận thông 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Họ sẽ nhận được thông báo. Người duyệt sẽ là người lên lịch."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "Họ nhận e-mail khi sự cố được mở, cập nhật và giải quyết, trừ khi bạn tắt thông báo."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "Bản ghi TXT"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Loại"
 
@@ -26746,7 +26783,6 @@ msgstr "Đã tải lên {step}%"
 msgid "Uploading…"
 msgstr "Đang tải lên…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Thời gian hoạt động"
@@ -27542,7 +27578,6 @@ msgstr "Khách hàng sẽ thấy gì"
 msgid "What did they agree to?"
 msgstr "Họ đã đồng ý điều gì?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Khách hàng cần biết điều gì?"
@@ -27551,9 +27586,9 @@ msgstr "Khách hàng cần biết điều gì?"
 msgid "What do these customers need to know?"
 msgstr "Những khách hàng này cần biết điều gì?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Điều gì không hoạt động?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Bạn nói gì với khách truy cập?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

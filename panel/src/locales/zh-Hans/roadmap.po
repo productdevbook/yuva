@@ -113,6 +113,10 @@ msgstr "删除看板及其想法、投票、回复和阶段历史。已关联的
 msgid "Description"
 msgstr "描述"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "关注这个想法的人都会在它移动时收到通知。"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "关于此产品、尚未归属任何想法的反馈。"
@@ -161,6 +165,10 @@ msgstr "关联问题"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "关联到想法"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "已关联的反馈"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "移动到"
 msgid "Move to a stage"
 msgstr "移到某个阶段"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "想法已移到 {stage}"
@@ -274,6 +283,10 @@ msgstr "此产品暂无。"
 msgid "Off"
 msgstr "关"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "正常"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "你批准某位读者后，其之后的建议会立即显示"
@@ -281,6 +294,10 @@ msgstr "你批准某位读者后，其之后的建议会立即显示"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "未结"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "打开想法"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "展示你的计划,让客户投票,并在上线时通知他们。"
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "阶段"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "票"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "票数"
 
@@ -439,6 +458,10 @@ msgstr "无论哪种方式,投票和回复都可用。被标记为垃圾内容�
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "谁投了票"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "不会处理"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

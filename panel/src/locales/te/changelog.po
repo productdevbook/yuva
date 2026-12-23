@@ -86,10 +86,6 @@ msgstr "చేంజ్‌లాగ్‌ను సృష్టించండ�
 msgid "Create draft broadcast"
 msgstr "బ్రాడ్‌కాస్ట్ డ్రాఫ్ట్‌ను సృష్టించండి"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "పోస్ట్‌ను సృష్టించండి"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "లేబుల్"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "లేబుల్‌లు"
 
@@ -232,6 +227,10 @@ msgstr "డ్రాఫ్ట్ బ్రాడ్‌కాస్ట్‌న�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "పోస్ట్ నుండి డ్రాఫ్ట్ బ్రాడ్‌కాస్ట్‌ను తయారు చేస్తుంది; మీరు సమీక్షించే వరకు ఏదీ పంపబడదు."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown పనిచేస్తుంది."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "పబ్లిక్ పేజీ"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "ప్రచురించండి"
 
@@ -314,6 +314,7 @@ msgstr "ఇప్పుడే ప్రచురించండి"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "ప్రచురితం"
@@ -329,6 +330,14 @@ msgstr "పాఠకులు దీన్ని {where}లో, మరియు 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "తొలగించండి"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "డ్రాఫ్ట్‌ను సేవ్ చేయండి"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "సేవ్ అయింది"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "సెట్టింగ్‌లు"
 msgid "shown as new"
 msgstr "కొత్తగా చూపబడింది"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "శీర్షికతో ప్రారంభించండి. వచనాన్ని తర్వాత రాస్తారు."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "సబ్‌స్క్రైబర్‌లకు ఇ-మెయిల�
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "కొత్తదేమిటో కస్టమర్లకు చెప్పండి, పబ్లిక్ పేజీలో, విడ్జెట్‌లో మరియు మెయిల్ ద్వారా."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "టెక్స్ట్"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "శీర్షిక"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "అనువాదం తొలగించబడింది"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "రకం"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

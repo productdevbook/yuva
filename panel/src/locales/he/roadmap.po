@@ -113,6 +113,10 @@ msgstr "מוחק את הלוח עם הרעיונות, ההצבעות, התגוב
 msgid "Description"
 msgstr "תיאור"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "כל מי שעוקב אחרי הרעיון יודע כשהוא עובר שלב."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "משוב על המוצר הזה שעדיין לא שייך לאף רעיון."
@@ -161,6 +165,10 @@ msgstr "קישור משימה"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "קישור לרעיון"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "משוב מקושר"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "העברה אל"
 msgid "Move to a stage"
 msgstr "העברה לשלב"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "הרעיון הועבר אל {stage}"
@@ -274,6 +283,10 @@ msgstr "אין למוצר הזה."
 msgid "Off"
 msgstr "כבוי"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "אישור"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "ברגע שתאשרו קורא, ההצעות הבאות שלו יופיעו מיד"
@@ -281,6 +294,10 @@ msgstr "ברגע שתאשרו קורא, ההצעות הבאות שלו יופי�
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "פתיחה"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "פתיחת הרעיון"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "הציגו מה אתם מתכננים, תנו ללקוחות להצבי�
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "שלב"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "הצבעות"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "הצבעות"
 
@@ -439,6 +458,10 @@ msgstr "הצבעות ותשובות עובדות בשני המקרים. כותב
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "מי הצביע"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

@@ -1,8 +1,9 @@
-import { Trans, useLingui } from "@lingui/react/macro"
+import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
 import { PickSelect } from "@/components/PickSelect"
-import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+import { Segments } from "@/components/SettingsBlocks"
+import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
@@ -70,6 +71,8 @@ export function IncidentForm({
     !!edit && planned && (time(start) !== time(edit.scheduled_start) || time(end) !== time(edit.scheduled_end))
   const asksNotify = edit ? moved : publish
   const reachable = page.published && page.email_subscribers.enabled
+  const subscribers = page.email_subscribers.counts.subscribed
+  const reporting = !edit && !planned
   const ordered = !planned || time(end) > time(start)
   const body = {
     title: title.trim(),
@@ -98,7 +101,18 @@ export function IncidentForm({
           <Trans>This page is not public yet, so visitors see nothing until you publish the page.</Trans>
         )
       }
-      submit={edit ? <Trans>Save</Trans> : publish ? <Trans>Publish now</Trans> : <Trans>Save as draft</Trans>}
+      submit={
+        edit ? (
+          <Trans>Save</Trans>
+        ) : !publish ? (
+          <Trans>Save as draft</Trans>
+        ) : planned ? (
+          <Trans>Publish now</Trans>
+        ) : (
+          <Trans>Publish an incident</Trans>
+        )
+      }
+      className="sm:max-w-[560px]"
       busy={m.create.isPending || m.patch.isPending}
       ready={!!title.trim() && (!!edit || !!message.trim()) && ordered}
       error={m.create.error ?? m.patch.error}
@@ -114,21 +128,6 @@ export function IncidentForm({
           onChange={(e) => setTitle(e.target.value)}
         />
       </LinkField>
-      {!edit && (
-        <LinkField
-          id="incident-message"
-          label={planned ? <Trans>What will happen?</Trans> : <Trans>What do customers need to know?</Trans>}
-          hint={<Trans>Plain text. Links work.</Trans>}
-        >
-          <Textarea
-            id="incident-message"
-            maxLength={5000}
-            className="max-h-64"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-        </LinkField>
-      )}
       {planned && (
         <div className="grid gap-4 sm:grid-cols-2">
           <LinkField id="incident-start" label={<Trans>Starts</Trans>}>
@@ -159,27 +158,53 @@ export function IncidentForm({
         fallback={planned ? "maintenance" : "major_outage"}
         onChange={setTouched}
       />
-      {!planned && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <LinkField id="incident-impact" label={<Trans>Impact</Trans>}>
-            <PickSelect
-              id="incident-impact"
-              value={impact}
-              options={IMPACTS.map((i) => [i, text.impact[i]])}
-              onChange={(i) => setImpact(i as StatusIncidentImpact)}
-            />
-          </LinkField>
-          {!edit && (
-            <LinkField id="incident-state" label={<Trans>State</Trans>}>
-              <PickSelect
-                id="incident-state"
-                value={state}
-                options={INCIDENT_STATES.filter((s) => s !== "resolved").map((s) => [s, text.incident[s]])}
-                onChange={(s) => setState(s as StatusIncidentState)}
+      {reporting && (
+        <Field>
+          <FieldTitle>
+            <Trans>State</Trans>
+          </FieldTitle>
+          <Segments<StatusIncidentState>
+            label={t`State`}
+            value={state}
+            options={INCIDENT_STATES.filter((x) => x !== "resolved").map((x) => [x, text.incident[x]] as const)}
+            onChange={setState}
+          />
+        </Field>
+      )}
+      {!edit && (
+        <LinkField
+          id="incident-message"
+          label={planned ? <Trans>What will happen?</Trans> : <Trans>What do you tell visitors?</Trans>}
+          hint={
+            publish && notify && reachable && subscribers > 0 ? (
+              <Plural
+                value={subscribers}
+                one="It shows on the status page and goes by e-mail to # subscriber."
+                other="It shows on the status page and goes by e-mail to # subscribers."
               />
-            </LinkField>
-          )}
-        </div>
+            ) : (
+              <Trans>Plain text. Links work.</Trans>
+            )
+          }
+        >
+          <Textarea
+            id="incident-message"
+            maxLength={5000}
+            className="min-h-24 max-h-64"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+          />
+        </LinkField>
+      )}
+      {!planned && (
+        <LinkField id="incident-impact" label={<Trans>Impact</Trans>}>
+          <PickSelect
+            id="incident-impact"
+            value={impact}
+            options={IMPACTS.map((i) => [i, text.impact[i]])}
+            onChange={(i) => setImpact(i as StatusIncidentImpact)}
+          />
+        </LinkField>
       )}
       {!edit && (
         <Field orientation="horizontal">

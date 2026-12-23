@@ -82,6 +82,10 @@ msgstr "{n, plural, other {# บทความ}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, other {ค้นหา # ครั้ง ไม่พบผลลัพธ์}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "ฉบับร่างและการแก้ไขจะถูก
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "ภาษา"
 
@@ -873,10 +876,6 @@ msgstr "บันทึก"
 msgid "Saved"
 msgstr "บันทึกแล้ว"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "ค้นหา"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "ค้นหาบทความ"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "ใครอ่านได้บ้าง"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "คำที่ผู้เข้าชมพิมพ์แล้วไม่พบอะไรเลย การเขียนบทความใหม่สำหรับแต่ละคำเป็นวิธีแก้ที่เร็วที่สุด"
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "เขียน"
+msgid "Write an article"
+msgstr "เขียนบทความ"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

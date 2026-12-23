@@ -113,6 +113,10 @@ msgstr "ボードを、そのアイデア、投票、返信、ステージ履歴
 msgid "Description"
 msgstr "説明"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "アイデアをフォローしている人全員に、段階が変わると知らせが届きます。"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "この製品に関するフィードバックのうち、まだどのアイデアにも属していないもの。"
@@ -161,6 +165,10 @@ msgstr "イシューをリンク"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "アイデアにリンク"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "リンク済みのフィードバック"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "移動先"
 msgid "Move to a stage"
 msgstr "ステージに移動"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "{stage} に移動しました"
@@ -274,6 +283,10 @@ msgstr "この製品にはありません。"
 msgid "Off"
 msgstr "オフ"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "読者を一度承認すると、その後の提案はすぐに表示されます"
@@ -281,6 +294,10 @@ msgstr "読者を一度承認すると、その後の提案はすぐに表示さ
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "未解決"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "アイデアを開く"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "計画を見せ、顧客に投票してもらい、リリース時に知
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "ステージ"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "票"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "投票"
 
@@ -439,6 +458,10 @@ msgstr "投票と返信はどちらでも機能します。スパムとしてマ
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "投票した人"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "対応しない"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

@@ -3,6 +3,7 @@ import { PauseIcon, PlayIcon, PlusIcon, Trash2Icon } from "lucide-react"
 
 import { ListError } from "@/components/ListError"
 import { ListBulk, ListEmpty, ListFoot, ListFrame, ListTable, ListTabs, type ListColumn } from "@/components/List"
+import { ListColumnsButton, useHiddenColumns } from "@/components/ListControls"
 import { Spark } from "@/components/Spark"
 import { Button } from "@/components/ui/button"
 import { useGo } from "@/features/public/useGo"
@@ -18,9 +19,10 @@ import { useRows } from "@/hooks/use-rows"
 import type { StatusMonitor, StatusPage } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { useErrorText } from "@/lib/errors"
-import { formatDate } from "@/lib/format"
+import { formatDate, formatShort, formatSpan } from "@/lib/format"
 import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
+import { cn } from "@/lib/utils"
 
 const STATES = ["all", "down", "up", "paused"] as const
 
@@ -31,7 +33,7 @@ function Response({ m }: { m: StatusMonitor }) {
 
 function Uptime({ m }: { m: StatusMonitor }) {
   const percent = usePercent()
-  const { data } = useMonitorSummary(m.page_id, m.id, "24h")
+  const { data } = useMonitorSummary(m.page_id, m.id, "30d")
   return data?.uptime === undefined ? null : percent(data.uptime)
 }
 
@@ -47,6 +49,7 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
   const m = useMonitorMutations(page.id)
   const each = useStatusEach()
   const [confirm, dialog] = useConfirm()
+  const [hidden, setHidden] = useHiddenColumns("status-monitors", ["response", "bars"])
   const state = STATES.find((s) => s === params.get("state")) ?? "all"
   const all = query.data ?? []
   const rows = all
@@ -75,7 +78,7 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
       const date = formatDate(expiring, i18n.locale)
       return <span className="text-warn">{t`Certificate expires ${date}`}</span>
     }
-    return [names.get(x.component_id), text.monitorKind[x.kind]].filter(Boolean).join(" · ")
+    return names.get(x.component_id)
   }
   const count = (v: (typeof STATES)[number]) =>
     v === "all" ? all.length : all.filter((x) => monitorState(x) === v).length
@@ -124,18 +127,64 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
     {
       key: "monitor",
       head: t`Monitor`,
-      width: "minmax(220px,2fr)",
+      width: "minmax(200px,2fr)",
       main: true,
-      cell: (x) => (
-        <span className="flex min-w-0 flex-col">
-          <span dir="auto" className="truncate font-medium">
-            {x.name}
+      cell: (x) => {
+        const now = monitorState(x)
+        return (
+          <span className="flex min-w-0 items-start gap-2">
+            <span
+              aria-hidden
+              className={cn(
+                "mt-1.5 size-2 shrink-0 rounded-full",
+                now === "down" ? "bg-late" : now === "up" ? "bg-good" : "bg-muted-foreground/40"
+              )}
+            />
+            <span className="flex min-w-0 flex-col">
+              <span dir="auto" className="truncate font-medium">
+                {x.name}
+              </span>
+              <span className="truncate text-[13px] text-ink-quiet">{about(x)}</span>
+            </span>
           </span>
-          <span className="truncate text-[13px] text-ink-quiet">{about(x)}</span>
+        )
+      },
+    },
+    { key: "kind", head: t`Type`, width: "90px", cell: (x) => text.monitorKind[x.kind] },
+    {
+      key: "interval",
+      head: t`Frequency`,
+      width: "140px",
+      phone: false,
+      cell: (x) => {
+        const span = x.interval && x.kind !== "push" ? formatSpan(x.interval, i18n.locale) : undefined
+        return span ? t`Every ${span}` : "—"
+      },
+    },
+    {
+      key: "last",
+      head: t`Last result`,
+      width: "160px",
+      end: true,
+      cell: (x) => (
+        <span className="flex min-w-0 items-center justify-end gap-2 md:justify-start">
+          <MonitorState monitor={x} />
+          {x.last_result_at && (
+            <span className="truncate text-[13px] text-ink-quiet max-sm:hidden">
+              {formatShort(x.last_result_at, i18n.locale)}
+            </span>
+          )}
         </span>
       ),
     },
-    { key: "state", head: t`State`, width: "minmax(96px,0.6fr)", end: true, cell: (x) => <MonitorState monitor={x} /> },
+    {
+      key: "uptime",
+      head: t`30 days`,
+      width: "110px",
+      num: true,
+      phone: false,
+      cell: (x) => <Uptime m={x} />,
+    },
     {
       key: "response",
       head: t`Response, 24 hours`,
@@ -145,27 +194,18 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
       cell: (x) => <Response m={x} />,
     },
     {
-      key: "days",
-      head: t`30 days`,
+      key: "bars",
+      head: t`Daily uptime, 30 days`,
       width: "minmax(160px,1fr)",
       from: "lg",
       phone: false,
       cell: (x) => <MonitorDayBars monitor={x} className="w-40" />,
     },
-    {
-      key: "uptime",
-      head: t`Uptime`,
-      width: "minmax(72px,0.5fr)",
-      num: true,
-      from: "md",
-      phone: false,
-      cell: (x) => <Uptime m={x} />,
-    },
   ]
   return (
     <>
       <ListFrame>
-        <div className="flex items-center border-b pe-2">
+        <div className="flex items-center gap-2 border-b pe-2">
           <div className="min-w-0 flex-1 [&>nav]:border-b-0">
             <ListTabs
               label={t`State`}
@@ -178,6 +218,14 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
               }))}
             />
           </div>
+          <ListColumnsButton
+            columns={[
+              { key: "response", label: t`Response, 24 hours` },
+              { key: "bars", label: t`Daily uptime, 30 days` },
+            ]}
+            hidden={hidden}
+            onChange={setHidden}
+          />
           {canManage && (
             <Button variant="outline" size="sm" onClick={onAdd}>
               <PlusIcon data-icon="inline-start" />
@@ -209,6 +257,7 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
             selection={canManage ? list.selection : undefined}
             cursorId={list.cursorId}
             bulk={bulk}
+            hidden={hidden}
           />
         )}
         {all.length > 0 && (

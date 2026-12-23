@@ -86,10 +86,6 @@ msgstr "Ustvari dnevnik sprememb"
 msgid "Create draft broadcast"
 msgstr "Ustvari osnutek množičnega sporočila"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Ustvari objavo"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Oznaka"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Oznake"
 
@@ -232,6 +227,10 @@ msgstr "Naredi osnutek množičnega sporočila in ga odpre. Nič se ne pošlje, 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Ustvari osnutek množičnega sporočila iz objave; nič se ne pošlje, dokler ne pregledate."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown deluje."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Javna stran"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Objavi"
 
@@ -314,6 +314,7 @@ msgstr "Objavi zdaj"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Objavljena"
@@ -329,6 +330,14 @@ msgstr "Bralci to vidijo na {where}, v spletnem klepetu in aplikacijah pa kot no
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Odstrani"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Shrani osnutek"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Shranjeno"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Nastavitve"
 msgid "shown as new"
 msgstr "prikazano kot novo"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Začnite z naslovom. Besedilo napišete nato."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "naročnikom poslanih e-sporočil, iz objav: {mails}"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Strankam sporočite novosti na javni strani, v pripomočku in po e-pošti."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Besedilo"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Naslov"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Prevod izbrisan"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Vrsta"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

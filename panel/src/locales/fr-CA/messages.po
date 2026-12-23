@@ -1777,10 +1777,18 @@ msgstr "{spent} sur {whole} dépensés en {month}"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "{spent} jusqu’ici. Une fois le budget dépensé, l’agent IA s’arrête jusqu’au {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# personne abonnée à cette page} other {# personnes abonnées à cette page}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} abonnés"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {Il apparaît sur la page d’état et part par courriel à # abonné.} other {Il apparaît sur la page d’état et part par courriel à # abonnés.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Routage admin"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Les administrateurs voient toutes les boîtes de réception et gèrent les produits, les canaux et les membres."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Composants touchés"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Peut envoyer"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Fermer chaque conversation après la réponse"
 msgid "Close everything"
 msgstr "Tout fermer"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Fermer les conversations inactives"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Disponibilité quotidienne"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Disponibilité quotidienne, 30 jours"
 
@@ -7501,6 +7516,7 @@ msgstr "Délégués"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Supprimer la règle"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "Supprimer la règle {0}?"
@@ -8983,6 +9000,10 @@ msgstr "Événements"
 msgid "Every"
 msgstr "Chaque"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "Toutes les {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "Toutes les adresses de ce contact sont impossibles à joindre."
@@ -9909,6 +9930,10 @@ msgstr "Stockage libre"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Paramètres libres que votre intégration lit, sous forme d’objet JSON."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Fréquence"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Vendredi"
@@ -10744,6 +10769,7 @@ msgstr "Si"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "Si {provider} envoie une confirmation à cette adresse, elle arrive dans cette boîte sous forme de conversation ; ouvrez-la là."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Si toutes ces conditions sont réunies"
@@ -11609,6 +11635,7 @@ msgstr "Son historique est supprimé. Les incidents qui le citaient ne le font p
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "Ses listes seraient perdues : ce courriel n’est pas envoyé à des listes."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Son journal est supprimé avec elle. Ce qu’elle a déjà modifié reste dans les conversations."
@@ -12047,6 +12074,10 @@ msgstr "Dernière lecture {when}"
 msgid "Last response"
 msgstr "Dernière réponse"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Dernier résultat"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Dernière exécution {when} : <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "Dernière version trouvée dans l’App Store : {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Durée"
+msgid "lasted {span}"
+msgstr "a duré {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "Mon courriel de billet n’est pas arrivé ; quand le recevrai-je?"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Nouvelle page publique"
 msgid "New reply in <0>{title}</0>"
 msgstr "Nouvelle réponse dans <0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Nouvelle règle"
@@ -17946,6 +17979,7 @@ msgstr "Pages publiques"
 msgid "Publish"
 msgstr "Publier"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Publier un incident"
@@ -19681,6 +19715,7 @@ msgstr "Samedi"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Enregistrez ce que demandent les clients, ici ou dans « L’essayer ».
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Enregistré"
 
@@ -22185,7 +22221,6 @@ msgstr "démarré"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Démarré"
 
@@ -22457,10 +22492,6 @@ msgstr "Objet (facultatif)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Formulaire d’inscription"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "abonné"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Thème et langue"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Alors"
@@ -24958,6 +24990,10 @@ msgstr "Ils reçoivent un courriel contenant un lien et ne reçoivent d’avis q
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Ils reçoivent une notification. Celui qui l’approuve le programme."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "Ils reçoivent un courriel quand un incident est ouvert, mis à jour et résolu, sauf si vous désactivez l’avis."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "Enregistrement TXT"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Type"
 
@@ -26746,7 +26783,6 @@ msgstr "{step} % importé"
 msgid "Uploading…"
 msgstr "Import…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Disponibilité"
@@ -27542,7 +27578,6 @@ msgstr "Ce que verront les clients"
 msgid "What did they agree to?"
 msgstr "À quoi ont-ils consenti?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Que doivent savoir les clients ?"
@@ -27551,9 +27586,9 @@ msgstr "Que doivent savoir les clients ?"
 msgid "What do these customers need to know?"
 msgstr "Que doivent savoir ces clients ?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Qu’est-ce qui ne fonctionne pas?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Que dites-vous aux visiteurs ?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

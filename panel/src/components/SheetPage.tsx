@@ -8,10 +8,12 @@ import { useOpener } from "@/hooks/use-opener"
 export function SheetPage({
   title,
   onClose,
+  footer,
   children,
 }: {
   title: React.ReactNode
   onClose: () => void
+  footer?: React.ReactNode
   children: React.ReactNode
 }) {
   const { t } = useLingui()
@@ -30,6 +32,7 @@ export function SheetPage({
           </SheetClose>
         </SheetHeader>
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">{children}</div>
+        {footer && <div className="flex shrink-0 flex-wrap items-center gap-2 border-t px-4 py-3">{footer}</div>}
       </SheetContent>
     </Sheet>
   )

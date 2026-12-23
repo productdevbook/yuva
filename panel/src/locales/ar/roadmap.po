@@ -113,6 +113,10 @@ msgstr "يحذف اللوحة مع أفكارها وأصواتها وردوده�
 msgid "Description"
 msgstr "الوصف"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "كل من يتابع الفكرة يعرف عندما تنتقل إلى مرحلة أخرى."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "ملاحظات عن هذا المنتج لا تنتمي إلى أي فكرة بعد."
@@ -161,6 +165,10 @@ msgstr "ربط مشكلة"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "ربط بفكرة"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "الملاحظات المرتبطة"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "نقل إلى"
 msgid "Move to a stage"
 msgstr "النقل إلى مرحلة"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "تم نقل الفكرة إلى {stage}"
@@ -274,6 +283,10 @@ msgstr "لا شيء لهذا المنتج."
 msgid "Off"
 msgstr "متوقف"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "موافق"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "بمجرد موافقتك على قارئ، تظهر اقتراحاته التالية فورًا"
@@ -281,6 +294,10 @@ msgstr "بمجرد موافقتك على قارئ، تظهر اقتراحاته 
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "فتح"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "فتح الفكرة"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "اعرض ما تخطط له، ودع العملاء يصوّتون، و�
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "المرحلة"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "أصوات"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "الأصوات"
 
@@ -439,6 +458,10 @@ msgstr "التصويت والردود يعملان في الحالتين. الك
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "من صوّت"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

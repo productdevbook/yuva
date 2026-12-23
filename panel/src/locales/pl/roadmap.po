@@ -113,6 +113,10 @@ msgstr "Usuwa tablicę wraz z pomysłami, głosami, odpowiedziami i historią et
 msgid "Description"
 msgstr "Opis"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Każdy, kto obserwuje pomysł, dowie się, gdy przejdzie dalej."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Opinie o tym produkcie, które nie należą jeszcze do żadnego pomysłu."
@@ -161,6 +165,10 @@ msgstr "Powiąż zgłoszenie"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Powiąż z pomysłem"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Powiązane opinie"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Przenieś do"
 msgid "Move to a stage"
 msgstr "Przenieś do etapu"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Pomysł przeniesiony do {stage}"
@@ -274,6 +283,10 @@ msgstr "Brak dla tego produktu."
 msgid "Off"
 msgstr "Wył."
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Gdy zatwierdzisz czytelnika, jego kolejne sugestie pojawiają się od razu"
@@ -281,6 +294,10 @@ msgstr "Gdy zatwierdzisz czytelnika, jego kolejne sugestie pojawiają się od ra
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Otwarte"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Otwórz pomysł"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Pokaż, co planujesz, pozwól klientom głosować i powiadom ich, gdy to
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Etap"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "głosy"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Głosy"
 
@@ -439,6 +458,10 @@ msgstr "Głosy i odpowiedzi działają w obu przypadkach. Autorzy oznaczeni jako
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Kto głosował"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Nie zostanie zrobione"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

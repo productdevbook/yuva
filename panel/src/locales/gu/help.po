@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# લેખ} other {# લેખ}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# શોધ, કોઈ પરિણામ નહીં} other {# શોધ, કોઈ પરિણામ નહીં}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "તેનો ડ્રાફ્ટ અને સુધારા કા�
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "ભાષા"
 
@@ -873,10 +876,6 @@ msgstr "સાચવો"
 msgid "Saved"
 msgstr "સાચવ્યું"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "શોધો"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "લેખ શોધો"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "આ કોણ વાંચી શકે"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "મુલાકાતીઓએ ટાઇપ કરેલા અને કંઈ ન મળ્યું તેવા શબ્દો. દરેક માટે નવો લેખ સૌથી ઝડપી ઉકેલ છે."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "લખો"
+msgid "Write an article"
+msgstr "લેખ લખો"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

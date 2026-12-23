@@ -86,10 +86,6 @@ msgstr "Створити журнал змін"
 msgid "Create draft broadcast"
 msgstr "Створити чернетку розсилки"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Створити допис"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Мітка"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Мітки"
 
@@ -232,6 +227,10 @@ msgstr "Створює чернетку розсилки й відкриває �
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Створює чернетку розсилки із запису; нічого не надсилається, доки ви не перевірите."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown підтримується."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Публічна сторінка"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Опублікувати"
 
@@ -314,6 +314,7 @@ msgstr "Опублікувати зараз"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Опублікована"
@@ -329,6 +330,14 @@ msgstr "Читачі бачать це на {where}, а у веб-чаті та 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Видалити"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Зберегти чернетку"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Збережено"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Налаштування"
 msgid "shown as new"
 msgstr "показано як нове"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Почніть із заголовка. Текст напишете далі."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "підписникам надіслано листів, із запис�
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Розповідайте клієнтам, що нового, на публічній сторінці, у віджеті та поштою."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Текст"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Назва"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Переклад видалено"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Тип"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

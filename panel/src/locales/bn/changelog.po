@@ -86,10 +86,6 @@ msgstr "চেঞ্জলগ তৈরি করুন"
 msgid "Create draft broadcast"
 msgstr "ব্রডকাস্টের ড্রাফট তৈরি করুন"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "পোস্ট তৈরি করুন"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "লেবেল"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "লেবেল"
 
@@ -232,6 +227,10 @@ msgstr "একটি খসড়া ব্রডকাস্ট তৈরি �
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "পোস্ট থেকে একটি ড্রাফট ব্রডকাস্ট তৈরি করে; আপনি পর্যালোচনা না করা পর্যন্ত কিছু পাঠানো হয় না।"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown কাজ করে।"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "পাবলিক পেজ"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "প্রকাশ করুন"
 
@@ -314,6 +314,7 @@ msgstr "এখনই প্রকাশ করুন"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "প্রকাশিত"
@@ -329,6 +330,14 @@ msgstr "পাঠকরা এটি {where}-এ এবং ওয়েব চ�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "সরান"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "ড্রাফট সংরক্ষণ করুন"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "সংরক্ষিত"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "সেটিংস"
 msgid "shown as new"
 msgstr "নতুন হিসেবে দেখানো হয়"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "শিরোনাম দিয়ে শুরু করুন। লেখা আপনি পরে লিখবেন।"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "{mails}টি পোস্ট থেকে সাবস্ক্রা�
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "গ্রাহকদের জানান কী নতুন, পাবলিক পেজে, উইজেটে এবং মেইলে।"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "লেখা"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "শিরোনাম"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "অনুবাদ মুছে ফেলা হয়েছে"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "ধরন"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

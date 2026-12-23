@@ -86,10 +86,6 @@ msgstr "建立更新日誌"
 msgid "Create draft broadcast"
 msgstr "建立群發草稿"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "建立更新"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "標籤"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "標籤"
 
@@ -232,6 +227,10 @@ msgstr "建立群發草稿並開啟。在你審核之前不會發送任何內容
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "根據帖子建立群發草稿；在你稽核之前不會傳送任何內容。"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "支援 Markdown。"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "公開頁面"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "發布"
 
@@ -314,6 +314,7 @@ msgstr "立即發布"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "已發布"
@@ -329,6 +330,14 @@ msgstr "讀者會在{where}看到它，並在網頁聊天和應用程式中看�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "移除"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "儲存草稿"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "已儲存"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "設定"
 msgid "shown as new"
 msgstr "顯示為新"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "先寫標題,接下來再寫內文。"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "已向訂閱者傳送郵件，來自 {mails} 篇帖子"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "透過公開頁面、小工具和郵件向客戶告知新動態。"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "文字"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "標題"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "翻譯已刪除"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "類型"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# článok} few {# články} many {# článku} other {#
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# hľadanie bez výsledku} few {# hľadania bez výsledku} many {# hľadania bez výsledku} other {# hľadaní bez výsledku}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Jeho koncept a revízie sa odstránia. Ostatné jazyky zostanú."
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Jazyk"
 
@@ -873,10 +876,6 @@ msgstr "Uložiť"
 msgid "Saved"
 msgstr "Uložené"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Hľadať"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Hľadať články"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Kto to môže čítať"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Slová, ktoré návštevníci zadali a nič nenašli. Nový článok pre každé je najrýchlejšia oprava."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Písať"
+msgid "Write an article"
+msgstr "Napísať článok"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

@@ -86,10 +86,6 @@ msgstr "更新履歴を作成"
 msgid "Create draft broadcast"
 msgstr "一斉配信のドラフトを作成"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "投稿を作成"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "ラベル"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "ラベル"
 
@@ -232,6 +227,10 @@ msgstr "一斉配信の下書きを作成して開きます。確認するまで
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "投稿から一斉配信の下書きを作成します。確認するまで何も送信されません。"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown が使えます。"
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "公開ページ"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "公開"
 
@@ -314,6 +314,7 @@ msgstr "今すぐ公開"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "公開中"
@@ -329,6 +330,14 @@ msgstr "読者には {where} に表示され、ウェブチャットとアプリ
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "削除"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "ドラフトを保存"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "保存しました"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "設定"
 msgid "shown as new"
 msgstr "新着として表示"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "まずタイトルから始めます。本文は次に書きます。"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "{mails} 件の投稿からメールを送信した購読者"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "公開ページ、ウィジェット、メールで新着情報を顧客に伝えます。"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "テキスト"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "タイトル"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "翻訳を削除しました"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "種類"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

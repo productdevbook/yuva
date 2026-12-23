@@ -86,10 +86,6 @@ msgstr "Vytvořit seznam změn"
 msgid "Create draft broadcast"
 msgstr "Vytvořit koncept hromadné zprávy"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Vytvořit příspěvek"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Štítek"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Štítky"
 
@@ -232,6 +227,10 @@ msgstr "Vytvoří koncept hromadné zprávy a otevře ho. Nic se neodešle, doku
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Vytvoří koncept hromadné zprávy z příspěvku; nic se neodešle, dokud ho nezkontrolujete."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown funguje."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Veřejná stránka"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Zveřejnit"
 
@@ -314,6 +314,7 @@ msgstr "Zveřejnit teď"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Zveřejněná"
@@ -329,6 +330,14 @@ msgstr "Čtenáři to uvidí na {where} a jako novinku v chatu na webu a v aplik
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Odebrat"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Uložit koncept"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Uloženo"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Nastavení"
 msgid "shown as new"
 msgstr "zobrazeno jako novinka"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Začněte názvem. Text napíšete potom."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "odběratelé oslovení e-mailem z {mails} příspěvků"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Řekněte zákazníkům, co je nového, na veřejné stránce, ve widgetu i e-mailem."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Text"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Název"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Překlad smazán"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Typ"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

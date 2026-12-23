@@ -86,10 +86,6 @@ msgstr "Luo muutosloki"
 msgid "Create draft broadcast"
 msgstr "Luo luonnos joukkolähetyksestä"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Luo julkaisu"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Tunniste"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Tunnisteet"
 
@@ -232,6 +227,10 @@ msgstr "Tekee joukkolähetyksen luonnoksen ja avaa sen. Mitään ei lähetetä, 
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Tekee viestistä luonnosjoukkolähetyksen; mitään ei lähetetä, ennen kuin tarkistat sen."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown toimii."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Julkinen sivu"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Julkaise"
 
@@ -314,6 +314,7 @@ msgstr "Julkaise nyt"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Julkaistu"
@@ -329,6 +330,14 @@ msgstr "Lukijat näkevät sen kohteessa {where} sekä uutena verkkochatissa ja s
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Poista"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Tallenna luonnos"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Tallennettu"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Asetukset"
 msgid "shown as new"
 msgstr "näytetty uutena"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Aloita otsikolla. Kirjoitat tekstin seuraavaksi."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "tilaajalle lähetetty sähköposti, {mails} viestistä"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Kerro asiakkaille, mikä on uutta, julkisella sivulla, widgetissä ja sähköpostilla."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Teksti"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Otsikko"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Käännös poistettu"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Tyyppi"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

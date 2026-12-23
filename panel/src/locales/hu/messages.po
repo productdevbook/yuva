@@ -1777,10 +1777,18 @@ msgstr "{spent} elköltve ennyiből: {whole} ({month})"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "Eddig {spent}. Ha a keret elfogy, az MI-ügynök leáll eddig: {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# ember iratkozott fel erre az oldalra} other {# ember iratkozott fel erre az oldalra}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} feliratkozott"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {Megjelenik az állapotoldalon, és e-mailben megy # feliratkozónak.} other {Megjelenik az állapotoldalon, és e-mailben megy # feliratkozónak.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Admin útválasztás"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Az adminisztrátorok minden postaládát látnak, és kezelik a termékeket, csatornákat és tagokat."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Érintett összetevők"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Küldhet"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Minden beszélgetés lezárása a válasz után"
 msgid "Close everything"
 msgstr "Minden bezárása"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Inaktív beszélgetések lezárása"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Napi üzemidő"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Napi üzemidő, 30 nap"
 
@@ -7501,6 +7516,7 @@ msgstr "Meghatalmazottak"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Szabály törlése"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "Törlöd a(z) {0} szabályt?"
@@ -8983,6 +9000,10 @@ msgstr "Események"
 msgid "Every"
 msgstr "Minden"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "{span} időközönként"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "A kontakt minden címe kézbesíthetetlen."
@@ -9909,6 +9930,10 @@ msgstr "Szabad tárhely"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Szabad formátumú beállítások, amelyeket az integrációd olvas, JSON-objektumként."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Gyakoriság"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Péntek"
@@ -10744,6 +10769,7 @@ msgstr "Ha"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "Ha a(z) {provider} megerősítést küld erre a címre, beszélgetésként érkezik ebbe a postafiókba; nyisd meg ott."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Ha mindegyik teljesül"
@@ -11609,6 +11635,7 @@ msgstr "Az előzményei törlődnek. Az őt említő incidensek már nem említi
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "A listái elvesznének: ez az e-mail nem listákra megy."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "A naplója vele együtt törlődik. Amit már módosított, az megmarad a beszélgetésekben."
@@ -12047,6 +12074,10 @@ msgstr "Utoljára olvasva: {when}"
 msgid "Last response"
 msgstr "Utolsó válasz"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Utolsó eredmény"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Utolsó futás: {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "Az App Store-ban legutóbb talált verzió: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Tartott"
+msgid "lasted {span}"
+msgstr "{span} ideig tartott"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "Nem érkezett meg a jegyemet tartalmazó e-mail; mikor fog?"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Új nyilvános oldal"
 msgid "New reply in <0>{title}</0>"
 msgstr "Új válasz itt: <0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Új szabály"
@@ -17946,6 +17979,7 @@ msgstr "Nyilvános oldalak"
 msgid "Publish"
 msgstr "Közzététel"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Incidens közzététele"
@@ -19681,6 +19715,7 @@ msgstr "Szombat"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Mentsd el, mit kérdeznek az ügyfelek, itt vagy a „Kipróbálás” l
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Mentve"
 
@@ -22185,7 +22221,6 @@ msgstr "elindítva"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Elindítva"
 
@@ -22457,10 +22492,6 @@ msgstr "Tárgy (nem kötelező)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Feliratkozási űrlap"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "feliratkozott"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Téma és nyelv"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Akkor"
@@ -24958,6 +24990,10 @@ msgstr "Kapnak egy levelet egy hivatkozással, és csak a rákattintás után ka
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Értesítést kapnak. Aki jóváhagyja, az ütemezi."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "E-mailt kapnak, amikor egy incidens megnyílik, frissül és megoldódik, hacsak ki nem kapcsolod az értesítést."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "TXT-rekord"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Típus"
 
@@ -26746,7 +26783,6 @@ msgstr "Feltöltve {step}%"
 msgid "Uploading…"
 msgstr "Feltöltés…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Rendelkezésre állás"
@@ -27542,7 +27578,6 @@ msgstr "Amit az ügyfelek látni fognak"
 msgid "What did they agree to?"
 msgstr "Mibe egyeztek bele?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Mit kell tudniuk az ügyfeleknek?"
@@ -27551,9 +27586,9 @@ msgstr "Mit kell tudniuk az ügyfeleknek?"
 msgid "What do these customers need to know?"
 msgstr "Mit kell tudniuk ezeknek az ügyfeleknek?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Mi nem működik?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Mit mondasz a látogatóknak?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

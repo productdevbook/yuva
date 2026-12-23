@@ -82,6 +82,10 @@ msgstr "{n, plural, one {مقال واحد} two {مقالان} few {# مقالا
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# بحث بلا نتيجة} two {# بحثان بلا نتيجة} few {# عمليات بحث بلا نتيجة} many {# عملية بحث بلا نتيجة} other {# عملية بحث بلا نتيجة}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "تُحذف مسودتها ومراجعاتها. تبقى اللغات ا
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "اللغة"
 
@@ -873,10 +876,6 @@ msgstr "حفظ"
 msgid "Saved"
 msgstr "تم الحفظ"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "بحث"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "البحث في المقالات"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "من يستطيع قراءته"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "كلمات كتبها الزوار ولم تجد شيئًا. مقالة جديدة لكل منها هي أسرع حل."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "كتابة"
+msgid "Write an article"
+msgstr "كتابة مقال"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

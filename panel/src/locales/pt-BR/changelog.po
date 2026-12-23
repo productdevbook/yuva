@@ -86,10 +86,6 @@ msgstr "Criar changelog"
 msgid "Create draft broadcast"
 msgstr "Criar rascunho de envio"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Criar publicação"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Rótulo"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Rótulos"
 
@@ -232,6 +227,10 @@ msgstr "Cria um envio em rascunho e o abre. Nada é enviado até você revisar."
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Cria um envio em rascunho a partir da publicação; nada é enviado antes de você revisar."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown funciona."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Página pública"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Publicar"
 
@@ -314,6 +314,7 @@ msgstr "Publicar agora"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Publicada"
@@ -329,6 +330,14 @@ msgstr "Os leitores a veem em {where}, e como nova no chat da web e nos apps."
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Remover"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Salvar rascunho"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Salvo"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Configurações"
 msgid "shown as new"
 msgstr "mostrada como nova"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Comece com um título. O texto você escreve depois."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "inscritos que receberam e-mail, de {mails} publicações"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Conte aos clientes o que há de novo, em uma página pública, no widget e por e-mail."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Texto"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Título"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Tradução excluída"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Tipo"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

@@ -86,10 +86,6 @@ msgstr "Cipta changelog"
 msgid "Create draft broadcast"
 msgstr "Cipta draf siaran"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "Cipta siaran"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "Label"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "Label"
 
@@ -232,6 +227,10 @@ msgstr "Membuat draf siaran dan membukanya. Tiada apa dihantar sehingga anda men
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "Membuat draf siaran daripada catatan; tiada apa dihantar sebelum anda menyemaknya."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown berfungsi."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "Halaman awam"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "Terbitkan"
 
@@ -314,6 +314,7 @@ msgstr "Terbitkan sekarang"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "Diterbitkan"
@@ -329,6 +330,14 @@ msgstr "Pembaca melihatnya pada {where}, dan sebagai baharu dalam sembang web da
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "Alih keluar"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "Simpan draf"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "Disimpan"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "Tetapan"
 msgid "shown as new"
 msgstr "dipaparkan sebagai baharu"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "Mulakan dengan tajuk. Anda menulis teks seterusnya."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "pelanggan dihantar e-mel, daripada {mails} catatan"
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "Beritahu pelanggan apa yang baharu, pada halaman awam, dalam widget dan melalui mel."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "Teks"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "Tajuk"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "Terjemahan dipadam"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "Jenis"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

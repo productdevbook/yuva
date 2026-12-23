@@ -86,10 +86,6 @@ msgstr "ಚೇಂಜ್‌ಲಾಗ್ ರಚಿಸಿ"
 msgid "Create draft broadcast"
 msgstr "ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ನ ಡ್ರಾಫ್ಟ್ ರಚಿಸಿ"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "ಪೋಸ್ಟ್ ರಚಿಸಿ"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "ಲೇಬಲ್"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "ಲೇಬಲ್‌ಗಳು"
 
@@ -232,6 +227,10 @@ msgstr "ಡ್ರಾಫ್ಟ್ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ರಚ�
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "ಪೋಸ್ಟ್‌ನಿಂದ ಡ್ರಾಫ್ಟ್ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ಮಾಡುತ್ತದೆ; ನೀವು ಪರಿಶೀಲಿಸುವ ಮೊದಲು ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown ಕೆಲಸ ಮಾಡುತ್ತದೆ."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "ಸಾರ್ವಜನಿಕ ಪುಟ"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "ಪ್ರಕಟಿಸಿ"
 
@@ -314,6 +314,7 @@ msgstr "ಈಗ ಪ್ರಕಟಿಸಿ"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "ಪ್ರಕಟಿತ"
@@ -329,6 +330,14 @@ msgstr "ಓದುಗರಿಗೆ ಅದು {where} ನಲ್ಲಿ, ಮತ್ತ
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "ತೆಗೆದುಹಾಕಿ"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "ಡ್ರಾಫ್ಟ್ ಉಳಿಸಿ"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "ಉಳಿಸಲಾಗಿದೆ"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 msgid "shown as new"
 msgstr "ಹೊಸದಾಗಿ ತೋರಿಸಲಾಗಿದೆ"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "ಶೀರ್ಷಿಕೆಯಿಂದ ಆರಂಭಿಸಿ. ಪಠ್ಯವನ್ನು ಮುಂದೆ ಬರೆಯುತ್ತೀರಿ."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "{mails} ಪೋಸ್ಟ್‌ಗಳಿಂದ ಇ-ಮೇಲ್ ಮಾಡ�
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "ಹೊಸದೇನೆಂದು ಗ್ರಾಹಕರಿಗೆ ತಿಳಿಸಿ, ಸಾರ್ವಜನಿಕ ಪುಟ, ವಿಜೆಟ್ ಮತ್ತು ಮೇಲ್ ಮೂಲಕ."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "ಪಠ್ಯ"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "ಶೀರ್ಷಿಕೆ"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "ಅನುವಾದ ಅಳಿಸಲಾಗಿದೆ"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "ಪ್ರಕಾರ"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

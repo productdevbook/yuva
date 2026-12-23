@@ -82,6 +82,10 @@ msgstr "{n, plural, one {מאמר #} other {# מאמרים}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {חיפוש # ללא תוצאה} two {# חיפושים ללא תוצאה} other {# חיפושים ללא תוצאה}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "הטיוטה והגרסאות שלו נמחקות. שאר השפות נ�
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "שפה"
 
@@ -873,10 +876,6 @@ msgstr "שמירה"
 msgid "Saved"
 msgstr "נשמר"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "חיפוש"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "חיפוש מאמרים"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "מי יכול לקרוא"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "מילים שמבקרים הקלידו ולא מצאו כלום. מאמר חדש לכל אחת הוא התיקון המהיר ביותר."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "כתיבה"
+msgid "Write an article"
+msgstr "כתיבת מאמר"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

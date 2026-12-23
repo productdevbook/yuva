@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# artikkeli} other {# artikkelia}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# haku ilman tulosta} other {# hakua ilman tulosta}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Sen luonnos ja versiot poistetaan. Muut kielet säilyvät."
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Kieli"
 
@@ -873,10 +876,6 @@ msgstr "Tallenna"
 msgid "Saved"
 msgstr "Tallennettu"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Haku"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Hae artikkeleita"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Kuka voi lukea tämän"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Sanat, joita kävijät kirjoittivat ja jotka eivät tuottaneet tulosta. Uusi artikkeli kutakin varten on nopein korjaus."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Kirjoita"
+msgid "Write an article"
+msgstr "Kirjoita artikkeli"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

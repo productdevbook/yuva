@@ -1777,10 +1777,18 @@ msgstr "{spent} av {whole} brukt i {month}"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "{spent} så langt. Når budsjettet er brukt opp, stopper AI-agenten til {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# person abonnerer på denne siden} other {# personer abonnerer på denne siden}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} abonnenter"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {Den vises på statussiden og sendes på e-post til # abonnent.} other {Den vises på statussiden og sendes på e-post til # abonnenter.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Admin-ruting"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Administratorer ser alle innbokser og styrer produkter, kanaler og medlemmer."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Berørte komponenter"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Kan sende"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Lukk hver samtale etter svaret"
 msgid "Close everything"
 msgstr "Lukk alt"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Lukk inaktive samtaler"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Daglig oppetid"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Daglig oppetid, 30 dager"
 
@@ -7501,6 +7516,7 @@ msgstr "Stedfortredere"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Slett regelen"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "Slette regelen {0}?"
@@ -8983,6 +9000,10 @@ msgstr "Hendelser"
 msgid "Every"
 msgstr "Hver"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "Hver {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "Alle adressene til denne kontakten er ikke leverbare."
@@ -9909,6 +9930,10 @@ msgstr "Ledig lagring"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Frie innstillinger integrasjonen din leser, som et JSON-objekt."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Hyppighet"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Fredag"
@@ -10744,6 +10769,7 @@ msgstr "Hvis"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "Hvis {provider} sender en bekreftelse til den adressen, kommer den til denne postboksen som en samtale; åpne den der."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Hvis alle disse stemmer"
@@ -11609,6 +11635,7 @@ msgstr "Historikken slettes. Hendelser som nevnte den, gjør det ikke lenger."
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "Listene ville gått tapt: denne e-posten sendes ikke til lister."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Loggen forsvinner sammen med den. Det den allerede endret, blir værende i samtaler."
@@ -12047,6 +12074,10 @@ msgstr "Sist lest {when}"
 msgid "Last response"
 msgstr "Siste svar"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Siste resultat"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Siste kjøring {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "Sist funnet versjon i App Store: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Varte"
+msgid "lasted {span}"
+msgstr "varte {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "Billett-e-posten min kom ikke frem; når kommer den?"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Ny offentlig side"
 msgid "New reply in <0>{title}</0>"
 msgstr "Nytt svar i <0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Ny regel"
@@ -17946,6 +17979,7 @@ msgstr "Offentlige sider"
 msgid "Publish"
 msgstr "Publiser"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Publiser en hendelse"
@@ -19681,6 +19715,7 @@ msgstr "Lørdag"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Lagre det kundene spør om, her eller under «Prøv det». Kjør spørsm
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Lagret"
 
@@ -22185,7 +22221,6 @@ msgstr "startet"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Startet"
 
@@ -22457,10 +22492,6 @@ msgstr "Emne (valgfritt)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Påmeldingsskjema"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "abonnerer"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Tema og språk"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Så"
@@ -24958,6 +24990,10 @@ msgstr "De får en e-post med en lenke og mottar varsler først etter at de har 
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "De får et varsel. Den som godkjenner den, planlegger den."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "De får en e-post når en hendelse åpnes, oppdateres og løses, med mindre du slår av varselet."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "TXT-post"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Type"
 
@@ -26746,7 +26783,6 @@ msgstr "Lastet opp {step} %"
 msgid "Uploading…"
 msgstr "Laster opp …"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Oppetid"
@@ -27542,7 +27578,6 @@ msgstr "Dette ser kundene"
 msgid "What did they agree to?"
 msgstr "Hva sa de ja til?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Hva trenger kundene å vite?"
@@ -27551,9 +27586,9 @@ msgstr "Hva trenger kundene å vite?"
 msgid "What do these customers need to know?"
 msgstr "Hva trenger disse kundene å vite?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Hva fungerer ikke?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Hva forteller du de besøkende?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

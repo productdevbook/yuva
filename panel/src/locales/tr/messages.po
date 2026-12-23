@@ -1777,10 +1777,18 @@ msgstr "{month} ayında {whole} bütçenin {spent} kadarı harcandı"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "Şimdiye kadar {spent} harcandı. Bütçe bitince yapay zekâ temsilcisi {day} tarihine kadar durur."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, one {# kişi bu sayfaya abone} other {# kişi bu sayfaya abone}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} abone"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, one {Durum sayfasında görünür ve # aboneye e-postayla gider.} other {Durum sayfasında görünür ve # aboneye e-postayla gider.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Yönetici yönlendirmesi"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Yöneticiler her gelen kutusunu görür; ürünleri, kanalları ve üyeleri yönetir."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Etkilenen bileşenler"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Gönderebilir"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Yanıtladıktan sonra her konuşmayı kapat"
 msgid "Close everything"
 msgstr "Hepsini kapat"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Hareketsiz konuşmaları kapat"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Günlük çalışma süresi"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Günlük çalışma süresi, 30 gün"
 
@@ -7501,6 +7516,7 @@ msgstr "Vekiller"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Kuralı sil"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "{0} kuralı silinsin mi?"
@@ -8983,6 +9000,10 @@ msgstr "Olaylar"
 msgid "Every"
 msgstr "Sıklık"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "Her {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "Bu kişinin hiçbir adresine e-posta ulaşmıyor."
@@ -9909,6 +9930,10 @@ msgstr "Boş depolama alanı"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Entegrasyonunuzun okuduğu serbest biçimli ayarlar, JSON nesnesi olarak."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Sıklık"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Cuma"
@@ -10744,6 +10769,7 @@ msgstr "Eğer"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "{provider} bu adrese bir onay e-postası gönderirse bu gelen kutusuna bir konuşma olarak gelir; onu orada açın."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Bunların hepsi eşleşirse"
@@ -11609,6 +11635,7 @@ msgstr "Geçmişi silinir. Onu anan olaylar artık anmaz."
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "Listeleri kaybolurdu: bu e-posta listelere gönderilmiyor."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Kaydı da onunla birlikte silinir. Önceden değiştirdikleri konuşmalarda kalır."
@@ -12047,6 +12074,10 @@ msgstr "Son okuma {when}"
 msgid "Last response"
 msgstr "Son yanıt"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Son sonuç"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Son çalışma ({when}): <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "App Store'da bulunan son sürüm: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Süre"
+msgid "lasted {span}"
+msgstr "{span} sürdü"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "Bilet e-postam gelmedi; ne zaman gelecek?"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Yeni herkese açık sayfa"
 msgid "New reply in <0>{title}</0>"
 msgstr "<0>{title}</0> tartışmasında yeni yanıt"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Yeni kural"
@@ -17946,6 +17979,7 @@ msgstr "Yayınlar"
 msgid "Publish"
 msgstr "Yayınla"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Olayı yayınla"
@@ -19681,6 +19715,7 @@ msgstr "Cumartesi"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Müşterilerin sorduklarını buradan ya da “Deneyin” sekmesinden ka
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Kaydedildi"
 
@@ -22185,7 +22221,6 @@ msgstr "başlatıldı"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Başladı"
 
@@ -22457,10 +22492,6 @@ msgstr "Konu (isteğe bağlı)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Abonelik formu"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "abone"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Tema ve dil"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Sonra"
@@ -24958,6 +24990,10 @@ msgstr "Bir bağlantı içeren e-posta alırlar; bildirimleri yalnızca bağlant
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Bildirim alırlar. Onaylayan kişi bülteni zamanlar."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "Duyuruyu kapatmadığınız sürece olay açılınca, güncellenince ve çözülünce e-posta alırlar."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "TXT kaydı"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Tür"
 
@@ -26746,7 +26783,6 @@ msgstr "%{step} yüklendi"
 msgid "Uploading…"
 msgstr "Yükleniyor…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Çalışma süresi"
@@ -27542,7 +27578,6 @@ msgstr "Müşterilerin göreceği"
 msgid "What did they agree to?"
 msgstr "Neyi kabul ettiler?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Müşterilerin neyi bilmesi gerekiyor?"
@@ -27551,9 +27586,9 @@ msgstr "Müşterilerin neyi bilmesi gerekiyor?"
 msgid "What do these customers need to know?"
 msgstr "Bu müşterilerin neyi bilmesi gerekiyor?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Ne çalışmıyor?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Ziyaretçilere ne söylüyorsunuz?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

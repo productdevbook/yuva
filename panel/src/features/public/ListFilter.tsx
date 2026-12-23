@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { ListFilterIcon } from "lucide-react"
 
 import { ListChip } from "@/components/List"
+import { ListChips, ListFilterButton } from "@/components/ListControls"
 import { PickSelect } from "@/components/PickSelect"
 import { PopoverButton } from "@/components/PopoverButton"
 import { Button } from "@/components/ui/button"
@@ -67,5 +68,45 @@ export function FilterChips({ fields, onClear }: { fields: FilterField[]; onClea
         <Trans>Clear the filters</Trans>
       </button>
     </div>
+  )
+}
+
+export function PickFilter({ fields }: { fields: FilterField[] }) {
+  return (
+    <ListFilterButton
+      groups={fields.map((f) => ({
+        key: f.key,
+        label: f.label,
+        options: f.options.filter(([v]) => v !== ANY).map(([value, label]) => ({ value, label })),
+      }))}
+      value={Object.fromEntries(fields.map((f) => [f.key, f.value === ANY ? [] : [f.value]]))}
+      onChange={(next) => {
+        for (const f of fields) {
+          const picked = next[f.key] ?? []
+          const value = picked.find((v) => v !== f.value) ?? (picked.length > 0 ? f.value : ANY)
+          if (value !== f.value) f.onChange(value)
+        }
+      }}
+    />
+  )
+}
+
+export function PickChips({
+  fields,
+  found,
+  onClear,
+}: {
+  fields: FilterField[]
+  found?: React.ReactNode
+  onClear: () => void
+}) {
+  const on = fields.filter((f) => f.value !== ANY)
+  if (on.length === 0) return null
+  return (
+    <ListChips found={found} onClear={onClear}>
+      {on.map((f) => (
+        <Chip key={f.key} field={f} />
+      ))}
+    </ListChips>
   )
 }

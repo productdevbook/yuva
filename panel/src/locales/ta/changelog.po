@@ -86,10 +86,6 @@ msgstr "மாற்றப் பதிவை உருவாக்கு"
 msgid "Create draft broadcast"
 msgstr "ஒளிபரப்பின் வரைவை உருவாக்கு"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Create post"
-msgstr "இடுகையை உருவாக்கு"
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Date"
@@ -198,7 +194,6 @@ msgstr "லேபிள்"
 
 #: src/features/changelog/EntryDetails.tsx
 #: src/features/changelog/LabelPicker.tsx
-#: src/features/changelog/NewEntry.tsx
 msgid "Labels"
 msgstr "லேபிள்கள்"
 
@@ -232,6 +227,10 @@ msgstr "ஒரு வரைவு ஒளிபரப்பை உருவாக
 #: src/features/changelog/EntryDetails.tsx
 msgid "Makes a draft broadcast from the post; nothing is sent before you review it."
 msgstr "இடுகையிலிருந்து வரைவு ஒளிபரப்பை உருவாக்கும்; நீங்கள் மதிப்பாய்வு செய்யும் முன் எதுவும் அனுப்பப்படாது."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Markdown works."
+msgstr "Markdown வேலை செய்யும்."
 
 #: src/features/changelog/text.tsx
 msgid "New"
@@ -298,6 +297,7 @@ msgstr "பொதுப் பக்கம்"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
+#: src/features/changelog/NewEntry.tsx
 msgid "Publish"
 msgstr "வெளியிடு"
 
@@ -314,6 +314,7 @@ msgstr "இப்போதே வெளியிடு"
 #: src/features/changelog/EntryBulk.tsx
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryTable.tsx
+#: src/features/changelog/NewEntry.tsx
 #: src/features/changelog/text.tsx
 msgid "Published"
 msgstr "வெளியிடப்பட்டது"
@@ -329,6 +330,14 @@ msgstr "வாசகர்கள் இதை {where} இலும், இணை
 #: src/features/changelog/EntryDetails.tsx
 msgid "Remove"
 msgstr "அகற்று"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Save draft"
+msgstr "வரைவைச் சேமி"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Saved"
+msgstr "சேமிக்கப்பட்டது"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx
@@ -383,10 +392,6 @@ msgstr "அமைப்புகள்"
 msgid "shown as new"
 msgstr "புதியதாகக் காட்டப்பட்டது"
 
-#: src/features/changelog/NewEntry.tsx
-msgid "Start with a title. You write the text next."
-msgstr "ஒரு தலைப்புடன் தொடங்குங்கள். அடுத்து உரையை எழுதுவீர்கள்."
-
 #: src/features/changelog/Entries.tsx
 #: src/features/changelog/EntryTable.tsx
 msgid "Status"
@@ -415,6 +420,10 @@ msgstr "{mails} இடுகைகளிலிருந்து மின்ன
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Tell customers what is new, on a public page, in the widget and by mail."
 msgstr "புதியது என்ன என்பதை வாடிக்கையாளர்களுக்குப் பொதுப் பக்கத்திலும், விட்ஜெட்டிலும், அஞ்சல் மூலமும் தெரிவியுங்கள்."
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Text"
+msgstr "உரை"
 
 #: src/features/changelog/text.tsx
 msgid "The API key that scheduled it can no longer publish."
@@ -459,6 +468,10 @@ msgstr "தலைப்பு"
 #: src/features/changelog/EntryPage.tsx
 msgid "Translation deleted"
 msgstr "மொழிபெயர்ப்பு நீக்கப்பட்டது"
+
+#: src/features/changelog/NewEntry.tsx
+msgid "Type"
+msgstr "வகை"
 
 #: src/features/changelog/EntryPage.tsx
 #: src/features/changelog/EntryPublish.tsx

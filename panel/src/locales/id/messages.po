@@ -1777,10 +1777,18 @@ msgstr "{spent} dari {whole} terpakai pada {month}"
 msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
 msgstr "{spent} sejauh ini. Jika anggaran habis, agen AI berhenti hingga {day}."
 
+#: src/features/status/Reach.tsx
+msgid "{subscribed, plural, one {# person subscribes to this page} other {# people subscribe to this page}}"
+msgstr "{subscribed, plural, other {# orang berlangganan halaman ini}}"
+
 #: src/features/broadcasts/ListChecks.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 msgid "{subscribed} subscribed"
 msgstr "{subscribed} berlangganan"
+
+#: src/features/status/IncidentForm.tsx
+msgid "{subscribers, plural, one {It shows on the status page and goes by e-mail to # subscriber.} other {It shows on the status page and goes by e-mail to # subscribers.}}"
+msgstr "{subscribers, plural, other {Tampil di halaman status dan dikirim lewat e-mail ke # pelanggan.}}"
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "{subscribers} subscribers in all lists"
@@ -3521,6 +3529,10 @@ msgstr "Perutean admin"
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Admins see every inbox and manage products, channels and members."
 msgstr "Admin melihat setiap kotak masuk dan mengelola produk, kanal, dan anggota."
+
+#: src/features/status/TouchedComponents.tsx
+msgid "Affected components"
+msgstr "Komponen yang terdampak"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "After 5 wrong tries the code stops working."
@@ -5600,6 +5612,7 @@ msgstr "Dapat mengirim"
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Cancel"
@@ -6288,6 +6301,7 @@ msgstr "Tutup setiap percakapan setelah membalas"
 msgid "Close everything"
 msgstr "Tutup semuanya"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Close idle conversations"
 msgstr "Tutup percakapan yang tidak aktif"
@@ -7355,6 +7369,7 @@ msgid "Daily uptime"
 msgstr "Uptime harian"
 
 #: src/features/status/MonitorDays.tsx
+#: src/features/status/Monitors.tsx
 msgid "Daily uptime, 30 days"
 msgstr "Uptime harian, 30 hari"
 
@@ -7501,6 +7516,7 @@ msgstr "Delegasi"
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7690,6 +7706,7 @@ msgid "Delete the rule"
 msgstr "Hapus aturan"
 
 #. placeholder {0}: rule.name
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete the rule {0}?"
 msgstr "Hapus aturan {0}?"
@@ -8983,6 +9000,10 @@ msgstr "Peristiwa"
 msgid "Every"
 msgstr "Setiap"
 
+#: src/features/status/Monitors.tsx
+msgid "Every {span}"
+msgstr "Setiap {span}"
+
 #: src/features/compose/NewConversation.tsx
 msgid "Every address of this contact is undeliverable."
 msgstr "Semua alamat kontak ini tidak dapat dikirimi."
@@ -9909,6 +9930,10 @@ msgstr "Penyimpanan kosong"
 msgid "Free-form settings your integration reads, as a JSON object."
 msgstr "Pengaturan bebas yang dibaca integrasi Anda, sebagai objek JSON."
 
+#: src/features/status/Monitors.tsx
+msgid "Frequency"
+msgstr "Frekuensi"
+
 #: src/lib/enums.ts
 msgid "Friday"
 msgstr "Jumat"
@@ -10744,6 +10769,7 @@ msgstr "Jika"
 msgid "If {provider} mails a confirmation to that address, it arrives in this inbox as a conversation; open it there."
 msgstr "Jika {provider} mengirim konfirmasi ke alamat itu, konfirmasi tiba di kotak masuk ini sebagai percakapan; buka di sana."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "If all of these match"
 msgstr "Jika semua ini cocok"
@@ -11609,6 +11635,7 @@ msgstr "Riwayatnya dihapus. Insiden yang menyebutnya tidak lagi menyebutnya."
 msgid "Its lists would be lost: this e-mail is not sent to lists."
 msgstr "Daftarnya akan hilang: email ini tidak dikirim ke daftar."
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Lognya ikut terhapus. Yang sudah diubahnya tetap ada di percakapan."
@@ -12047,6 +12074,10 @@ msgstr "Terakhir dibaca {when}"
 msgid "Last response"
 msgstr "Respons terakhir"
 
+#: src/features/status/Monitors.tsx
+msgid "Last result"
+msgstr "Hasil terakhir"
+
 #: src/features/settings/rules/RunFigures.tsx
 msgid "Last run {when}: <0>{outcome}</0>."
 msgstr "Terakhir dijalankan {when}: <0>{outcome}</0>."
@@ -12110,8 +12141,8 @@ msgid "Last version found in the App Store: {version}"
 msgstr "Versi terakhir yang ditemukan di App Store: {version}"
 
 #: src/features/status/Incidents.tsx
-msgid "Lasted"
-msgstr "Berlangsung"
+msgid "lasted {span}"
+msgstr "berlangsung {span}"
 
 #: src/features/settings/products/UpdatePreview.tsx
 msgctxt "button that closes the update message"
@@ -13655,6 +13686,7 @@ msgstr "E-mail tiket saya belum sampai; kapan akan sampai?"
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
@@ -14007,6 +14039,7 @@ msgstr "Halaman publik baru"
 msgid "New reply in <0>{title}</0>"
 msgstr "Balasan baru di <0>{title}</0>"
 
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "New rule"
 msgstr "Aturan baru"
@@ -17946,6 +17979,7 @@ msgstr "Halaman publik"
 msgid "Publish"
 msgstr "Terbitkan"
 
+#: src/features/status/IncidentForm.tsx
 #: src/features/status/text.ts
 msgid "Publish an incident"
 msgstr "Publikasikan insiden"
@@ -19681,6 +19715,7 @@ msgstr "Sabtu"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -19782,6 +19817,7 @@ msgstr "Simpan pertanyaan pelanggan, di sini atau di “Coba”. Jalankan lagi p
 #: src/features/conversation/composer/useReplyStatus.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 msgid "Saved"
 msgstr "Tersimpan"
 
@@ -22185,7 +22221,6 @@ msgstr "dimulai"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/status/IncidentAside.tsx
-#: src/features/status/Incidents.tsx
 msgid "Started"
 msgstr "Dimulai"
 
@@ -22457,10 +22492,6 @@ msgstr "Subjek (opsional)"
 #: src/lib/enums.ts
 msgid "Subscribe form"
 msgstr "Formulir berlangganan"
-
-#: src/features/status/Reach.tsx
-msgid "subscribed"
-msgstr "berlangganan"
 
 #: src/lib/enums.ts
 msgid "Subscribed"
@@ -24845,6 +24876,7 @@ msgstr "Tema dan bahasa"
 
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
+#: src/features/settings/rules/RuleDrawer.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Then"
 msgstr "Maka"
@@ -24958,6 +24990,10 @@ msgstr "Mereka menerima email berisi tautan dan baru menerima pemberitahuan sete
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Mereka mendapat notifikasi. Yang menyetujui akan menjadwalkannya."
+
+#: src/features/status/Reach.tsx
+msgid "They get an e-mail when an incident opens, is updated and is resolved, unless you turn the notice off."
+msgstr "Mereka menerima e-mail saat insiden dibuka, diperbarui, dan diselesaikan, kecuali Anda mematikan pemberitahuannya."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
@@ -26216,6 +26252,7 @@ msgstr "Rekaman TXT"
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
+#: src/features/status/Monitors.tsx
 msgid "Type"
 msgstr "Jenis"
 
@@ -26746,7 +26783,6 @@ msgstr "Terunggah {step}%"
 msgid "Uploading…"
 msgstr "Mengunggah…"
 
-#: src/features/status/Monitors.tsx
 #: src/features/status/Responses.tsx
 msgid "Uptime"
 msgstr "Uptime"
@@ -27542,7 +27578,6 @@ msgstr "Yang akan dilihat pelanggan"
 msgid "What did they agree to?"
 msgstr "Apa yang mereka setujui?"
 
-#: src/features/status/IncidentForm.tsx
 #: src/features/status/UpdateForm.tsx
 msgid "What do customers need to know?"
 msgstr "Apa yang perlu diketahui pelanggan?"
@@ -27551,9 +27586,9 @@ msgstr "Apa yang perlu diketahui pelanggan?"
 msgid "What do these customers need to know?"
 msgstr "Apa yang perlu diketahui para pelanggan ini?"
 
-#: src/features/status/TouchedComponents.tsx
-msgid "What does not work?"
-msgstr "Apa yang tidak berfungsi?"
+#: src/features/status/IncidentForm.tsx
+msgid "What do you tell visitors?"
+msgstr "Apa yang Anda sampaikan kepada pengunjung?"
 
 #: src/features/broadcasts/lists/import/Columns.tsx
 #: src/features/contact/import/ContactColumns.tsx

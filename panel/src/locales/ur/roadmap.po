@@ -113,6 +113,10 @@ msgstr "بورڈ کو اس کے خیالات، ووٹوں، جوابات اور 
 msgid "Description"
 msgstr "وضاحت"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "اس آئیڈیا کو فالو کرنے والے سب لوگوں کو اس کے آگے بڑھنے پر پتا چلتا ہے۔"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "اس پروڈکٹ کی وہ رائے جو ابھی کسی خیال سے تعلق نہیں رکھتی۔"
@@ -161,6 +165,10 @@ msgstr "ایشو لنک کریں"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "خیال سے جوڑیں"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "لنک شدہ فیڈ بیک"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "یہاں منتقل کریں"
 msgid "Move to a stage"
 msgstr "کسی مرحلے میں منتقل کریں"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "خیال {stage} میں منتقل کر دیا گیا"
@@ -274,6 +283,10 @@ msgstr "اس پروڈکٹ کے لیے کچھ نہیں۔"
 msgid "Off"
 msgstr "بند"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "ٹھیک ہے"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "جب آپ کسی قاری کو منظور کرتے ہیں تو ان کی اگلی تجاویز فوراً ظاہر ہوتی ہیں"
@@ -281,6 +294,10 @@ msgstr "جب آپ کسی قاری کو منظور کرتے ہیں تو ان کی
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "کھولیں"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "آئیڈیا کھولیں"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "دکھائیں کہ آپ کیا منصوبہ بنا رہے ہیں، صا
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "مرحلہ"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "ووٹ"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "ووٹ"
 
@@ -439,6 +458,10 @@ msgstr "ووٹ اور جوابات دونوں طرح کام کرتے ہیں۔ ا
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "کس نے ووٹ دیا"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

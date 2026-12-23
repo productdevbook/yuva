@@ -113,6 +113,10 @@ msgstr "Smaže nástěnku s jejími nápady, hlasy, odpověďmi a historií fáz
 msgid "Description"
 msgstr "Popis"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Každý, kdo nápad sleduje, se dozví, když se posune."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Zpětná vazba k tomuto produktu, která zatím nepatří k žádnému nápadu."
@@ -161,6 +165,10 @@ msgstr "Propojit úkol"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Propojit s nápadem"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Propojená zpětná vazba"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Přesunout do"
 msgid "Move to a stage"
 msgstr "Přesunout do fáze"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Nápad přesunut do fáze {stage}"
@@ -274,6 +283,10 @@ msgstr "Pro tento produkt nic."
 msgid "Off"
 msgstr "Vyp."
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Jakmile čtenáře schválíte, jeho další návrhy se zobrazí hned"
@@ -281,6 +294,10 @@ msgstr "Jakmile čtenáře schválíte, jeho další návrhy se zobrazí hned"
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Otevřené"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Otevřít nápad"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Ukažte, co plánujete, nechte zákazníky hlasovat a dejte jim vědět,
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Fáze"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "hlasů"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Hlasy"
 
@@ -439,6 +458,10 @@ msgstr "Hlasy a odpovědi fungují tak či onak. Autoři označení jako spam v�
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Kdo hlasoval"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Nebude se dělat"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

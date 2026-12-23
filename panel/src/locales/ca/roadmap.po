@@ -113,6 +113,10 @@ msgstr "Elimina el tauler amb les seves idees, vots, respostes i historial d’e
 msgid "Description"
 msgstr "Descripció"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Tothom qui segueix la idea se n’assabenta quan canvia d’etapa."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Comentaris sobre aquest producte que encara no pertanyen a cap idea."
@@ -161,6 +165,10 @@ msgstr "Vincula una incidència"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Vincula a una idea"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Comentaris vinculats"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Mou a"
 msgid "Move to a stage"
 msgstr "Mou a una etapa"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Idea moguda a {stage}"
@@ -274,6 +283,10 @@ msgstr "Cap per a aquest producte."
 msgid "Off"
 msgstr "Desactivat"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "D'acord"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Un cop aproves un lector, els seus propers suggeriments apareixen a l’instant"
@@ -281,6 +294,10 @@ msgstr "Un cop aproves un lector, els seus propers suggeriments apareixen a l’
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Oberta"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Obre la idea"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Mostra què planeges, deixa que els clients votin i avisa’ls quan surt
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Etapa"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "vots"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Vots"
 
@@ -439,6 +458,10 @@ msgstr "Els vots i les respostes funcionen igualment. Els autors marcats com a b
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Qui ha votat"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "No es farà"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

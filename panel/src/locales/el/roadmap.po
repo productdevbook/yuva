@@ -113,6 +113,10 @@ msgstr "Διαγράφει τον πίνακα μαζί με τις ιδέες, 
 msgid "Description"
 msgstr "Περιγραφή"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Όποιος ακολουθεί την ιδέα ενημερώνεται όταν αλλάζει στάδιο."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Σχόλια για αυτό το προϊόν που δεν ανήκουν ακόμη σε καμία ιδέα."
@@ -161,6 +165,10 @@ msgstr "Σύνδεση issue"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Σύνδεση με ιδέα"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Συνδεδεμένα σχόλια"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Μετακίνηση σε"
 msgid "Move to a stage"
 msgstr "Μετακίνηση σε στάδιο"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Η ιδέα μετακινήθηκε σε {stage}"
@@ -274,6 +283,10 @@ msgstr "Κανένα για αυτό το προϊόν."
 msgid "Off"
 msgstr "Ανενεργό"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Αφού εγκρίνετε έναν αναγνώστη, οι επόμενες προτάσεις του εμφανίζονται αμέσως"
@@ -281,6 +294,10 @@ msgstr "Αφού εγκρίνετε έναν αναγνώστη, οι επόμε
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Ανοιχτό"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Άνοιγμα ιδέας"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Δείξτε τι σχεδιάζετε, αφήστε τους πελάτ
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Στάδιο"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "ψήφοι"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Ψήφοι"
 
@@ -439,6 +458,10 @@ msgstr "Οι ψήφοι και οι απαντήσεις λειτουργούν 
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Ποιοι ψήφισαν"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Δεν θα γίνει"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

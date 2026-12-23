@@ -113,6 +113,10 @@ msgstr "బోర్డ్‌ను దాని ఆలోచనలు, ఓట�
 msgid "Description"
 msgstr "వివరణ"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "ఈ ఆలోచనను అనుసరించే అందరికీ అది ముందుకు కదిలినప్పుడు తెలుస్తుంది."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "ఇంకా ఏ ఆలోచనకూ చెందని ఈ ఉత్పత్తి గురించిన ఫీడ్‌బ్యాక్."
@@ -161,6 +165,10 @@ msgstr "ఇష్యూను లింక్ చేయండి"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "ఆలోచనకు లింక్ చేయండి"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "లింక్ చేసిన అభిప్రాయం"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "తరలించండి"
 msgid "Move to a stage"
 msgstr "ఒక దశకు తరలించండి"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "ఆలోచన {stage} కు తరలించబడింది"
@@ -274,6 +283,10 @@ msgstr "ఈ ఉత్పత్తికి ఏమీ లేవు."
 msgid "Off"
 msgstr "ఆఫ్"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "సరే"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "మీరు ఒక పాఠకుడిని ఆమోదించిన తర్వాత, వారి తదుపరి సూచనలు వెంటనే కనిపిస్తాయి"
@@ -281,6 +294,10 @@ msgstr "మీరు ఒక పాఠకుడిని ఆమోదించి
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "తెరవండి"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "ఆలోచనను తెరవండి"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "మీరు ప్లాన్ చేసినది చూపండి
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "దశ"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "ఓట్లు"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "ఓట్లు"
 
@@ -439,6 +458,10 @@ msgstr "ఓట్లు మరియు జవాబులు ఏ విధం�
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "ఎవరు ఓటు వేశారు"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Won't do"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."

@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# članek} two {# članka} few {# članki} other {# čl
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# iskanje brez zadetka} two {# iskanji brez zadetka} few {# iskanja brez zadetka} other {# iskanj brez zadetka}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Njegov osnutek in revizije se izbrišejo. Drugi jeziki ostanejo."
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Jezik"
 
@@ -873,10 +876,6 @@ msgstr "Shrani"
 msgid "Saved"
 msgstr "Shranjeno"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Iskanje"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Išči članke"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Kdo lahko to bere"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Besede, ki so jih obiskovalci vtipkali in niso našle ničesar. Nov članek za vsako je najhitrejša rešitev."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Piši"
+msgid "Write an article"
+msgstr "Napiši članek"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

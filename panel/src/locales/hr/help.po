@@ -82,6 +82,10 @@ msgstr "{n, plural, one {# članak} few {# članka} other {# članaka}}"
 msgid "{saved, plural, one {# draft saved} other {# drafts saved}}"
 msgstr "{saved, plural, one {# draft saved} other {# drafts saved}}"
 
+#: src/features/help/SearchGaps.tsx
+msgid "{searches, plural, one {# search, no result} other {# searches, no result}}"
+msgstr "{searches, plural, one {# pretraga bez rezultata} few {# pretrage bez rezultata} other {# pretraga bez rezultata}}"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Revisions.tsx
 msgid "A former teammate"
@@ -554,7 +558,6 @@ msgstr "Njegova skica i revizije brišu se. Ostali jezici ostaju."
 #: src/features/help/CollectionForm.tsx
 #: src/features/help/ImportDetail.tsx
 #: src/features/help/NewArticle.tsx
-#: src/features/help/SearchGaps.tsx
 msgid "Language"
 msgstr "Jezik"
 
@@ -873,10 +876,6 @@ msgstr "Spremi"
 msgid "Saved"
 msgstr "Spremljeno"
 
-#: src/features/help/SearchGaps.tsx
-msgid "Search"
-msgstr "Traži"
-
 #: src/features/help/Articles.tsx
 msgid "Search articles"
 msgstr "Traži članke"
@@ -1103,12 +1102,8 @@ msgid "Who can read this"
 msgstr "Tko ga može čitati"
 
 #: src/features/help/SearchGaps.tsx
-msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
-msgstr "Riječi koje su posjetitelji utipkali i nisu ništa pronašle. Novi članak za svaku je najbrže rješenje."
-
-#: src/features/help/SearchGaps.tsx
-msgid "Write"
-msgstr "Piši"
+msgid "Write an article"
+msgstr "Napiši članak"
 
 #: src/features/help/Articles.tsx
 msgid "Write the first answer your customers keep asking for."

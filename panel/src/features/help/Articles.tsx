@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 
 import { ListError } from "@/components/ListError"
 import { ListEmpty, ListFrame, ListSearch, ListTable, ListTabs, ListTools } from "@/components/List"
@@ -8,8 +8,9 @@ import { Button } from "@/components/ui/button"
 import { ArticleBulk, nameArticle } from "@/features/help/ArticleBulk"
 import { ArticleTable } from "@/features/help/ArticleTable"
 import { useHelpArticles } from "@/features/help/articleQueries"
-import { collectionName } from "@/features/help/text"
-import { ANY, FilterChips, ListFilter, type FilterField } from "@/features/public/ListFilter"
+import { articleTitle, collectionName } from "@/features/help/text"
+import { ANY, PickChips, PickFilter, type FilterField } from "@/features/public/ListFilter"
+import { useListSort } from "@/features/public/listSort"
 import { useBulkRun } from "@/features/public/useBulkRun"
 import { useGo } from "@/features/public/useGo"
 import { useAddress } from "@/hooks/use-address"
@@ -61,14 +62,31 @@ export function Articles({
     state,
     visibility,
   })
+  const sort = useListSort(["article", "reads"], { reads: "desc" })
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = articles
+  useEffect(() => {
+    if (sort.key && hasNextPage && !isFetchingNextPage) void fetchNextPage()
+  }, [sort.key, hasNextPage, isFetchingNextPage, fetchNextPage])
   const rank = orderOf(collections)
   const grouped = !needle && !collection && collections.length > 0
   const loaded = articles.data?.pages.flatMap((p) => p.items) ?? []
-  const items = grouped ? loaded.toSorted((a, b) => rank(a) - rank(b) || a.position - b.position) : loaded
   const stats = new Map([...(report?.most_down ?? []), ...(report?.top_articles ?? [])].map((r) => [r.article_id, r]))
+  const titleOf = (a: HelpArticleSummary) => articleTitle(a, ...prefer)
+  const by =
+    sort.key === "article"
+      ? (a: HelpArticleSummary, b: HelpArticleSummary) => titleOf(a).localeCompare(titleOf(b), i18n.locale)
+      : sort.key === "reads"
+        ? (a: HelpArticleSummary, b: HelpArticleSummary) =>
+            (stats.get(a.id)?.views ?? -1) - (stats.get(b.id)?.views ?? -1)
+        : undefined
+  const items = by
+    ? loaded.toSorted((a, b) => (sort.desc ? by(b, a) : by(a, b)))
+    : grouped
+      ? loaded.toSorted((a, b) => rank(a) - rank(b) || a.position - b.position)
+      : loaded
   const complete = !!report && report.top_articles.length < 20
   const [hidden, setHidden] = useHiddenColumns("help-articles", ["helpful", "conversations"])
-  const scope = `${center.id}|${needle}|${state}|${visibility}|${collection}`
+  const scope = `${center.id}|${needle}|${state}|${visibility}|${collection}|${sort.key}|${sort.desc}`
   const pager = usePager(items, {
     more: articles.hasNextPage,
     loadMore: () => void articles.fetchNextPage(),
@@ -137,7 +155,7 @@ export function Articles({
           <>
             <ListTools>
               <ListSearch input={input} label={search} value={q} onChange={(v) => set({ q: v })} onKey={list.onKey} />
-              <ListFilter fields={fields} />
+              <PickFilter fields={fields} />
               <ListColumnsButton
                 columns={[
                   { key: "helpful", label: t`Helpful` },
@@ -148,7 +166,7 @@ export function Articles({
                 onChange={setHidden}
               />
             </ListTools>
-            <FilterChips fields={fields} onClear={clear} />
+            <PickChips fields={fields} onClear={clear} />
           </>
         )}
         {articles.error && !articles.data ? (
@@ -180,6 +198,7 @@ export function Articles({
             stats={{ get: (id) => stats.get(id), complete }}
             hidden={hidden}
             days={report?.days ?? 30}
+            sort={sort.head}
             bulk={
               <ArticleBulk
                 center={center}

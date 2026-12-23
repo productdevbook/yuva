@@ -113,6 +113,10 @@ msgstr "Exclui o quadro com suas ideias, votos, respostas e histórico de etapas
 msgid "Description"
 msgstr "Descrição"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Everyone who follows the idea hears when it moves."
+msgstr "Todos que seguem a ideia ficam sabendo quando ela muda de etapa."
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Feedback sobre este produto que ainda não pertence a nenhuma ideia."
@@ -161,6 +165,10 @@ msgstr "Vincular uma issue"
 #: src/features/roadmap/LinkIdea.tsx
 msgid "Link to an idea"
 msgstr "Vincular a uma ideia"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Linked feedback"
+msgstr "Feedback vinculado"
 
 #: src/features/roadmap/IdeaAside.tsx
 msgid "Linked feedback set to {progress}: {set}"
@@ -234,6 +242,7 @@ msgstr "Mover para"
 msgid "Move to a stage"
 msgstr "Mover para uma etapa"
 
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Moved to {stage}"
 msgstr "Ideia movida para {stage}"
@@ -274,6 +283,10 @@ msgstr "Nenhuma para este produto."
 msgid "Off"
 msgstr "Desativado"
 
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "OK"
+msgstr "OK"
+
 #: src/features/roadmap/Waiting.tsx
 msgid "Once you approve a reader, their next suggestions appear at once"
 msgstr "Depois que você aprova um leitor, as próximas sugestões dele aparecem na hora"
@@ -281,6 +294,10 @@ msgstr "Depois que você aprova um leitor, as próximas sugestões dele aparecem
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Open"
 msgstr "Aberta"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Open the idea"
+msgstr "Abrir a ideia"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Optional. Posted as your public reply on the idea. Markdown works."
@@ -351,6 +368,7 @@ msgstr "Mostre o que você planeja, deixe os clientes votarem e avise quando for
 
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Stage"
 msgstr "Etapa"
@@ -428,6 +446,7 @@ msgid "votes"
 msgstr "votos"
 
 #: src/features/roadmap/IdeaAside.tsx
+#: src/features/roadmap/IdeaDrawer.tsx
 msgid "Votes"
 msgstr "Votos"
 
@@ -439,6 +458,10 @@ msgstr "Votos e respostas funcionam de qualquer forma. Autores marcados como spa
 #: src/features/roadmap/Voters.tsx
 msgid "Who voted"
 msgstr "Quem votou"
+
+#: src/features/roadmap/IdeaDrawer.tsx
+msgid "Won't do"
+msgstr "Não será feito"
 
 #: src/features/roadmap/Columns.tsx
 msgid "Write what you might build. Customers vote, and you tell them when it ships."
