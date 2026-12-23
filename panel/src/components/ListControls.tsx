@@ -195,7 +195,7 @@ export type Pager = ReturnType<typeof usePager>
 
 export function ListPager({ pager, count }: { pager: Pager; count: (n: number) => React.ReactNode }) {
   const { i18n } = useLingui()
-  const n = i18n.number
+  const n = (v: number) => i18n.number(v)
   const range =
     pager.total === 0 ? (
       count(0)
