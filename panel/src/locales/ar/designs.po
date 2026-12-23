@@ -1041,6 +1041,7 @@ msgstr "PNG أو JPEG أو GIF أو WebP حتى 10 ميجابايت. تُنشأ 
 msgid "Preferences link"
 msgstr "رابط التفضيلات"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

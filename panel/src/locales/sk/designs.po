@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF alebo WebP do 10 MB. Nahrané obrázky sa vytvárajú naj
 msgid "Preferences link"
 msgstr "Odkaz na predvoľby"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

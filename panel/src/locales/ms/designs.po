@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF atau WebP sehingga 10 MB. Muat naik dibuat selebar paling
 msgid "Preferences link"
 msgstr "Pautan keutamaan"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

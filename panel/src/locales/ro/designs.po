@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF sau WebP până la 10 MB. Încărcările au cel mult 1.20
 msgid "Preferences link"
 msgstr "Link de preferințe"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

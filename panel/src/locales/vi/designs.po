@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF hoặc WebP tối đa 10 MB. Ảnh tải lên được t�
 msgid "Preferences link"
 msgstr "Liên kết tùy chọn"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

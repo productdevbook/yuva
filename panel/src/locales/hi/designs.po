@@ -1041,6 +1041,7 @@ msgstr "10 MB तक PNG, JPEG, GIF या WebP। अपलोड अधिक�
 msgid "Preferences link"
 msgstr "प्रेफ़रेंस लिंक"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"

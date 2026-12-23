@@ -1041,6 +1041,7 @@ msgstr "PNG, JPEG, GIF, atau WebP hingga 10 MB. Unggahan dibuat selebar paling b
 msgid "Preferences link"
 msgstr "Tautan preferensi"
 
+#: src/features/designs/designer/DesignerScreen.tsx
 #: src/features/designs/designer/Preview.tsx
 #: src/features/designs/designer/Versions.tsx
 msgid "Preview"
