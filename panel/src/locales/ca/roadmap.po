@@ -121,6 +121,10 @@ msgstr "Tothom qui segueix la idea se n’assabenta quan canvia d’etapa."
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "Comentaris sobre aquest producte que encara no pertanyen a cap idea."
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Feedback and reach"
+msgstr "Feedback and reach"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback not linked to an idea"
 msgstr "Comentaris no vinculats a una idea"
@@ -216,10 +220,6 @@ msgstr "Mou"
 msgid "Move “{title}”"
 msgstr "Mou «{title}»"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move {title}"
-msgstr "Mou {title}"
-
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
 msgstr "Mou la idea a una etapa"
@@ -233,10 +233,6 @@ msgstr "Mou la idea a l’etapa següent"
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
 msgstr "Mou la idea a l’etapa anterior"
-
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move to"
-msgstr "Mou a"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -270,6 +266,10 @@ msgstr "Cap idea coincideix."
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
 msgstr "Encara no hi ha idees"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "No suggestion is waiting."
+msgstr "No suggestion is waiting."
 
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
@@ -344,6 +344,10 @@ msgstr "Full de ruta"
 msgid "Roadmap settings"
 msgstr "Configuració del full de ruta"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Search and filter ideas"
+msgstr "Search and filter ideas"
+
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/LinkIdea.tsx
 #: src/features/roadmap/MergeIdea.tsx
@@ -381,9 +385,14 @@ msgstr "Historial d’etapes"
 msgid "Suggestions from readers"
 msgstr "Suggeriments dels lectors"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggestions waiting for approval"
 msgstr "Suggeriments esperant aprovació"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Suggestions waiting for approval: {waiting}"
+msgstr "Suggestions waiting for approval: {waiting}"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"

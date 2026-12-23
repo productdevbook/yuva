@@ -121,6 +121,10 @@ msgstr "关注这个想法的人都会在它移动时收到通知。"
 msgid "Feedback about this product that belongs to no idea yet."
 msgstr "关于此产品、尚未归属任何想法的反馈。"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Feedback and reach"
+msgstr "Feedback and reach"
+
 #: src/features/roadmap/BoardBottom.tsx
 msgid "Feedback not linked to an idea"
 msgstr "未关联想法的反馈"
@@ -216,10 +220,6 @@ msgstr "移动"
 msgid "Move “{title}”"
 msgstr "移动“{title}”"
 
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move {title}"
-msgstr "移动 {title}"
-
 #: src/features/roadmap/Columns.tsx
 msgid "Move the idea to a stage"
 msgstr "将创意移到某个阶段"
@@ -233,10 +233,6 @@ msgstr "将创意移到下一阶段"
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move the idea to the previous stage"
 msgstr "将创意移到上一阶段"
-
-#: src/features/roadmap/IdeaCard.tsx
-msgid "Move to"
-msgstr "移动到"
 
 #: src/features/roadmap/IdeaPage.tsx
 msgid "Move to a stage"
@@ -270,6 +266,10 @@ msgstr "没有匹配的想法。"
 #: src/features/roadmap/Columns.tsx
 msgid "No ideas yet"
 msgstr "还没有创意"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "No suggestion is waiting."
+msgstr "No suggestion is waiting."
 
 #: src/features/roadmap/Voters.tsx
 msgid "Nobody voted yet."
@@ -344,6 +344,10 @@ msgstr "路线图"
 msgid "Roadmap settings"
 msgstr "路线图设置"
 
+#: src/features/roadmap/BoardPage.tsx
+msgid "Search and filter ideas"
+msgstr "Search and filter ideas"
+
 #: src/features/roadmap/Columns.tsx
 #: src/features/roadmap/LinkIdea.tsx
 #: src/features/roadmap/MergeIdea.tsx
@@ -381,9 +385,14 @@ msgstr "阶段历史"
 msgid "Suggestions from readers"
 msgstr "读者的建议"
 
+#: src/features/roadmap/BoardPage.tsx
 #: src/features/roadmap/Waiting.tsx
 msgid "Suggestions waiting for approval"
 msgstr "等待审批的建议"
+
+#: src/features/roadmap/BoardPage.tsx
+msgid "Suggestions waiting for approval: {waiting}"
+msgstr "Suggestions waiting for approval: {waiting}"
 
 #: src/features/roadmap/MoveDialog.tsx
 msgid "Tell the people who follow it"

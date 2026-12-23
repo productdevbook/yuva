@@ -5,7 +5,8 @@ import { MapIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Page } from "@/components/Page"
-import { Segments } from "@/components/SettingsBlocks"
+import { PanelDialog } from "@/components/PanelDialog"
+import { Seg } from "@/components/Seg"
 import { Button } from "@/components/ui/button"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { PageList } from "@/features/public/PageList"
@@ -21,11 +22,63 @@ import { useBoards, useUpdateBoard, type Board } from "@/features/roadmap/querie
 import { Waiting } from "@/features/roadmap/Waiting"
 import { useAddress } from "@/hooks/use-address"
 import type { Inbox } from "@/lib/api"
-import { usePageActions } from "@/lib/pageActions"
+import { usePageActions, type PageAction } from "@/lib/pageActions"
 import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
 
-function Roadmap({ boards: all, menu, notice }: { boards: Board[]; menu: React.ReactNode; notice?: React.ReactNode }) {
+function useExtras(boards: Board[]) {
+  const { t, i18n } = useLingui()
+  const { params } = useAddress()
+  const [open, setOpen] = useState<"waiting" | "reach" | null>(null)
+  const [searching, setSearching] = useState(false)
+  const pending = boards.reduce((n, b) => n + b.counts.pending, 0)
+  const waiting = i18n.number(pending)
+  const items: PageAction[] = [
+    { id: "ideas-find", label: t`Search and filter ideas`, run: () => setSearching((on) => !on) },
+    {
+      id: "ideas-waiting",
+      label: pending ? t`Suggestions waiting for approval: ${waiting}` : t`Suggestions waiting for approval`,
+      run: () => setOpen("waiting"),
+    },
+    { id: "ideas-reach", label: t`Feedback and reach`, run: () => setOpen("reach") },
+  ]
+  const close = () => setOpen(null)
+  return {
+    items,
+    searching: searching || !!params.get("q") || !!params.get("stage"),
+    dialogs:
+      open === "waiting" ? (
+        <PanelDialog
+          title={<Trans>Suggestions waiting for approval</Trans>}
+          onClose={close}
+          className="sm:max-w-[640px]"
+        >
+          <Waiting boards={boards} />
+          {pending === 0 && (
+            <p className="y-q">
+              <Trans>No suggestion is waiting.</Trans>
+            </p>
+          )}
+        </PanelDialog>
+      ) : open === "reach" ? (
+        <PanelDialog title={<Trans>Feedback and reach</Trans>} onClose={close} className="sm:max-w-[640px]">
+          <BoardBottom boards={boards} />
+        </PanelDialog>
+      ) : null,
+  }
+}
+
+function Roadmap({
+  boards: all,
+  menu,
+  notice,
+  searching,
+}: {
+  boards: Board[]
+  menu: React.ReactNode
+  notice?: React.ReactNode
+  searching: boolean
+}) {
   const { t } = useLingui()
   const { params, set } = useAddress()
   const products = useProducts()
@@ -39,7 +92,7 @@ function Roadmap({ boards: all, menu, notice }: { boards: Board[]; menu: React.R
   })
   const button = (
     <Button title={`${label} (c)`} onClick={() => setWriting(true)}>
-      <PlusIcon data-icon="inline-start" />
+      <PlusIcon aria-hidden className="y-i" size={16} />
       {label}
     </Button>
   )
@@ -56,7 +109,7 @@ function Roadmap({ boards: all, menu, notice }: { boards: Board[]; menu: React.R
       actions={
         <>
           {all.length > 1 && (
-            <Segments<string>
+            <Seg<string>
               label={t`Product`}
               value={picked?.id ?? ""}
               options={[
@@ -66,15 +119,14 @@ function Roadmap({ boards: all, menu, notice }: { boards: Board[]; menu: React.R
               onChange={(v) => set({ board: v })}
             />
           )}
-          {menu}
           {some && button}
+          {menu}
         </>
       }
+      page="Roadmap"
     >
       {notice}
-      <Columns boards={boards} create={button} />
-      <Waiting boards={boards} />
-      {some && <BoardBottom boards={boards} />}
+      <Columns boards={boards} create={button} tools={searching} />
       {writing && <NewIdea boards={boards} onClose={() => setWriting(false)} />}
     </Page>
   )
@@ -84,31 +136,45 @@ function OneBoard({ board }: { board: Board }) {
   const { t } = useLingui()
   const { set } = useAddress()
   const { canManage } = useSession()
+  const extras = useExtras([board])
   const menu = usePageMenu({
     title: t`Roadmap`,
     page: board,
     save: useUpdateBoard(board.id),
-    extra: canManage ? [{ id: "board-settings", label: t`Settings`, run: () => set({ tab: "settings" }) }] : [],
+    extra: [
+      ...extras.items,
+      ...(canManage ? [{ id: "board-settings", label: t`Settings`, run: () => set({ tab: "settings" }) }] : []),
+    ],
   })
-  return <Roadmap boards={[board]} menu={menu.menu} notice={menu.rest} />
+  return (
+    <>
+      <Roadmap boards={[board]} menu={menu.menu} notice={menu.rest} searching={extras.searching} />
+      {extras.dialogs}
+    </>
+  )
 }
 
 function ManyBoards({ boards, missing }: { boards: Board[]; missing: Inbox[] }) {
   const { t } = useLingui()
   const [creating, setCreating] = useState(false)
+  const extras = useExtras(boards)
+  usePageActions({ title: t`Roadmap`, actions: extras.items })
   return (
     <>
       <Roadmap
         boards={boards}
+        searching={extras.searching}
         menu={
-          missing.length > 0 && (
-            <ActionMenu
-              keys
-              groups={[[{ id: "board-create", label: t`Create board`, run: () => setCreating(true) }]]}
-            />
-          )
+          <ActionMenu
+            keys
+            groups={[
+              extras.items,
+              missing.length > 0 ? [{ id: "board-create", label: t`Create board`, run: () => setCreating(true) }] : [],
+            ]}
+          />
         }
       />
+      {extras.dialogs}
       {creating && <CreateBoard inboxes={missing} onClose={() => setCreating(false)} />}
     </>
   )
