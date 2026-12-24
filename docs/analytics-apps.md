@@ -22,7 +22,7 @@ Requires iOS 17 or macOS 14. Add the package in Xcode (**File → Add Package De
 `Package.swift`, and use the `YuvaAnalytics` product. It does not need `YuvaKit`.
 
 ```swift
-.package(url: "https://github.com/productdevbook/yuva", exact: "0.8.0"),
+.package(url: "https://github.com/productdevbook/yuva", exact: "0.9.0"),
 .product(name: "YuvaAnalytics", package: "yuva"),
 ```
 
@@ -103,7 +103,7 @@ dependencyResolutionManagement {
 and the dependency, with the release tag of your server:
 
 ```kotlin
-implementation("com.github.productdevbook:yuva-analytics:v0.8.0")
+implementation("com.github.productdevbook:yuva-analytics:v0.9.0")
 ```
 
 Configure it once, in `Application.onCreate`:

@@ -177,7 +177,7 @@ ve anahtarı (`secrets.existingSecret`, `secrets.keys`) ile `yuva-attachments` c
 3. Kendi `values.yaml` dosyanızla güncelleyin. Dosyada `image.tag` ya da `image.digest` varsa onu da değiştirin:
 
    ```sh
-   helm upgrade yuva oci://ghcr.io/productdevbook/charts/yuva --version 0.8.0 -n yuva -f values.yaml
+   helm upgrade yuva oci://ghcr.io/productdevbook/charts/yuva --version 0.9.0 -n yuva -f values.yaml
    kubectl -n yuva rollout status deploy/yuva --timeout=10m
    ```
 

@@ -23,7 +23,7 @@ Erfordert iOS 17 oder macOS 14. Fügen Sie das Paket in Xcode (**File → Add Pa
 `Package.swift` hinzu und nutzen Sie das Produkt `YuvaAnalytics`. `YuvaKit` brauchen Sie nicht.
 
 ```swift
-.package(url: "https://github.com/productdevbook/yuva", exact: "0.8.0"),
+.package(url: "https://github.com/productdevbook/yuva", exact: "0.9.0"),
 .product(name: "YuvaAnalytics", package: "yuva"),
 ```
 
@@ -106,7 +106,7 @@ dependencyResolutionManagement {
 und die Abhängigkeit mit dem Release-Tag Ihres Servers:
 
 ```kotlin
-implementation("com.github.productdevbook:yuva-analytics:v0.8.0")
+implementation("com.github.productdevbook:yuva-analytics:v0.9.0")
 ```
 
 Konfigurieren Sie einmal in `Application.onCreate`:

@@ -112,7 +112,7 @@ Servers. Auf einem separaten Mail-Host verwenden Sie S3 als Speicher, damit beid
 schreiben. Kopieren Sie das Binary aus dem Image:
 
 ```sh
-docker create --name yuva-bin ghcr.io/productdevbook/yuva:0.8.0
+docker create --name yuva-bin ghcr.io/productdevbook/yuva:0.9.0
 docker cp yuva-bin:/yuva /usr/local/bin/yuva && docker rm yuva-bin
 ```
 

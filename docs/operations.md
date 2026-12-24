@@ -173,7 +173,7 @@ name and key (`secrets.existingSecret`, `secrets.keys`) and the claim `yuva-atta
 3. Upgrade with your `values.yaml`. If it sets `image.tag` or `image.digest`, change that too:
 
    ```sh
-   helm upgrade yuva oci://ghcr.io/productdevbook/charts/yuva --version 0.8.0 -n yuva -f values.yaml
+   helm upgrade yuva oci://ghcr.io/productdevbook/charts/yuva --version 0.9.0 -n yuva -f values.yaml
    kubectl -n yuva rollout status deploy/yuva --timeout=10m
    ```
 
