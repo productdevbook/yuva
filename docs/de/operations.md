@@ -183,7 +183,7 @@ Secret `yuva` aus der Installationsanleitung. Heißen sie bei Ihnen anders, änd
 3. Aktualisieren Sie mit Ihrer `values.yaml`. Setzt sie `image.tag` oder `image.digest`, ändern Sie auch das:
 
    ```sh
-   helm upgrade yuva oci://ghcr.io/productdevbook/charts/yuva --version 0.8.0 -n yuva -f values.yaml
+   helm upgrade yuva oci://ghcr.io/productdevbook/charts/yuva --version 0.9.0 -n yuva -f values.yaml
    kubectl -n yuva rollout status deploy/yuva --timeout=10m
    ```
 
