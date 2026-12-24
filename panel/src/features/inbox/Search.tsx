@@ -3,7 +3,7 @@ import { SearchIcon, XIcon } from "lucide-react"
 import { useEffect, useId, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import type { InboxAddress } from "@/features/inbox/address"
+import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
 import { searchedNumber, useNumberLookup } from "@/features/inbox/number"
 import { useConversations } from "@/features/inbox/queries"
 import { useDebounced } from "@/hooks/use-debounced"
@@ -66,7 +66,7 @@ export function Search({
 }) {
   const { t } = useLingui()
   const { replace } = useRouter()
-  const { q, href, id } = address
+  const { q, href, id, view } = address
   const tokens = useId()
   const input = useRef<HTMLInputElement>(null)
   const [text, setText] = useState(q)
@@ -79,7 +79,8 @@ export function Search({
   const typed = useDebounced(text.trim(), 250)
   const apply = useLatest((value: string) => {
     if (value === q || value !== text.trim()) return
-    void replace(href({ q: value || undefined }, id), { block: false })
+    const leave = value && !q && (STATUS_VIEWS as readonly string[]).includes(view)
+    void replace(href({ q: value || undefined, ...(leave ? { view: undefined } : {}) }, id), { block: false })
   })
   useEffect(() => apply.current(typed), [typed, apply])
   useHotkeys({ [SHORTCUTS.search]: () => input.current?.focus() })
